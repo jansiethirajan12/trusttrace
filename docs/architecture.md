@@ -26,7 +26,11 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | Four provenance labels: declared, observed, inferred, simulated | A guess must never be read as a fact |
 | Interventions build a modified copy of the world | A simulation cannot change the original, by construction |
 | NetworkX, not Neo4j | A few hundred nodes fit in memory. Neo4j would add a second source of truth for no gain at this size |
-| PostgreSQL for storage | Relational integrity for entities and append-only events |
+| PostgreSQL for storage | Relational integrity for entities; triggers make the ledger and audit log append-only |
+| The company is stored as whole snapshots, never edited | Results can be cached safely, and snapshots can be compared later |
+| Events have no foreign keys to identities | Unknown identities in the logs are evidence and must not be rejected |
+| Tokens hold no role | Role changes and disabled accounts take effect on the next request |
+| The API only calls engines | Terminal, API and website cannot give different answers |
 | OPA for policy gates | Policy can change without editing engine code |
 | No Redis | Nothing here is slow enough to need a queue |
 | LLM explains, never decides | Findings come from rules and graph analysis; the LLM only words them, with citations |
@@ -38,10 +42,13 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
 - `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt
 - `backend/trusttrace/ledger/`: hash-chained evidence
+- `backend/trusttrace/db/`: tables, migrations, snapshots, append-only records
+- `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
+- `backend/trusttrace/api/`: login guard, company views, simulations, findings
 - `docs/learn/`: one lesson per step
 
 ## Status
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
-terminal demo and report.
-Pending: database and migrations, API, OPA, workbench, assistant, change lab, experiments, Docker Compose.
+terminal demo and report, database and migrations, API, login and roles.
+Pending: OPA, workbench, assistant, change lab, experiments, Docker Compose.

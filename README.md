@@ -15,13 +15,35 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pytest
 ```
 
+### Database and API
+
+Needs Docker Desktop. In the `backend` folder, once:
+
+```powershell
+.venv\Scripts\python -m trusttrace.manage init-env
+docker compose -f ..\compose.yaml up -d --wait
+.venv\Scripts\python -m trusttrace.manage migrate
+.venv\Scripts\python -m trusttrace.manage seed
+.venv\Scripts\python -m trusttrace.manage create-user YOUR-NAME --role admin
+```
+
+Then start it and open http://127.0.0.1:8000/docs:
+
+```powershell
+.venv\Scripts\python -m uvicorn trusttrace.api.app:create_app --factory
+```
+
+Tests use SQLite unless `TRUSTTRACE_TEST_POSTGRES` holds the URL of a PostgreSQL test database; then they use both.
+Add `-n 6` to pytest to run them in parallel.
+
 ## Status
 
 | Area | State |
 |---|---|
 | Synthetic company, discovery, Authority DNA, rehearsal, containment, evidence ledger, terminal demo | Working and tested |
 | Trust drift, drift history, trust debt, terminal report | Working and tested |
-| Change lab, database, API and login, OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
+| PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
+| Change lab, OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
 | Research experiments | Pending; no results are claimed |
 
 ## Read next

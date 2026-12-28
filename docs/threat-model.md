@@ -18,7 +18,10 @@ never *this is exploitable*.
 | Threat | Mitigation | Remaining risk |
 |---|---|---|
 | Forged or missing logs | Evidence and confidence attached to every relationship | False logs give false conclusions; sources must be protected |
-| Ledger edited | Hash chain exposes changes | Someone with full write access could rebuild the whole chain. Keep the head hash somewhere else |
+| Ledger edited | Database trigger refuses changes; hash chain exposes them if the trigger is bypassed | Someone with full write access could rebuild the whole chain. Keep the head hash somewhere else |
 | Prompt injection through log text | LLM output cannot create findings; citations checked (pending) | Misleading wording is still possible |
-| Attacker reads TrustTrace's own map | Login and roles (pending) | It is a high-value target; treat it as one |
+| Attacker reads TrustTrace's own map | Every endpoint except login and health needs a login; three roles | It is a high-value target. No HTTPS yet, so keep it on one computer |
+| Password guessing | Slow hashes, lock after five failures, all attempts audited | An attacker can lock a name on purpose |
+| Forged or stolen token | Fixed signing algorithm, short lifetime, revoked by disabling the account or changing the password | A stolen token works until then |
+| Invented finding | The server records only findings it calculated itself | False source data still gives false findings |
 | Recommendation applied blindly | Simulation only; no code path changes a real system | A human can still misapply advice |

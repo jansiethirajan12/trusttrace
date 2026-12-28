@@ -94,6 +94,11 @@ events = _company_table(
     _col("credential", optional=True), _col("trace", optional=True), _col("success", sa.Boolean), _col("scope", sa.JSON))
 sa.Index("ix_events_actor", events.c.snapshot_id, events.c.actor)
 
+# A plan is one document: its parts do not exist in the company yet, so there is nothing to point foreign keys at
+projects = _company_table(
+    "projects", _col("name"), _col("kind"), _col("owner"), _col("summary"), _col("go_live", UtcTime),
+    _col("change", sa.JSON), _col("evidence", sa.JSON), nodes=("owner",))
+
 # --- Append-only tables: a database trigger rejects every change or deletion of a row ---
 
 # The payload is JSON text, not JSONB: JSONB rewrites its content, and the hash must cover exactly what was stored

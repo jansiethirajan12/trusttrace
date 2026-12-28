@@ -8,13 +8,30 @@ from datetime import UTC, datetime
 
 import sqlalchemy as sa
 
-from ..domain import Approval, Credential, Delegation, Dependency, Event, Grant, Node, Perm, Step, Workflow, World
+from ..domain import (
+    Approval,
+    Change,
+    Credential,
+    Delegation,
+    Dependency,
+    Event,
+    Grant,
+    Node,
+    Perm,
+    Project,
+    Step,
+    Workflow,
+    World,
+)
 from . import tables as t
 
 # World attribute -> its table and record type
 PARTS = {"grants": (t.grants, Grant), "delegations": (t.delegations, Delegation),
          "credentials": (t.credentials, Credential), "approvals": (t.approvals, Approval),
-         "dependencies": (t.dependencies, Dependency), "workflows": (t.workflows, Workflow), "events": (t.events, Event)}
+         "dependencies": (t.dependencies, Dependency), "workflows": (t.workflows, Workflow), "events": (t.events, Event),
+         "projects": (t.projects, Project)}
+CHANGE_PARTS = {"nodes": Node, **{name: PARTS[name][1] for name in (
+    "grants", "delegations", "credentials", "approvals", "dependencies", "workflows")}}
 
 
 class NoSnapshot(LookupError):
@@ -31,7 +48,10 @@ def _to_row(record) -> dict:
         row["resource"], row["action"] = row.pop("perm")
     if "steps" in row:
         row["steps"] = [[s.principal, *s.perm] for s in record.steps]
-    if "evidence" in row:
+    if isinstance(record, Project):
+        row["change"] = _change_to_json(record.change)
+        row["evidence"] = [list(e) for e in sorted(record.evidence)]
+    elif "evidence" in row:
         row["evidence"] = list(record.evidence)
     for name in ("scope", "beyond_parent"):
         if name in row:
@@ -39,16 +59,36 @@ def _to_row(record) -> dict:
     return row
 
 
+def _change_to_json(change: Change) -> dict:
+    def plain(row: dict) -> dict:
+        return {k: v.isoformat() if isinstance(v, datetime) else v for k, v in row.items()}
+
+    return {"removes": sorted(change.removes),
+            **{name: [plain(_to_row(r)) for r in getattr(change, name)] for name in CHANGE_PARTS}}
+
+
+def _change_from_json(data: dict) -> Change:
+    def times(kind: type, row: dict) -> dict:
+        dates = {f.name for f in fields(kind) if "datetime" in str(f.type)}
+        return {k: datetime.fromisoformat(v) if k in dates and v else v for k, v in row.items()}
+
+    return Change(removes=frozenset(data["removes"]), **{
+        name: tuple(_to_record(kind, times(kind, row)) for row in data[name]) for name, kind in CHANGE_PARTS.items()})
+
+
 def _to_record(kind: type, row: dict):
     for extra in ("snapshot_id", "position"):
-        del row[extra]
+        row.pop(extra, None)
     if kind is Grant:
         row["perm"] = Perm(row.pop("resource"), row.pop("action"))
     if kind is Workflow:
         row["steps"] = tuple(Step(who, Perm(r, a)) for who, r, a in row["steps"])
     if kind is Dependency:
-        del row["id"]
-    if "evidence" in row:
+        row.pop("id", None)
+    if kind is Project:
+        row["change"] = _change_from_json(row["change"])
+        row["evidence"] = frozenset((what, about) for what, about in row["evidence"])
+    elif "evidence" in row:
         row["evidence"] = tuple(row["evidence"])
     for name in ("scope", "beyond_parent"):
         if name in row:

@@ -2,7 +2,7 @@
 
     python -m trusttrace.manage init-env             create .env with random secrets
     python -m trusttrace.manage migrate              create or update the database tables
-    python -m trusttrace.manage seed [--seed 7]      store the synthetic company
+    python -m trusttrace.manage seed [--seed 7]      store the synthetic company (add --label NAME to store it again)
     python -m trusttrace.manage create-user NAME --role admin
 """
 
@@ -21,9 +21,9 @@ from .settings import ENV_FILE, SettingsError, load_settings, write_env_file
 from .synth.generator import generate
 
 
-def seed(engine: sa.Engine, number: int) -> str:
+def seed(engine: sa.Engine, number: int, label: str | None = None) -> str:
     world, _ = generate(number)  # the ground truth is dropped here on purpose: it must never reach the database
-    label = f"halden-freight-seed-{number}"
+    label = label or f"halden-freight-seed-{number}"
     with engine.begin() as conn:
         save_world(conn, world, label)
     return f"Stored {label}: {len(world.nodes)} registered items, {len(world.events)} events"
@@ -44,7 +44,9 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init-env", help="create .env with random secrets")
     commands.add_parser("migrate", help="create or update the database tables")
-    commands.add_parser("seed", help="store the synthetic company").add_argument("--seed", type=int, default=7)
+    company = commands.add_parser("seed", help="store the synthetic company")
+    company.add_argument("--seed", type=int, default=7)
+    company.add_argument("--label", help="name of this snapshot; the newest snapshot is the one the API shows")
     user = commands.add_parser("create-user", help="add a login; asks for the password")
     user.add_argument("username")
     user.add_argument("--role", choices=list(ROLES), default="viewer")
@@ -63,7 +65,7 @@ def main(argv: list[str] | None = None) -> None:
             migrate(engine)
             print("Database tables are up to date")
         elif opts.command == "seed":
-            print(seed(engine, opts.seed))
+            print(seed(engine, opts.seed, opts.label))
         else:
             print(add_user(engine, opts.username, opts.role))
     except (SettingsError, AccountError) as e:

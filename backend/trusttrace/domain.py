@@ -144,6 +144,32 @@ class Workflow:
 
 
 @dataclass(frozen=True)
+class Change:
+    """What a project wants to add or remove. Only a plan: nothing in here exists yet."""
+
+    nodes: tuple[Node, ...] = ()
+    grants: tuple[Grant, ...] = ()
+    delegations: tuple[Delegation, ...] = ()
+    credentials: tuple[Credential, ...] = ()
+    approvals: tuple[Approval, ...] = ()
+    dependencies: tuple[Dependency, ...] = ()
+    workflows: tuple[Workflow, ...] = ()  # the work the project is meant to make possible
+    removes: frozenset[str] = frozenset()  # ids of existing grants, delegations or credentials
+
+
+@dataclass(frozen=True)
+class Project:
+    id: str
+    name: str
+    kind: str  # application, integration, ai-agent, cloud-migration, permission-change
+    owner: str
+    summary: str
+    go_live: datetime
+    change: Change
+    evidence: frozenset[tuple[str, str]] = frozenset()  # (kind of document, what it is about)
+
+
+@dataclass(frozen=True)
 class World:
     """Everything known about the organisation: declared records plus observed events."""
 
@@ -156,6 +182,7 @@ class World:
     dependencies: tuple[Dependency, ...]
     workflows: tuple[Workflow, ...]
     events: tuple[Event, ...]
+    projects: tuple[Project, ...] = ()  # planned changes, not part of the company yet
     # The next three are only ever filled in by an intervention:
     denied: frozenset[tuple[str, Perm]] = frozenset()
     gated: frozenset[tuple[str, Perm]] = frozenset()
@@ -171,3 +198,5 @@ class GroundTruth:
     inflated: frozenset[str]
     lineage: dict[tuple[str, Perm], tuple[str, ...]] = field(default_factory=dict)
     drift_onset: dict[str, datetime] = field(default_factory=dict)  # when each identity left its approved state
+    project_verdict: dict[str, str] = field(default_factory=dict)  # ready, evidence needed, not ready
+    project_problems: dict[str, frozenset[str]] = field(default_factory=dict)  # security gates that must fail

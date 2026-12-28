@@ -1,0 +1,20 @@
+# The database. Passwords come from .env, which `python -m trusttrace.manage init-env` creates.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: trusttrace
+      POSTGRES_DB: trusttrace
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "python -m trusttrace.manage init-env" first}
+    ports:
+      - "127.0.0.1:5432:5432" # reachable from this computer only
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "trusttrace"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:

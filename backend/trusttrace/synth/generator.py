@@ -28,6 +28,7 @@ from . import catalog as c
 NOW = datetime(2026, 12, 1, tzinfo=UTC)
 START = NOW - timedelta(days=180)
 FOUNDED = START - timedelta(days=200)
+RETIRED = NOW - timedelta(days=90)  # when legacy-billing was switched off
 
 
 class Builder:
@@ -46,6 +47,7 @@ class Builder:
         self.hidden_links: set[tuple[str, str]] = set()
         self.inflated: set[str] = set()
         self.lineage: dict[tuple[str, Perm], tuple[str, ...]] = {}
+        self.drift_onset: dict[str, datetime] = {}
         self._trace = 0
 
     # --- small helpers -------------------------------------------------
@@ -197,6 +199,7 @@ class Builder:
         self.unregistered.add(swp)
         self.hidden_links.add((rec, swp))
         self.inflated |= {rec, swp}
+        self.drift_onset |= {rec: FOUNDED, swp: born}
         for p in scope:
             self.lineage[(swp, p)] = (mara, orch, rec, swp)
         self.lineage[(rec, Perm(pay, "admin"))] = (mara, orch, rec)
@@ -211,29 +214,36 @@ class Builder:
         # 1. Sub-agent inherits everything its parent can do, including HR write access
         summ, cons = "agent:doc-summariser", "agent:concierge"
         self.inflated.add(summ)
+        self.drift_onset[summ] = FOUNDED
         self.lineage[(summ, Perm("app:hr-suite", "write"))] = (self.nodes[cons].owner, cons, summ)
         # 2. The application was retired; its account still works
         app = "app:legacy-billing"
-        self.nodes[app] = replace(self.nodes[app], status="decommissioned")
+        self.nodes[app] = replace(self.nodes[app], status="decommissioned", retired_at=RETIRED)
+        self.drift_onset["svc:legacy-billing"] = RETIRED
         # 3. A mobile build pipeline can deploy to payments
         self.grant("ci:mobile-release", "app:payments-core", "deploy", NOW - timedelta(days=60), approved=False)
         self.inflated.add("ci:mobile-release")
+        self.drift_onset["ci:mobile-release"] = NOW - timedelta(days=60)
         # 4. A vendor integration became administrator of the shipping application
         self.grant("int:courierlink-sync", "app:shipping-hub", "admin", NOW - timedelta(days=90), approved=False)
         self.inflated.add("int:courierlink-sync")
+        self.drift_onset["int:courierlink-sync"] = NOW - timedelta(days=90)
         # 5. Slow accumulation: one small extra permission every three weeks, and no owner
         wl = "wl:batch-runner-03"
         self.nodes[wl] = replace(self.nodes[wl], owner=None)
         for i, a in enumerate(["wiki", "ticketing", "report-store", "crm", "procurement", "shipping-hub", "web-store"]):
             self.grant(wl, f"app:{a}", "write" if i > 3 else "read", START + timedelta(days=21 * (i + 1)), False)
         self.inflated.add(wl)
+        self.drift_onset[wl] = START + timedelta(days=21)
         # 7. A marketing agent reads payroll
         cw = "agent:campaign-writer"
         self.grant(cw, "data:payroll", "read", NOW - timedelta(days=30), approved=False)
         self.inflated.add(cw)
+        self.drift_onset[cw] = NOW - timedelta(days=30)
         # 8. The secrets hub holds powerful credentials; a build account can administer it
         self.grant("ci:build-08", "app:secrets-hub", "admin", NOW - timedelta(days=100), approved=False)
         self.inflated.add("ci:build-08")
+        self.drift_onset["ci:build-08"] = NOW - timedelta(days=100)
 
         for svc, app in [("online-store", "web-store"), ("online-store", "mobile-api"),
                          ("freight-delivery", "shipping-hub"), ("workforce", "hr-suite"),
@@ -247,6 +257,23 @@ class Builder:
                      (Step("int:courierlink-sync", Perm("app:shipping-hub", "read")),)),
         ]
 
+    def slow_changes(self) -> None:
+        """Problems that appear over time, plus a properly governed change that must NOT be flagged."""
+        # A credential past its expiry date is still in use
+        expired, feed = NOW - timedelta(days=40), "int:supplynet-feed"
+        self.credentials = [replace(c, expires_at=expired) if c.subject == feed else c for c in self.credentials]
+        self.drift_onset[feed] = expired
+        # Two owner changes: the first was approved within days, the second never was
+        for machine, days, approved in [("machine:gateway-1", 80, True), ("machine:gateway-2", 70, False)]:
+            ts = NOW - timedelta(days=days)
+            new_owner = next(h for h in self.people if h != self.nodes[machine].owner)
+            self.nodes[machine] = replace(self.nodes[machine], owner=new_owner)
+            self.event(ts, "registry-log", new_owner, machine, "take-ownership", type="owner.changed")
+            if approved:
+                self.approve(machine, {Perm("app:notify-gateway", "read")}, ts + timedelta(days=3))
+            else:
+                self.drift_onset[machine] = ts
+
     def hidden_callers(self) -> None:
         """Hidden links of varying difficulty, plus a decoy that only looks like a link."""
         r = self.rng
@@ -257,6 +284,7 @@ class Builder:
         self.unregistered.add(ghost)
         self.inflated.add(ghost)
         self._linked(runners[0], ghost, "app:analytics-lake", with_trace=True, count=20)
+        self.drift_onset[ghost] = min(e.ts for e in self.events if e.actor == ghost)
         self._linked(runners[1], runners[2], "app:wiki", with_trace=True, count=12)
         # Hard: timing is the only clue.
         self._linked(runners[3], runners[4], "app:ticketing", with_trace=False, count=14)
@@ -288,14 +316,13 @@ class Builder:
 
     def finish(self) -> tuple[World, GroundTruth]:
         self.events.sort(key=lambda e: (e.ts, e.actor, e.target, e.action))
-        retired = NOW - timedelta(days=90)
         kept = [e for e in self.events
-                if not (e.target == "app:legacy-billing" and e.ts > retired)]
+                if not (e.target == "app:legacy-billing" and e.ts > RETIRED)]
         events = tuple(replace(e, id=f"ev-{i:05}") for i, e in enumerate(kept, 1))
         world = World(NOW, self.nodes, tuple(self.grants), tuple(self.delegations), tuple(self.credentials),
                       tuple(self.approvals), tuple(self.dependencies), tuple(self.workflows), events)
         truth = GroundTruth(frozenset(self.unregistered), frozenset(self.hidden_links),
-                            frozenset(self.inflated), self.lineage)
+                            frozenset(self.inflated), self.lineage, self.drift_onset)
         return world, truth
 
 
@@ -304,6 +331,7 @@ def generate(seed: int = 7, trace_loss: float = 0.0) -> tuple[World, GroundTruth
     b.company()
     b.forgotten_agent()
     b.other_scenarios()
+    b.slow_changes()
     b.background_activity()
     b.hidden_callers()
     return b.finish()

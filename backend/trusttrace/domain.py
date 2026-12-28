@@ -42,6 +42,7 @@ class Node:
     monitored: float = 1.0  # share of its activity that is monitored, 0 to 1
     runs_as: str | None = None  # application -> the account it runs as
     vendor: str | None = None  # integration account -> its vendor
+    retired_at: datetime | None = None  # when it was decommissioned
 
     @property
     def is_identity(self) -> bool:
@@ -115,7 +116,7 @@ class Event:
     id: str
     ts: datetime
     source: str  # which log it came from
-    type: str  # access, token.minted, credential.created ...
+    type: str  # access, agent.invoked, token.minted, owner.changed
     actor: str
     target: str
     action: str = ""
@@ -169,3 +170,4 @@ class GroundTruth:
     hidden_links: frozenset[tuple[str, str]]
     inflated: frozenset[str]
     lineage: dict[tuple[str, Perm], tuple[str, ...]] = field(default_factory=dict)
+    drift_onset: dict[str, datetime] = field(default_factory=dict)  # when each identity left its approved state

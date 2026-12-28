@@ -31,3 +31,13 @@ class Config:
     undocumented_work_cost: float = 0.5  # cost of breaking undocumented work, relative to documented work
     minimum_reduction: float = 0.5  # a fix must remove at least this share of exposure to be "effective"
     max_changes: int = 3
+    # Drift: most each kind of change can contribute (0 to 1). Below 1, so no single kind can max out the score
+    drift_weight: dict[str, float] = field(default_factory=lambda: {
+        "permission": 0.6, "delegation": 0.6, "behaviour": 0.5, "lifecycle": 0.5, "ownership": 0.4, "dependency": 0.3})
+    # Drift: the amount of change at which each kind reaches half of its maximum
+    drift_half: dict[str, float] = field(default_factory=lambda: {
+        "permission": 20, "delegation": 20, "behaviour": 20, "lifecycle": 1, "ownership": 1, "dependency": 1})
+    drift_alert: float = 30  # score from which an identity deserves attention, 0 to 100
+    drift_sudden_step: float = 20  # weekly rise that counts as sudden rather than gradual
+    behaviour_window_days: int = 30  # how long an unapproved action keeps counting
+    owner_change_grace_days: int = 14  # time allowed to approve an ownership change

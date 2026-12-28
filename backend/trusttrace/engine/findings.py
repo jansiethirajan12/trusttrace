@@ -7,7 +7,10 @@ import hashlib
 from ..config import Config
 from ..domain import World
 from .authority import authority_inflation, effective_authority, trace_lineage
+from .debt import build_debt
 from .discovery import Discovery
+from .drift import collect_signals, score_at
+from .history import timeline
 from .remediation import ContainmentLab, Outcome
 
 ASSUMPTIONS = [
@@ -39,6 +42,10 @@ def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) 
     issues = [i for i in discovery.issues if i.subject == identity]
     links = [r for r in discovery.hidden if identity in (r.source, r.target)]
     lineage = [trace_lineage(world, identity, p, authority) for p, _ in inflation.excess]
+    signals = collect_signals(discovery, cfg)
+    mine = signals.get(identity, [])
+    drift = score_at(mine, world.now, cfg)
+    debt = build_debt(discovery, signals, cfg)
     rules = [i.rule for i in issues] + (["authority-inflation"] if inflation.excess else [])
 
     def relationship(r) -> dict:
@@ -59,7 +66,11 @@ def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) 
         },
         "inferred": {"relationships": [relationship(r) for r in links if r.status == "inferred"]},
         "calculated": {"authority_inflation": round(inflation.share, 3),
-                       "contributions": [{"permission": str(p), "weight": w} for p, w in inflation.excess]},
+                       "contributions": [{"permission": str(p), "weight": w} for p, w in inflation.excess],
+                       "drift": {"score": drift.score, "by_dimension": drift.parts, "timeline": [
+                           {"date": s.start.isoformat(), "dimension": s.dimension, "rule": s.kind, "detail": s.detail,
+                            "confidence": s.confidence, "evidence": list(s.evidence)} for s in timeline(mine)]},
+                       "trust_debt": debt.of(identity, world.now)},
         "simulated": {
             "targets": lab.before.targets,
             "paths": [{"nodes": p.nodes, "rules": list(p.rules)} for p in lab.before.paths[:20]],

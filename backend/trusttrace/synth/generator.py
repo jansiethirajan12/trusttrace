@@ -170,7 +170,7 @@ class Builder:
             if (g.principal, g.perm) not in approved:
                 every = 40  # excess permissions are typically held but seldom used
             source = "app-access-log" if human else "cicd-log" if g.principal.startswith("ci:") else "service-log"
-            for t in self.times(every):
+            for t in self.times(every, max(START, g.granted_at)):  # nobody can use what they do not hold yet
                 self.event(t, source, g.principal, g.perm.resource, g.perm.action, trace=self.new_trace())
         for d in self.delegations:
             for t in self.times(4):

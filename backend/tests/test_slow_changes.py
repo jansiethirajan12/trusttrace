@@ -31,3 +31,11 @@ def test_accumulation_happens_in_several_small_steps(company):
     times = {g.granted_at for g in world.grants if g.principal == "wl:batch-runner-03"}
     assert len(times) >= 7
     assert Perm("app:web-store", "write") in {g.perm for g in world.grants if g.principal == "wl:batch-runner-03"}
+
+
+def test_nobody_uses_a_permission_before_it_is_granted(company):
+    world, _, _ = company
+    granted = {(g.principal, g.perm): g.granted_at for g in world.grants}
+    for e in world.events:
+        start = granted.get((e.actor, Perm(e.target, e.action)))
+        assert start is None or e.type != "access" or e.ts >= start

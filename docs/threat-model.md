@@ -1,0 +1,24 @@
+# Threat model
+
+## A. Threats TrustTrace analyses
+
+| Threat | How it is modelled |
+|---|---|
+| Hijacked AI agent (for example, by prompt injection) | Attacker controls the identity and can use all its effective authority |
+| Stolen credential | Attacker acts as the credential's subject |
+| Over-delegation | A child agent holds authority nobody approved for it |
+| Application takeover | Admin or deploy on an app gives control of the account it runs as |
+| Compromised vendor | Attacker controls the vendor's integration identity |
+
+Out of scope: software exploits, network-level attacks and social engineering. A path means *the permissions allow it*,
+never *this is exploitable*.
+
+## B. Threats to TrustTrace itself
+
+| Threat | Mitigation | Remaining risk |
+|---|---|---|
+| Forged or missing logs | Evidence and confidence attached to every relationship | False logs give false conclusions; sources must be protected |
+| Ledger edited | Hash chain exposes changes | Someone with full write access could rebuild the whole chain. Keep the head hash somewhere else |
+| Prompt injection through log text | LLM output cannot create findings; citations checked (pending) | Misleading wording is still possible |
+| Attacker reads TrustTrace's own map | Login and roles (pending) | It is a high-value target; treat it as one |
+| Recommendation applied blindly | Simulation only; no code path changes a real system | A human can still misapply advice |

@@ -93,3 +93,18 @@ events = _company_table(
     "events", _col("ts", UtcTime), _col("source"), _col("type"), _col("actor"), _col("target"), _col("action"),
     _col("credential", optional=True), _col("trace", optional=True), _col("success", sa.Boolean), _col("scope", sa.JSON))
 sa.Index("ix_events_actor", events.c.snapshot_id, events.c.actor)
+
+# --- Append-only tables: a database trigger rejects every change or deletion of a row ---
+
+# The payload is JSON text, not JSONB: JSONB rewrites its content, and the hash must cover exactly what was stored
+ledger_entries = sa.Table(
+    "ledger_entries", metadata,
+    sa.Column("seq", sa.Integer, primary_key=True, autoincrement=False),
+    _col("recorded_at"), _col("payload", sa.JSON), _col("previous"), _col("hash"),
+    sa.UniqueConstraint("previous"), sa.UniqueConstraint("hash"))
+
+audit_log = sa.Table(
+    "audit_log", metadata,
+    sa.Column("id", sa.Integer, primary_key=True),
+    _col("at", UtcTime), _col("actor"), _col("action"), _col("target"), _col("outcome"), _col("detail", sa.JSON),
+    sa.Index("ix_audit_log_actor", "actor", "action", "at"))

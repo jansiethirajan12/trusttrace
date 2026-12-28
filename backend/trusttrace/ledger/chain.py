@@ -39,7 +39,7 @@ class Ledger:
 
     def append(self, payload: dict, recorded_at: str) -> Entry:
         payload = json.loads(json.dumps(payload))  # own copy; also rejects anything not storable as JSON
-        seq, previous = len(self.entries) + 1, self.head
+        seq, previous = (self.entries[-1].seq if self.entries else 0) + 1, self.head
         entry = Entry(seq, recorded_at, payload, previous, _digest(seq, recorded_at, payload, previous))
         self.entries.append(entry)
         return entry

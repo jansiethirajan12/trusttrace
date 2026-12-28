@@ -41,3 +41,12 @@ class Config:
     drift_sudden_step: float = 20  # weekly rise that counts as sudden rather than gradual
     behaviour_window_days: int = 30  # how long an unapproved action keeps counting
     owner_change_grace_days: int = 14  # time allowed to approve an ownership change
+    # Trust debt: points for problems whose size is not already set by a permission's weight
+    debt_points: dict[str, float] = field(default_factory=lambda: {
+        "unregistered": 10, "no-owner": 6, "ungoverned-owner-change": 4, "orphaned-account": 8,
+        "expired-credential": 6, "undeclared-link": 4, "dormant-credential": 2})
+    debt_monthly_interest: float = 0.05  # unresolved problems grow by this much each month
+    debt_max_months: float = 24  # after this, interest stops growing
+    debt_combination: float = 0.25  # extra cost per additional kind of problem on the same identity
+    dormant_days: int = 60  # a credential unused for this long is dormant
+    low_severity: float = 12  # a problem at or below this many points looks minor by itself

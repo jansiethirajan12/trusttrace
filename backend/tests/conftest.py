@@ -1,8 +1,12 @@
 import pytest
+from dbtools import POSTGRES, empty_database
 
+from trusttrace.db.engine import migrate
 from trusttrace.engine.discovery import discover
 from trusttrace.engine.remediation import ContainmentLab
 from trusttrace.synth.generator import generate
+
+needs_postgres = pytest.mark.skipif(not POSTGRES, reason="set TRUSTTRACE_TEST_POSTGRES to test on PostgreSQL")
 
 
 @pytest.fixture(scope="session", params=[1, 7, 42], ids=lambda s: f"seed{s}")
@@ -15,3 +19,15 @@ def company(request):
 @pytest.fixture(scope="session")
 def lab(company):
     return ContainmentLab(company[2].world, "agent:ledger-sweeper")
+
+
+@pytest.fixture(params=["sqlite", pytest.param("postgres", marks=needs_postgres)])
+def empty_db(request, tmp_path):
+    with empty_database(request.param, tmp_path) as engine:
+        yield engine
+
+
+@pytest.fixture
+def db(empty_db):
+    migrate(empty_db)
+    return empty_db

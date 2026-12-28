@@ -1,6 +1,8 @@
 """Set-up commands. Run them from the backend folder:
 
     python -m trusttrace.manage init-env             create .env with random secrets
+    python -m trusttrace.manage migrate              create or update the database tables
+    python -m trusttrace.manage seed [--seed 7]      store the synthetic company
 """
 
 from __future__ import annotations
@@ -8,19 +10,52 @@ from __future__ import annotations
 import argparse
 import sys
 
-from .settings import ENV_FILE, write_env_file
+import sqlalchemy as sa
+
+from .db.companies import save_world
+from .db.engine import connect, migrate
+from .settings import ENV_FILE, SettingsError, load_settings, write_env_file
+from .synth.generator import generate
+
+
+def seed(engine: sa.Engine, number: int) -> str:
+    world, _ = generate(number)  # the ground truth is dropped here on purpose: it must never reach the database
+    label = f"halden-freight-seed-{number}"
+    with engine.begin() as conn:
+        save_world(conn, world, label)
+    return f"Stored {label}: {len(world.nodes)} registered items, {len(world.events)} events"
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="TrustTrace set-up")
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init-env", help="create .env with random secrets")
-    parser.parse_args(argv)
+    commands.add_parser("migrate", help="create or update the database tables")
+    commands.add_parser("seed", help="store the synthetic company").add_argument("--seed", type=int, default=7)
+    opts = parser.parse_args(argv)
+
+    if opts.command == "init-env":
+        try:
+            write_env_file()
+        except FileExistsError:
+            sys.exit(f"{ENV_FILE} already exists and was left unchanged")
+        print(f"Created {ENV_FILE}. Keep it private; Git ignores it.")
+        return
     try:
-        write_env_file()
-    except FileExistsError:
-        sys.exit(f"{ENV_FILE} already exists and was left unchanged")
-    print(f"Created {ENV_FILE}. Keep it private; Git ignores it.")
+        engine = connect(load_settings().database_url)
+        if opts.command == "migrate":
+            migrate(engine)
+            print("Database tables are up to date")
+        else:
+            print(seed(engine, opts.seed))
+    except SettingsError as e:
+        sys.exit(str(e))
+    except sa.exc.IntegrityError:
+        sys.exit("Nothing changed: that is already stored")
+    except sa.exc.OperationalError:
+        sys.exit("Cannot reach the database, or its tables are missing. Is it running, and did you run migrate?")
+    except sa.exc.ProgrammingError:
+        sys.exit("The tables are missing. Run: python -m trusttrace.manage migrate")
 
 
 if __name__ == "__main__":

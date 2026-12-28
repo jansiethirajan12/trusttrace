@@ -1,11 +1,15 @@
+from datetime import UTC, datetime
+
+import sqlalchemy as sa
 from fastapi.testclient import TestClient
 
-from trusttrace.auth.accounts import create_account
-from trusttrace.auth.secrets import make_token
+from trusttrace.auth.secrets import hash_password, make_token
+from trusttrace.db.tables import users
 from trusttrace.settings import Settings
 
 PASSWORD = "correct horse battery"
 SECRET = "test-secret-" * 4
+HASHED = hash_password(PASSWORD)  # slow on purpose, so it is done once and shared
 
 
 class Api:
@@ -18,8 +22,9 @@ class Api:
         self.app = create_app(settings)
         self.db = self.app.state.db
         with self.db.begin() as conn:
-            for role in ("viewer", "analyst", "admin"):
-                create_account(conn, role, PASSWORD, role, by="test")
+            conn.execute(sa.insert(users), [
+                {"username": role, "password_hash": HASHED, "role": role, "active": True, "token_version": 1,
+                 "created_at": datetime.now(UTC)} for role in ("viewer", "analyst", "admin")])
         self.stranger = TestClient(self.app)
         self.viewer, self.analyst, self.admin = (
             TestClient(self.app, headers={"Authorization": f"Bearer {make_token(r, 1, settings)}"})

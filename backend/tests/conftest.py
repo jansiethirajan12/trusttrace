@@ -5,6 +5,7 @@ from dbtools import POSTGRES, empty_database
 from trusttrace.db.engine import migrate
 from trusttrace.engine.discovery import discover
 from trusttrace.engine.remediation import ContainmentLab
+from trusttrace.manage import seed
 from trusttrace.synth.generator import generate
 
 needs_postgres = pytest.mark.skipif(not POSTGRES, reason="set TRUSTTRACE_TEST_POSTGRES to test on PostgreSQL")
@@ -39,3 +40,14 @@ def api(db):
     made = Api(db.url.render_as_string(hide_password=False))
     yield made
     made.db.dispose()
+
+
+@pytest.fixture(scope="module", params=["sqlite", pytest.param("postgres", marks=needs_postgres)])
+def running(request, tmp_path_factory):
+    """The API with the seed 7 company stored. Shared by a module: these tests must not disable users."""
+    with empty_database(request.param, tmp_path_factory.mktemp("db")) as engine:
+        migrate(engine)
+        seed(engine, 7)
+        made = Api(engine.url.render_as_string(hide_password=False))
+        yield made
+        made.db.dispose()

@@ -12,10 +12,12 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
+from ..config import Config
 from ..db.companies import NoSnapshot
 from ..db.engine import connect
 from ..settings import Settings, load_settings
-from . import people
+from . import company, people
+from .analysis import AnalysisStore
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -23,7 +25,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                   description="Research prototype on fictional data. It recommends; it never changes a real system.")
     app.state.settings = settings or load_settings()
     app.state.db = connect(app.state.settings.database_url)
+    app.state.analyses = AnalysisStore(app.state.db, Config())
     app.include_router(people.router)
+    app.include_router(company.router)
 
     @app.get("/health", tags=["status"])
     def health() -> dict[str, str]:

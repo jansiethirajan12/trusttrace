@@ -1,0 +1,70 @@
+"""Turns engine output into one finding that carries its own evidence."""
+
+from __future__ import annotations
+
+import hashlib
+
+from ..config import Config
+from ..domain import World
+from .authority import authority_inflation, effective_authority, trace_lineage
+from .discovery import Discovery
+from .remediation import ContainmentLab, Outcome
+
+ASSUMPTIONS = [
+    "Logs are complete and genuine.",
+    "The attacker has full control of the identity.",
+    "Reachable means the permissions allow it; no exploit has been tested.",
+    "A token derived from another identity stops working when that identity loses the permission.",
+]
+
+
+def outcome_summary(o: Outcome) -> dict:
+    return {
+        "action": o.label, "exposure_before": o.exposure_before, "exposure_after": o.exposure_after,
+        "reduction": round(o.reduction, 3), "paths_before": o.paths_before, "paths_after": o.paths_after,
+        "now_safe": list(o.now_safe), "still_exposed": list(o.still_exposed),
+        "work_broken": [w.name for w in o.broken], "work_slowed": [w.name for w in o.slowed],
+        "breaks_nothing_known": o.safe, "note": o.note,
+    }
+
+
+def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) -> dict:
+    """One complete, self-contained finding. Observed, inferred and simulated content stay in separate sections."""
+    cfg = cfg or Config()
+    world: World = discovery.world
+    authority = effective_authority(world)
+    inflation = authority_inflation(world, identity, authority, cfg)
+    lab = ContainmentLab(world, identity, cfg)
+    best = lab.recommend()
+    issues = [i for i in discovery.issues if i.subject == identity]
+    links = [r for r in discovery.hidden if identity in (r.source, r.target)]
+    lineage = [trace_lineage(world, identity, p, authority) for p, _ in inflation.excess]
+    rules = [i.rule for i in issues] + (["authority-inflation"] if inflation.excess else [])
+
+    def relationship(r) -> dict:
+        return {"from": r.source, "to": r.target, "kind": r.kind, "confidence": r.confidence,
+                "first_seen": r.first_seen.isoformat(), "last_seen": r.last_seen.isoformat(),
+                "explanation": r.explanation, "evidence": list(r.evidence)}
+
+    return {
+        "id": "F-" + hashlib.sha256(f"{identity}|{sorted(rules)}".encode()).hexdigest()[:8],
+        "identity": identity,
+        "rules": rules,
+        "assessed_at": world.now.isoformat(),
+        "observed": {
+            "issues": [{"rule": i.rule, "detail": i.detail, "evidence": list(i.evidence)} for i in issues],
+            "relationships": [relationship(r) for r in links if r.status == "observed"],
+            "lineage": [{"permission": str(x.perm), "chain": list(x.chain), "approval_lost_at": x.approval_lost_at,
+                         "times_used": x.times_used, "evidence": list(x.evidence)} for x in lineage],
+        },
+        "inferred": {"relationships": [relationship(r) for r in links if r.status == "inferred"]},
+        "calculated": {"authority_inflation": round(inflation.share, 3),
+                       "contributions": [{"permission": str(p), "weight": w} for p, w in inflation.excess]},
+        "simulated": {
+            "targets": lab.before.targets,
+            "paths": [{"nodes": p.nodes, "rules": list(p.rules)} for p in lab.before.paths[:20]],
+            "path_count": len(lab.before.paths), "path_count_is_minimum": lab.before.truncated,
+            "recommendation": outcome_summary(best) if best else None,
+        },
+        "assumptions": ASSUMPTIONS,
+    }

@@ -1,4 +1,5 @@
 import pytest
+from apitools import Api
 from dbtools import POSTGRES, empty_database
 
 from trusttrace.db.engine import migrate
@@ -31,3 +32,10 @@ def empty_db(request, tmp_path):
 def db(empty_db):
     migrate(empty_db)
     return empty_db
+
+
+@pytest.fixture
+def api(db):
+    made = Api(db.url.render_as_string(hide_password=False))
+    yield made
+    made.db.dispose()

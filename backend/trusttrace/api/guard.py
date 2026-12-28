@@ -1,0 +1,39 @@
+"""Checks who is calling before any endpoint runs."""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+from typing import Annotated
+
+from fastapi import Depends, HTTPException, Request
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
+
+from ..auth.accounts import Account, account_from_token
+from ..db.records import audit
+
+_bearer = HTTPBearer(auto_error=False, description="Paste the token that /auth/login returned")
+
+
+def need(capability: str) -> Callable[..., Account]:
+    """Use as `Depends(need("view"))`. 401 means "we don't know who you are"; 403 means "you may not do this"."""
+
+    def check(request: Request, sent: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer)]) -> Account:
+        state = request.app.state
+        with state.db.begin() as conn:
+            account = account_from_token(conn, sent.credentials, state.settings) if sent else None
+            if account and not account.may(capability):
+                audit(conn, account.username, "access.denied", f"{request.method} {request.url.path}", "refused",
+                      needed=capability)
+        if account is None:
+            raise HTTPException(401, "log in first", {"WWW-Authenticate": "Bearer"})
+        if not account.may(capability):
+            raise HTTPException(403, f"your role ({account.role}) does not allow this")
+        return account
+
+    return check
+
+
+Viewer = Annotated[Account, Depends(need("view"))]
+Simulator = Annotated[Account, Depends(need("simulate"))]
+Recorder = Annotated[Account, Depends(need("record"))]
+Manager = Annotated[Account, Depends(need("manage"))]

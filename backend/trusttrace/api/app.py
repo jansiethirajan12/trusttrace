@@ -1,0 +1,46 @@
+"""The web API. Start it from the backend folder:
+
+    python -m uvicorn trusttrace.api.app:create_app --factory
+
+Then open http://127.0.0.1:8000/docs for a page where every endpoint can be tried.
+"""
+
+from __future__ import annotations
+
+import sqlalchemy as sa
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from ..db.companies import NoSnapshot
+from ..db.engine import connect
+from ..settings import Settings, load_settings
+from . import people
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    app = FastAPI(title="TrustTrace", version="0.1.0",
+                  description="Research prototype on fictional data. It recommends; it never changes a real system.")
+    app.state.settings = settings or load_settings()
+    app.state.db = connect(app.state.settings.database_url)
+    app.include_router(people.router)
+
+    @app.get("/health", tags=["status"])
+    def health() -> dict[str, str]:
+        try:
+            with app.state.db.connect() as conn:
+                conn.execute(sa.select(1))
+        except sa.exc.SQLAlchemyError:
+            raise HTTPException(503, "the database cannot be reached") from None
+        return {"status": "ok"}
+
+    @app.exception_handler(NoSnapshot)
+    def no_company(_: Request, error: NoSnapshot) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 503)
+
+    @app.exception_handler(RequestValidationError)
+    def bad_input(_: Request, error: RequestValidationError) -> JSONResponse:
+        # The default answer repeats what was sent, which could be a password
+        return JSONResponse({"detail": [{k: e[k] for k in ("loc", "msg", "type")} for e in error.errors()]}, 422)
+
+    return app

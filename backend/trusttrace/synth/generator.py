@@ -1,0 +1,309 @@
+"""Builds the fictional company, its event logs and the ground truth.
+
+The same seed always produces exactly the same company, so every result can be reproduced.
+"""
+
+from __future__ import annotations
+
+import random
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+
+from ..domain import (
+    Approval,
+    Credential,
+    Delegation,
+    Dependency,
+    Event,
+    Grant,
+    GroundTruth,
+    Node,
+    Perm,
+    Step,
+    Workflow,
+    World,
+)
+from . import catalog as c
+
+NOW = datetime(2026, 12, 1, tzinfo=UTC)
+START = NOW - timedelta(days=180)
+FOUNDED = START - timedelta(days=200)
+
+
+class Builder:
+    def __init__(self, seed: int, trace_loss: float):
+        self.rng = random.Random(seed)
+        self.trace_loss = trace_loss  # share of events whose trace id never reached the log
+        self.nodes: dict[str, Node] = {}
+        self.grants: list[Grant] = []
+        self.delegations: list[Delegation] = []
+        self.credentials: list[Credential] = []
+        self.approvals: list[Approval] = []
+        self.dependencies: list[Dependency] = []
+        self.workflows: list[Workflow] = []
+        self.events: list[Event] = []
+        self.unregistered: set[str] = set()
+        self.hidden_links: set[tuple[str, str]] = set()
+        self.inflated: set[str] = set()
+        self.lineage: dict[tuple[str, Perm], tuple[str, ...]] = {}
+        self._trace = 0
+
+    # --- small helpers -------------------------------------------------
+    def node(self, id: str, type: str, **kw) -> None:
+        self.nodes[id] = Node(id, type, id.split(":", 1)[1], kw.pop("created_at", FOUNDED), **kw)
+
+    def grant(self, who: str, resource: str, action: str, at: datetime = FOUNDED, approved: bool = True) -> None:
+        perm = Perm(resource, action)
+        self.grants.append(Grant(f"grant-{len(self.grants) + 1:03}", who, perm, at))
+        if approved:
+            self.approve(who, {perm}, at)
+
+    def approve(self, who: str, scope: set[Perm], at: datetime = FOUNDED) -> None:
+        owner = self.nodes[who].owner or "human:security-board"
+        self.approvals.append(Approval(f"appr-{len(self.approvals) + 1:03}", who, owner, frozenset(scope), at))
+
+    def credential(self, who: str, stored_in: str | None = None) -> None:
+        self.credentials.append(Credential(f"cred:{who.split(':', 1)[1]}", who, FOUNDED, stored_in=stored_in))
+
+    def new_trace(self) -> str:
+        self._trace += 1
+        return f"tr-{self._trace:05}"
+
+    def event(self, ts: datetime, source: str, actor: str, target: str, action: str, *,
+              type: str = "access", trace: str | None = None, scope: frozenset[Perm] = frozenset()) -> None:
+        if trace and self.rng.random() < self.trace_loss:
+            trace = None
+        cred = None if actor.startswith("human:") else f"cred:{actor.split(':', 1)[1]}"
+        self.events.append(Event("", ts, source, type, actor, target, action, cred, trace, True, scope))
+
+    def times(self, every_days: float, start: datetime = START, end: datetime = NOW):
+        """Irregular moments, on average one per `every_days`."""
+        t = start + timedelta(days=self.rng.random() * every_days)
+        while t < end:
+            yield t
+            t += timedelta(days=self.rng.uniform(0.4, 1.6) * every_days)
+
+    # --- the ordinary company ------------------------------------------
+    def company(self) -> None:
+        r = self.rng
+        names = [f"{f.lower()}-{last.lower()}" for last in c.LAST for f in c.FIRST]
+        people = ["mara-lindqvist"] + r.sample(names[1:], 39)
+        for i, name in enumerate(people):
+            self.node(f"human:{name}", "human", purpose=c.DEPARTMENTS[i % 6])
+        self.people = list(self.nodes)
+
+        for name, cls in c.DATA.items():
+            self.node(f"data:{name}", "data_asset", data_class=cls, criticality=4 if cls == "restricted" else 3)
+        for name, (crit, data) in c.APPS.items():
+            app, svc = f"app:{name}", f"svc:{name}"
+            self.node(svc, "service_account", owner=r.choice(self.people), purpose=f"runs {name}",
+                      monitored=round(r.uniform(0.5, 1), 2))
+            self.node(app, "application", owner=self.nodes[svc].owner, criticality=crit, runs_as=svc)
+            self.credential(svc, "app:secrets-hub" if name in ("payments-core", "identity-broker") else None)
+            for d in data:
+                self.dependencies.append(Dependency(app, f"data:{d}", FOUNDED))
+                self.grant(svc, f"data:{d}", "read")
+        for name, (crit, apps) in c.SERVICES.items():
+            self.node(f"service:{name}", "business_service", criticality=crit, owner=r.choice(self.people))
+            for a in apps:
+                self.dependencies.append(Dependency(f"service:{name}", f"app:{a}", FOUNDED))
+
+        deployable = ["web-store", "mobile-api", "wiki", "crm", "ticketing", "ml-platform", "analytics-lake",
+                      "marketing-studio", "notify-gateway", "procurement"]
+        ci_names = ["web-release", "mobile-release", *[f"build-{i:02}" for i in range(1, 9)]]
+        for name, app in zip(ci_names, deployable, strict=True):
+            ci = f"ci:{name}"
+            self.node(ci, "service_account", owner=r.choice(self.people), purpose=f"deploys {app}", monitored=0.6)
+            self.credential(ci, "app:ci-forge")
+            self.grant(ci, f"app:{app}", "deploy")
+        calm = ["report-store", "wiki", "ticketing", "notify-gateway", "analytics-lake", "ml-platform"]
+        for i in range(1, 13):
+            wl = f"wl:batch-runner-{i:02}"
+            self.node(wl, "cloud_workload", owner=r.choice(self.people), purpose="scheduled batch work", monitored=0.5)
+            self.credential(wl)
+            self.grant(wl, f"app:{r.choice(calm)}", "read")
+        for i in range(1, 4):
+            m = f"machine:gateway-{i}"
+            self.node(m, "service_account", owner=r.choice(self.people), purpose="network gateway", monitored=0.8)
+            self.credential(m)
+            self.grant(m, "app:notify-gateway", "read")
+        for vendor, (integration, app) in c.VENDORS.items():
+            self.node(f"vendor:{vendor}", "vendor")
+            self.node(f"int:{integration}", "service_account", owner=r.choice(self.people), monitored=0.4,
+                      purpose=f"{vendor} integration", vendor=f"vendor:{vendor}")
+            self.credential(f"int:{integration}", f"app:{app}")
+            self.grant(f"int:{integration}", f"app:{app}", "read")
+
+        by_dept = {"finance": ["settlement-engine", "report-store"], "operations": ["shipping-hub", "claims-portal"],
+                   "engineering": ["ci-forge", "wiki"], "people": ["hr-suite", "wiki"],
+                   "marketing": ["marketing-studio", "crm"], "security": ["identity-broker", "ticketing"]}
+        for h in self.people:
+            for app in by_dept[self.nodes[h].purpose]:
+                self.grant(h, f"app:{app}", "read")
+
+        for parent, subs in c.AGENTS.items():
+            pid = f"agent:{parent}"
+            owner = "human:mara-lindqvist" if parent == "ops-orchestrator" else r.choice(self.people)
+            self.node(pid, "ai_agent", owner=owner, purpose=f"{parent} coordination", monitored=0.7)
+            self.credential(pid)
+            for app, action in c.PARENT_APPS[parent]:
+                self.grant(pid, f"app:{app}", action)
+            for sub, apps in subs:
+                sid = f"agent:{sub}"
+                self.node(sid, "sub_agent", owner=owner, purpose=sub.replace("-", " "), monitored=0.5)
+                self.credential(sid)
+                scope = frozenset(Perm(f"app:{a}", "read") for a in apps)
+                if scope:
+                    self.approve(sid, set(scope))
+                mode = "passthrough" if sub in ("reconcile-assistant", "doc-summariser") else "scoped"
+                self.delegations.append(Delegation(
+                    f"dlg-{len(self.delegations) + 1:02}", pid, sid, mode, FOUNDED, scope))
+
+    def background_activity(self) -> None:
+        """Ordinary work. Sensitive actions are used rarely; reads are used often."""
+        approved = {(a.subject, p) for a in self.approvals for p in a.scope}
+        for g in list(self.grants):
+            human = g.principal.startswith("human:")
+            every = 14 if human else 25 if g.perm.action in ("admin", "deploy", "write") else 5
+            if (g.principal, g.perm) not in approved:
+                every = 40  # excess permissions are typically held but seldom used
+            source = "app-access-log" if human else "cicd-log" if g.principal.startswith("ci:") else "service-log"
+            for t in self.times(every):
+                self.event(t, source, g.principal, g.perm.resource, g.perm.action, trace=self.new_trace())
+        for d in self.delegations:
+            for t in self.times(4):
+                tr = self.new_trace()
+                self.event(t, "agent-tool-log", d.parent, d.child, "invoke", type="agent.invoked", trace=tr)
+                for p in sorted(d.scope):
+                    self.event(t + timedelta(seconds=self.rng.uniform(1, 6)), "agent-tool-log",
+                               d.child, p.resource, p.action, trace=tr)
+
+    # --- planted problems ----------------------------------------------
+    def forgotten_agent(self) -> None:
+        """Signature demo: an unregistered agent holding admin rights it never needed."""
+        orch, rec, swp = "agent:ops-orchestrator", "agent:reconcile-assistant", "agent:ledger-sweeper"
+        pay, rep, stl = "app:payments-core", "app:report-store", "app:settlement-engine"
+        self.approve(rec, {Perm(pay, "read"), Perm(stl, "read"), Perm(rep, "write")})
+        born = NOW - timedelta(days=75)
+        scope = frozenset({Perm(pay, "read"), Perm(pay, "admin"), Perm(rep, "write")})
+        self.event(born, "token-service", rec, swp, "delegate", type="token.minted", scope=scope)
+        for day in range(75):
+            t = born + timedelta(days=day, hours=2, seconds=self.rng.uniform(30, 600))
+            tr = self.new_trace()
+            self.event(t, "agent-tool-log", rec, stl, "read", trace=tr)
+            self.event(t + timedelta(seconds=3), "agent-tool-log", swp, pay, "read", trace=tr)
+            self.event(t + timedelta(seconds=9), "agent-tool-log", swp, rep, "write", trace=tr)
+        mara = "human:mara-lindqvist"
+        self.unregistered.add(swp)
+        self.hidden_links.add((rec, swp))
+        self.inflated |= {rec, swp}
+        for p in scope:
+            self.lineage[(swp, p)] = (mara, orch, rec, swp)
+        self.lineage[(rec, Perm(pay, "admin"))] = (mara, orch, rec)
+        self.workflows += [
+            Workflow("wf-recovery", "Payment batch recovery", "service:customer-payments",
+                     (Step(orch, Perm(pay, "admin")),)),
+            Workflow("wf-settlement", "Daily settlement check", "service:daily-settlement",
+                     (Step(orch, Perm(stl, "read")), Step(rec, Perm(stl, "read")))),
+        ]
+
+    def other_scenarios(self) -> None:
+        # 1. Sub-agent inherits everything its parent can do, including HR write access
+        summ, cons = "agent:doc-summariser", "agent:concierge"
+        self.inflated.add(summ)
+        self.lineage[(summ, Perm("app:hr-suite", "write"))] = (self.nodes[cons].owner, cons, summ)
+        # 2. The application was retired; its account still works
+        app = "app:legacy-billing"
+        self.nodes[app] = replace(self.nodes[app], status="decommissioned")
+        # 3. A mobile build pipeline can deploy to payments
+        self.grant("ci:mobile-release", "app:payments-core", "deploy", NOW - timedelta(days=60), approved=False)
+        self.inflated.add("ci:mobile-release")
+        # 4. A vendor integration became administrator of the shipping application
+        self.grant("int:courierlink-sync", "app:shipping-hub", "admin", NOW - timedelta(days=90), approved=False)
+        self.inflated.add("int:courierlink-sync")
+        # 5. Slow accumulation: one small extra permission every three weeks, and no owner
+        wl = "wl:batch-runner-03"
+        self.nodes[wl] = replace(self.nodes[wl], owner=None)
+        for i, a in enumerate(["wiki", "ticketing", "report-store", "crm", "procurement", "shipping-hub", "web-store"]):
+            self.grant(wl, f"app:{a}", "write" if i > 3 else "read", START + timedelta(days=21 * (i + 1)), False)
+        self.inflated.add(wl)
+        # 7. A marketing agent reads payroll
+        cw = "agent:campaign-writer"
+        self.grant(cw, "data:payroll", "read", NOW - timedelta(days=30), approved=False)
+        self.inflated.add(cw)
+        # 8. The secrets hub holds powerful credentials; a build account can administer it
+        self.grant("ci:build-08", "app:secrets-hub", "admin", NOW - timedelta(days=100), approved=False)
+        self.inflated.add("ci:build-08")
+
+        for svc, app in [("online-store", "web-store"), ("online-store", "mobile-api"),
+                         ("freight-delivery", "shipping-hub"), ("workforce", "hr-suite"),
+                         ("customer-payments", "payments-core"), ("claims-handling", "claims-portal")]:
+            steps = tuple(Step(f"svc:{app}", Perm(f"data:{d}", "read")) for d in c.APPS[app][1])
+            self.workflows.append(Workflow(f"wf-{app}", f"{app} data access", f"service:{svc}", steps))
+        self.workflows += [
+            Workflow("wf-web-release", "Web store release", "service:online-store",
+                     (Step("ci:web-release", Perm("app:web-store", "deploy")),)),
+            Workflow("wf-courier", "Courier status import", "service:freight-delivery",
+                     (Step("int:courierlink-sync", Perm("app:shipping-hub", "read")),)),
+        ]
+
+    def hidden_callers(self) -> None:
+        """Hidden links of varying difficulty, plus a decoy that only looks like a link."""
+        r = self.rng
+        runners = [f"wl:batch-runner-{i:02}" for i in range(4, 13)]
+        r.shuffle(runners)
+        # Easy: a shared trace id. The caller is an unregistered workload.
+        ghost = "wl:shadow-exporter"
+        self.unregistered.add(ghost)
+        self.inflated.add(ghost)
+        self._linked(runners[0], ghost, "app:analytics-lake", with_trace=True, count=20)
+        self._linked(runners[1], runners[2], "app:wiki", with_trace=True, count=12)
+        # Hard: timing is the only clue.
+        self._linked(runners[3], runners[4], "app:ticketing", with_trace=False, count=14)
+        self._linked(runners[5], runners[6], "app:wiki", with_trace=False, count=6)
+        self._ensure_read(runners[7], "app:report-store")
+        self._ensure_read(runners[8], "app:wiki")
+        # Decoy: two unrelated jobs that happen to share a schedule. Not a real link.
+        for day in range(0, 60, 4):
+            t = NOW - timedelta(days=day + 1) + timedelta(hours=4)
+            self.event(t, "service-log", runners[7], "app:report-store", "read", trace=self.new_trace())
+            self.event(t + timedelta(seconds=r.uniform(1, 5)), "service-log", runners[8], "app:wiki", "read",
+                       trace=self.new_trace())
+
+    def _ensure_read(self, who: str, app: str) -> None:
+        if not any(g.principal == who and g.perm == Perm(app, "read") for g in self.grants):
+            self.grant(who, app, "read")
+
+    def _linked(self, parent: str, child: str, app: str, *, with_trace: bool, count: int) -> None:
+        self.hidden_links.add((parent, child))
+        self._ensure_read(parent, "app:notify-gateway")
+        if child in self.nodes:
+            self._ensure_read(child, app)
+        for _ in range(count):
+            t = NOW - timedelta(days=self.rng.uniform(1, 100))
+            tr = self.new_trace()
+            self.event(t, "service-log", parent, "app:notify-gateway", "read", trace=tr)
+            self.event(t + timedelta(seconds=self.rng.uniform(1, 6)), "service-log", child, app, "read",
+                       trace=tr if with_trace else self.new_trace())
+
+    def finish(self) -> tuple[World, GroundTruth]:
+        self.events.sort(key=lambda e: (e.ts, e.actor, e.target, e.action))
+        retired = NOW - timedelta(days=90)
+        kept = [e for e in self.events
+                if not (e.target == "app:legacy-billing" and e.ts > retired)]
+        events = tuple(replace(e, id=f"ev-{i:05}") for i, e in enumerate(kept, 1))
+        world = World(NOW, self.nodes, tuple(self.grants), tuple(self.delegations), tuple(self.credentials),
+                      tuple(self.approvals), tuple(self.dependencies), tuple(self.workflows), events)
+        truth = GroundTruth(frozenset(self.unregistered), frozenset(self.hidden_links),
+                            frozenset(self.inflated), self.lineage)
+        return world, truth
+
+
+def generate(seed: int = 7, trace_loss: float = 0.0) -> tuple[World, GroundTruth]:
+    b = Builder(seed, trace_loss)
+    b.company()
+    b.forgotten_agent()
+    b.other_scenarios()
+    b.background_activity()
+    b.hidden_callers()
+    return b.finish()

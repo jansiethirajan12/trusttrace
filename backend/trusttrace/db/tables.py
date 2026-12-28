@@ -108,3 +108,11 @@ audit_log = sa.Table(
     sa.Column("id", sa.Integer, primary_key=True),
     _col("at", UtcTime), _col("actor"), _col("action"), _col("target"), _col("outcome"), _col("detail", sa.JSON),
     sa.Index("ix_audit_log_actor", "actor", "action", "at"))
+
+users = sa.Table(
+    "users", metadata,
+    sa.Column("username", sa.Text, primary_key=True),
+    _col("password_hash"), _col("role"), _col("active", sa.Boolean),
+    _col("token_version", sa.Integer),  # raising it makes every older token invalid
+    _col("created_at", UtcTime),
+    sa.CheckConstraint("role IN ('viewer', 'analyst', 'admin')", name="role"))

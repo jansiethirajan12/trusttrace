@@ -11,6 +11,7 @@ cd backend
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m trusttrace.demo
+.venv\Scripts\python -m trusttrace.watch
 .venv\Scripts\python -m pytest
 ```
 
@@ -19,7 +20,8 @@ py -3.12 -m venv .venv
 | Area | State |
 |---|---|
 | Synthetic company, discovery, Authority DNA, rehearsal, containment, evidence ledger, terminal demo | Working and tested |
-| Drift, trust debt, change lab, database, API and login, OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
+| Trust drift, drift history, trust debt, terminal report | Working and tested |
+| Change lab, database, API and login, OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
 | Research experiments | Pending; no results are claimed |
 
 ## Read next

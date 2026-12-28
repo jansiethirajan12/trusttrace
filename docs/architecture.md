@@ -36,11 +36,12 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/domain.py`: vocabulary (nodes, grants, delegations, events)
 - `backend/trusttrace/config.py`: every tunable weight, in one place
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
-- `backend/trusttrace/engine/`: discovery, authority, attack, remediation
+- `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt
 - `backend/trusttrace/ledger/`: hash-chained evidence
 - `docs/learn/`: one lesson per step
 
 ## Status
 
-Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, terminal demo.
-Pending: database and migrations, API, drift, trust debt, OPA, workbench, assistant, change lab, experiments, Docker Compose.
+Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
+terminal demo and report.
+Pending: database and migrations, API, OPA, workbench, assistant, change lab, experiments, Docker Compose.

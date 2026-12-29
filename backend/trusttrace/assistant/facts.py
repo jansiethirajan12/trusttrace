@@ -15,6 +15,7 @@ from ..engine.detections import detect
 from ..engine.discovery import Discovery
 from ..engine.graph import Edge, GraphChanges
 from ..engine.history import DriftHistory
+from ..engine.remediation import ContainmentLab, Outcome
 
 # From most to least certain. A statement is only as certain as the weakest fact it rests on
 CERTAINTY = ("declared", "observed", "calculated", "inferred", "simulated")
@@ -131,6 +132,43 @@ def about_identity(world: World, finding: dict, story: DriftHistory | None, aler
             n.add("simulated", f"After that fix, an attacker could still reach {_list(best['still_exposed'])}.")
     if not finding["rules"]:
         n.add("calculated", f"No rule matched {who}. That means nothing was found, not that nothing is wrong.", key=True)
+    return Dossier(who, tuple(n.facts))
+
+
+def about_fixes(who: str, lab: ContainmentLab) -> Dossier:
+    """The choice between fixes: what each would close, and what it would cost. The best one of every kind."""
+    n, best = _Notes(), lab.recommend()
+    before = lab.before
+    if not before.targets:
+        n.add("simulated", f"If {who} were compromised, the attacker could reach nothing sensitive, so there is nothing to "
+              "weigh up.", key=True)
+        return Dossier(who, tuple(n.facts))
+    n.add("simulated", f"If {who} were compromised, the attacker could reach {_list(sorted(before.targets))}. Its exposure "
+          f"would be {before.exposure:g}.", key=True)
+    kinds: dict[str, Outcome] = {}
+    for o in lab.rank():
+        if o.reduction > 0:
+            kinds.setdefault(o.fixes[0].kind, o)
+
+    def effect(o: Outcome) -> str:
+        if o.safe:
+            cost = "It would stop no known work."
+        else:
+            named = [w.name for w in (*o.broken, *o.slowed)]
+            cost = (f"It would stop {len(o.broken)} and slow down {len(o.slowed)} known jobs, for example {named[0]}."
+                    + (f" Services that would suffer: {_list(o.services)}." if o.services else ""))
+        return f"It would lower the exposure of {who} by {_percent(o.reduction)}. {cost}"
+
+    if best:
+        n.add("simulated", f"The best fix found in the simulation is: {best.label}. {effect(best)}", rule="recommendation",
+              key=True)
+        if not best.safe:
+            n.add("simulated", "No fix was found that would leave all known work untouched, so a person must weigh the cost.",
+                  key=True)
+    else:
+        n.add("simulated", "The simulation found no fix that would remove enough of the exposure.", key=True)
+    n.add_some([o for o in kinds.values() if best is None or o.fixes != best.fixes], lambda o: n.add(
+        "simulated", f"Another option in the simulation is: {o.label}. {effect(o)}", key=True), "options")
     return Dossier(who, tuple(n.facts))
 
 

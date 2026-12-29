@@ -22,6 +22,9 @@ TASKS: dict[str, tuple[tuple[str, ...], str]] = {
     "briefing": (("fact", "next-step"),
                  "Brief a manager without technical knowledge: 3 to 6 short facts in plain words, then 1 or 2 next steps."),
     "compare": (("fact",), "Describe what changed between the two dates, the most important change first."),
+    "trade-offs": (("fact", "next-step"),
+                   "Compare the fixes: what each would close and what it would stop. Say which one was found to be best and "
+                   "why, then 1 or 2 next steps."),
     "hypotheses": (("hypothesis",),
                    "Suggest 2 to 5 possible explanations for the facts, including harmless ones. Word each as a possibility "
                    "with may, might or could."),

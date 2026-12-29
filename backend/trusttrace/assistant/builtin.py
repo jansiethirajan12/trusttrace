@@ -96,7 +96,7 @@ def write(task: str, dossier: Dossier) -> list[Statement]:
         return _ideas(dossier, 1, "next-step")
     out = [Statement(f.text, "fact", (f.id,)) for f in dossier.facts if f.key]
     fix = next((f for f in dossier.facts if f.rule == "recommendation"), None)
-    if task == "briefing" and fix:
+    if task in ("briefing", "trade-offs") and fix:
         advice = "Ask the owners of everything this fix touches before anyone carries it out."
         out.append(Statement(advice, "next-step", (fix.id,)))
     return out

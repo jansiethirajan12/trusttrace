@@ -10,11 +10,12 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import AwareDatetime, BaseModel, Field
 
 from ..assistant.answer import BUILT_IN, answer
-from ..assistant.facts import Dossier, about_changes, about_company, about_identity
+from ..assistant.facts import Dossier, about_changes, about_company, about_fixes, about_identity
 from ..assistant.models import ModelProblem
 from ..db.records import audit
 from ..engine.findings import investigate
 from ..engine.graph import compare, graph_at
+from ..engine.remediation import ContainmentLab
 from ..tracing import step
 from .analysis import Analysis, current
 from .company import known_date
@@ -23,7 +24,7 @@ from .people import Body
 
 router = APIRouter(prefix="/assistant", tags=["assistant"])
 Now = Annotated[Analysis, Depends(current)]
-ONLY_ABOUT_ONE = ("explain", "hypotheses", "next-evidence")
+ONLY_ABOUT_ONE = ("explain", "trade-offs", "hypotheses", "next-evidence")
 _places = BoundedSemaphore(2)  # models are slow and may cost money, so only a few questions run at once
 
 
@@ -34,7 +35,7 @@ class Writer(BaseModel):
 
 
 class Asked(Body):
-    task: Literal["explain", "briefing", "compare", "hypotheses", "next-evidence", "question"]
+    task: Literal["explain", "briefing", "compare", "trade-offs", "hypotheses", "next-evidence", "question"]
     identity: str | None = None
     since: AwareDatetime | None = None
     until: AwareDatetime | None = None
@@ -90,6 +91,8 @@ def _dossier(sent: Asked, a: Analysis) -> Dossier:
         return about_changes(a.world, changes, a.stories, sent.since, until)
     if sent.identity:
         who = a.identity(sent.identity)
+        if sent.task == "trade-offs":
+            return about_fixes(who, ContainmentLab(a.world, who, a.cfg))
         return about_identity(a.world, investigate(a.found, who, a.cfg), a.stories.get(who), line)
     if sent.task in ONLY_ABOUT_ONE:
         raise HTTPException(422, "choose an identity first")

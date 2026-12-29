@@ -44,10 +44,15 @@ class Ledger:
         self.entries.append(entry)
         return entry
 
+    @staticmethod
+    def unchanged(entry: Entry) -> bool:
+        """Does this one entry still match its own hash? Works without the rest of the ledger."""
+        return entry.hash == _digest(entry.seq, entry.recorded_at, entry.payload, entry.previous)
+
     def verify(self, expected_head: str | None = None) -> tuple[bool, str]:
         previous = GENESIS
         for i, e in enumerate(self.entries, 1):
-            if e.seq != i or e.previous != previous or e.hash != _digest(e.seq, e.recorded_at, e.payload, e.previous):
+            if e.seq != i or e.previous != previous or not self.unchanged(e):
                 return False, f"chain breaks at entry {i}"
             previous = e.hash
         if expected_head and previous != expected_head:

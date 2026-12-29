@@ -4,6 +4,7 @@
     python -m trusttrace.manage migrate              create or update the database tables
     python -m trusttrace.manage seed [--seed 7]      store the synthetic company (add --label NAME to store it again)
     python -m trusttrace.manage seed --as-of 2026-09-01    also store how the records looked on an earlier day
+    python -m trusttrace.manage check-package FILE   was an exported JSON package altered? Needs no database
     python -m trusttrace.manage create-user NAME --role admin
 """
 
@@ -11,14 +12,17 @@ from __future__ import annotations
 
 import argparse
 import getpass
+import json
 import sys
 from datetime import UTC, date, datetime, time
+from pathlib import Path
 
 import sqlalchemy as sa
 
 from .auth.accounts import ROLES, AccountError, create_account
 from .db.companies import save_world
 from .db.engine import connect, migrate
+from .ledger.package import check_package
 from .research.datasets import as_of
 from .settings import ENV_FILE, SettingsError, load_settings, write_env_file
 from .synth.generator import generate
@@ -62,6 +66,8 @@ def main(argv: list[str] | None = None) -> None:
     company.add_argument("--label", help="name of this snapshot; the API shows the latest state of the company")
     company.add_argument("--as-of", type=date.fromisoformat, metavar="YYYY-MM-DD",
                          help="store only what was on record at the end of that day")
+    package = commands.add_parser("check-package", help="check an exported JSON package")
+    package.add_argument("file", type=Path)
     user = commands.add_parser("create-user", help="add a login; asks for the password")
     user.add_argument("username")
     user.add_argument("--role", choices=list(ROLES), default="viewer")
@@ -73,6 +79,15 @@ def main(argv: list[str] | None = None) -> None:
         except FileExistsError:
             sys.exit(f"{ENV_FILE} already exists and was left unchanged")
         print(f"Created {ENV_FILE}. Keep it private; Git ignores it.")
+        return
+    if opts.command == "check-package":
+        try:
+            ok, message = check_package(json.loads(opts.file.read_text(encoding="utf-8")))
+        except (OSError, ValueError) as e:
+            sys.exit(f"Cannot read {opts.file}: {e}")
+        if not ok:
+            sys.exit(message)
+        print(message)
         return
     try:
         engine = connect(load_settings().database_url)

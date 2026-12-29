@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import Field
 
+from ..db.companies import NoSnapshot
 from ..db.records import append_to_ledger, audit, read_ledger
 from ..domain import Perm
 from ..engine.attack import RULES, compete
 from ..engine.findings import ASSUMPTIONS, investigate, outcome_summary
 from ..engine.remediation import ContainmentLab, Fix, Outcome
+from ..ledger.package import build_package, to_json
+from ..ledger.pdf import to_pdf
 from .analysis import Analysis, current
 from .guard import Recorder, Simulator, Viewer
 from .people import Body
@@ -146,6 +150,27 @@ def finding(seq: int, request: Request, _: Viewer) -> dict:
     if entry is None:
         raise HTTPException(404, f"no ledger entry {seq}")
     return vars(entry)
+
+
+@router.get("/findings/{seq}/package", tags=["evidence"], response_class=Response,
+            responses={200: {"content": {"application/json": {}, "application/pdf": {}}}})
+def package(seq: int, request: Request, account: Viewer, format: Literal["json", "pdf"] = "json") -> Response:
+    """The investigation package: the ledger entry, every record it cites, and whether the ledger is intact."""
+    state = request.app.state
+    with state.db.connect() as conn:
+        ledger = read_ledger(conn)
+    entry = next((e for e in ledger.entries if e.seq == seq), None)
+    if entry is None:
+        raise HTTPException(404, f"no ledger entry {seq}")
+    try:
+        find = state.analyses.named(entry.payload["snapshot"]).source_record
+    except NoSnapshot:
+        find = {}.get  # the package then lists every cited record as missing
+    made = build_package(entry, ledger, find, account.username, datetime.now(UTC))
+    _log(request, account.username, "package.exported", str(made["entry"]["payload"]["finding"]["id"]), seq=seq, format=format)
+    content = to_pdf(made) if format == "pdf" else to_json(made).encode()
+    return Response(content, media_type=f"application/{format}", headers={
+        "Content-Disposition": f'attachment; filename="trusttrace-package-{seq}.{format}"'})
 
 
 @router.get("/ledger/verify", tags=["evidence"])

@@ -47,7 +47,8 @@ companies. Then we would have measured our own patience, not the idea.
 ## Try this
 1. Run `python -m trusttrace.research.run --check` in `backend`. It repeats everything and compares it with the stored results.
 2. Open the **Research Lab** and switch the data to "Damaged records". Which numbers fall?
-3. Change a weight in `config.py`, and run `python -m pytest tests/test_research_results.py`. What does the first test tell you?
+3. Under "Run your own experiment", take away 40% of the approvals. Who suffers most: fixed rules or the graph?
+4. Change a weight in `config.py`, and run `python -m pytest tests/test_research_results.py`. What does the first test tell you?
    Change it back afterwards.
 
 ## Check yourself

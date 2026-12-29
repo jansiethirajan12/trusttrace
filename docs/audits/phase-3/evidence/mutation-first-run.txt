@@ -1,0 +1,36 @@
+363 possible changes, 100 tried (random seed 31): 65 noticed, 35 not noticed
+assistant/check.py line 116: not (m[1] or NEGATION.search(' '.join(before)))  ->  not not (m[1] or NEGATION.search(' '.join(before)))
+assistant/check.py line 77: 0  ->  1
+assistant/check.py line 86: 99  ->  100
+assistant/check.py line 86: i + 1  ->  i - 1
+assistant/check.py line 88: after < 10  ->  after <= 10
+engine/change.py line 178: 2  ->  3
+engine/change.py line 224: False  ->  True
+engine/change.py line 229: len(old.paths) == len(now.paths)  ->  len(old.paths) != len(now.paths)
+engine/change.py line 278: 0  ->  1
+engine/change.py line 62: n.type == 'data_asset' and n.data_class in cfg.data_weight  ->  n.type == 'data_asset' or n.data_class in cfg.data_weight
+engine/gates.py line 103: 1  ->  2
+engine/gates.py line 116: 'vendor-review' in asked or bool(problems['vendor'])  ->  'vendor-review' in asked and bool(problems['vendor'])
+engine/gates.py line 117: 'access-review' in asked  ->  'access-review' not in asked
+engine/gates.py line 117: 'protection-plan' in asked  ->  'protection-plan' not in asked
+engine/gates.py line 158: source.type == 'business_service' and source.criticality >= lab.cfg.critical_service_level  ->  source.type == 'business_service' or source.criticality >= lab.cfg.critical_service_level
+engine/safer.py line 58: approved != d.scope  ->  approved == d.scope
+engine/safer.py line 85: 0  ->  1
+engine/safer.py line 85: old[0] - new[0]  ->  old[0] + new[0]
+engine/together.py line 69: 0  ->  1
+ledger/package.py line 48: True  ->  False
+ledger/package.py line 64: 1  ->  2
+research/experiments.py line 13: 0  ->  1
+research/experiments.py line 40: 1  ->  2
+research/experiments.py line 40: 1 <= self.first  ->  1 < self.first
+research/experiments.py line 40: 1 <= self.first and self.first + self.companies - 1 <= LAST_SEED  ->  1 <= self.first or self.first + self.companies - 1 <= LAST_SEED
+research/experiments.py line 40: self.first + self.companies - 1  ->  self.first + self.companies + 1
+research/experiments.py line 42: 0 <= x <= 90  ->  0 <= x < 90
+research/experiments.py line 42: 90  ->  91
+research/experiments.py line 42: not 0 <= x <= 90  ->  not not 0 <= x <= 90
+research/experiments.py line 51: self.first + self.companies  ->  self.first - self.companies
+research/experiments.py line 59: self.losses == fixed  ->  self.losses != fixed
+research/experiments.py line 59: self.problems == 'random'  ->  self.problems != 'random'
+research/experiments.py line 80: 0  ->  1
+research/experiments.py line 83: 16  ->  17
+research/experiments.py line 95: '| | ' + ' | '.join(APPROACHES) + ' |'  ->  '| | ' + ' | '.join(APPROACHES) - ' |'

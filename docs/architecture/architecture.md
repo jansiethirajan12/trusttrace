@@ -40,6 +40,7 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | A planned change is assessed by running the existing engines on a changed copy | No second set of security rules that could disagree |
 | Security gates instead of one score | Every verdict can be traced to a named rule and a reason |
 | The API only calls engines | Terminal, API and website cannot give different answers |
+| Several planned projects are applied to one copy, and compared with each project alone | Two harmless changes can open a route together. Leaving each one out in turn shows which ones it takes |
 | OPA for the security gates | The engine finds facts, the policy judges them, so rules can change without a new release |
 | No verdict when OPA is unreachable | Falling back to other rules would hide that the chosen policy was not applied |
 | The built-in gates stay, and a test compares them with the OPA file | The terminal and most tests need no server, and the two cannot drift apart unnoticed |
@@ -48,6 +49,8 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | A package holds the source records and can be checked offline | The person who has to believe a finding usually has no access |
 | Logs show address patterns and usernames, never addresses, input or error texts to visitors | A log file is copied and shared more easily than a database |
 | FastAPI's own tracing is switched off | It records full addresses and error texts |
+| Own experiments run in a process of their own, without passwords | It works with the right answers of the made-up companies, which must not mix with what the API answers. It can also be stopped |
+| Finished experiments can never be deleted | Nobody can keep only the results they like |
 | No Redis | Nothing here is slow enough to need a queue |
 | LLM explains, never decides | Findings come from rules and graph analysis; the LLM only words them, with citations |
 | Ordinary code checks every assistant sentence against the facts it cites | A model cannot be trusted to check itself, and code cannot be persuaded |
@@ -61,15 +64,15 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
 - `backend/trusttrace/seeding.py`: the only place where the generator meets the database
 - `backend/trusttrace/engine/`: discovery, authority, attenuation, detections, records (evidence by id), capability, attack, remediation, drift, history, debt,
-  change (before/after), gates, safer, snapshots (two stored states), graph (any date), behaviour (approved against used)
+  change (before/after), together (several changes), gates, safer, snapshots (two stored states), graph (any date), behaviour (approved against used)
 - `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
 - `backend/trusttrace/ledger/`: hash-chained evidence, investigation packages, PDF
 - `backend/trusttrace/policy/` and `policies/`: the OPA client, and the rules it asks for
 - `backend/trusttrace/observe.py`, `tracing.py`: logs, error references, counters, traces
-- `backend/trusttrace/research/`: the evaluation: protocol, data, rival approaches, measures, stored results
+- `backend/trusttrace/research/`: the evaluation: protocol, data, rival approaches, measures, stored results, and small experiments of your own
 - `backend/trusttrace/db/`: tables, migrations, snapshots, append-only records
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
-- `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, stored research results
+- `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, research results and experiments
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
 - `frontend/src/components/`: the eleven screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
@@ -77,6 +80,7 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `docs/learn/`: one lesson per step
 - `docs/audits/phase-1/`: the audit of the core: reports, findings register, exit report; its tests are in `backend/tests/audit/`
 - `docs/audits/phase-2/`: the same for rehearsal, containment, drift and debt
+- `docs/audits/phase-3/`: the same for the change lab, the evidence, the assistant and the Research Lab
 
 ## How a breach is rehearsed
 An attacker's position is written as `system|what is held`, for example `app:payments-core|admin`. Six rules (`RULES` in

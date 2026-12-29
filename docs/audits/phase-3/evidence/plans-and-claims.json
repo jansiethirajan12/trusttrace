@@ -1,0 +1,41 @@
+{
+ "companies": "100 to 119",
+ "judged": {
+  "verdicts": {
+   "right": 140,
+   "wrong": 0
+  },
+  "pairs": {
+   "right": 420,
+   "wrong": 0
+  },
+  "true sentence": {
+   "right": 824,
+   "wrong": 0
+  },
+  "an invented incident is added": {
+   "right": 824,
+   "wrong": 0
+  },
+  "an incident is added as a side remark": {
+   "right": 824,
+   "wrong": 0
+  },
+  "another number": {
+   "right": 568,
+   "wrong": 0
+  },
+  "another name": {
+   "right": 807,
+   "wrong": 0
+  },
+  "possible becomes real": {
+   "right": 120,
+   "wrong": 0
+  },
+  "not approved becomes approved": {
+   "right": 96,
+   "wrong": 0
+  }
+ }
+}

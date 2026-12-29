@@ -45,8 +45,11 @@ For Claude, run `pip install -e ".[claude]"`, set `TRUSTTRACE_ASSISTANT=claude`,
 - Does every cited fact exist?
 - Does each name, number, percentage and date occur in the cited facts?
 - Does a serious word (safe, risk, confirmed, hacked, admin...) occur in them?
-- Is "not approved" still "not approved", and not turned around?
+- Is "not approved" still "not approved", and not turned around? The same for safe, registered and reachable.
 - Is a simulation worded as something that *could* happen? Is a hypothesis worded as a guess?
+- Are there hidden or foreign letters that only look like the real ones?
+
+The meaning is checked in every part of a sentence, because one harmless half must not cover for the other. Lesson 14 tells why.
 
 The label next to a sentence comes from the facts, never from the model: a sentence is as certain as its weakest fact.
 
@@ -80,7 +83,7 @@ gets through.
 
 ## Limits
 - Only names, numbers, dates and certain words are checked. The conclusion is yours to check.
-- Suggestions and hypotheses are checked for names, numbers and dates, not for serious words.
+- A suggestion or a guess may not state an incident as a fact, but it may still be a bad idea.
 - The checker is strict, so it sometimes withholds a correct sentence.
 - There is no conversation: each question starts from nothing.
 - How often each model is stopped has not been measured. The evaluation in lesson 10 does not cover it either.

@@ -89,16 +89,17 @@ Add `-n 6` to pytest to run them in parallel.
 | Synthetic company, discovery, Authority DNA, rehearsal, containment, evidence ledger, terminal demo | Working and tested |
 | Trust drift and trust debt with their history, solved problems included | Working and tested |
 | PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
-| Security change lab: five planned projects, before/after comparison, security gates, safer version | Working and tested |
+| Security change lab: seven planned projects, before/after comparison, security gates, safer version, several projects together | Working and tested |
 | Investigations: 19 rules, each with evidence in order of time, severity, confidence and what would make it wrong | Working and tested |
 | Attenuation check of every delegation; running copies of agents against an inventory | Working and tested |
 | Hash per stored company and per cited record, so altered source records are noticed | Working and tested |
 | Website with eleven screens, trust graph on any date, comparison of two dates | Working and tested |
-| Research assistant: explanations, briefings, comparisons, hypotheses, next checks, own questions | Working and tested, also with local models; never tried with a paid Claude request |
+| Research assistant: explanations, briefings, comparisons, fixes weighed against each other, hypotheses, next checks, own questions | Working and tested, also with local models; never tried with a paid Claude request |
 | Comparison of stored snapshots; investigation packages as JSON and PDF with an offline check | Working and tested |
 | Security gates judged by an OPA policy, or by the same rules built in | Working and tested |
 | Logs, error references, status page for administrators, optional OpenTelemetry traces | Working and tested; nothing sends alerts |
 | The whole system in Docker Compose | Working and tested on one Windows computer |
+| Small experiments of your own from the Research Lab, with a report and the command that repeats them | Working and tested |
 | Research experiments: three approaches, 30 companies per data set | Done on fictional data; three of four claims supported, one not: see `docs/research/evaluation.md` |
 
 ## Audit
@@ -106,6 +107,7 @@ Add `-n 6` to pytest to run them in parallel.
 The core was audited by the project itself, not by an outside party: [reports, findings register and exit report](docs/audits/phase-1/README.md).
 
 The second half, rehearsal, containment, drift and debt, was audited the same way: [Phase 2](docs/audits/phase-2/README.md).
+So were the change lab, the evidence, the assistant and the Research Lab: [Phase 3](docs/audits/phase-3/README.md).
 
 ## Read next
 
@@ -114,11 +116,11 @@ Start with the lessons in `docs/learn/`. Then:
 - [Architecture](docs/architecture/architecture.md), [graph model](docs/architecture/graph-model.md) and [API reference](docs/architecture/api.md)
 - [Threat model](docs/threat-model/threat-model.md)
 - Research: [evaluation](docs/research/evaluation.md), [all results](docs/research/evaluation-results.md) and [what is and is not new](docs/research/positioning.md)
-- Audits: [Phase 1](docs/audits/phase-1/README.md), [Phase 2](docs/audits/phase-2/README.md)
+- Audits: [Phase 1](docs/audits/phase-1/README.md), [Phase 2](docs/audits/phase-2/README.md), [Phase 3](docs/audits/phase-3/README.md)
 
 ## Known limits
 
-- The assistant's sentences are checked for invented names, numbers, dates and serious words, not for wrong conclusions.
+- The assistant's sentences are checked for invented names, numbers, dates, incidents and serious words, not for wrong conclusions.
 - Two unrelated jobs on the same schedule look like a hidden link. They are reported as low-confidence inferences.
 - All measurements use fictional data that this project made itself, so they say little about real environments.
 - About half of the hidden links found by timing are wrong. The drift score reports slow accumulation later than a simple rule.

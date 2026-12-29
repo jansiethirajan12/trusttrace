@@ -1,0 +1,19 @@
+329 possible changes, 100 tried (random seed 32): 82 noticed, 18 not noticed
+assistant/check.py line 115: 4  ->  5
+assistant/check.py line 77: 1  ->  2
+assistant/check.py line 77: 12  ->  13
+assistant/check.py line 86: 99  ->  100
+assistant/check.py line 86: 99  ->  100
+assistant/check.py line 89: SMALL[w] < 10  ->  SMALL[w] <= 10
+engine/change.py line 174: 2  ->  3
+engine/change.py line 205: not n.is_identity  ->  not not n.is_identity
+engine/change.py line 231: cut or old.truncated or now.truncated  ->  cut and old.truncated and now.truncated
+engine/change.py line 265: d.mode == 'passthrough'  ->  d.mode != 'passthrough'
+engine/gates.py line 103: 1  ->  2
+engine/gates.py line 154: False  ->  True
+engine/gates.py line 83: True  ->  False
+engine/safer.py line 85: 1  ->  2
+engine/safer.py line 85: 2  ->  3
+engine/safer.py line 85: old[1] - new[1]  ->  old[1] + new[1]
+engine/snapshots.py line 90: True  ->  False
+engine/together.py line 60: w.service or 'undocumented work'  ->  w.service and 'undocumented work'

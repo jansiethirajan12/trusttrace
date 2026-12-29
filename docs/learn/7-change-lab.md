@@ -49,6 +49,8 @@ kept only if it makes something better, makes **nothing** worse, and all planned
 - **Cloud migration:** three changes cut the added exposure from 48 to 17. It is *still* not ready, because nobody owns the
   copy job and a vendor can reach the settlement. Those are decisions for a person, so the tool says so and stops.
 
+Each project is judged alone. Lesson 14 shows two harmless projects that are dangerous together.
+
 ## Two traps
 - **Future dates.** Planned permissions start in the future. Compared literally, they would not be active yet and every plan
   would look harmless. So the copy treats the plan as live today.
@@ -63,7 +65,7 @@ Your position changes only if you can reach the start of an arrow that was added
 - It assesses only what the plan mentions. A forgotten detail stays invisible.
 - For documents, it sees that one was named, not whether it is any good.
 - In a plan you type in yourself, approvals are your own claim. Nobody checks that the approver really agreed.
-- The five projects and their answer key were written by the same hand as the engine. All verdicts match, but that shows the
+- The seven projects and their answer key were written by the same hand as the engine. All verdicts match, but that shows the
   rules work as designed, not that they are the right rules for a real company.
 - Added exposure is summed over all identities. It is good for comparing versions of one plan, not for comparing companies.
 - The gates exist twice: in Python, and as an OPA policy that can change without a new release. See lesson 11.

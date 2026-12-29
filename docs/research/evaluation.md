@@ -22,6 +22,12 @@ After storing new results, also refresh the website's samples: `python tests/tes
 The same code gives the same numbers, except for the timing table. The results carry a fingerprint of the code. If the engines
 change, a test fails and the Research Lab says that the results are old.
 
+### Small experiments of your own
+The Research Lab can measure up to five companies with the settings you choose, for example without a third of the approvals. In the
+terminal: `python -m trusttrace.research.experiment_run --companies 3 --lost-approvals 33`. With the settings of the evaluation it must
+give exactly the published values, and it says whether it does. These experiments are kept apart from the evaluation and decide none of
+its claims.
+
 ## Method
 
 **Approaches.** All see the same records.

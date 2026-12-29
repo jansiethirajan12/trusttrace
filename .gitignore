@@ -8,3 +8,5 @@ node_modules/
 *.db
 out/
 *.egg-info/
+next-env.d.ts
+*.tsbuildinfo

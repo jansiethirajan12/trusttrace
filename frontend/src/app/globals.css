@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Colour has one job here: to say how we know something. Danger is the only other coloured meaning. */
+@theme {
+  --color-page: #0b0f14;
+  --color-panel: #10151b;
+  --color-raised: #18202a;
+  --color-line: #27323e;
+  --color-text: #dfe6ec;
+  --color-muted: #94a3b1;
+
+  --color-declared: #4f8ae0;
+  --color-observed: #1f9e84;
+  --color-inferred: #c08414;
+  --color-simulated: #a071e0;
+  --color-danger: #ee6a57;
+
+  --font-sans: "IBM Plex Sans Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-page text-text font-sans text-sm antialiased;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+      animation: none !important;
+    }
+  }
+}
+
+@layer components {
+  .button {
+    @apply bg-text text-page rounded px-3 py-1.5 font-medium transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .button-quiet {
+    @apply border-line hover:bg-raised rounded border px-3 py-1.5 transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .field {
+    @apply border-line bg-page placeholder:text-muted w-full rounded border px-2.5 py-1.5;
+  }
+  .label {
+    @apply text-muted mb-1 block text-xs;
+  }
+  .heading {
+    @apply text-base font-semibold;
+  }
+  .table-head {
+    @apply text-muted border-line border-b text-left text-xs [&_th]:py-2 [&_th]:pr-4 [&_th]:font-normal;
+  }
+}

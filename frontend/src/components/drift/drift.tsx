@@ -38,7 +38,7 @@ function Story({ id }: { id: string }) {
           <Section title={id}>
             <div className="flex flex-wrap items-end gap-8">
               <Figure value={d.score} label="trust drift today, 0 to 100" alarming={d.score >= d.alert_line} />
-              <p className="max-w-lg">{PATTERN[d.pattern]}{d.first_alert && <span className="text-muted"> First over the line in the week of {day(d.first_alert)}.</span>}</p>
+              <p className="max-w-lg">{PATTERN[d.pattern]}{d.first_alert && <span className="text-muted"> First over the line in the week of {day(d.first_alert)}.</span>}{d.pattern !== "quiet" && d.score < d.alert_line && " Today it is below the line again."}</p>
             </div>
           </Section>
           {d.history.length > 0 && <Section title="Week by week"><HistoryChart points={d.history} alertLine={d.alert_line} /></Section>}
@@ -73,16 +73,17 @@ function Dimensions({ parts }: { parts: Drift["by_dimension"] }) {
 
 function Timeline({ drift }: { drift: Drift }) {
   return (
+    <><p className="text-muted mb-3 text-xs">A filled dot is still open. An empty one is over: a problem that was solved, or a single action in the past.</p>
     <ol className="border-line ml-1 border-l">
       {drift.timeline.map((s, i) => (
         <li key={i} className="relative pb-4 pl-5 last:pb-0">
-          <span className="bg-muted absolute top-1.5 -left-[4.5px] size-2 rounded-full" aria-hidden="true" />
-          <p className="text-muted text-xs">{day(s.date)}, {s.dimension}{s.confidence < 1 ? `, ${percent(s.confidence)} confidence` : ""}</p>
+          <span className={`absolute top-1.5 -left-[4.5px] size-2 rounded-full ${s.resolved || s.dimension === "behaviour" ? "border-muted bg-page border" : "bg-muted"}`} aria-hidden="true" />
+          <p className="text-muted text-xs">{day(s.date)}{s.resolved && <>, solved on {day(s.resolved)}</>}, {s.dimension}{s.confidence < 1 ? `, ${percent(s.confidence)} confidence` : ""}</p>
           <p>{s.detail}</p>
           <Evidence ids={s.evidence} />
         </li>
       ))}
-    </ol>
+    </ol></>
   );
 }
 

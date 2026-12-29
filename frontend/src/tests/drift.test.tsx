@@ -26,6 +26,21 @@ test("a quiet identity without history is not drawn as an empty chart", async ()
   expect(screen.queryByRole("img")).toBeNull();
 });
 
+test("each month is labelled where it begins, whatever days the points are from", () => {
+  const points = ["2026-12-01", "2026-12-31", "2027-01-30", "2027-03-01"].map((date) => ({ date, score: 1 }));
+  const { container } = render(<HistoryChart points={points} />);
+  const at = [...container.querySelectorAll("svg text")].filter((t) => /Jan|Feb|Mar/.test(t.textContent!)).map((t) => Number(t.getAttribute("x")));
+  expect(at).toHaveLength(3);
+  expect(at[1]! - at[0]!).toBeCloseTo((31 / 90) * 716, 0); // January is 31 of these 90 days
+});
+
+test("a solved problem says when it was solved", async () => {
+  const path = "GET /api/identities/agent:ledger-sweeper";
+  show(<DriftScreen />, { "GET /api/identities": [], [`${path}/drift`]: sample.solved, [`${path}/behaviour`]: [] });
+  expect(await screen.findByText(/13 Aug 2026, solved on 17 Sept? 2026/)).toBeInTheDocument();
+  expect(screen.getByText(/Today it is below the line again/)).toBeInTheDocument();
+});
+
 test("the chart keeps a table with every point", () => {
   render(<HistoryChart points={sample.drift.history} alertLine={30} />);
   fireEvent.click(screen.getByText("Show as a table"));

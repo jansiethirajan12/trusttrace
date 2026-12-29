@@ -11,6 +11,7 @@ from datetime import datetime
 
 from ..domain import World
 from ..engine.debt import TrustDebt
+from ..engine.detections import detect
 from ..engine.discovery import Discovery
 from ..engine.graph import Edge, GraphChanges
 from ..engine.history import DriftHistory
@@ -19,7 +20,7 @@ from ..engine.history import DriftHistory
 CERTAINTY = ("declared", "observed", "calculated", "inferred", "simulated")
 MOST_LISTED = 12
 LINK = {"delegates_to": "delegates to", "runs_as": "runs as", "depends_on": "depends on", "has_access": "has access to",
-        "possible_link": "may be linked to"}
+        "possible_link": "may be linked to", "owns": "is accountable for", "holds_secret_of": "stores a secret of"}
 
 
 @dataclass(frozen=True)
@@ -135,8 +136,9 @@ def about_company(found: Discovery, stories: Mapping[str, DriftHistory], debt: T
     alerts = sorted((s for s in stories.values() if s.now.score >= alert_line), key=lambda s: (-s.now.score, s.identity))
     n.add("calculated", f"{len(alerts)} identities are at or above the drift alert line of {alert_line:g} out of 100.",
           key=True)
-    for i in found.issues:
-        n.add("observed", f"{i.subject}: {i.detail}.", i.evidence, i.rule, key=True)
+    # The most serious come first, so whatever is cut is the least important
+    n.add_some(detect(found), lambda i: n.add(
+        "observed", f"{i.subject}: {i.detail}.", i.evidence, i.rule, key=i.severity == "high"), "problems")
     n.add_some(alerts, lambda s: n.add(
         "calculated", f"The trust drift of {s.identity} is {s.now.score:g} out of 100."
         + (f" It first crossed the alert line on {date(s.first_alert)}." if s.first_alert else "")), "identities over the line")

@@ -8,6 +8,7 @@ from ..config import Config
 from ..domain import World
 from .authority import authority_inflation, effective_authority, trace_lineage
 from .debt import build_debt
+from .detections import detect
 from .discovery import Discovery
 from .drift import collect_signals, score_at
 from .history import timeline
@@ -39,14 +40,14 @@ def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) 
     inflation = authority_inflation(world, identity, authority, cfg)
     lab = ContainmentLab(world, identity, cfg)
     best = lab.recommend()
-    issues = [i for i in discovery.issues if i.subject == identity]
+    issues = [d for d in detect(discovery, cfg, authority) if d.subject == identity]
     links = [r for r in discovery.hidden if identity in (r.source, r.target)]
     lineage = [trace_lineage(world, identity, p, authority) for p, _ in inflation.excess]
     signals = collect_signals(discovery, cfg)
     mine = signals.get(identity, [])
     drift = score_at(mine, world.now, cfg)
     debt = build_debt(discovery, signals, cfg)
-    rules = [i.rule for i in issues] + (["authority-inflation"] if inflation.excess else [])
+    rules = sorted({i.rule for i in issues}) + (["authority-inflation"] if inflation.excess else [])
 
     def relationship(r) -> dict:
         return {"from": r.source, "to": r.target, "kind": r.kind, "confidence": r.confidence,
@@ -59,7 +60,9 @@ def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) 
         "rules": rules,
         "assessed_at": world.now.isoformat(),
         "observed": {
-            "issues": [{"rule": i.rule, "detail": i.detail, "evidence": list(i.evidence)} for i in issues],
+            "issues": [{
+                "rule": i.rule, "detail": i.detail, "evidence": list(i.evidence), "severity": i.severity,
+                "confidence": i.confidence, "why": i.why, "affected": list(i.affected)} for i in issues],
             "relationships": [relationship(r) for r in links if r.status == "observed"],
             "lineage": [{"permission": str(x.perm), "chain": list(x.chain), "approval_lost_at": x.approval_lost_at,
                          "times_used": x.times_used, "evidence": list(x.evidence)} for x in lineage],

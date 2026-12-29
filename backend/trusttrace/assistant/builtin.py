@@ -43,8 +43,39 @@ IDEAS: dict[str, tuple[str, str]] = {
     "dormant-credential": (
         "This credential could belong to a task that has ended.",
         "Ask the owner of {who} whether anything still needs this credential."),
+    "unregistered-application": (
+        "This application may be a new system that was never entered in the registry.",
+        "Ask those who call it who runs it, and since when."),
+    "unclear-owner": (
+        "The registered owner of {who} may have left, or was entered by mistake.",
+        "Find out who really answers for {who} today."),
+    "credential-misuse": (
+        "Somebody may have reused a credential that already worked instead of requesting one for {who}.",
+        "Look at how {who} is configured, and find out where it gets this credential from."),
+    "runtime-mismatch": (
+        "This copy may have been started by hand and never entered in the inventory.",
+        "Find out who started this copy, and on which machine it runs."),
+    "unexpected-connection": (
+        "Access may have been set up directly in the application, past the registry.",
+        "Look at the permissions inside the application, and ask who set them for {who}."),
+    "circular-trust": (
+        "Two teams may each have set up a delegation without knowing of the other one.",
+        "Ask both sides which of these delegations is really needed."),
+    "deep-delegation": (
+        "Each step may have made sense alone, without anyone looking at the whole chain.",
+        "Go through the chain step by step, and ask whether each one is still needed."),
+    "authority-expansion": (
+        "The service that issues tokens may not check what the issuer holds itself.",
+        "Check how this token could be issued, and whether other tokens have the same problem."),
+    "permission-accumulation": (
+        "Each permission may have been a small, reasonable request, and nobody looked at the sum.",
+        "Look for the requests behind these permissions, and ask which of them {who} still needs."),
+    "self-approval": (
+        "The approval process may not prevent people from approving their own requests.",
+        "Ask somebody else with authority to review what {who} approved for itself."),
 }
-SAME = {"unregistered": "unregistered-identity"}
+SAME = {"unregistered": "unregistered-identity", "unapproved-permission": "excess-permission",
+        "excessive-delegation": "inherited-excess", "undeclared-delegation": "undocumented-link"}
 
 
 def _ideas(dossier: Dossier, which: int, kind: str) -> list[Statement]:

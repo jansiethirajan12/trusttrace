@@ -40,4 +40,5 @@ never *this is exploitable*.
 | Exported package altered | Its hash exposes a changed finding; changed and removed source records are noticed too | Entries recorded before record hashes existed do not cover their source records, and say so |
 | Hostile names inside a PDF | All text is escaped before it is drawn | - |
 | Break-in through a container | No root, read-only files, no extra rights, ports only on this computer | The database container keeps its normal rights |
+| A rehearsal is made to look harmless by switching attack rules off | The answer names every rule left out, the audit log keeps it, and only a full rehearsal can be recorded as a finding | Whoever sees only a screenshot may miss the sentence |
 | Recommendation applied blindly | Simulation only; no code path changes a real system | A human can still misapply advice |

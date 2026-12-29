@@ -71,11 +71,31 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
 - `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, stored research results
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
-- `frontend/src/components/`: the ten screens and their shared parts
+- `frontend/src/components/`: the eleven screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
 - `docs/architecture/`, `docs/threat-model/`, `docs/research/`: how it is built, what it defends against, how well it works
 - `docs/learn/`: one lesson per step
 - `docs/audits/phase-1/`: the audit of the core: reports, findings register, exit report; its tests are in `backend/tests/audit/`
+- `docs/audits/phase-2/`: the same for rehearsal, containment, drift and debt
+
+## How a breach is rehearsed
+An attacker's position is written as `system|what is held`, for example `app:payments-core|admin`. Six rules (`RULES` in
+`engine/attack.py`) connect the positions; five of them can be switched off for a rehearsal, to see what each one adds.
+
+| Question | How it is answered | Limit |
+|---|---|---|
+| What can be reached? | Everything connected to the start | Exact, under the rules |
+| Which routes? | A list, up to 2,000 routes of up to 14 steps | Says so when more than 2,000 exist. Every target has at least one route |
+| Where must every route pass? | Dominators, a standard idea from graph theory | Exact |
+| What else would suffer? | Declared dependencies, followed backwards | Only what somebody declared |
+| What is the smallest safe fix? | Add the best harmless fix until nothing helps; if that fails, start with all harmless fixes and drop the needless ones | Not guaranteed to be the best |
+
+The attacker may hold the whole identity or only one stolen credential. Replacing a credential helps only against the second.
+
+## How drift and debt remember
+Power changes only on days when a grant, a delegation or an approval begins or ends. The drift engine asks who holds what on each of
+those days, and records when unapproved power began *and when it ended*. A solved problem costs nothing from that day on, but stays
+in the history of the score and of the debt.
 
 ## Status
 

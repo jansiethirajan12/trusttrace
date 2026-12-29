@@ -87,13 +87,13 @@ Add `-n 6` to pytest to run them in parallel.
 | Area | State |
 |---|---|
 | Synthetic company, discovery, Authority DNA, rehearsal, containment, evidence ledger, terminal demo | Working and tested |
-| Trust drift, drift history, trust debt, terminal report | Working and tested |
+| Trust drift and trust debt with their history, solved problems included | Working and tested |
 | PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
 | Security change lab: five planned projects, before/after comparison, security gates, safer version | Working and tested |
 | Investigations: 19 rules, each with evidence in order of time, severity, confidence and what would make it wrong | Working and tested |
 | Attenuation check of every delegation; running copies of agents against an inventory | Working and tested |
 | Hash per stored company and per cited record, so altered source records are noticed | Working and tested |
-| Website with ten screens, trust graph on any date, comparison of two dates | Working and tested |
+| Website with eleven screens, trust graph on any date, comparison of two dates | Working and tested |
 | Research assistant: explanations, briefings, comparisons, hypotheses, next checks, own questions | Working and tested, also with local models; never tried with a paid Claude request |
 | Comparison of stored snapshots; investigation packages as JSON and PDF with an offline check | Working and tested |
 | Security gates judged by an OPA policy, or by the same rules built in | Working and tested |
@@ -105,6 +105,8 @@ Add `-n 6` to pytest to run them in parallel.
 
 The core was audited by the project itself, not by an outside party: [reports, findings register and exit report](docs/audits/phase-1/README.md).
 
+The second half, rehearsal, containment, drift and debt, was audited the same way: [Phase 2](docs/audits/phase-2/README.md).
+
 ## Read next
 
 Start with the lessons in `docs/learn/`. Then:
@@ -112,7 +114,7 @@ Start with the lessons in `docs/learn/`. Then:
 - [Architecture](docs/architecture/architecture.md), [graph model](docs/architecture/graph-model.md) and [API reference](docs/architecture/api.md)
 - [Threat model](docs/threat-model/threat-model.md)
 - Research: [evaluation](docs/research/evaluation.md), [all results](docs/research/evaluation-results.md) and [what is and is not new](docs/research/positioning.md)
-- Audits: [Phase 1](docs/audits/phase-1/README.md)
+- Audits: [Phase 1](docs/audits/phase-1/README.md), [Phase 2](docs/audits/phase-2/README.md)
 
 ## Known limits
 
@@ -121,5 +123,5 @@ Start with the lessons in `docs/learn/`. Then:
 - All measurements use fictional data that this project made itself, so they say little about real environments.
 - About half of the hidden links found by timing are wrong. The drift score reports slow accumulation later than a simple rule.
 - Weights are judgement calls (`backend/trusttrace/config.py`), not industry standards.
-- The containment search is greedy, so it may miss a better combination of fixes.
+- The search for a fix does not try every combination, so it may miss a better one. How often was measured on made-up companies: see the audit of Phase 2.
 - Undocumented work is protected if it recurs, even if it is unapproved. A patient attacker's activity could look like real work.

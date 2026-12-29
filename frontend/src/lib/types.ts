@@ -98,7 +98,7 @@ export interface Use {
   resource: string; action: string; verdict: string; times_used: number; refused: number; last_used: string | null; evidence: string[];
 }
 
-export interface DriftSignal { date: string; dimension: string; rule: string; detail: string; confidence: number; evidence: string[] }
+export interface DriftSignal { date: string; resolved: string | null; dimension: string; rule: string; detail: string; confidence: number; evidence: string[] }
 
 export interface Drift {
   identity: string; score: number; pattern: string; alert_line: number; by_dimension: Record<string, number | undefined>;
@@ -109,16 +109,35 @@ export interface AttackPath { nodes: string[]; states: string[]; rules: string[]
 
 export interface Rehearsal {
   warning: string; assumptions: string[]; identity: string; exposure: number; targets: Record<string, number | undefined>;
-  direct: string[]; indirect: string[]; identities: string[]; path_count: number; path_count_is_minimum: boolean;
+  credential: string; without_rules: string[];
+  direct: string[]; indirect: string[]; identities: string[]; path_count: number; path_count_is_minimum: boolean; path_step_limit: number;
+  downstream: { id: string; steps: number }[]; containment_points: { state: string; protects: string[]; removes: number; share: number }[];
   paths: AttackPath[]; notable_paths: Record<string, AttackPath | null>; rules: Record<string, string | undefined>;
+}
+
+/** What the attacker is assumed to have. Left empty, it is the whole identity and every rule. */
+export interface Attack { identity: string; credential?: string; without_rules?: string[] }
+
+export interface Credential {
+  id: string; registered: boolean; created_at: string | null; expires_at: string | null; stored_in: string | null;
+  still_works: boolean; last_used: string | null; also_used_by: string[];
+}
+
+export interface Debt {
+  total: number; unit: string; by_kind: Record<string, number | undefined>;
+  history: { date: string; points: number }[]; if_ignored: { date: string; points: number }[];
+  identities: { identity: string; points: number }[];
+  solved: { identity: string; problem: string; detail: string; from: string; until: string; evidence: string[] }[];
+  combinations: { identity: string; problems: string[]; worst_alone: number; together: number }[];
+  fix_first: { identity: string; problem: string; detail: string; open_since: string; saves: number; evidence: string[] }[];
 }
 
 export interface Fix { kind: string; identity: string; ref: string; resource?: string; action?: string }
 
 export interface Outcome {
   action: string; exposure_before: number; exposure_after: number; reduction: number; paths_before: number; paths_after: number;
-  now_safe: string[]; still_exposed: string[]; work_broken: string[]; work_slowed: string[]; breaks_nothing_known: boolean;
-  note: string; fixes: Fix[];
+  now_safe: string[]; still_exposed: string[]; work_broken: string[]; services_disrupted: string[]; work_slowed: string[]; breaks_nothing_known: boolean;
+  note: string; counts_are_minimum: boolean; fixes: Fix[];
 }
 
 export interface Containment { warning: string; assumptions: string[]; identity: string; recommendation: Outcome | null; options: Outcome[] }

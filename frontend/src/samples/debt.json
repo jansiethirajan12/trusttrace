@@ -1,6 +1,259 @@
 {
  "total": 543.4,
  "unit": "points, not money",
+ "by_kind": {
+  "inherited-excess": 174.8,
+  "excess-permission": 174.7,
+  "undeclared-link": 38.1,
+  "unregistered": 23.0,
+  "dormant-credential": 19.3,
+  "no-owner": 11.1,
+  "orphaned-account": 9.3,
+  "expired-credential": 6.4,
+  "ungoverned-owner-change": 4.5
+ },
+ "history": [
+  {
+   "date": "2026-06-09T00:00:00Z",
+   "points": 89.3
+  },
+  {
+   "date": "2026-06-16T00:00:00Z",
+   "points": 90.3
+  },
+  {
+   "date": "2026-06-23T00:00:00Z",
+   "points": 91.4
+  },
+  {
+   "date": "2026-06-30T00:00:00Z",
+   "points": 95.9
+  },
+  {
+   "date": "2026-07-07T00:00:00Z",
+   "points": 97.0
+  },
+  {
+   "date": "2026-07-14T00:00:00Z",
+   "points": 98.1
+  },
+  {
+   "date": "2026-07-21T00:00:00Z",
+   "points": 101.7
+  },
+  {
+   "date": "2026-07-28T00:00:00Z",
+   "points": 102.9
+  },
+  {
+   "date": "2026-08-04T00:00:00Z",
+   "points": 118.1
+  },
+  {
+   "date": "2026-08-11T00:00:00Z",
+   "points": 121.9
+  },
+  {
+   "date": "2026-08-18T00:00:00Z",
+   "points": 153.6
+  },
+  {
+   "date": "2026-08-25T00:00:00Z",
+   "points": 199.1
+  },
+  {
+   "date": "2026-09-01T00:00:00Z",
+   "points": 244.7
+  },
+  {
+   "date": "2026-09-08T00:00:00Z",
+   "points": 287.9
+  },
+  {
+   "date": "2026-09-15T00:00:00Z",
+   "points": 291.2
+  },
+  {
+   "date": "2026-09-22T00:00:00Z",
+   "points": 401.4
+  },
+  {
+   "date": "2026-09-29T00:00:00Z",
+   "points": 406.0
+  },
+  {
+   "date": "2026-10-06T00:00:00Z",
+   "points": 444.5
+  },
+  {
+   "date": "2026-10-13T00:00:00Z",
+   "points": 464.7
+  },
+  {
+   "date": "2026-10-20T00:00:00Z",
+   "points": 470.0
+  },
+  {
+   "date": "2026-10-27T00:00:00Z",
+   "points": 490.5
+  },
+  {
+   "date": "2026-11-03T00:00:00Z",
+   "points": 516.2
+  },
+  {
+   "date": "2026-11-10T00:00:00Z",
+   "points": 525.1
+  },
+  {
+   "date": "2026-11-17T00:00:00Z",
+   "points": 531.2
+  },
+  {
+   "date": "2026-11-24T00:00:00Z",
+   "points": 537.2
+  },
+  {
+   "date": "2026-12-01T00:00:00Z",
+   "points": 543.4
+  }
+ ],
+ "if_ignored": [
+  {
+   "date": "2026-12-31T00:00:00Z",
+   "points": 570.6
+  },
+  {
+   "date": "2027-01-30T00:00:00Z",
+   "points": 599.1
+  },
+  {
+   "date": "2027-03-01T00:00:00Z",
+   "points": 629.0
+  },
+  {
+   "date": "2027-03-31T00:00:00Z",
+   "points": 660.5
+  },
+  {
+   "date": "2027-04-30T00:00:00Z",
+   "points": 693.5
+  },
+  {
+   "date": "2027-05-30T00:00:00Z",
+   "points": 728.2
+  }
+ ],
+ "identities": [
+  {
+   "identity": "agent:ledger-sweeper",
+   "points": 110.1
+  },
+  {
+   "identity": "agent:reconcile-assistant",
+   "points": 107.7
+  },
+  {
+   "identity": "wl:batch-runner-03",
+   "points": 71.0
+  },
+  {
+   "identity": "ci:build-08",
+   "points": 47.1
+  },
+  {
+   "identity": "int:courierlink-sync",
+   "points": 37.0
+  },
+  {
+   "identity": "ci:mobile-release",
+   "points": 33.1
+  },
+  {
+   "identity": "wl:shadow-exporter",
+   "points": 29.4
+  },
+  {
+   "identity": "agent:doc-summariser",
+   "points": 26.0
+  },
+  {
+   "identity": "agent:chart-maker",
+   "points": 9.6
+  },
+  {
+   "identity": "svc:legacy-billing",
+   "points": 9.3
+  },
+  {
+   "identity": "int:supplynet-feed",
+   "points": 6.4
+  },
+  {
+   "identity": "agent:campaign-writer",
+   "points": 5.2
+  },
+  {
+   "identity": "machine:gateway-2",
+   "points": 4.5
+  },
+  {
+   "identity": "wl:batch-runner-12",
+   "points": 4.4
+  },
+  {
+   "identity": "wl:batch-runner-06",
+   "points": 4.3
+  },
+  {
+   "identity": "wl:batch-runner-08",
+   "points": 4.3
+  },
+  {
+   "identity": "wl:batch-runner-01",
+   "points": 3.1
+  },
+  {
+   "identity": "svc:ci-forge",
+   "points": 2.4
+  },
+  {
+   "identity": "svc:marketing-studio",
+   "points": 2.4
+  },
+  {
+   "identity": "svc:notify-gateway",
+   "points": 2.4
+  }
+ ],
+ "solved": [
+  {
+   "identity": "ci:web-release",
+   "problem": "excess-permission",
+   "detail": "app:payments-core#deploy held directly, without approval",
+   "from": "2026-08-13T00:00:00Z",
+   "until": "2026-09-17T00:00:00Z",
+   "evidence": [
+    "grant-155"
+   ]
+  }
+ ],
+ "combinations": [
+  {
+   "identity": "wl:batch-runner-03",
+   "problems": [
+    "app:wiki#read held directly, without approval",
+    "app:ticketing#read held directly, without approval",
+    "app:report-store#read held directly, without approval",
+    "app:crm#read held directly, without approval",
+    "app:procurement#write held directly, without approval",
+    "app:shipping-hub#write held directly, without approval",
+    "app:web-store#write held directly, without approval"
+   ],
+   "worst_alone": 4.0,
+   "together": 8.0
+  }
+ ],
  "fix_first": [
   {
    "identity": "agent:reconcile-assistant",
@@ -22,8 +275,8 @@
    "evidence": [
     "grant-128",
     "dlg-01",
-    "dlg-ev-02180",
-    "ev-02180"
+    "dlg-ev-02185",
+    "ev-02185"
    ]
   },
   {
@@ -63,7 +316,7 @@
    "open_since": "2026-09-17T00:00:00Z",
    "saves": 32.5,
    "evidence": [
-    "ev-02182"
+    "ev-02187"
    ]
   },
   {
@@ -73,7 +326,7 @@
    "open_since": "2026-09-17T00:00:00Z",
    "saves": 26.1,
    "evidence": [
-    "ev-02180"
+    "ev-02185"
    ]
   },
   {
@@ -93,7 +346,7 @@
    "open_since": "2026-09-17T00:00:00Z",
    "saves": 24.0,
    "evidence": [
-    "ev-02180"
+    "ev-02185"
    ]
   },
   {
@@ -103,7 +356,7 @@
    "open_since": "2026-08-27T22:59:16.399194Z",
    "saves": 19.5,
    "evidence": [
-    "ev-01762"
+    "ev-01764"
    ]
   },
   {
@@ -154,11 +407,11 @@
    "open_since": "2026-08-27T22:59:11.289482Z",
    "saves": 10.4,
    "evidence": [
-    "ev-01761",
-    "ev-01762",
-    "ev-01971",
-    "ev-01972",
-    "ev-01981"
+    "ev-01763",
+    "ev-01764",
+    "ev-01975",
+    "ev-01976",
+    "ev-01985"
    ]
   },
   {
@@ -170,8 +423,8 @@
    "evidence": [
     "grant-130",
     "dlg-01",
-    "dlg-ev-02180",
-    "ev-02180"
+    "dlg-ev-02185",
+    "ev-02185"
    ]
   },
   {
@@ -181,9 +434,8 @@
    "open_since": "2026-10-24T00:00:00Z",
    "saves": 9.6,
    "evidence": [
-    "dlg-ev-03134",
-    "dlg-ev-03134",
-    "ev-03134"
+    "dlg-ev-03139",
+    "ev-03139"
    ]
   },
   {
@@ -204,11 +456,11 @@
    "open_since": "2026-09-02T00:00:00Z",
    "saves": 9.3,
    "evidence": [
-    "ev-01925",
-    "ev-02025",
-    "ev-02094",
-    "ev-02154",
-    "ev-02218"
+    "ev-01929",
+    "ev-02029",
+    "ev-02099",
+    "ev-02159",
+    "ev-02223"
    ]
   },
   {

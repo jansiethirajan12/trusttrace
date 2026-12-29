@@ -1,6 +1,6 @@
 {
  "issue": {
-  "id": "D-8f1e6f150495",
+  "id": "D-21fdf782819d",
   "rule": "excessive-delegation",
   "title": "A delegation gives more than was approved",
   "identity": "agent:ledger-sweeper",
@@ -17,8 +17,8 @@
   "first_seen": "2026-09-17T00:00:00Z",
   "last_seen": "2026-09-17T00:00:00Z",
   "evidence": [
-   "dlg-ev-02180",
-   "ev-02180"
+   "dlg-ev-02185",
+   "ev-02185"
   ]
  },
  "affected": [
@@ -46,13 +46,13 @@
  "timeline": [
   {
    "at": "2026-09-17T00:00:00Z",
-   "record": "dlg-ev-02180",
+   "record": "dlg-ev-02185",
    "kind": "delegation",
    "text": "agent:reconcile-assistant passed app:payments-core#admin, app:payments-core#read, app:report-store#write on to agent:ledger-sweeper"
   },
   {
    "at": "2026-09-17T00:00:00Z",
-   "record": "ev-02180",
+   "record": "ev-02185",
    "kind": "event",
    "text": "agent:reconcile-assistant as run:reconcile-assistant-05: token minted, delegate on agent:ledger-sweeper"
   }

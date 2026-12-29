@@ -765,6 +765,7 @@
   "Logs are complete and genuine.",
   "The attacker has full control of the identity.",
   "Reachable means the permissions allow it; no exploit has been tested.",
+  "A stored secret whose end date has passed is a way in only if the logs show that it was still accepted.",
   "A token derived from another identity stops working when that identity loses the permission.",
   "The plan is complete: whatever it does not mention cannot be assessed.",
   "A document counts as provided when the plan names it. Its content is not checked."

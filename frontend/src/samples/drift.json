@@ -119,6 +119,7 @@
  "timeline": [
   {
    "date": "2026-09-17T00:00:00Z",
+   "resolved": null,
    "dimension": "delegation",
    "rule": "inherited-excess",
    "detail": "app:payments-core#admin inherited from agent:reconcile-assistant, without approval",
@@ -126,12 +127,13 @@
    "evidence": [
     "grant-128",
     "dlg-01",
-    "dlg-ev-02180",
-    "ev-02180"
+    "dlg-ev-02185",
+    "ev-02185"
    ]
   },
   {
    "date": "2026-09-17T00:00:00Z",
+   "resolved": null,
    "dimension": "delegation",
    "rule": "inherited-excess",
    "detail": "app:payments-core#read inherited from agent:reconcile-assistant, without approval",
@@ -139,12 +141,13 @@
    "evidence": [
     "grant-127",
     "dlg-01",
-    "dlg-ev-02180",
-    "ev-02180"
+    "dlg-ev-02185",
+    "ev-02185"
    ]
   },
   {
    "date": "2026-09-17T00:00:00Z",
+   "resolved": null,
    "dimension": "delegation",
    "rule": "inherited-excess",
    "detail": "app:report-store#write inherited from agent:reconcile-assistant, without approval",
@@ -152,48 +155,52 @@
    "evidence": [
     "grant-130",
     "dlg-01",
-    "dlg-ev-02180",
-    "ev-02180"
+    "dlg-ev-02185",
+    "ev-02185"
    ]
   },
   {
    "date": "2026-09-17T00:00:00Z",
+   "resolved": null,
    "dimension": "dependency",
    "rule": "undeclared-link",
    "detail": "undeclared link agent:reconcile-assistant -> agent:ledger-sweeper",
    "confidence": 1.0,
    "evidence": [
-    "ev-02180"
+    "ev-02185"
    ]
   },
   {
    "date": "2026-09-17T00:00:00Z",
+   "resolved": null,
    "dimension": "ownership",
    "rule": "unregistered",
    "detail": "active but not in the registry",
    "confidence": 1.0,
    "evidence": [
-    "ev-02182"
+    "ev-02187"
    ]
   },
   {
    "date": "2026-09-17T02:08:26.723330Z",
+   "resolved": null,
    "dimension": "behaviour",
    "rule": "unapproved-use",
    "detail": "used app:payments-core#read without approval",
    "confidence": 1.0,
    "evidence": [
-    "ev-02182"
+    "ev-02187"
    ]
   },
   {
    "date": "2026-09-17T02:08:32.723330Z",
+   "resolved": null,
    "dimension": "behaviour",
    "rule": "unapproved-use",
    "detail": "used app:report-store#write without approval",
    "confidence": 1.0,
    "evidence": [
-    "ev-02183"
+    "ev-02188"
    ]
   }
  ]

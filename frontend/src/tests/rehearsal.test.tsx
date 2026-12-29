@@ -10,7 +10,8 @@ vi.mock("next/navigation", async () => (await import("./fake-navigation")).navig
 
 const AGENT = "agent:ledger-sweeper";
 const answers = {
-  "GET /api/identities": sample.identities, "POST /api/simulations/rehearse": sample.rehearsal,
+  "GET /api/identities": sample.identities, [`GET /api/identities/${AGENT}/credentials`]: [{ ...sample.credentials[0]!, id: "cred:ledger-sweeper" }],
+  "POST /api/simulations/rehearse": sample.rehearsal,
   "POST /api/simulations/containment": sample.containment,
   "POST /api/simulations/fixes": { ...sample.containment.options[1]!, action: "two fixes together" },
   "POST /api/findings": { seq: 4, hash: "abc" },
@@ -40,6 +41,32 @@ test("rehearse, contain, combine two fixes and record the finding", async () => 
   await user.click(screen.getByRole("button", { name: "Record this finding" }));
   expect(await screen.findByRole("link", { name: /Evidence Room/ })).toHaveAttribute("href", "/evidence?entry=4");
   expect(sentBodies(asked, "/api/findings")).toEqual([{ identity: AGENT }]); // only the name, never the result
+});
+
+test("the same assumptions are used for the rehearsal, the search and the trial, and such a result is not recorded", async () => {
+  const user = userEvent.setup();
+  const asked = show(<RehearsalScreen />, answers);
+  await user.selectOptions(await screen.findByLabelText("What does the attacker have?"), await screen.findByRole("option", { name: /cred:ledger-sweeper/ }));
+  await user.click(screen.getByText("What can the attacker do?"));
+  await user.click(screen.getByLabelText(/^stored secrets/));
+  await user.click(screen.getByRole("button", { name: "Rehearse a breach" }));
+  await user.click(await screen.findByRole("button", { name: "Find the smallest safe fix" }));
+  const expected = { identity: AGENT, credential: "cred:ledger-sweeper", without_rules: ["stored-secrets"] };
+  await screen.findByText("Compare and combine fixes");
+  for (const path of ["rehearse", "containment"]) expect(sentBodies(asked, `/api/simulations/${path}`)).toEqual([expected]);
+  expect(screen.queryByRole("button", { name: "Record this finding" })).toBeNull();
+  await user.click(screen.getByLabelText(/^stored secrets/));
+  expect(screen.getByText(/still shows the earlier assumptions/)).toBeInTheDocument();
+});
+
+test("the positions every route must pass are listed with what they protect", async () => {
+  show(<RehearsalScreen />, answers);
+  const start = await screen.findByRole("button", { name: "Rehearse a breach" });
+  await vi.waitFor(() => expect(start).toBeEnabled());
+  await userEvent.click(start);
+  await screen.findByText("Where every route must pass");
+  expect(screen.getByText("75%")).toBeInTheDocument();
+  expect(screen.getByText(/Depends on something the attacker could change/)).toBeInTheDocument();
 });
 
 test("fixes that would break work are hidden until asked for", async () => {

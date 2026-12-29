@@ -4,9 +4,12 @@
   "Logs are complete and genuine.",
   "The attacker has full control of the identity.",
   "Reachable means the permissions allow it; no exploit has been tested.",
+  "A stored secret whose end date has passed is a way in only if the logs show that it was still accepted.",
   "A token derived from another identity stops working when that identity loses the permission."
  ],
  "identity": "agent:ledger-sweeper",
+ "credential": "",
+ "without_rules": [],
  "exposure": 20.0,
  "targets": {
   "data:customer-ledger": 5,
@@ -25,8 +28,56 @@
  "identities": [
   "svc:payments-core"
  ],
+ "downstream": [
+  {
+   "id": "service:customer-payments",
+   "steps": 1
+  },
+  {
+   "id": "service:daily-settlement",
+   "steps": 1
+  }
+ ],
+ "containment_points": [
+  {
+   "state": "app:payments-core|admin",
+   "protects": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "removes": 15.0,
+   "share": 0.75
+  },
+  {
+   "state": "svc:payments-core|control",
+   "protects": [
+    "data:customer-ledger",
+    "data:payment-cards"
+   ],
+   "removes": 10,
+   "share": 0.5
+  },
+  {
+   "state": "app:report-store|write",
+   "protects": [
+    "service:daily-settlement"
+   ],
+   "removes": 5.0,
+   "share": 0.25
+  },
+  {
+   "state": "app:payments-core|write",
+   "protects": [
+    "service:customer-payments"
+   ],
+   "removes": 5.0,
+   "share": 0.25
+  }
+ ],
  "path_count": 4,
  "path_count_is_minimum": false,
+ "path_step_limit": 14,
  "paths": [
   {
    "nodes": [

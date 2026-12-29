@@ -4,6 +4,7 @@
   "Logs are complete and genuine.",
   "The attacker has full control of the identity.",
   "Reachable means the permissions allow it; no exploit has been tested.",
+  "A stored secret whose end date has passed is a way in only if the logs show that it was still accepted.",
   "A token derived from another identity stops working when that identity loses the permission."
  ],
  "identity": "agent:ledger-sweeper",
@@ -23,9 +24,11 @@
    "service:daily-settlement"
   ],
   "work_broken": [],
+  "services_disrupted": [],
   "work_slowed": [],
   "breaks_nothing_known": true,
   "note": "",
+  "counts_are_minimum": false,
   "fixes": [
    {
     "kind": "revoke-permission",
@@ -53,9 +56,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -82,9 +87,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -111,9 +118,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -140,9 +149,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -168,9 +179,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -196,9 +209,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -224,9 +239,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -252,9 +269,11 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": true,
-   "note": "Evicts an attacker who holds the old secret. It removes no authority, and does not help if the identity itself is hijacked.",
+   "note": "Evicts an attacker who holds exactly this secret. It removes no authority, and does not help if the identity itself is hijacked or another secret was stolen.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "rotate-credential",
@@ -278,11 +297,13 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
    "breaks_nothing_known": false,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -308,11 +329,13 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [
     "payments-core data access"
    ],
    "breaks_nothing_known": false,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -338,11 +361,13 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [
     "payments-core data access"
    ],
    "breaks_nothing_known": false,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -368,11 +393,13 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [
     "Payment batch recovery"
    ],
    "breaks_nothing_known": false,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -398,11 +425,13 @@
     "service:daily-settlement"
    ],
    "work_broken": [],
+   "services_disrupted": [],
    "work_slowed": [
     "agent:ops-orchestrator regularly uses app:report-store#write"
    ],
    "breaks_nothing_known": false,
    "note": "The path still exists, but a person must approve its use.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "require-approval",
@@ -431,9 +460,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "restrict-tool",
@@ -460,9 +491,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "restrict-tool",
@@ -489,9 +522,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -520,9 +555,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -551,9 +588,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -582,9 +621,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -614,9 +655,11 @@
     "agent:ops-orchestrator regularly uses app:report-store#write",
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "restrict-tool",
@@ -644,9 +687,11 @@
     "agent:ops-orchestrator regularly uses app:report-store#write",
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -676,9 +721,11 @@
     "agent:ops-orchestrator regularly uses app:report-store#write",
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -707,9 +754,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:payments-core#read"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "restrict-tool",
@@ -736,9 +785,11 @@
    "work_broken": [
     "agent:ledger-sweeper regularly uses app:payments-core#read"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "restrict-tool",
@@ -765,9 +816,11 @@
     "agent:ledger-sweeper regularly uses app:payments-core#read",
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "disable-identity",
@@ -777,7 +830,7 @@
    ]
   },
   {
-   "action": "Remove delegation dlg-ev-02180",
+   "action": "Remove delegation dlg-ev-02185",
    "exposure_before": 20.0,
    "exposure_after": 0,
    "reduction": 1.0,
@@ -794,14 +847,16 @@
     "agent:ledger-sweeper regularly uses app:payments-core#read",
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "remove-delegation",
      "identity": "",
-     "ref": "dlg-ev-02180"
+     "ref": "dlg-ev-02185"
     }
    ]
   },
@@ -823,9 +878,13 @@
    "work_broken": [
     "Payment batch recovery"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -854,9 +913,13 @@
    "work_broken": [
     "Payment batch recovery"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -885,9 +948,13 @@
    "work_broken": [
     "payments-core data access"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -916,9 +983,13 @@
    "work_broken": [
     "payments-core data access"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "revoke-permission",
@@ -947,9 +1018,13 @@
    "work_broken": [
     "payments-core data access"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -978,9 +1053,13 @@
    "work_broken": [
     "payments-core data access"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "time-limit",
@@ -1010,9 +1089,13 @@
     "agent:ledger-sweeper regularly uses app:payments-core#read",
     "agent:ledger-sweeper regularly uses app:report-store#write"
    ],
+   "services_disrupted": [
+    "service:daily-settlement"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "remove-delegation",
@@ -1041,9 +1124,13 @@
     "agent:ops-orchestrator regularly uses app:payments-core#read",
     "agent:ledger-sweeper regularly uses app:payments-core#read"
    ],
+   "services_disrupted": [
+    "service:customer-payments"
+   ],
    "work_slowed": [],
    "breaks_nothing_known": false,
    "note": "",
+   "counts_are_minimum": false,
    "fixes": [
     {
      "kind": "restrict-tool",

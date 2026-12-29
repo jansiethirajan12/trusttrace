@@ -1,0 +1,4 @@
+*
+!pyproject.toml
+!trusttrace
+**/__pycache__

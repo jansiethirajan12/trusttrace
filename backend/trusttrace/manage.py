@@ -2,6 +2,7 @@
 
     python -m trusttrace.manage init-env             create .env with random secrets
     python -m trusttrace.manage migrate              create or update the database tables
+    python -m trusttrace.manage setup                migrate, then store the company if there is none yet
     python -m trusttrace.manage seed [--seed 7]      store the synthetic company (add --label NAME to store it again)
     python -m trusttrace.manage seed --as-of 2026-09-01    also store how the records looked on an earlier day
     python -m trusttrace.manage check-package FILE   was an exported JSON package altered? Needs no database
@@ -20,7 +21,7 @@ from pathlib import Path
 import sqlalchemy as sa
 
 from .auth.accounts import ROLES, AccountError, create_account
-from .db.companies import save_world
+from .db.companies import list_snapshots, save_world
 from .db.engine import connect, migrate
 from .ledger.package import check_package
 from .research.datasets import as_of
@@ -46,6 +47,14 @@ def seed(engine: sa.Engine, number: int, label: str | None = None, day: date | N
     return f"Stored {label}: {len(world.nodes)} registered items, {len(world.events)} events"
 
 
+def setup(engine: sa.Engine) -> str:
+    """Safe to run at every start: what is there already stays as it is."""
+    migrate(engine)
+    with engine.connect() as conn:
+        stored = list_snapshots(conn)
+    return "Database is ready" if stored else seed(engine, 7)
+
+
 def add_user(engine: sa.Engine, username: str, role: str) -> str:
     # Asked for, not passed as an argument: arguments stay readable in the terminal's history
     password = getpass.getpass(f"Password for {username} (at least 12 characters): ")
@@ -61,6 +70,7 @@ def main(argv: list[str] | None = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("init-env", help="create .env with random secrets")
     commands.add_parser("migrate", help="create or update the database tables")
+    commands.add_parser("setup", help="migrate, and store the synthetic company if there is none yet")
     company = commands.add_parser("seed", help="store the synthetic company")
     company.add_argument("--seed", type=int, default=7)
     company.add_argument("--label", help="name of this snapshot; the API shows the latest state of the company")
@@ -94,6 +104,8 @@ def main(argv: list[str] | None = None) -> None:
         if opts.command == "migrate":
             migrate(engine)
             print("Database tables are up to date")
+        elif opts.command == "setup":
+            print(setup(engine))
         elif opts.command == "seed":
             print(seed(engine, opts.seed, opts.label, opts.as_of))
         else:

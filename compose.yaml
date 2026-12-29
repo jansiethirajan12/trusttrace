@@ -1,4 +1,28 @@
-# The database. Passwords come from .env, which `python -m trusttrace.manage init-env` creates.
+# The whole system. Passwords come from .env, which `python -m trusttrace.manage init-env` creates.
+#
+#   docker compose up -d --build --wait      everything, then open http://127.0.0.1:3000
+#   docker compose up -d --wait db           only the database, for working on the code
+#
+# Every port is reachable from this computer only, because there is no HTTPS yet.
+
+x-locked-down: &locked-down
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: [/tmp]
+
+x-backend: &backend
+  <<: *locked-down
+  build: backend
+  image: trusttrace-api
+  environment:
+    TRUSTTRACE_DATABASE_URL: postgresql+psycopg://trusttrace:${POSTGRES_PASSWORD:?Run "python -m trusttrace.manage init-env" first}@db:5432/trusttrace
+    TRUSTTRACE_JWT_SECRET: ${TRUSTTRACE_JWT_SECRET:?Run "python -m trusttrace.manage init-env" first}
+    TRUSTTRACE_TOKEN_MINUTES: ${TRUSTTRACE_TOKEN_MINUTES:-60}
+    TRUSTTRACE_OPA_URL: http://opa:8181
+    TRUSTTRACE_LOG: ${TRUSTTRACE_LOG:-json}
+    OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+
 services:
   db:
     image: postgres:17-alpine
@@ -7,7 +31,7 @@ services:
       POSTGRES_DB: trusttrace
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run "python -m trusttrace.manage init-env" first}
     ports:
-      - "127.0.0.1:5432:5432" # reachable from this computer only
+      - "127.0.0.1:5432:5432"
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
@@ -15,6 +39,54 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  # Judges the security gates. After changing a file in policies/: docker compose restart opa
+  opa:
+    <<: *locked-down
+    image: openpolicyagent/opa:1.23.3-static
+    command: [run, --server, --addr, "0.0.0.0:8181", --log-level, error, --ignore, "*_test.rego", /policies]
+    volumes:
+      - ./policies:/policies:ro
+
+  # Runs once at every start: updates the tables, and stores the fictional company if there is none
+  setup:
+    <<: *backend
+    command: [python, -m, trusttrace.manage, setup]
+    depends_on:
+      db: {condition: service_healthy}
+
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      setup: {condition: service_completed_successfully}
+      opa: {condition: service_started}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request as r; r.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+    restart: unless-stopped
+
+  web:
+    <<: *locked-down
+    build: frontend
+    image: trusttrace-web
+    environment:
+      TRUSTTRACE_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:3000:3000"
+    depends_on:
+      api: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/login').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 10s
+    restart: unless-stopped
 
 volumes:
   db-data:

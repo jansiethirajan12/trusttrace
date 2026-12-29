@@ -14,6 +14,8 @@ const policy = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Only the container image needs this: a folder with the server and exactly the packages it uses
+  output: process.env.STANDALONE ? "standalone" : undefined,
   // Next.js would otherwise write instruction files for AI tools into this folder
   agentRules: false,
   experimental: { agentUpgrade: false },

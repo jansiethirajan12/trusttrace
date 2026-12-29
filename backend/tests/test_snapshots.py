@@ -26,14 +26,16 @@ def test_a_state_does_not_differ_from_itself(company):
 
 
 def test_gained_power_matches_the_two_states(two):
-    from trusttrace.engine.authority import effective_authority
+    from trusttrace.engine.authority import approvals_for, effective_authority
 
     old, new = (effective_authority(d.world) for d in two)
     changes = {p.identity: p for p in compare_states(*two).power}
     for who in old.keys() | new.keys():
         gained = new.get(who, {}).keys() - old.get(who, {}).keys()
         lost = old.get(who, {}).keys() - new.get(who, {}).keys()
-        assert (who in changes) == bool(gained or lost)
+        kept = {p for p in new.get(who, {}).keys() & old.get(who, {}).keys()
+                if bool(approvals_for(two[0].world, who, p)) != bool(approvals_for(two[1].world, who, p))}
+        assert (who in changes) == bool(gained or lost or kept)
         if who in changes:
             assert {p.perm for p in changes[who].gained} == gained and {p.perm for p in changes[who].lost} == lost
 

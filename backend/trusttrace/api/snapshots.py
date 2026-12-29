@@ -11,7 +11,7 @@ from pydantic import BaseModel, Field
 
 from ..db.companies import NoSnapshot, check_snapshots, list_snapshots
 from ..db.records import audit
-from ..engine.snapshots import Power, compare_states
+from ..engine.snapshots import Power, PowerChange, compare_states
 from ..seeding import SeedError, store_company
 from .analysis import Analysis
 from .company import GraphEdge, Overview, _edge, overview
@@ -53,6 +53,8 @@ class IdentityChange(BaseModel):
     identity: str
     gained: list[PowerItem]
     lost: list[PowerItem]
+    no_longer_approved: list[PowerItem]
+    now_approved: list[PowerItem]
     drift_before: float
     drift_after: float
     debt_before: float
@@ -135,11 +137,12 @@ def compare(request: Request, _: Viewer, before: str, after: str) -> SnapshotCom
     people = [id for a in (old, new) for id, n in a.world.nodes.items() if n.is_identity]
     rows = []
     for id in dict.fromkeys([*power, *people]):
-        p = power.get(id)
-        row = IdentityChange(identity=id, gained=items(p.gained) if p else [], lost=items(p.lost) if p else [],
+        p = power.get(id, PowerChange(id, (), ()))
+        row = IdentityChange(identity=id, gained=items(p.gained), lost=items(p.lost),
+                             no_longer_approved=items(p.no_longer_approved), now_approved=items(p.now_approved),
                              drift_before=_drift(old, id), drift_after=_drift(new, id),
                              debt_before=_debt(old, id), debt_after=_debt(new, id))
-        if p or row.drift_before != row.drift_after or row.debt_before != row.debt_after:
+        if id in power or row.drift_before != row.drift_after or row.debt_before != row.debt_after:
             rows.append(row)
     rows.sort(key=lambda r: (-(power[r.identity].unapproved_gain if r.identity in power else 0),
                              r.drift_before - r.drift_after, r.identity))

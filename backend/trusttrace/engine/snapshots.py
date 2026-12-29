@@ -39,10 +39,12 @@ class PowerChange:
     identity: str
     gained: tuple[Power, ...]
     lost: tuple[Power, ...]
+    no_longer_approved: tuple[Power, ...] = ()  # still held, but the approval is gone
+    now_approved: tuple[Power, ...] = ()
 
     @property
     def unapproved_gain(self) -> float:
-        return round(sum(p.weight for p in self.gained if not p.approved), 2)
+        return round(sum(p.weight for p in (*self.gained, *self.no_longer_approved) if not p.approved), 2)
 
 
 @dataclass(frozen=True)
@@ -84,6 +86,11 @@ def _power(old: World, new: World, cfg: Config) -> tuple[PowerChange, ...]:
     out = []
     for who in held.keys() | holds.keys():
         was, is_now = held.get(who, {}).keys(), holds.get(who, {}).keys()
-        if was != is_now:
-            out.append(PowerChange(who, describe(new, who, is_now - was), describe(old, who, was - is_now)))
+        # The same power without its approval is a different situation, although nobody gained anything
+        kept = [(a, b) for a, b in zip(describe(old, who, was & is_now), describe(new, who, was & is_now), strict=True)
+                if a.approved != b.approved]
+        change = PowerChange(who, describe(new, who, is_now - was), describe(old, who, was - is_now),
+                             tuple(b for _, b in kept if not b.approved), tuple(b for _, b in kept if b.approved))
+        if was != is_now or kept:
+            out.append(change)
     return tuple(sorted(out, key=lambda c: (-c.unapproved_gain, c.identity)))

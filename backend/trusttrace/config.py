@@ -49,4 +49,15 @@ class Config:
     debt_max_months: float = 24  # after this, interest stops growing
     debt_combination: float = 0.25  # extra cost per additional kind of problem on the same identity
     dormant_days: int = 60  # a credential unused for this long is dormant
+    # Detections: how much a problem of each kind matters. Our own judgement, like every weight in this file
+    detection_severity: dict[str, str] = field(default_factory=lambda: {
+        "unregistered-identity": "high", "unregistered-application": "medium", "no-owner": "medium", "unclear-owner": "medium",
+        "ungoverned-owner-change": "medium", "orphaned-account": "high", "dormant-credential": "low",
+        "expired-credential": "high", "credential-misuse": "high", "runtime-mismatch": "high",
+        "unexpected-connection": "high", "undeclared-delegation": "high", "circular-trust": "medium",
+        "deep-delegation": "low", "authority-expansion": "high", "excessive-delegation": "high",
+        "unapproved-permission": "high", "permission-accumulation": "medium", "self-approval": "high"})
+    max_delegation_depth: int = 3  # delegations a permission may pass through before that is worth a question
+    accumulation_min_steps: int = 3  # different days on which unapproved permissions were added
+    accumulation_min_days: int = 21  # between the first and the last of them
     low_severity: float = 12  # a problem at or below this many points looks minor by itself

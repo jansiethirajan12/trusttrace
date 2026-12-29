@@ -58,6 +58,11 @@ class Approval:
     granted_at: datetime
     expires_at: datetime | None = None
 
+    @property
+    def counts(self) -> bool:
+        """Nobody can approve their own power."""
+        return self.approver != self.subject
+
 
 @dataclass(frozen=True)
 class Grant:
@@ -103,12 +108,30 @@ class Credential:
 
 
 @dataclass(frozen=True)
+class AgentInstance:
+    """One running copy of an agent. The agent is the lasting identity; its copies start and stop, and share its power."""
+
+    id: str
+    agent: str
+    started_at: datetime
+    ended_at: datetime | None = None
+    host: str = ""
+
+    def active(self, at: datetime) -> bool:
+        return _active(self.started_at, self.ended_at, at)
+
+
+@dataclass(frozen=True)
 class Dependency:
     """source needs target in order to work."""
 
     source: str
     target: str
     since: datetime
+
+    @property
+    def id(self) -> str:
+        return f"dep:{self.source}>{self.target}"
 
 
 @dataclass(frozen=True)
@@ -124,6 +147,8 @@ class Event:
     trace: str | None = None
     success: bool = True
     scope: frozenset[Perm] = frozenset()
+    instance: str | None = None  # the running copy of the agent that did it
+    old_value: str | None = None  # owner.changed: who owned it before
 
 
 @dataclass(frozen=True)
@@ -183,10 +208,20 @@ class World:
     workflows: tuple[Workflow, ...]
     events: tuple[Event, ...]
     projects: tuple[Project, ...] = ()  # planned changes, not part of the company yet
+    instances: tuple[AgentInstance, ...] = ()  # the inventory of running agents
     # The next three are only ever filled in by an intervention:
     denied: frozenset[tuple[str, Perm]] = frozenset()
     gated: frozenset[tuple[str, Perm]] = frozenset()
     disabled: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True)
+class Scenario:
+    """One planted problem, and the detection rule that should report it."""
+
+    rule: str
+    subject: str
+    story: str
 
 
 @dataclass(frozen=True)
@@ -200,3 +235,7 @@ class GroundTruth:
     drift_onset: dict[str, datetime] = field(default_factory=dict)  # when each identity left its approved state
     project_verdict: dict[str, str] = field(default_factory=dict)  # ready, evidence needed, not ready
     project_problems: dict[str, frozenset[str]] = field(default_factory=dict)  # security gates that must fail
+    scenarios: tuple[Scenario, ...] = ()  # every planted problem, by name
+
+    def expected(self, rule: str) -> frozenset[str]:
+        return frozenset(s.subject for s in self.scenarios if s.rule == rule)

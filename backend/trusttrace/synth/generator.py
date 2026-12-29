@@ -6,10 +6,12 @@ The same seed always produces exactly the same company, so every result can be r
 from __future__ import annotations
 
 import random
+from collections import defaultdict
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 
 from ..domain import (
+    AgentInstance,
     Approval,
     Credential,
     Delegation,
@@ -19,6 +21,7 @@ from ..domain import (
     GroundTruth,
     Node,
     Perm,
+    Scenario,
     Step,
     Workflow,
     World,
@@ -49,6 +52,9 @@ class Builder:
         self.inflated: set[str] = set()
         self.lineage: dict[tuple[str, Perm], tuple[str, ...]] = {}
         self.drift_onset: dict[str, datetime] = {}
+        self.instances: list[AgentInstance] = []
+        self.scenarios: list[Scenario] = []
+        self.later = random.Random(f"identity-problems-{seed}")  # its own source, so adding to it changes nothing else
         self._trace = 0
 
     # --- small helpers -------------------------------------------------
@@ -73,11 +79,12 @@ class Builder:
         return f"tr-{self._trace:05}"
 
     def event(self, ts: datetime, source: str, actor: str, target: str, action: str, *,
-              type: str = "access", trace: str | None = None, scope: frozenset[Perm] = frozenset()) -> None:
+              type: str = "access", trace: str | None = None, scope: frozenset[Perm] = frozenset(),
+              credential: str | None = None, instance: str | None = None, old_value: str | None = None) -> None:
         if trace and self.rng.random() < self.trace_loss:
             trace = None
-        cred = None if actor.startswith("human:") else f"cred:{actor.split(':', 1)[1]}"
-        self.events.append(Event("", ts, source, type, actor, target, action, cred, trace, True, scope))
+        cred = credential or (None if actor.startswith("human:") else f"cred:{actor.split(':', 1)[1]}")
+        self.events.append(Event("", ts, source, type, actor, target, action, cred, trace, True, scope, instance, old_value))
 
     def times(self, every_days: float, start: datetime = START, end: datetime = NOW):
         """Irregular moments, on average one per `every_days`."""
@@ -267,9 +274,10 @@ class Builder:
         # Two owner changes: the first was approved within days, the second never was
         for machine, days, approved in [("machine:gateway-1", 80, True), ("machine:gateway-2", 70, False)]:
             ts = NOW - timedelta(days=days)
-            new_owner = next(h for h in self.people if h != self.nodes[machine].owner)
+            old_owner = self.nodes[machine].owner
+            new_owner = next(h for h in self.people if h != old_owner)
             self.nodes[machine] = replace(self.nodes[machine], owner=new_owner)
-            self.event(ts, "registry-log", new_owner, machine, "take-ownership", type="owner.changed")
+            self.event(ts, "registry-log", new_owner, machine, "take-ownership", type="owner.changed", old_value=old_owner)
             if approved:
                 self.approve(machine, {Perm("app:notify-gateway", "read")}, ts + timedelta(days=3))
             else:
@@ -315,6 +323,104 @@ class Builder:
             self.event(t + timedelta(seconds=self.rng.uniform(1, 6)), "service-log", child, app, "read",
                        trace=tr if with_trace else self.new_trace())
 
+    # --- problems of agents, credentials and running copies --------------
+    def plant(self, rule: str, subject: str, story: str) -> None:
+        self.scenarios.append(Scenario(rule, subject, story))
+
+    def identity_problems(self) -> None:
+        r, read = self.later, "read"
+        moments = lambda n, longest: sorted(NOW - timedelta(days=r.uniform(0.5, longest)) for _ in range(n))  # noqa: E731
+
+        # Two agents that delegate to each other. Nobody gains anything, but nobody can say who was first
+        lead, finder = "agent:growth-lead", "agent:segment-finder"
+        self.delegations.append(Delegation(f"dlg-{len(self.delegations) + 1:02}", finder, lead, "scoped",
+                                           NOW - timedelta(days=45), frozenset({Perm("app:crm", read)})))
+        self.plant("circular-trust", lead, "growth-lead and segment-finder delegate to each other")
+
+        # An agent hands on a permission that it never had
+        insight, maker, lake = "agent:insight-lead", "agent:chart-maker", Perm("app:analytics-lake", "write")
+        since = NOW - timedelta(days=38)
+        self.event(since, "token-service", insight, maker, "delegate", type="token.minted", scope=frozenset({lake}))
+        for t in moments(6, 37):
+            self.event(t, "agent-tool-log", maker, *lake)
+        self.inflated.add(maker)
+        self.drift_onset[maker] = since
+        self.lineage[(maker, lake)] = (self.nodes[insight].owner, insight, maker)
+        self.plant("authority-expansion", maker, "insight-lead issues a token for write access that it never had")
+        self.plant("undeclared-delegation", maker, "that token appears only in the token log")
+
+        # A sub-agent works with its parent's credential instead of its own
+        runner = "agent:query-runner"
+        for t in moments(8, 20):
+            self.event(t, "agent-tool-log", runner, "app:analytics-lake", read, credential="cred:insight-lead")
+        self.plant("credential-misuse", runner, "query-runner uses the credential of insight-lead")
+
+        # A second credential of an agent, forgotten long ago
+        old = "cred:dev-companion-old"
+        self.credentials.append(Credential(old, "agent:dev-companion", FOUNDED))
+        self.event(NOW - timedelta(days=130), "agent-tool-log", "agent:dev-companion", "app:wiki", read, credential=old)
+        self.plant("dormant-credential", "agent:dev-companion", "an old credential, last used 130 days ago")
+        for app, (_, data) in c.APPS.items():
+            if not data:  # these accounts have nothing to read, so the generator lets them do nothing
+                self.plant("dormant-credential", f"svc:{app}", "an account that never does anything")
+
+        # A batch job reads the personnel system, and nothing on record allows it
+        job, hr = "wl:batch-runner-01", Perm("app:hr-suite", read)
+        times = moments(10, 25)
+        for t in times:
+            self.event(t, "service-log", job, *hr)
+        self.inflated.add(job)
+        self.drift_onset[job] = times[0]
+        self.plant("unexpected-connection", job, "batch-runner-01 reads the personnel system without any permission on record")
+        self._running_copies()
+
+    def _running_copies(self) -> None:
+        """Every agent runs as a series of copies, each for about a month. One copy is on nobody's list."""
+        r, copies = self.later, defaultdict(list)
+        for agent in [n.id for n in self.nodes.values() if n.type in ("ai_agent", "sub_agent")]:
+            t, number = START - timedelta(days=r.uniform(1, 25)), 1
+            while t < NOW:
+                end = t + timedelta(days=r.uniform(20, 40))
+                copy = AgentInstance(f"run:{agent.split(':', 1)[1]}-{number:02}", agent, t, end if end < NOW else None,
+                                     f"node-{r.randint(1, 6)}")
+                copies[agent].append(copy)
+                self.instances.append(copy)
+                t, number = end, number + 1
+        for i, e in enumerate(self.events):
+            if e.actor in copies and e.type != "owner.changed":
+                self.events[i] = replace(e, instance=next(c.id for c in copies[e.actor] if c.active(e.ts)))
+        for n in self.unregistered:
+            if n.startswith("agent:"):
+                self.events = [replace(e, instance=f"run:{n.split(':', 1)[1]}-01") if e.actor == n else e for e in self.events]
+        for day in range(2, 30, 3):
+            self.event(NOW - timedelta(days=day, hours=r.uniform(0, 20)), "agent-tool-log", "agent:concierge", "app:wiki",
+                       "read", instance="run:concierge-x9")
+        self.plant("runtime-mismatch", "agent:concierge", "a copy of concierge that is missing from the inventory")
+
+    def name_scenarios(self) -> None:
+        """The answer key by rule for the problems planted earlier."""
+        orch, rec, swp = "agent:ops-orchestrator", "agent:reconcile-assistant", "agent:ledger-sweeper"
+        ghost, wl = "wl:shadow-exporter", "wl:batch-runner-03"
+        for rule, subject, story in [
+            ("unregistered-identity", swp, "the forgotten agent"),
+            ("undeclared-delegation", swp, "reconcile-assistant issued it a token that nobody declared"),
+            ("excessive-delegation", swp, "it may administer payments, which nobody approved"),
+            ("excessive-delegation", rec, f"it receives everything that {orch} has"),
+            ("unregistered-identity", ghost, "a workload that nobody registered"),
+            ("unexpected-connection", ghost, "it reads the analytics lake without any permission on record"),
+            ("excessive-delegation", "agent:doc-summariser", "it inherits write access to the personnel system"),
+            ("orphaned-account", "svc:legacy-billing", "the application was retired, its account still works"),
+            ("unapproved-permission", "ci:mobile-release", "a mobile pipeline can deploy to payments"),
+            ("unapproved-permission", "int:courierlink-sync", "a vendor account administers the shipping application"),
+            ("unapproved-permission", "agent:campaign-writer", "a marketing agent reads payroll"),
+            ("unapproved-permission", "ci:build-08", "a build account administers the secrets hub"),
+            ("unapproved-permission", wl, "seven small permissions that nobody approved"),
+            ("permission-accumulation", wl, "one more permission every three weeks"),
+            ("no-owner", wl, "nobody is accountable"),
+            ("expired-credential", "int:supplynet-feed", "its credential is used after its expiry date"),
+            ("ungoverned-owner-change", "machine:gateway-2", "a new owner whom nobody approved")]:
+            self.plant(rule, subject, story)
+
     def finish(self) -> tuple[World, GroundTruth]:
         self.events.sort(key=lambda e: (e.ts, e.actor, e.target, e.action))
         kept = [e for e in self.events
@@ -323,14 +429,16 @@ class Builder:
         world = World(NOW, self.nodes, tuple(self.grants), tuple(self.delegations), tuple(self.credentials),
                       tuple(self.approvals), tuple(self.dependencies), tuple(self.workflows), events)
         plan = plan_projects(world)
-        world = replace(world, projects=tuple(p.project for p in plan))
+        world = replace(world, projects=tuple(p.project for p in plan), instances=tuple(self.instances))
         truth = GroundTruth(frozenset(self.unregistered), frozenset(self.hidden_links),
                             frozenset(self.inflated), self.lineage, self.drift_onset,
-                            {p.project.id: p.verdict for p in plan}, {p.project.id: p.problems for p in plan})
+                            {p.project.id: p.verdict for p in plan}, {p.project.id: p.problems for p in plan},
+                            tuple(self.scenarios))
         return world, truth
 
 
-def generate(seed: int = 7, trace_loss: float = 0.0) -> tuple[World, GroundTruth]:
+def generate(seed: int = 7, trace_loss: float = 0.0, identity_problems: bool = True) -> tuple[World, GroundTruth]:
+    """Without `identity_problems` it is the company that the research claims were fixed on. That one must not change."""
     b = Builder(seed, trace_loss)
     b.company()
     b.forgotten_agent()
@@ -338,4 +446,7 @@ def generate(seed: int = 7, trace_loss: float = 0.0) -> tuple[World, GroundTruth
     b.slow_changes()
     b.background_activity()
     b.hidden_callers()
+    if identity_problems:
+        b.name_scenarios()
+        b.identity_problems()
     return b.finish()

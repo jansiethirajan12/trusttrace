@@ -19,6 +19,7 @@ def report(lab: ChangeLab, project: Project) -> dict:
     return {
         "id": "C-" + hashlib.sha256(f"{project.id}|{a.verdict}|{sorted(a.failed)}".encode()).hexdigest()[:8],
         "project": project.id, "name": project.name, "kind": project.kind, "assessed_at": lab.world.now.isoformat(),
+        "judged_by": getattr(lab.policy, "name", "built-in rules"),  # rules can change, so a record must name them
         "rules": list(a.failed), **_judgement(a), "impact": _impact(a.impact),
         "safer_version": None if safer is None else {
             "changes": [{"suggestion": t.label, "exposure_saved": t.exposure_saved,

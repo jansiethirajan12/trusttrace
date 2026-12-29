@@ -5,6 +5,7 @@
  "name": "Move settlement to the cloud",
  "kind": "cloud-migration",
  "assessed_at": "2026-12-01T00:00:00+00:00",
+ "judged_by": "built-in rules",
  "rules": [
   "ownership",
   "approval",

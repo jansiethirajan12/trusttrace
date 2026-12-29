@@ -16,6 +16,7 @@ from ..assistant.models import model_from
 from ..config import Config
 from ..db.companies import NoSnapshot
 from ..db.engine import connect
+from ..policy.opa import PolicyUnavailable, policy_from
 from ..settings import Settings, load_settings
 from . import assistant, changes, company, lab, people, research, snapshots
 from .analysis import AnalysisStore
@@ -27,7 +28,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.settings = settings or load_settings()
     app.state.db = connect(app.state.settings.database_url)
     app.state.model = model_from(app.state.settings)
-    app.state.analyses = AnalysisStore(app.state.db, Config())
+    app.state.analyses = AnalysisStore(app.state.db, Config(), policy_from(app.state.settings.opa_url))
     app.include_router(people.router)
     app.include_router(company.router)
     app.include_router(lab.router)
@@ -47,6 +48,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(NoSnapshot)
     def no_company(_: Request, error: NoSnapshot) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 503)
+
+    @app.exception_handler(PolicyUnavailable)
+    def no_policy(_: Request, error: PolicyUnavailable) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 503)
 
     @app.exception_handler(RequestValidationError)

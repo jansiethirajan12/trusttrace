@@ -2,6 +2,8 @@
 
 Each gate is one readable rule with a reason attached, and there is no overall score to hide behind.
 The verdict is advice. A person decides, and nothing here deploys or blocks anything.
+
+The rules can also come from an OPA policy server (see trusttrace/policy/opa.py and policies/gates.rego).
 """
 
 from __future__ import annotations
@@ -64,8 +66,27 @@ class Assessment:
 
 
 def assess(lab: ChangeLab, project: Project) -> Assessment:
+    """The engine finds the facts; the policy decides what they mean. Which policy that is depends on the set-up."""
     impact = lab.impact(project.change)
     evidence = _evidence(lab, project, impact)
+    decide = lab.policy or built_in_policy
+    return Assessment(project, impact, tuple(decide(_facts(lab, project, impact, evidence))), evidence)
+
+
+def built_in_policy(facts: dict) -> list[Gate]:
+    """The same rules as policies/gates.rego, for use without a policy server. A test compares the two."""
+    gates = []
+    for id, title in GATES.items():
+        failed = facts["problems"].get(id, [])
+        waiting = [f"{e['about']}: {e['why']}" for kind, gate in DOCUMENTS.items() if gate == id
+                   for e in facts["evidence"] if e["kind"] == kind and e["status"] == "missing"]
+        status = FAIL if failed else WAITING if waiting else PASS if facts["applies"].get(id, True) else NOT_APPLICABLE
+        gates.append(Gate(id, title, status, tuple(failed + waiting)))
+    return gates
+
+
+def _facts(lab: ChangeLab, project: Project, impact: Impact, evidence: tuple[Evidence, ...]) -> dict:
+    """Everything a policy may judge, as plain JSON values. It contains no verdict."""
     nodes = {**lab.world.nodes, **{n.id: n for n in project.change.nodes}}
 
     def reaches(r) -> str:
@@ -74,11 +95,10 @@ def assess(lab: ChangeLab, project: Project) -> Assessment:
         return f"{r.identity} exposure {r.before:g} -> {r.after:g}, newly reaching {targets}{weak}"
 
     risen = [r for r in impact.reach if r.rise > 0]
-    missing = {k: [f"{e.about}: {e.why}" for e in evidence if e.kind == k and e.status == "missing"]
-               for k in ("owner", "purpose", *DOCUMENTS)}
     asked = {e.kind for e in evidence}
-    facts = {
-        "ownership": missing["owner"] + missing["purpose"],
+    problems = {
+        "ownership": [f"{e.about}: {e.why}" for kind in ("owner", "purpose") for e in evidence
+                      if e.kind == kind and e.status == "missing"],
         "approval": [f"{u.identity} gets {u.perm}" + (f" from {u.chain[-2]}" if len(u.chain) > 1 else "")
                      for u in impact.unapproved],
         "existing-reach": [reaches(r) for r in risen if not r.is_new],
@@ -86,19 +106,22 @@ def assess(lab: ChangeLab, project: Project) -> Assessment:
         "continuity": [f"would stop: {w.name}" for w in impact.broken]
                       + [f"planned but impossible: {name}" for name in impact.unworkable],
     }
-    applies = {
-        "ownership": bool(impact.new_identities), "approval": bool(project.change.grants or project.change.delegations),
-        "vendor": "vendor-review" in asked or bool(facts["vendor"]),
-        "powerful-access": "access-review" in asked, "data-protection": "protection-plan" in asked,
-        "fallback": "fallback-plan" in asked,
+    return {
+        "project": {"id": project.id, "kind": project.kind},
+        "problems": problems,
+        "applies": {
+            "ownership": bool(impact.new_identities),
+            "approval": bool(project.change.grants or project.change.delegations),
+            "vendor": "vendor-review" in asked or bool(problems["vendor"]),
+            "powerful-access": "access-review" in asked, "data-protection": "protection-plan" in asked,
+            "fallback": "fallback-plan" in asked,
+        },
+        "evidence": [{"kind": e.kind, "about": e.about, "status": e.status, "why": e.why} for e in evidence],
+        "impact": {
+            "added_exposure": impact.added, "removed_exposure": impact.removed,
+            "reach": [{"identity": r.identity, "is_new": r.is_new, "vendor": nodes[r.identity].vendor,
+                       "before": r.before, "after": r.after, "new_targets": list(r.new_targets)} for r in impact.reach]},
     }
-    gates = []
-    for id, title in GATES.items():
-        failed = facts.get(id, [])
-        waiting = [m for kind, gate in DOCUMENTS.items() if gate == id for m in missing[kind]]
-        status = FAIL if failed else WAITING if waiting else PASS if applies.get(id, True) else NOT_APPLICABLE
-        gates.append(Gate(id, title, status, tuple(failed + waiting)))
-    return Assessment(project, impact, tuple(gates), evidence)
 
 
 def _evidence(lab: ChangeLab, project: Project, impact: Impact) -> tuple[Evidence, ...]:

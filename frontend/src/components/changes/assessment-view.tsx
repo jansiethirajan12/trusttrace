@@ -32,7 +32,7 @@ export function AssessmentView({ a }: { a: Assessment }) {
           <Figure value={i.new_trust_relationships.length} label="new trust relationships" />
         </div>
       </Section>
-      <Section title="Security gates"><Gates gates={a.gates} /></Section>
+      <Section title="Security gates"><Gates gates={a.gates} />{a.judged_by && <p className="text-muted mt-3 text-xs">Judged by {a.judged_by}.</p>}</Section>
       {i.reach.length > 0 && (
         <Section title="Who could reach more than today">
           <ul className="space-y-6">

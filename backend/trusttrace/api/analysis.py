@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 from collections import OrderedDict
+from collections.abc import Callable
+from dataclasses import fields
 from threading import Lock
 
 import sqlalchemy as sa
@@ -10,7 +12,7 @@ from fastapi import HTTPException, Request
 
 from ..config import Config
 from ..db.companies import NoSnapshot, latest_snapshot, list_snapshots, load_world
-from ..domain import World
+from ..domain import Perm, World
 from ..engine.authority import effective_authority
 from ..engine.change import ChangeLab
 from ..engine.debt import build_debt
@@ -18,9 +20,11 @@ from ..engine.discovery import discover
 from ..engine.drift import collect_signals
 from ..engine.history import drift_history
 
+Policy = Callable[[dict], list] | None
+
 
 class Analysis:
-    def __init__(self, world: World, label: str, cfg: Config):
+    def __init__(self, world: World, label: str, cfg: Config, policy: Policy = None):
         self.label, self.cfg = label, cfg
         self.found = discover(world, cfg)
         self.world = self.found.world  # the registry plus what the logs revealed
@@ -29,7 +33,7 @@ class Analysis:
         first = min((e.ts for e in world.events), default=world.now)
         self.stories = {i: drift_history(i, s, first, world.now, cfg) for i, s in self.signals.items()}
         self.debt = build_debt(self.found, self.signals, cfg)
-        self.changes = ChangeLab(self.world, cfg)
+        self.changes = ChangeLab(self.world, cfg, policy)
         self.records = {r.id: (kind, r) for kind, group in (
             ("event", world.events), ("grant", self.world.grants), ("delegation", self.world.delegations),
             ("approval", world.approvals), ("credential", world.credentials)) for r in group}
@@ -40,12 +44,25 @@ class Analysis:
             raise HTTPException(404, f"no identity called {id}")
         return id
 
+    def source_record(self, id: str) -> dict | None:
+        """One log line or registry entry, exactly as stored."""
+        if id not in self.records:
+            return None
+        kind, record = self.records[id]
+
+        def plain(value):
+            if isinstance(value, Perm):
+                return str(value)
+            return sorted(str(v) for v in value) if isinstance(value, frozenset) else value
+
+        return {"kind": kind, **{f.name: plain(getattr(record, f.name)) for f in fields(record)}}
+
 
 class AnalysisStore:
     KEEP = 4  # enough to compare two states without forgetting the one everybody looks at
 
-    def __init__(self, db: sa.Engine, cfg: Config):
-        self.db, self.cfg, self._lock = db, cfg, Lock()
+    def __init__(self, db: sa.Engine, cfg: Config, policy: Policy = None):
+        self.db, self.cfg, self.policy, self._lock = db, cfg, policy, Lock()
         self._done: OrderedDict[int, Analysis] = OrderedDict()
 
     def latest(self) -> Analysis:
@@ -62,7 +79,7 @@ class AnalysisStore:
     def _analysis(self, conn: sa.Connection, row: sa.Row) -> Analysis:
         with self._lock:  # if many ask at once, only the first one does the work
             if row.id not in self._done:
-                self._done[row.id] = Analysis(load_world(conn, row.id), row.label, self.cfg)
+                self._done[row.id] = Analysis(load_world(conn, row.id), row.label, self.cfg, self.policy)
             self._done.move_to_end(row.id)
             while len(self._done) > self.KEEP:
                 self._done.popitem(last=False)

@@ -6,7 +6,7 @@ difference between "before" and "after". The real records are never touched.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
 from itertools import pairwise
 
@@ -181,8 +181,9 @@ class Impact:
 class ChangeLab:
     """Holds the 'before' picture, so many changes and variants can be compared with the same starting point."""
 
-    def __init__(self, world: World, cfg: Config | None = None):
+    def __init__(self, world: World, cfg: Config | None = None, policy: Callable[[dict], list] | None = None):
         self.world, self.cfg = world, cfg or Config()
+        self.policy = policy  # judges the security gates; None means the built-in rules
         self.authority = effective_authority(world)
         self.graph = attack_graph(world, self.authority)
         self.work = [w for w in legitimate_work(world, self.cfg) if all(p in self.authority[who] for who, p in w.needs)]

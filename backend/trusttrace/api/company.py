@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from dataclasses import fields
 from datetime import datetime
 from typing import Annotated, Literal
 
@@ -218,13 +217,7 @@ def debt(a: Now) -> dict:
 @router.get("/evidence/{id}")
 def evidence(id: str, a: Now) -> dict:
     """Any evidence id shown elsewhere can be opened here, so every claim can be checked at its source."""
-    if id not in a.records:
+    record = a.source_record(id)
+    if record is None:
         raise HTTPException(404, f"no record called {id}")
-    kind, record = a.records[id]
-
-    def plain(value):
-        if isinstance(value, Perm):
-            return str(value)
-        return sorted(str(v) for v in value) if isinstance(value, frozenset) else value
-
-    return {"kind": kind, **{f.name: plain(getattr(record, f.name)) for f in fields(record)}}
+    return record

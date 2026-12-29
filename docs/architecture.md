@@ -10,7 +10,7 @@ registry (declared) ─┐
                      ├─> reconstruct ─> trust model ─┬─> Authority DNA ──┐
 event logs (observed)┘    (discovery)   (time-aware) ├─> drift, debt ────┤
                                                      └─> breach rehearsal ┼─> findings ─> ledger ─> export
-                                                           └─> containment┘
+                                                           └─> containment┘       └──> facts ─> writer ─> checker
                                                                               API ─> workbench
 ground truth ──> tests and experiments ONLY
 ```
@@ -39,6 +39,9 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | OPA for policy gates | Policy can change without editing engine code |
 | No Redis | Nothing here is slow enough to need a queue |
 | LLM explains, never decides | Findings come from rules and graph analysis; the LLM only words them, with citations |
+| Ordinary code checks every assistant sentence against the facts it cites | A model cannot be trusted to check itself, and code cannot be persuaded |
+| The assistant works without a model; models are optional and interchangeable | Free and private by default, and no dependence on one maker |
+| Assistant answers are not stored and cannot be recorded as findings | The ledger holds only what the engines calculated |
 
 ## Layout
 
@@ -47,17 +50,19 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
 - `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt,
   change (before/after), gates, safer, graph (any date), behaviour (approved against used)
+- `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
 - `backend/trusttrace/ledger/`: hash-chained evidence
 - `backend/trusttrace/db/`: tables, migrations, snapshots, append-only records
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
-- `backend/trusttrace/api/`: login guard, company views, simulations, findings
+- `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
-- `frontend/src/components/`: the seven screens and their shared parts
+- `frontend/src/components/`: the eight screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
 - `docs/learn/`: one lesson per step
 
 ## Status
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
-terminal demo and report, database and migrations, API, login and roles, change lab, workbench.
-Pending: OPA, assistant, PDF export, experiments, Docker Compose.
+terminal demo and report, database and migrations, API, login and roles, change lab, workbench,
+assistant.
+Pending: OPA, PDF export, experiments, Docker Compose.

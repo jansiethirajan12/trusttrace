@@ -20,7 +20,9 @@ never *this is exploitable*.
 |---|---|---|
 | Forged or missing logs | Evidence and confidence attached to every relationship | False logs give false conclusions; sources must be protected |
 | Ledger edited | Database trigger refuses changes; hash chain exposes them if the trigger is bypassed | Someone with full write access could rebuild the whole chain. Keep the head hash somewhere else |
-| Prompt injection through log text | LLM output cannot create findings; citations checked (pending) | Misleading wording is still possible |
+| Prompt injection through log or registry text | The model has no tools and cannot record findings; code checks every sentence against its cited facts | Misleading wording is still possible |
+| Company data sent to an outside model | Off unless configured; the website says so before anything is sent; the Ollama address must be this computer | Whoever configures Claude decides this for all users |
+| Assistant used to run up costs | Only analysts and admins may ask; two questions at a time; every question is counted in the audit log | No limit per user; set a spending limit with the provider |
 | Attacker reads TrustTrace's own map | Every endpoint except login and health needs a login; three roles | It is a high-value target. No HTTPS yet, so keep it on one computer |
 | Password guessing | Slow hashes, lock after five failures, all attempts audited | An attacker can lock a name on purpose |
 | Forged or stolen token | Fixed signing algorithm, short lifetime, revoked by disabling the account or changing the password | A stolen token works until then |

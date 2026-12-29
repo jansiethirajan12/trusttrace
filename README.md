@@ -49,6 +49,11 @@ npm run dev
 Open http://127.0.0.1:3000 and log in with the user you created. `npm test`, `npm run types` and `npm run lint` check it.
 If the API runs somewhere else, set `TRUSTTRACE_API_URL` before starting the website.
 
+### Research assistant
+
+Works without any AI model. To let one write the text, see the settings in `.env.example` and lesson 9. Ollama runs on your
+computer and is free; Claude costs money and receives the facts over the internet.
+
 ### Tests
 
 Python tests use SQLite unless `TRUSTTRACE_TEST_POSTGRES` holds the URL of a PostgreSQL test database; then they use both.
@@ -62,8 +67,9 @@ Add `-n 6` to pytest to run them in parallel.
 | Trust drift, drift history, trust debt, terminal report | Working and tested |
 | PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
 | Security change lab: five planned projects, before/after comparison, security gates, safer version | Working and tested |
-| Website with seven screens, trust graph on any date, comparison of two dates | Working and tested; the Research Lab only lists pending experiments |
-| OPA, AI assistant, PDF export, comparison of stored snapshots, full Docker Compose, monitoring | Not built yet |
+| Website with eight screens, trust graph on any date, comparison of two dates | Working and tested; the Research Lab only lists pending experiments |
+| Research assistant: explanations, briefings, comparisons, hypotheses, next checks, own questions | Working and tested, also with local models; never tried with a paid Claude request |
+| OPA, PDF export, comparison of stored snapshots, full Docker Compose, monitoring | Not built yet |
 | Research experiments | Pending; no results are claimed |
 
 ## Read next
@@ -72,6 +78,7 @@ Start with the lessons in `docs/learn/`, then `docs/architecture.md`, `threat-mo
 
 ## Known limits
 
+- The assistant's sentences are checked for invented names, numbers, dates and serious words, not for wrong conclusions.
 - Two unrelated jobs on the same schedule look like a hidden link. They are reported as low-confidence inferences.
 - The planted problems are fairly easy to find, so high scores here say little about real environments.
 - Weights are judgement calls (`backend/trusttrace/config.py`), not industry standards.

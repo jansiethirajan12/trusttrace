@@ -25,4 +25,5 @@ TrustTrace also asks "who passed this authority on, did anyone approve it, and w
 - **H3** Scoring change cumulatively detects gradual drift sooner than a per-change threshold.
 - **H4** Choosing a fix by attack-path removal *and* workflow breakage disrupts less work than disabling the identity, for similar risk reduction.
 
-All four are **untested** until the experiment phase runs. Any of them may turn out false.
+**Result on fictional data:** H1, H2 and H4 were supported, H3 was **not**: the drift score was about a week slower than
+a per-change rule. Read [evaluation.md](evaluation.md) for the numbers, the reasons and the limits.

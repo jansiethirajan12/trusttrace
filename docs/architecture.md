@@ -52,9 +52,10 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
   change (before/after), gates, safer, graph (any date), behaviour (approved against used)
 - `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
 - `backend/trusttrace/ledger/`: hash-chained evidence
+- `backend/trusttrace/research/`: the evaluation: protocol, data, rival approaches, measures, stored results
 - `backend/trusttrace/db/`: tables, migrations, snapshots, append-only records
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
-- `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant
+- `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, stored research results
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
 - `frontend/src/components/`: the eight screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
@@ -64,5 +65,5 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
 terminal demo and report, database and migrations, API, login and roles, change lab, workbench,
-assistant.
-Pending: OPA, PDF export, experiments, Docker Compose.
+assistant, experiments.
+Pending: OPA, PDF export, Docker Compose.

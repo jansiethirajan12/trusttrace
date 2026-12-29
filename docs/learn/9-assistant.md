@@ -83,5 +83,5 @@ gets through.
 - Suggestions and hypotheses are checked for names, numbers and dates, not for serious words.
 - The checker is strict, so it sometimes withholds a correct sentence.
 - There is no conversation: each question starts from nothing.
-- How often each model is stopped has not been measured. That belongs to the experiments.
+- How often each model is stopped has not been measured. The evaluation in lesson 10 does not cover it either.
 - The connection to Claude is tested with a stand-in for the network, never with a real, paid request.

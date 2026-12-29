@@ -108,4 +108,4 @@ website cannot be tested against an API that no longer exists.
 - Logging out removes the cookie. A token copied before that still works until it runs out (60 minutes by default).
 - The page rules (Content-Security-Policy) must allow inline scripts, because Next.js uses them.
 - Two *stored* snapshots cannot be compared yet, only two dates within one.
-- The Research Lab shows ten experiments as pending, because none has been run. PDF export is not built.
+- PDF export is not built. The Research Lab came later: see lesson 10.

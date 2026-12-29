@@ -31,6 +31,40 @@ def test_recommended_fix_gives_the_same_result_when_tried_by_hand(running):
     assert {k: mine[k] for k in best} == best
 
 
+def test_a_stolen_credential_is_a_different_attack_with_a_different_answer(running):
+    stolen = {**AGENT, "credential": "cred:ledger-sweeper"}
+    whole, secret = (running.analyst.post("/simulations/rehearse", json=j).json() for j in (AGENT, stolen))
+    assert whole["targets"] == secret["targets"] and secret["credential"] == "cred:ledger-sweeper"
+    rotate = {"kind": "rotate-credential", **AGENT, "ref": "cred:ledger-sweeper"}
+    tried = [running.analyst.post("/simulations/fixes", json={**j, "fixes": [rotate]}).json() for j in (AGENT, stolen)]
+    assert [t["exposure_after"] for t in tried] == [20, 0]
+    assert running.analyst.post("/simulations/containment", json=stolen).json()["recommendation"]["exposure_after"] == 0
+
+
+def test_attack_rules_can_be_left_out_and_the_log_says_so(running):
+    sent = {**AGENT, "without_rules": ["service-disruption", "implied-access"]}
+    r = running.analyst.post("/simulations/rehearse", json=sent).json()
+    assert r["without_rules"] == ["implied-access", "service-disruption"] and r["exposure"] < 20
+    latest = running.admin.get("/audit").json()[0]
+    assert latest["action"] == "simulation.rehearse" and "service-disruption" in json.dumps(latest)
+
+
+@pytest.mark.parametrize("extra", [{"credential": "cred:web-release"}, {"credential": "nope"}, {"without_rules": ["magic"]},
+                                   {"without_rules": ["use-permission"]}, {"unknown": 1}])
+@pytest.mark.parametrize("path", ["rehearse", "containment"])
+def test_impossible_assumptions_are_refused(running, path, extra):
+    assert running.analyst.post(f"/simulations/{path}", json={**AGENT, **extra}).status_code == 422
+
+
+def test_the_rehearsal_names_where_to_stop_it_and_what_else_would_suffer(running):
+    r = running.analyst.post("/simulations/rehearse", json=AGENT).json()
+    best = r["containment_points"][0]
+    # The fourth target, daily-settlement, is reached through the report store. That is part of the agent's real job
+    assert best == {"state": "app:payments-core|admin", "removes": 15, "share": 0.75,
+                    "protects": sorted(set(r["targets"]) - {"service:daily-settlement"})}
+    assert {d["id"] for d in r["downstream"]} >= {t for t in r["targets"] if t.startswith("service:")}
+
+
 def test_simulating_changes_nothing(running):
     before = running.viewer.get("/graph").json()
     running.analyst.post("/simulations/fixes", json={**AGENT, "fixes": [

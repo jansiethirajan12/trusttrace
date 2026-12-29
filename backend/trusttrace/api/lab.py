@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Annotated, Literal
 
@@ -11,9 +12,9 @@ from pydantic import Field
 from ..db.companies import NoSnapshot
 from ..db.records import append_to_ledger, audit, read_ledger
 from ..domain import Perm
-from ..engine.attack import RULES, compete
+from ..engine.attack import RULES, attack_graph, compete, containment_points
 from ..engine.findings import ASSUMPTIONS, investigate, outcome_summary
-from ..engine.remediation import ContainmentLab, Fix, Outcome
+from ..engine.remediation import ContainmentLab, Fix, Outcome, credentials_of
 from ..ledger.package import build_package, to_json
 from ..ledger.pdf import to_pdf
 from .analysis import Analysis, current
@@ -29,6 +30,25 @@ class Target(Body):
     identity: str
 
 
+AttackRule = Literal["implied-access", "runtime-takeover", "stored-secrets", "instruct-agent", "service-disruption"]
+
+
+class Breach(Target):
+    credential: str = Field("", description="assume that only this credential was stolen, not the whole identity taken over")
+    without_rules: list[AttackRule] = Field([], max_length=5, description="attack rules to leave out, to see what they add")
+
+    def lab(self, a: Analysis) -> ContainmentLab:
+        who = a.identity(self.identity)
+        if self.credential and self.credential not in credentials_of(a.world, who):
+            raise HTTPException(422, f"{self.credential} is not a credential of {who}")
+        cfg = replace(a.cfg, attack_rules_off=tuple(sorted({*a.cfg.attack_rules_off, *self.without_rules})))
+        return ContainmentLab(a.world, who, cfg, self.credential or None)
+
+    def note(self) -> dict:
+        """For the audit log: what was assumed."""
+        return {k: v for k, v in (("credential", self.credential), ("without_rules", sorted(set(self.without_rules)))) if v}
+
+
 class FixRequest(Body):
     kind: Literal["revoke-permission", "require-approval", "time-limit", "restrict-tool", "disable-identity",
                   "remove-delegation", "rotate-credential"]
@@ -38,7 +58,7 @@ class FixRequest(Body):
     ref: str = Field("", description="the delegation, application or credential id")
 
 
-class Trial(Target):
+class Trial(Breach):
     fixes: list[FixRequest] = Field(min_length=1, max_length=5)
 
 
@@ -60,8 +80,7 @@ def _to_fix(sent: FixRequest, a: Analysis) -> Fix:
         expect(sent.ref in w.nodes, "ref must be an existing application or data asset")
         return Fix(sent.kind, sent.identity, ref=sent.ref)
     if sent.kind == "rotate-credential":
-        used = {c.id for c in w.credentials if c.subject == sent.identity}
-        used |= {e.credential for e in w.events if e.actor == sent.identity}
+        used = credentials_of(w, sent.identity) | {e.credential for e in w.events if e.actor == sent.identity}
         expect(sent.ref and sent.ref in used, "ref must be a credential of this identity")
         return Fix(sent.kind, sent.identity, ref=sent.ref)
     expect(sent.action, "action is needed")
@@ -86,29 +105,34 @@ def _log(request: Request, who: str, action: str, target: str, **detail) -> None
 
 
 @router.post("/simulations/rehearse", tags=["simulation"])
-def rehearse_breach(body: Target, request: Request, account: Simulator, a: Now) -> dict:
-    """If this identity were compromised, what could be reached?"""
-    lab = ContainmentLab(a.world, a.identity(body.identity), a.cfg)
-    r = lab.before
-    _log(request, account.username, "simulation.rehearse", body.identity)
+def rehearse_breach(body: Breach, request: Request, account: Simulator, a: Now) -> dict:
+    """If this identity were compromised, or one of its credentials stolen, what could be reached?"""
+    lab = body.lab(a)
+    r, cfg = lab.before, lab.cfg
+    _log(request, account.username, "simulation.rehearse", body.identity, **body.note())
+    points = containment_points(a.world, body.identity, cfg, attack_graph(a.world, a.authority, cfg)) if r.targets else []
 
     def path(p) -> dict:
         return {"nodes": p.nodes, "states": p.states, "rules": p.rules, "target": p.target, "needs_approval": p.gated}
 
-    return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity, "exposure": r.exposure,
+    return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity, "credential": body.credential,
+            "without_rules": sorted(cfg.attack_rules_off), "exposure": r.exposure,
             "targets": r.targets, "direct": r.direct, "indirect": r.indirect, "identities": r.identities,
-            "path_count": len(r.paths), "path_count_is_minimum": r.truncated,
+            "downstream": [{"id": id, "steps": steps} for id, steps in r.downstream],
+            "containment_points": [{"state": p.state, "protects": p.protects, "removes": p.removes,
+                                    "share": round(p.removes / r.exposure, 3)} for p in points[:10]],
+            "path_count": len(r.paths), "path_count_is_minimum": r.truncated, "path_step_limit": cfg.max_path_steps,
             "paths": [path(p) for p in r.paths[:50]],
-            "notable_paths": {name: path(p) if p else None for name, p in compete(a.world, r, a.cfg).items()},
+            "notable_paths": {name: path(p) if p else None for name, p in compete(a.world, r, cfg).items()},
             "rules": {rule: RULES[rule] for rule in sorted({x for p in r.paths for x in p.rules})}}
 
 
 @router.post("/simulations/containment", tags=["simulation"])
-def containment(body: Target, request: Request, account: Simulator, a: Now) -> dict:
+def containment(body: Breach, request: Request, account: Simulator, a: Now) -> dict:
     """Try every sensible fix on a copy and recommend the smallest effective one."""
-    lab = ContainmentLab(a.world, a.identity(body.identity), a.cfg)
+    lab = body.lab(a)
     best = lab.recommend()
-    _log(request, account.username, "simulation.containment", body.identity)
+    _log(request, account.username, "simulation.containment", body.identity, **body.note())
     return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity,
             "recommendation": _outcome(best) if best else None,
             "options": [_outcome(o) for o in lab.rank()]}
@@ -117,9 +141,9 @@ def containment(body: Target, request: Request, account: Simulator, a: Now) -> d
 @router.post("/simulations/fixes", tags=["simulation"])
 def try_fixes(body: Trial, request: Request, account: Simulator, a: Now) -> dict:
     """Try your own combination of fixes on a copy."""
-    lab = ContainmentLab(a.world, a.identity(body.identity), a.cfg)
+    lab = body.lab(a)
     outcome = lab.test(*(_to_fix(f, a) for f in body.fixes))
-    _log(request, account.username, "simulation.fixes", body.identity, fixes=outcome.label)
+    _log(request, account.username, "simulation.fixes", body.identity, fixes=outcome.label, **body.note())
     return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity, **_outcome(outcome)}
 
 

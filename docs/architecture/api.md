@@ -42,15 +42,16 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | `GET /identities/{id}/authority` | Authority DNA: every permission this identity really has, how it got there, and whether anyone approved it. | - | viewer, analyst, admin |
 | `GET /identities/{id}/lineage` | The full story of one permission, step by step from its origin. | `resource`, `action` | viewer, analyst, admin |
 | `GET /identities/{id}/drift` | How far it has moved from what was approved, week by week. | - | viewer, analyst, admin |
+| `GET /identities/{id}/credentials` | Its credentials: where they are stored, when last used, and who else works with them. Never the secret itself. | - | viewer, analyst, admin |
 | `GET /identities/{id}/behaviour` | What was approved for this identity next to what it holds and what it really did. | - | viewer, analyst, admin |
-| `GET /debt` | All trust debt, and what is worth fixing first. | - | viewer, analyst, admin |
+| `GET /debt` | All trust debt: how it grew week by week, what it consists of, who carries it, and what is worth fixing first. `if_ignored` continues today's problems without adding new ones. It is a calculation, not a forecast. | - | viewer, analyst, admin |
 | `GET /evidence/{id}` | Any evidence id shown elsewhere can be opened here, so every claim can be checked at its source. | - | viewer, analyst, admin |
 
 ## Simulation
 
 | Request | What it does | In the address | Who may |
 |---|---|---|---|
-| `POST /simulations/rehearse` | If this identity were compromised, what could be reached? | - | analyst, admin |
+| `POST /simulations/rehearse` | If this identity were compromised, or one of its credentials stolen, what could be reached? | - | analyst, admin |
 | `POST /simulations/containment` | Try every sensible fix on a copy and recommend the smallest effective one. | - | analyst, admin |
 | `POST /simulations/fixes` | Try your own combination of fixes on a copy. | - | analyst, admin |
 

@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
-from collections import Counter
-from datetime import datetime
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import AwareDatetime, BaseModel
 
 from ..domain import Perm
+from ..engine.attack import still_works
 from ..engine.attenuation import DelegationCheck, check_delegations
 from ..engine.authority import authority_inflation, trace_lineage
 from ..engine.behaviour import compare_behaviour
@@ -18,6 +19,7 @@ from ..engine.detections import RULES, Detection
 from ..engine.graph import Edge, compare, graph_at
 from ..engine.history import timeline
 from ..engine.records import story
+from ..engine.remediation import credentials_of
 from .analysis import Analysis, current
 from .guard import need
 
@@ -325,8 +327,23 @@ def drift(id: str, a: Now) -> dict:
     return {"identity": id, "score": h.now.score, "pattern": h.pattern, "alert_line": a.cfg.drift_alert,
             "by_dimension": h.now.parts, "first_alert": h.first_alert,
             "history": [{"date": when, "score": score} for when, score in h.points],
-            "timeline": [{"date": s.start, "dimension": s.dimension, "rule": s.kind, "detail": s.detail,
+            "timeline": [{"date": s.start, "resolved": s.solved, "dimension": s.dimension, "rule": s.kind, "detail": s.detail,
                           "confidence": s.confidence, "evidence": s.evidence} for s in timeline(a.signals[id])]}
+
+
+@router.get("/identities/{id}/credentials")
+def credentials(id: str, a: Now) -> list[dict]:
+    """Its credentials: where they are stored, when last used, and who else works with them. Never the secret itself."""
+    known, last, others = {c.id: c for c in a.world.credentials}, {}, defaultdict(set)
+    for e in a.world.events:
+        if e.credential:
+            last[e.credential] = e.ts
+            if e.actor != id:
+                others[e.credential].add(e.actor)
+    return [{"id": c, "registered": c in known, "created_at": known[c].created_at if c in known else None,
+             "expires_at": known[c].expires_at if c in known else None, "stored_in": known[c].stored_in if c in known else None,
+             "still_works": c not in known or still_works(a.world, known[c]), "last_used": last.get(c),
+             "also_used_by": sorted(others[c])} for c in sorted(credentials_of(a.world, a.identity(id)))]
 
 
 @router.get("/identities/{id}/behaviour")
@@ -339,9 +356,21 @@ def behaviour(id: str, a: Now) -> list[dict]:
 
 @router.get("/debt")
 def debt(a: Now) -> dict:
-    """All trust debt, and what is worth fixing first."""
-    now = a.world.now
-    return {"total": a.debt.total(now), "unit": "points, not money", "fix_first": [
+    """All trust debt: how it grew week by week, what it consists of, who carries it, and what is worth fixing first.
+    `if_ignored` continues today's problems without adding new ones. It is a calculation, not a forecast."""
+    now, begin = a.world.now, min((e.ts for e in a.world.events), default=a.world.now)
+    weeks = [now - timedelta(days=7 * n) for n in range((now - begin).days // 7, -1, -1)]
+    carried = sorted(((a.debt.of(i, now), i) for i in a.debt.by_identity), key=lambda x: (-x[0], x[1]))
+    solved = [i for i in a.debt.items if i.closed]
+    return {"total": a.debt.total(now), "unit": "points, not money", "by_kind": a.debt.by_kind(now),
+            "history": [{"date": t, "points": a.debt.total(t)} for t in weeks],
+            "if_ignored": [{"date": t, "points": a.debt.total(t)} for t in (now + timedelta(days=30 * n) for n in range(1, 7))],
+            "identities": [{"identity": i, "points": points} for points, i in carried if points][:20],
+            "solved": [{"identity": i.identity, "problem": i.kind, "detail": i.detail, "from": i.opened, "until": i.closed,
+                        "evidence": i.evidence} for i in sorted(solved, key=lambda i: (i.closed, i.identity, i.key))],
+            "combinations": [{"identity": c.identity, "problems": [i.detail for i in c.items], "worst_alone": c.worst_alone,
+                              "together": c.together} for c in a.combinations],
+            "fix_first": [
         {"identity": p.item.identity, "problem": p.item.kind, "detail": p.item.detail, "open_since": p.item.opened,
          "saves": p.saves, "evidence": p.item.evidence} for p in a.debt.payoffs(now)[:20]]}
 

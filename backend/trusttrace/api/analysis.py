@@ -15,7 +15,7 @@ from ..db.companies import AlteredSnapshot, NoSnapshot, check_world, latest_snap
 from ..domain import Perm, World
 from ..engine.authority import effective_authority
 from ..engine.change import ChangeLab
-from ..engine.debt import build_debt
+from ..engine.debt import build_debt, risky_combinations
 from ..engine.detections import detect
 from ..engine.discovery import discover
 from ..engine.drift import collect_signals
@@ -37,6 +37,7 @@ class Analysis:
         first = min((e.ts for e in world.events), default=world.now)
         self.stories = {i: drift_history(i, s, first, world.now, cfg) for i, s in self.signals.items()}
         self.debt = build_debt(self.found, self.signals, cfg)
+        self.combinations = risky_combinations(self.world, self.debt, cfg)
         self.detections = detect(self.found, cfg, self.authority)
         self.changes = ChangeLab(self.world, cfg, policy)
         self.records = source_records(self.world)

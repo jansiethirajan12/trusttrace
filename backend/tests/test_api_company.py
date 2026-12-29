@@ -83,3 +83,33 @@ def test_nothing_leaks_the_answer_key():
     for file in Path(package.__file__).parent.glob("*.py"):
         text = file.read_text(encoding="utf-8")
         assert "GroundTruth" not in text and "synth" not in text, file.name
+
+
+def test_a_solved_problem_stays_in_the_history(running):
+    d = running.viewer.get("/identities/ci:web-release/drift").json()
+    (event,) = [e for e in d["timeline"] if e["rule"] == "excess-permission"]
+    assert event["date"] < event["resolved"] and max(p["score"] for p in d["history"]) > d["score"]
+    debt = running.viewer.get("/debt").json()
+    assert [(s["identity"], s["from"], s["until"]) for s in debt["solved"]] == [
+        ("ci:web-release", event["date"], event["resolved"])]
+    assert "ci:web-release" not in {f["identity"] for f in debt["fix_first"] if "payments-core#deploy" in f["detail"]}
+
+
+def test_debt_adds_up_from_every_side(running):
+    d = running.viewer.get("/debt").json()
+    assert d["history"][-1]["points"] == d["total"] 
+    assert 0 < sum(i["points"] for i in d["identities"]) <= d["total"] + 1  # the list stops at 20
+    assert sum(d["by_kind"].values()) <= d["total"]  # the rest is the extra for several kinds on one identity
+    growth = [p["points"] for p in d["if_ignored"]]
+    assert growth == sorted(growth) and growth[0] > d["total"]
+    (combo,) = [c for c in d["combinations"] if c["identity"] == "wl:batch-runner-03"]
+    assert combo["together"] > combo["worst_alone"]
+
+
+def test_credentials_are_described_but_never_shown(running):
+    (c,) = running.viewer.get("/identities/int:supplynet-feed/credentials").json()
+    assert c["id"] == "cred:supplynet-feed" and c["expires_at"] < c["last_used"] and c["still_works"]
+    assert set(c) == {"id", "registered", "created_at", "expires_at", "stored_in", "still_works", "last_used", "also_used_by"}
+    shared = {c["id"]: c for c in running.viewer.get("/identities/agent:insight-lead/credentials").json()}
+    assert shared["cred:insight-lead"]["also_used_by"] == ["agent:query-runner"]
+    assert running.viewer.get("/identities/agent:nobody/credentials").status_code == 404

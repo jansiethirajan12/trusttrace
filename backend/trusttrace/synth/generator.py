@@ -364,6 +364,14 @@ class Builder:
             if not data:  # these accounts have nothing to read, so the generator lets them do nothing
                 self.plant("dormant-credential", f"svc:{app}", "an account that never does anything")
 
+        # Deploy rights on payments, given in a hurry without approval and taken back five weeks later. Solved, not forgotten
+        release, pay = "ci:web-release", Perm("app:payments-core", "deploy")
+        given, taken = NOW - timedelta(days=110), NOW - timedelta(days=75)
+        self.grants.append(Grant(f"grant-{len(self.grants) + 1:03}", release, pay, given, ended_at=taken))
+        for days in (108, 101, 94, 87, 80):
+            self.event(NOW - timedelta(days=days), "ci-log", release, *pay)
+        self.drift_onset[release] = given
+
         # A batch job reads the personnel system, and nothing on record allows it
         job, hr = "wl:batch-runner-01", Perm("app:hr-suite", read)
         times = moments(10, 25)

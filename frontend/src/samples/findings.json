@@ -4,9 +4,11 @@
   "recorded_at": "2026-12-01T09:00:00+00:00",
   "recorded_by": "analyst",
   "hash": "fixed-for-the-sample",
-  "id": "F-564744b8",
+  "id": "F-79fcca75",
   "subject": "agent:ledger-sweeper",
   "rules": [
+   "excessive-delegation",
+   "undeclared-delegation",
    "unregistered-identity",
    "authority-inflation"
   ]

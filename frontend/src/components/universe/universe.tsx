@@ -10,10 +10,10 @@ import { around, edgeKey, select } from "@/lib/map";
 import type { GraphChanges, GraphEdge, Overview, Status, TrustGraph } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
 
-const STATUSES: Status[] = ["declared", "observed", "inferred"];
-const ALERT_LINE = 30;
+const STATUSES: Status[] = ["declared", "observed", "inferred", "planned"];
 const NOTHING = new Set<string>();
 const PEOPLE = new Set(["human"]); // hidden at first: 40 people with a handful of permissions each would bury the rest
+const PLANS = new Set(["planned"]); // hypothetical connections appear only when somebody asks for them
 /** The end of the chosen day, but never later than the day the company's records stop. */
 const until = (date: string, last: string) => (date >= last.slice(0, 10) ? last : `${date}T23:59:59Z`);
 
@@ -27,24 +27,26 @@ function Explorer({ overview }: { overview: Overview }) {
   const [edge, setEdge] = useState<GraphEdge>();
   const [search, setSearch] = useState("");
   const [hiddenTypes, setHiddenTypes] = useState(PEOPLE);
-  const [hiddenStatuses, setHiddenStatuses] = useState(NOTHING);
+  const [hiddenStatuses, setHiddenStatuses] = useState(PLANS);
+  const [hiddenKinds, setHiddenKinds] = useState(NOTHING);
   const [onlyNear, setOnlyNear] = useState(false);
   const [at, setAt] = useState("");
   const [since, setSince] = useState("");
   const last = overview.as_of;
 
-  const graph = useApi<TrustGraph>(at ? `/graph?at=${encodeURIComponent(until(at, last))}` : "/graph");
+  const asked = [at && `at=${encodeURIComponent(until(at, last))}`, !hiddenStatuses.has("planned") && "planned=true"].filter(Boolean).join("&");
+  const graph = useApi<TrustGraph>(asked ? `/graph?${asked}` : "/graph");
   const changes = useApi<GraphChanges>(
     since ? `/graph/changes?since=${encodeURIComponent(`${since}T00:00:00Z`)}&until=${encodeURIComponent(at ? until(at, last) : last)}` : null);
 
   const shown = useMemo(() => {
     if (!graph.data) return undefined;
     const types = new Set(graph.data.nodes.map((n) => n.type).filter((t) => !hiddenTypes.has(t)));
-    const kept = select(graph.data.nodes, graph.data.edges, { types, statuses: new Set(STATUSES.filter((s) => !hiddenStatuses.has(s))), search });
+    const kept = select(graph.data.nodes, graph.data.edges, { types, statuses: new Set(STATUSES.filter((s) => !hiddenStatuses.has(s))), hiddenKinds, search });
     if (!onlyNear || !chosen) return kept;
     const near = around(chosen, kept.edges, 2);
     return { nodes: kept.nodes.filter((n) => near.has(n.id)), edges: kept.edges.filter((e) => near.has(e.source) && near.has(e.target)) };
-  }, [graph.data, hiddenTypes, hiddenStatuses, search, onlyNear, chosen]);
+  }, [graph.data, hiddenTypes, hiddenStatuses, hiddenKinds, search, onlyNear, chosen]);
   const near = useMemo(() => (shown && chosen ? around(chosen, shown.edges, 1) : null), [shown, chosen]);
   const newNodes = useMemo(() => new Set(changes.data?.new_nodes), [changes.data]);
   const newEdges = useMemo(() => new Set(changes.data?.new_edges.map(edgeKey)), [changes.data]);
@@ -75,16 +77,8 @@ function Explorer({ overview }: { overview: Overview }) {
             </label>
           ))}
         </fieldset>
-        <details className="relative pb-1.5">
-          <summary className="cursor-pointer">Kinds{hiddenTypes.size ? ` (${hiddenTypes.size} hidden)` : ""}</summary>
-          <div className="bg-raised border-line absolute top-full right-0 z-10 w-48 space-y-1.5 rounded border p-3">
-            {[...new Set(graph.data?.nodes.map((n) => n.type))].map((t) => (
-              <label key={t} className="flex items-center gap-2">
-                <input type="checkbox" checked={!hiddenTypes.has(t)} onChange={() => setHiddenTypes(flip(hiddenTypes, t))} />{words(t)}
-              </label>
-            ))}
-          </div>
-        </details>
+        <Choose title="Items" all={graph.data?.nodes.map((n) => n.type)} hidden={hiddenTypes} onFlip={(t) => setHiddenTypes(flip(hiddenTypes, t))} />
+        <Choose title="Relationships" all={graph.data?.edges.map((e) => e.kind)} hidden={hiddenKinds} onFlip={(k) => setHiddenKinds(flip(hiddenKinds, k))} />
         <label className={`flex items-center gap-2 pb-2 ${chosen ? "" : "text-muted"}`}>
           <input type="checkbox" checked={onlyNear} disabled={!chosen} onChange={(e) => setOnlyNear(e.target.checked)} />Only around the selection
         </label>
@@ -93,7 +87,7 @@ function Explorer({ overview }: { overview: Overview }) {
         <div className="relative min-h-80 min-w-0 flex-1">
           <Wait on={graph}>{() => shown!.nodes.length === 0 ? <p className="text-muted p-6">Nothing matches. Clear the search or show more kinds.</p> : (
             <TrustMap nodes={shown!.nodes} edges={shown!.edges} chosen={chosen} near={near} newNodes={newNodes} newEdges={newEdges}
-              alertLine={ALERT_LINE} onChoose={pick} onEdge={setEdge} />
+              alertLine={overview.alert_line} onChoose={pick} onEdge={setEdge} />
           )}</Wait>
         </div>
         <aside aria-label="Details" className="border-line max-h-[45vh] w-full overflow-y-auto border-t p-4 lg:max-h-none lg:w-80 lg:border-t-0 lg:border-l">
@@ -109,8 +103,24 @@ function Explorer({ overview }: { overview: Overview }) {
   );
 }
 
+/** Which kinds to show. Only the kinds that the company really has are offered. */
+function Choose({ title, all, hidden, onFlip }: { title: string; all?: string[]; hidden: Set<string>; onFlip: (kind: string) => void }) {
+  const kinds = [...new Set(all)].sort();
+  const off = kinds.filter((k) => hidden.has(k)).length;
+  return (
+    <details className="relative pb-1.5">
+      <summary className="cursor-pointer">{title}{off ? ` (${off} hidden)` : ""}</summary>
+      <div className="bg-raised border-line absolute top-full left-0 z-10 w-52 space-y-1.5 rounded border p-3">
+        {kinds.map((k) => (
+          <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={!hidden.has(k)} onChange={() => onFlip(k)} />{words(k)}</label>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 function Start({ overview, graph, onChoose }: { overview: Overview; graph?: TrustGraph; onChoose: (id: string) => void }) {
-  const drifting = graph?.nodes.filter((n) => n.drift >= ALERT_LINE).sort((a, b) => b.drift - a.drift) ?? [];
+  const drifting = graph?.nodes.filter((n) => n.drift >= overview.alert_line).sort((a, b) => b.drift - a.drift) ?? [];
   return (
     <div>
       <h2 className="heading mb-2">Where to start</h2>

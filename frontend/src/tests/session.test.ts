@@ -67,6 +67,11 @@ test.each(["/api/auth/login", "/api/%61uth/login", "/api/x/../auth/login"])("%s 
   expect(backend).not.toHaveBeenCalled();
 });
 
+test("P1-020: an address that cannot be decoded is refused instead of crashing the website", async () => {
+  expect((await GET(sent("/api/identities/%E0%A4%A", "GET"))).status).toBe(400);
+  expect(backend).not.toHaveBeenCalled();
+});
+
 test("an API that is switched off is explained", async () => {
   backend.mockRejectedValue(new TypeError("fetch failed"));
   const answer = await GET(sent("/api/graph", "GET"));

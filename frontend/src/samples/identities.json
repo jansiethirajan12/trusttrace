@@ -84,6 +84,18 @@
   "trust_debt": 29.4
  },
  {
+  "id": "agent:chart-maker",
+  "type": "sub_agent",
+  "owner": "human:lena-moreau",
+  "status": "active",
+  "registered": true,
+  "permissions": 2,
+  "unapproved_share": 0.818,
+  "drift": 31.2,
+  "pattern": "gradual",
+  "trust_debt": 9.6
+ },
+ {
   "id": "int:supplynet-feed",
   "type": "service_account",
   "owner": "human:pavel-lindqvist",
@@ -180,6 +192,18 @@
   "trust_debt": 4.3
  },
  {
+  "id": "wl:batch-runner-01",
+  "type": "cloud_workload",
+  "owner": "human:jonas-okoro",
+  "status": "active",
+  "registered": true,
+  "permissions": 2,
+  "unapproved_share": 0.6,
+  "drift": 13.8,
+  "pattern": "quiet",
+  "trust_debt": 3.1
+ },
+ {
   "id": "wl:batch-runner-05",
   "type": "cloud_workload",
   "owner": "human:ines-castellan",
@@ -252,18 +276,6 @@
   "trust_debt": 1.7
  },
  {
-  "id": "agent:chart-maker",
-  "type": "sub_agent",
-  "owner": "human:lena-moreau",
-  "status": "active",
-  "registered": true,
-  "permissions": 1,
-  "unapproved_share": 0.0,
-  "drift": 0.0,
-  "pattern": "quiet",
-  "trust_debt": 0.0
- },
- {
   "id": "agent:code-reviewer",
   "type": "sub_agent",
   "owner": "human:mara-lindqvist",
@@ -297,7 +309,7 @@
   "unapproved_share": 0.0,
   "drift": 0.0,
   "pattern": "quiet",
-  "trust_debt": 0.0
+  "trust_debt": 2.2
  },
  {
   "id": "agent:dispatch-planner",
@@ -1258,18 +1270,6 @@
   "drift": 0.0,
   "pattern": "quiet",
   "trust_debt": 2.4
- },
- {
-  "id": "wl:batch-runner-01",
-  "type": "cloud_workload",
-  "owner": "human:jonas-okoro",
-  "status": "active",
-  "registered": true,
-  "permissions": 1,
-  "unapproved_share": 0.0,
-  "drift": 0.0,
-  "pattern": "quiet",
-  "trust_debt": 0.0
  },
  {
   "id": "wl:batch-runner-02",

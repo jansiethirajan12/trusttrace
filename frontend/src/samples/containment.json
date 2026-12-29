@@ -777,7 +777,7 @@
    ]
   },
   {
-   "action": "Remove delegation dlg-ev-02179",
+   "action": "Remove delegation dlg-ev-02180",
    "exposure_before": 20.0,
    "exposure_after": 0,
    "reduction": 1.0,
@@ -801,7 +801,7 @@
     {
      "kind": "remove-delegation",
      "identity": "",
-     "ref": "dlg-ev-02179"
+     "ref": "dlg-ev-02180"
     }
    ]
   },

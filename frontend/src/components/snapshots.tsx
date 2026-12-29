@@ -59,7 +59,7 @@ function Choice({ all }: { all: Snapshot[] }) {
   );
 }
 
-const TOTALS: [keyof Overview, string][] = [
+const TOTALS: [Exclude<keyof Overview, "detections">, string][] = [
   ["identities", "Identities"], ["unregistered", "Not in the registry"], ["hidden_links", "Connections nobody declared"],
   ["drift_alerts", "Identities over the drift alert line"], ["trust_debt", "Trust debt points"]];
 

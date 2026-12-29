@@ -1,12 +1,13 @@
 /** The shape of the API's answers. The tests compare these types with stored, real answers in src/samples. */
 
-export type Status = "declared" | "observed" | "inferred" | "simulated";
+export type Status = "declared" | "observed" | "inferred" | "simulated" | "planned";
 
 export interface Account { username: string; role: string; active: boolean }
 
 export interface Overview {
   snapshot: string; as_of: string; records_begin: string; identities: number; unregistered: number;
   hidden_links: number; drift_alerts: number; trust_debt: number;
+  alert_line: number; detections: Record<string, number | undefined>;
 }
 
 export interface GraphNode {
@@ -15,7 +16,8 @@ export interface GraphNode {
 }
 
 export interface GraphEdge {
-  source: string; target: string; kind: string; status: string; confidence: number; since: string; detail: string;
+  source: string; target: string; kind: string; status: string; classification: string; confidence: number; since: string;
+  last_seen: string | null; detail: string;
   evidence: string[];
 }
 
@@ -46,12 +48,39 @@ export interface IdentityRow {
   unapproved_share: number; drift: number; pattern: string; trust_debt: number;
 }
 
-export interface Issue { rule: string; detail: string; evidence: string[] }
+/** What a recorded finding keeps of a problem. Entries recorded before confidence was explained have only the first three. */
+export interface RecordedIssue {
+  rule: string; detail: string; evidence: string[]; severity?: string; confidence?: number; why?: string; affected?: string[];
+}
 
-export interface Identity extends IdentityRow { name: string; purpose: string; created_at: string; issues: Issue[] }
+export interface Issue {
+  id: string; rule: string; title: string; identity: string; detail: string; severity: string; confidence: number; why: string;
+  affected: string[]; first_seen: string | null; last_seen: string | null; evidence: string[];
+}
+
+export interface IssueDetails {
+  issue: Issue; affected: { id: string; type: string; is_identity: boolean }[];
+  timeline: { at: string; record: string; kind: string; text: string }[]; capabilities: string[];
+}
+
+export interface Delegation {
+  id: string; parent: string; child: string; mode: string; status: string; since: string; verdict: string; attenuates: boolean;
+  received: string[]; beyond_parent: string[]; unapproved: string[]; withheld: string[]; evidence: string[];
+}
+
+export interface Instance {
+  id: string; in_inventory: boolean; host: string | null; started_at: string | null; ended_at: string | null; events: number;
+}
+
+export interface RecordCheck { label: string; intact: boolean | null; message: string }
+
+export interface Identity extends IdentityRow { name: string; purpose: string; created_at: string; issues: Issue[];
+  credentials: { id: string; created_at: string; expires_at: string | null; stored_in: string | null }[];
+}
 
 export interface HeldPermission {
   resource: string; action: string; approved: boolean; unapproved_weight: number; chain: string[]; basis: string;
+  data_class: string | null;
 }
 
 export interface Authority {
@@ -61,6 +90,8 @@ export interface Authority {
 export interface Lineage {
   identity: string; permission: string; accountable_human: string | null; chain: { identity: string; approval: string | null }[];
   approval_lost_at: string | null; times_used: number; evidence: string[];
+  delegated_by: string | null; how: string; basis: string; credentials: string[]; instances: string[]; other_sources: string[];
+  target: { id: string; type: string; criticality: number; data_class: string | null }; capabilities: { id: string; criticality: number }[];
 }
 
 export interface Use {
@@ -126,7 +157,7 @@ export interface FindingRow { seq: number; recorded_at: string; recorded_by: str
 export interface IdentityFinding {
   id: string; identity: string; rules: string[]; assessed_at: string;
   observed: {
-    issues: Issue[];
+    issues: RecordedIssue[];
     relationships: FoundRelationship[];
     lineage: { permission: string; chain: string[]; approval_lost_at: string | null; times_used: number; evidence: string[] }[];
   };

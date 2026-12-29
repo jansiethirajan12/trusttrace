@@ -6,7 +6,13 @@ async function forward(request: Request): Promise<Response> {
   const { pathname, search } = new URL(request.url);
   const path = pathname.slice("/api".length);
   // Logging in this way would hand the token to page scripts. /session is the only way in.
-  if (decodeURIComponent(path).startsWith("/auth/login")) return problem(404, "Use /session to log in.");
+  let plain: string;
+  try {
+    plain = decodeURIComponent(path);
+  } catch {
+    return problem(400, "This address is not valid.");
+  }
+  if (plain.startsWith("/auth/login")) return problem(404, "Use /session to log in.");
   if (request.method !== "GET" && !isFromThisSite(request)) return problem(403, "This request came from another website.");
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   if (!token) return problem(401, "Log in first.");

@@ -1,5 +1,5 @@
 {
- "total": 528.5,
+ "total": 543.4,
  "unit": "points, not money",
  "fix_first": [
   {
@@ -22,8 +22,8 @@
    "evidence": [
     "grant-128",
     "dlg-01",
-    "dlg-ev-02179",
-    "ev-02179"
+    "dlg-ev-02180",
+    "ev-02180"
    ]
   },
   {
@@ -60,10 +60,10 @@
    "identity": "agent:ledger-sweeper",
    "problem": "unregistered",
    "detail": "active but not in the registry",
-   "open_since": "2026-09-17T02:08:26.723330Z",
+   "open_since": "2026-09-17T00:00:00Z",
    "saves": 32.5,
    "evidence": [
-    "ev-02181"
+    "ev-02182"
    ]
   },
   {
@@ -73,7 +73,7 @@
    "open_since": "2026-09-17T00:00:00Z",
    "saves": 26.1,
    "evidence": [
-    "ev-02179"
+    "ev-02180"
    ]
   },
   {
@@ -93,7 +93,7 @@
    "open_since": "2026-09-17T00:00:00Z",
    "saves": 24.0,
    "evidence": [
-    "ev-02179"
+    "ev-02180"
    ]
   },
   {
@@ -103,7 +103,7 @@
    "open_since": "2026-08-27T22:59:16.399194Z",
    "saves": 19.5,
    "evidence": [
-    "ev-01761"
+    "ev-01762"
    ]
   },
   {
@@ -154,11 +154,11 @@
    "open_since": "2026-08-27T22:59:11.289482Z",
    "saves": 10.4,
    "evidence": [
-    "ev-01760",
     "ev-01761",
-    "ev-01970",
+    "ev-01762",
     "ev-01971",
-    "ev-01980"
+    "ev-01972",
+    "ev-01981"
    ]
   },
   {
@@ -170,8 +170,20 @@
    "evidence": [
     "grant-130",
     "dlg-01",
-    "dlg-ev-02179",
-    "ev-02179"
+    "dlg-ev-02180",
+    "ev-02180"
+   ]
+  },
+  {
+   "identity": "agent:chart-maker",
+   "problem": "inherited-excess",
+   "detail": "app:analytics-lake#write inherited from agent:insight-lead, without approval",
+   "open_since": "2026-10-24T00:00:00Z",
+   "saves": 9.6,
+   "evidence": [
+    "dlg-ev-03134",
+    "dlg-ev-03134",
+    "ev-03134"
    ]
   },
   {
@@ -192,11 +204,11 @@
    "open_since": "2026-09-02T00:00:00Z",
    "saves": 9.3,
    "evidence": [
-    "ev-01924",
-    "ev-02024",
-    "ev-02093",
-    "ev-02153",
-    "ev-02217"
+    "ev-01925",
+    "ev-02025",
+    "ev-02094",
+    "ev-02154",
+    "ev-02218"
    ]
   },
   {
@@ -207,19 +219,6 @@
    "saves": 9.3,
    "evidence": [
     "observed-001"
-   ]
-  },
-  {
-   "identity": "agent:ledger-sweeper",
-   "problem": "inherited-excess",
-   "detail": "app:payments-core#read inherited from agent:reconcile-assistant, without approval",
-   "open_since": "2026-09-17T00:00:00Z",
-   "saves": 8.5,
-   "evidence": [
-    "grant-127",
-    "dlg-01",
-    "dlg-ev-02179",
-    "ev-02179"
    ]
   }
  ]

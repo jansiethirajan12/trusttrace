@@ -542,9 +542,9 @@
    "evidence": {
     "all": {
      "statements": {
-      "mean": 68.0667,
-      "low": 67.5,
-      "high": 68.6333,
+      "mean": 81.0667,
+      "low": 80.5,
+      "high": 81.6333,
       "n": 30
      },
      "resolves": {
@@ -780,9 +780,9 @@
       "n": 30
      },
      "delay_days": {
-      "mean": 21.6478,
-      "low": 19.1397,
-      "high": 24.0553,
+      "mean": 21.5653,
+      "low": 19.0834,
+      "high": 23.9829,
       "n": 30
      },
      "gradual_delay_days": {
@@ -806,9 +806,9 @@
       "n": 30
      },
      "delay_days": {
-      "mean": 30.7887,
-      "low": 28.3618,
-      "high": 32.9575,
+      "mean": 29.8396,
+      "low": 27.4145,
+      "high": 32.0144,
       "n": 30
      },
      "gradual_delay_days": {
@@ -920,9 +920,9 @@
    "evidence": {
     "all": {
      "statements": {
-      "mean": 163.7333,
-      "low": 158.1,
-      "high": 169.7333,
+      "mean": 197.9,
+      "low": 191.4,
+      "high": 204.7333,
       "n": 30
      },
      "resolves": {
@@ -1158,9 +1158,9 @@
       "n": 30
      },
      "delay_days": {
-      "mean": 22.3226,
-      "low": 19.8088,
-      "high": 24.7603,
+      "mean": 22.2502,
+      "low": 19.7569,
+      "high": 24.6901,
       "n": 30
      },
      "gradual_delay_days": {
@@ -1172,9 +1172,9 @@
     },
     "temporal-shipped": {
      "alerts_recall": {
-      "mean": 0.7276,
-      "low": 0.7085,
-      "high": 0.7465,
+      "mean": 0.7288,
+      "low": 0.7103,
+      "high": 0.7477,
       "n": 30
      },
      "false_alarm_rate": {
@@ -1184,9 +1184,9 @@
       "n": 30
      },
      "delay_days": {
-      "mean": 31.2412,
-      "low": 28.7618,
-      "high": 33.5358,
+      "mean": 29.8789,
+      "low": 27.4602,
+      "high": 32.1071,
       "n": 30
      },
      "gradual_delay_days": {
@@ -1298,20 +1298,20 @@
    "evidence": {
     "all": {
      "statements": {
-      "mean": 162.5,
-      "low": 156.7667,
-      "high": 168.6,
+      "mean": 196.6333,
+      "low": 190.0333,
+      "high": 203.5333,
       "n": 30
      },
      "resolves": {
-      "mean": 1.0,
-      "low": 1.0,
+      "mean": 0.9998,
+      "low": 0.9995,
       "high": 1.0,
       "n": 30
      },
      "mentions_subject": {
-      "mean": 1.0,
-      "low": 1.0,
+      "mean": 0.9998,
+      "low": 0.9995,
       "high": 1.0,
       "n": 30
      },
@@ -1333,10 +1333,10 @@
     "nodes": 148,
     "events": 4110,
     "seconds": {
-     "discover": 0.0798,
-     "drift": 0.01,
-     "rehearse": 0.0028,
-     "contain": 0.181
+     "discover": 0.0968,
+     "drift": 0.0129,
+     "rehearse": 0.0037,
+     "contain": 0.214
     }
    },
    {
@@ -1344,10 +1344,10 @@
     "nodes": 296,
     "events": 8220,
     "seconds": {
-     "discover": 0.3133,
-     "drift": 0.0234,
-     "rehearse": 0.0057,
-     "contain": 0.45
+     "discover": 0.3495,
+     "drift": 0.0282,
+     "rehearse": 0.0052,
+     "contain": 0.5685
     }
    },
    {
@@ -1355,10 +1355,10 @@
     "nodes": 592,
     "events": 16440,
     "seconds": {
-     "discover": 1.0542,
-     "drift": 0.0547,
-     "rehearse": 0.0083,
-     "contain": 1.0012
+     "discover": 1.3349,
+     "drift": 0.0697,
+     "rehearse": 0.0116,
+     "contain": 1.3631
     }
    },
    {
@@ -1366,10 +1366,10 @@
     "nodes": 1184,
     "events": 32880,
     "seconds": {
-     "discover": 4.4876,
-     "drift": 0.172,
-     "rehearse": 0.0177,
-     "contain": 3.046
+     "discover": 4.6953,
+     "drift": 0.1796,
+     "rehearse": 0.0204,
+     "contain": 3.8916
     }
    },
    {
@@ -1377,10 +1377,10 @@
     "nodes": 2368,
     "events": 65760,
     "seconds": {
-     "discover": 17.7892,
-     "drift": 0.5285,
-     "rehearse": 0.0377,
-     "contain": 9.8254
+     "discover": 18.4364,
+     "drift": 0.6911,
+     "rehearse": 0.0383,
+     "contain": 12.754
     }
    }
   ]

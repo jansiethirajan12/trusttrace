@@ -2,6 +2,24 @@
  "identity": "agent:ledger-sweeper",
  "permission": "app:payments-core#admin",
  "accountable_human": "human:mara-lindqvist",
+ "delegated_by": "agent:reconcile-assistant",
+ "how": "inherited",
+ "basis": "declared",
+ "credentials": [],
+ "instances": [],
+ "other_sources": [],
+ "target": {
+  "id": "app:payments-core",
+  "type": "application",
+  "criticality": 5,
+  "data_class": null
+ },
+ "capabilities": [
+  {
+   "id": "service:customer-payments",
+   "criticality": 5
+  }
+ ],
  "chain": [
   {
    "identity": "agent:ops-orchestrator",
@@ -21,7 +39,7 @@
  "evidence": [
   "grant-128",
   "dlg-01",
-  "dlg-ev-02179",
-  "ev-02179"
+  "dlg-ev-02180",
+  "ev-02180"
  ]
 }

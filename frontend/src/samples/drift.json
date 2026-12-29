@@ -126,8 +126,8 @@
    "evidence": [
     "grant-128",
     "dlg-01",
-    "dlg-ev-02179",
-    "ev-02179"
+    "dlg-ev-02180",
+    "ev-02180"
    ]
   },
   {
@@ -139,8 +139,8 @@
    "evidence": [
     "grant-127",
     "dlg-01",
-    "dlg-ev-02179",
-    "ev-02179"
+    "dlg-ev-02180",
+    "ev-02180"
    ]
   },
   {
@@ -152,8 +152,8 @@
    "evidence": [
     "grant-130",
     "dlg-01",
-    "dlg-ev-02179",
-    "ev-02179"
+    "dlg-ev-02180",
+    "ev-02180"
    ]
   },
   {
@@ -163,7 +163,17 @@
    "detail": "undeclared link agent:reconcile-assistant -> agent:ledger-sweeper",
    "confidence": 1.0,
    "evidence": [
-    "ev-02179"
+    "ev-02180"
+   ]
+  },
+  {
+   "date": "2026-09-17T00:00:00Z",
+   "dimension": "ownership",
+   "rule": "unregistered",
+   "detail": "active but not in the registry",
+   "confidence": 1.0,
+   "evidence": [
+    "ev-02182"
    ]
   },
   {
@@ -173,17 +183,7 @@
    "detail": "used app:payments-core#read without approval",
    "confidence": 1.0,
    "evidence": [
-    "ev-02181"
-   ]
-  },
-  {
-   "date": "2026-09-17T02:08:26.723330Z",
-   "dimension": "ownership",
-   "rule": "unregistered",
-   "detail": "active but not in the registry",
-   "confidence": 1.0,
-   "evidence": [
-    "ev-02181"
+    "ev-02182"
    ]
   },
   {
@@ -193,7 +193,7 @@
    "detail": "used app:report-store#write without approval",
    "confidence": 1.0,
    "evidence": [
-    "ev-02182"
+    "ev-02183"
    ]
   }
  ]

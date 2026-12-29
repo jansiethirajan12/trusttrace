@@ -1,0 +1,58 @@
+[
+ {
+  "id": "run:concierge-x9",
+  "in_inventory": false,
+  "host": null,
+  "started_at": null,
+  "ended_at": null,
+  "events": 10
+ },
+ {
+  "id": "run:concierge-06",
+  "in_inventory": true,
+  "host": "node-3",
+  "started_at": "2026-11-11T11:30:02.128061Z",
+  "ended_at": null,
+  "events": 21
+ },
+ {
+  "id": "run:concierge-05",
+  "in_inventory": true,
+  "host": "node-5",
+  "started_at": "2026-10-08T04:51:54.747913Z",
+  "ended_at": "2026-11-11T11:30:02.128061Z",
+  "events": 39
+ },
+ {
+  "id": "run:concierge-04",
+  "in_inventory": true,
+  "host": "node-1",
+  "started_at": "2026-08-30T23:55:57.759816Z",
+  "ended_at": "2026-10-08T04:51:54.747913Z",
+  "events": 43
+ },
+ {
+  "id": "run:concierge-03",
+  "in_inventory": true,
+  "host": "node-5",
+  "started_at": "2026-08-01T16:22:21.637775Z",
+  "ended_at": "2026-08-30T23:55:57.759816Z",
+  "events": 34
+ },
+ {
+  "id": "run:concierge-02",
+  "in_inventory": true,
+  "host": "node-4",
+  "started_at": "2026-07-04T05:52:17.964373Z",
+  "ended_at": "2026-08-01T16:22:21.637775Z",
+  "events": 33
+ },
+ {
+  "id": "run:concierge-01",
+  "in_inventory": true,
+  "host": "node-5",
+  "started_at": "2026-05-30T23:17:09.707725Z",
+  "ended_at": "2026-07-04T05:52:17.964373Z",
+  "events": 33
+ }
+]

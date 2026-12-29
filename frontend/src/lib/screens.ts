@@ -1,6 +1,7 @@
 /** The menu follows an investigation from start to end. */
 export const SCREENS: { path: string; name: string; step: string }[] = [
   { path: "/", name: "Trust Universe", step: "Discover" },
+  { path: "/investigations", name: "Investigations", step: "Investigate" },
   { path: "/authority", name: "Authority DNA", step: "Investigate" },
   { path: "/drift", name: "Trust Drift", step: "Investigate" },
   { path: "/snapshots", name: "Snapshot Comparison", step: "Investigate" },

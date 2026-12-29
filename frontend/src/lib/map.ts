@@ -51,6 +51,12 @@ export function arrange(nodes: GraphNode[], edges: GraphEdge[]): Map<string, Pla
   return places;
 }
 
+/** Where a line leaves and arrives, so that it never runs across the names of the two items it connects. */
+export function sides(from: number, to: number): ["left" | "right", "left" | "right"] {
+  if (to > from) return ["right", "left"];
+  return to < from ? ["left", "right"] : ["left", "left"];
+}
+
 export function neighbours(edges: GraphEdge[]): Map<string, Set<string>> {
   const near = new Map<string, Set<string>>();
   const link = (a: string, b: string) => near.set(a, (near.get(a) ?? new Set()).add(b));
@@ -72,12 +78,12 @@ export function around(id: string, edges: GraphEdge[], steps: number): Set<strin
   return found;
 }
 
-export interface Filter { types: Set<string>; statuses: Set<string>; search: string }
+export interface Filter { types: Set<string>; statuses: Set<string>; hiddenKinds?: Set<string>; search: string }
 
 /** Search keeps the items that match and whatever they touch directly, so a match is never shown without its context. */
 export function select(nodes: GraphNode[], edges: GraphEdge[], f: Filter): { nodes: GraphNode[]; edges: GraphEdge[] } {
   const allowed = new Set(nodes.filter((n) => f.types.has(n.type)).map((n) => n.id));
-  let kept = edges.filter((e) => f.statuses.has(e.status) && allowed.has(e.source) && allowed.has(e.target));
+  let kept = edges.filter((e) => f.statuses.has(e.status) && !f.hiddenKinds?.has(e.kind) && allowed.has(e.source) && allowed.has(e.target));
   const wanted = f.search.trim().toLowerCase();
   if (wanted) {
     const hits = new Set([...allowed].filter((id) => id.toLowerCase().includes(wanted)));

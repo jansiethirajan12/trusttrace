@@ -19,7 +19,7 @@ export function EdgeLine({ edge, from }: { edge: GraphEdge; from?: string }) {
       </div>
       {from ? <Id>{outgoing ? edge.target : edge.source}</Id> : <><Id>{edge.source}</Id> <span className="text-muted">to</span> <Id>{edge.target}</Id></>}
       <p className="text-muted mt-1 text-xs">
-        {edge.detail}. Since {day(edge.since)}{edge.status === "inferred" ? `, ${percent(edge.confidence)} confidence` : ""}.
+        {edge.detail}. {edge.classification === "hypothetical" ? `Hypothetical, planned for ${day(edge.since)}` : `${edge.classification === "inferred" ? "Not confirmed, f" : "Confirmed, f"}irst seen ${day(edge.since)}, last used ${edge.last_seen ? day(edge.last_seen) : "never in the logs"}`}, {percent(edge.confidence)} confidence.
       </p>
       <Evidence ids={edge.evidence} show={2} />
     </li>
@@ -42,6 +42,7 @@ export function ItemDetails({ item, edges }: { item: GraphNode; edges: GraphEdge
       {PEOPLE_AND_MACHINES.has(item.type) && (
         <div className="mb-5 flex flex-wrap gap-2">
           <Link className="button" href={`/authority${query}`}>Trace its authority</Link>
+          <Link className="button-quiet" href={`/investigations${query}`}>Its problems</Link>
           <Link className="button-quiet" href={`/rehearsal${query}`}>Rehearse a breach</Link>
         </div>
       )}

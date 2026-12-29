@@ -1,0 +1,31 @@
+[
+ {
+  "id": "dlg-ev-02180",
+  "parent": "agent:reconcile-assistant",
+  "child": "agent:ledger-sweeper",
+  "mode": "scoped",
+  "status": "observed",
+  "since": "2026-09-17T00:00:00Z",
+  "verdict": "excessive",
+  "attenuates": true,
+  "received": [
+   "app:payments-core#admin",
+   "app:payments-core#read",
+   "app:report-store#write"
+  ],
+  "beyond_parent": [],
+  "unapproved": [
+   "app:payments-core#admin",
+   "app:payments-core#read",
+   "app:report-store#write"
+  ],
+  "withheld": [
+   "app:settlement-engine#read",
+   "app:shipping-hub#read"
+  ],
+  "evidence": [
+   "dlg-ev-02180",
+   "ev-02180"
+  ]
+ }
+]

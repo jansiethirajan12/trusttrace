@@ -17,13 +17,14 @@ const MEANING: Record<Status, string> = {
   observed: "The logs show it directly",
   inferred: "Deduced from patterns, not proven",
   simulated: "Calculated on a copy, never happened",
+  planned: "Hypothetical: a project wants it, it does not exist yet",
 };
 export const COLOR: Record<Status, string> = {
   declared: "var(--color-declared)", observed: "var(--color-observed)",
-  inferred: "var(--color-inferred)", simulated: "var(--color-simulated)",
+  inferred: "var(--color-inferred)", simulated: "var(--color-simulated)", planned: "var(--color-simulated)",
 };
 export const DASH: Record<Status, string | undefined> = {
-  declared: undefined, observed: undefined, inferred: "6 4", simulated: "2 3",
+  declared: undefined, observed: undefined, inferred: "6 4", simulated: "2 3", planned: "1 5",
 };
 
 /** Says how we know something: with a word, a colour and a line style, so it never depends on colour alone. */

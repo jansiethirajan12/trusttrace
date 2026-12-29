@@ -1,0 +1,64 @@
+{
+ "issue": {
+  "id": "D-8f1e6f150495",
+  "rule": "excessive-delegation",
+  "title": "A delegation gives more than was approved",
+  "identity": "agent:ledger-sweeper",
+  "detail": "received app:payments-core#admin, app:payments-core#read, app:report-store#write from agent:reconcile-assistant, and nobody approved that",
+  "severity": "high",
+  "confidence": 1.0,
+  "why": "Calculated from grants, delegations and approvals on record. Wrong if an approval is missing there.",
+  "affected": [
+   "agent:ledger-sweeper",
+   "agent:reconcile-assistant",
+   "app:payments-core",
+   "app:report-store"
+  ],
+  "first_seen": "2026-09-17T00:00:00Z",
+  "last_seen": "2026-09-17T00:00:00Z",
+  "evidence": [
+   "dlg-ev-02180",
+   "ev-02180"
+  ]
+ },
+ "affected": [
+  {
+   "id": "agent:ledger-sweeper",
+   "type": "ai_agent",
+   "is_identity": true
+  },
+  {
+   "id": "agent:reconcile-assistant",
+   "type": "sub_agent",
+   "is_identity": true
+  },
+  {
+   "id": "app:payments-core",
+   "type": "application",
+   "is_identity": false
+  },
+  {
+   "id": "app:report-store",
+   "type": "application",
+   "is_identity": false
+  }
+ ],
+ "timeline": [
+  {
+   "at": "2026-09-17T00:00:00Z",
+   "record": "dlg-ev-02180",
+   "kind": "delegation",
+   "text": "agent:reconcile-assistant passed app:payments-core#admin, app:payments-core#read, app:report-store#write on to agent:ledger-sweeper"
+  },
+  {
+   "at": "2026-09-17T00:00:00Z",
+   "record": "ev-02180",
+   "kind": "event",
+   "text": "agent:reconcile-assistant as run:reconcile-assistant-05: token minted, delegate on agent:ledger-sweeper"
+  }
+ ],
+ "capabilities": [
+  "service:customer-payments",
+  "service:daily-settlement"
+ ]
+}

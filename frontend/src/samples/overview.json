@@ -5,6 +5,12 @@
  "identities": 107,
  "unregistered": 2,
  "hidden_links": 6,
- "drift_alerts": 7,
- "trust_debt": 528.5
+ "drift_alerts": 8,
+ "trust_debt": 543.4,
+ "alert_line": 30.0,
+ "detections": {
+  "high": 19,
+  "medium": 4,
+  "low": 8
+ }
 }

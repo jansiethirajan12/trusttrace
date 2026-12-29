@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { arrange, around, COLUMN, neighbours, ROW, select } from "@/lib/map";
+import { arrange, sides, around, COLUMN, neighbours, ROW, select } from "@/lib/map";
 import { graph } from "@/samples";
 
 const everything = { types: new Set(graph.nodes.map((n) => n.type)), statuses: new Set(["declared", "observed", "inferred"]), search: "" };
@@ -39,4 +39,10 @@ test("filters never leave a line without both of its ends", () => {
     expect(nodes.length).toBeGreaterThan(0);
     expect(edges.every((e) => ids.has(e.source) && ids.has(e.target) && f.statuses.has(e.status))).toBe(true);
   }
+});
+
+test("P1-031 a line leaves on the side where the other item is, so it never crosses out a name", () => {
+  expect(sides(0, 260)).toEqual(["right", "left"]);
+  expect(sides(260, 0)).toEqual(["left", "right"]);
+  expect(sides(260, 260)).toEqual(["left", "left"]);
 });

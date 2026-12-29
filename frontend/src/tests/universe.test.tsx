@@ -9,11 +9,11 @@ import { address } from "./fake-navigation";
 vi.mock("next/navigation", async () => (await import("./fake-navigation")).navigation);
 // The map itself needs a real browser to measure; its placement rules are tested in map.test.ts
 vi.mock("@/components/universe/map", () => ({
-  TrustMap: (p: { nodes: unknown[]; newNodes: Set<string> }) => <p>map of {p.nodes.length} items, {p.newNodes.size} new</p>,
+  TrustMap: (p: { nodes: unknown[]; edges: unknown[]; newNodes: Set<string> }) => <><p>map of {p.nodes.length} items, {p.newNodes.size} new</p><p>{p.edges.length} lines</p></>,
 }));
 
 const answers = {
-  "GET /api/overview": sample.overview, "GET /api/graph": sample.graph,
+  "GET /api/overview": sample.overview, "GET /api/graph": sample.graph, "GET /api/graph?planned=true": sample.planned,
   "GET /api/graph?at=2026-08-01T23:59:59Z": { ...sample.graph, nodes: sample.graph.nodes.filter((n) => n.name !== "ledger-sweeper") },
   "GET /api/graph/changes?since=2026-08-01T00:00:00Z&until=2026-12-01T00:00:00Z": sample.changes,
 };
@@ -33,6 +33,25 @@ test("search narrows the map and says so when nothing matches", async () => {
   await screen.findByText(`map of ${machines.length} items, 0 new`);
   await userEvent.type(screen.getByRole("searchbox"), "zzz");
   expect(screen.getByText(/Nothing matches/)).toBeInTheDocument();
+});
+
+test("relationships can be filtered by kind", async () => {
+  show(<Universe />, answers);
+  const people = new Set(sample.graph.nodes.filter((n) => n.type === "human").map((n) => n.id));
+  const drawn = sample.graph.edges.filter((e) => !people.has(e.source) && !people.has(e.target));
+  await screen.findByText(`${drawn.length} lines`);
+  await userEvent.click(screen.getByRole("checkbox", { name: "delegates to" }));
+  expect(screen.getByText(`${drawn.filter((e) => e.kind !== "delegates_to").length} lines`)).toBeInTheDocument();
+  expect(screen.getByText("Relationships (1 hidden)")).toBeInTheDocument();
+});
+
+test("hypothetical connections appear only when asked for", async () => {
+  const asked = show(<Universe />, answers);
+  const planned = await screen.findByRole("checkbox", { name: "planned" });
+  expect(planned).not.toBeChecked();
+  await userEvent.click(planned);
+  await screen.findByText(/^map of/);
+  expect(asked.mock.calls.map(([url]) => url)).toContain("/api/graph?planned=true");
 });
 
 test("changes since a date are listed and marked", async () => {

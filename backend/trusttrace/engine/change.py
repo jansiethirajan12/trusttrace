@@ -15,7 +15,7 @@ import networkx as nx
 from ..config import Config
 from ..domain import Change, Perm, World
 from .attack import Path, Rehearsal, attack_graph, rehearse
-from .authority import approvals_for, effective_authority, perm_weight
+from .authority import approvals_for, effective_authority, perm_weight, with_unbacked_scope
 from .remediation import Work, legitimate_work
 
 SYSTEMS = ("application", "data_asset")
@@ -116,9 +116,7 @@ def apply_change(world: World, change: Change) -> World:
         return after
     # A plan may hand out something the parent never held itself. Discovery treats real delegations the same way
     added = tuple(replace(d, created_at=now) for d in change.delegations)
-    held = effective_authority(replace(after, delegations=after.delegations + added))
-    return replace(after, delegations=after.delegations + tuple(
-        replace(d, beyond_parent=frozenset(d.scope - held[d.parent].keys())) for d in added))
+    return with_unbacked_scope(replace(after, delegations=after.delegations + added), frozenset(d.id for d in added))
 
 
 @dataclass(frozen=True)

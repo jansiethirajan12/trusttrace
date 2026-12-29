@@ -8,14 +8,14 @@ Relationships come out in two strengths, and they are never mixed:
 from __future__ import annotations
 
 import math
-from bisect import bisect_left
+from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 
 from ..config import Config
 from ..domain import Delegation, Event, Grant, Node, Perm, World
-from .authority import effective_authority
+from .authority import Authority, effective_authority, with_unbacked_scope
 
 
 @dataclass(frozen=True)
@@ -85,7 +85,8 @@ def _minted_tokens(world: World) -> list[Relationship]:
     declared = {(d.parent, d.child) for d in world.delegations}
     return [_relationship(e.actor, e.target, "delegates_to", "observed", 1.0, [e], "token log",
                           f"{e.actor} issued {e.target} a token covering {', '.join(sorted(map(str, e.scope)))}")
-            for e in world.events if e.type == "token.minted" and (e.actor, e.target) not in declared]
+            for e in world.events if e.type == "token.minted" and e.success and e.actor != e.target
+            and (e.actor, e.target) not in declared]
 
 
 def _shared_traces(world: World, cfg: Config, known: set[tuple[str, str]]) -> list[Relationship]:
@@ -119,6 +120,8 @@ def _suspicious_timing(world: World, cfg: Config, known: set[tuple[str, str]]) -
         if not e.actor.startswith("human:"):
             machines[e.actor].append(e)
     stamps = {a: [e.ts for e in ev] for a, ev in machines.items()}
+    if not world.events or world.events[0].ts == world.events[-1].ts:
+        return []  # without a stretch of time, nothing can be said about timing
     span = (world.events[-1].ts - world.events[0].ts).total_seconds()
     window = timedelta(seconds=cfg.timing_window_seconds)
     found = []
@@ -152,33 +155,54 @@ def _chance_of_at_least(k: int, n: int, p: float) -> float:
 def _reconstruct(world: World) -> World:
     """Add what the logs proved. Inferred links are NOT turned into permissions: a guess grants nothing."""
     nodes = dict(world.nodes)
-    first: dict[str, Event] = {}
-    for e in world.events:
-        first.setdefault(e.actor, e)
-    for actor, e in first.items():
-        if actor not in nodes:
-            kind = "ai_agent" if e.source == "agent-tool-log" else "unknown"
-            nodes[actor] = Node(actor, kind, actor.split(":", 1)[1], e.ts, registered=False, monitored=0.0)
 
-    minted = [e for e in world.events if e.type == "token.minted"]
+    def add(id: str, kind: str, e: Event) -> None:
+        if id not in nodes:
+            # How critical an unregistered application is, nobody has said. The middle value keeps it visible
+            nodes[id] = Node(id, kind, id.partition(":")[2] or id, e.ts, registered=False, monitored=0.0,
+                             criticality=1 if kind in ("ai_agent", "unknown") else 3)
+
+    for e in world.events:
+        # Whoever received a token exists, even if it has not used it yet
+        if e.type == "token.minted" and e.success:
+            add(e.target, "ai_agent" if e.target.startswith("agent:") else "unknown", e)
+        add(e.actor, "ai_agent" if e.source == "agent-tool-log" or e.actor.startswith("agent:") else "unknown", e)
+        if e.type == "access" and e.success:
+            add(e.target, "data_asset" if e.target.startswith("data:") else "application", e)
+
+    # A token for oneself is a renewal. It hands nothing on
+    minted = [e for e in world.events if e.type == "token.minted" and e.success and e.actor != e.target]
     delegations = list(world.delegations) + [
         Delegation(f"dlg-{e.id}", e.actor, e.target, "scoped", e.ts, e.scope, status="observed", evidence=(e.id,))
         for e in minted]
-    base = replace(world, nodes=nodes, delegations=tuple(delegations))
+    base = with_unbacked_scope(replace(world, nodes=nodes, delegations=tuple(delegations)))
 
-    authority = effective_authority(base)
-    base = replace(base, delegations=tuple(
-        replace(d, beyond_parent=frozenset(d.scope - authority[d.parent].keys())) for d in base.delegations))
-
-    # Successful use without any recorded permission: record the permission as observed
+    # Successful use without any recorded permission: record the permission as observed. A permission that was on
+    # record on the day of use and has ended since explains the use, so it must not come back to life here
+    authority, on_day = effective_authority(base), _History(base)
     seen: dict[tuple[str, Perm], datetime] = {}
     for e in world.events:
         perm = Perm(e.target, e.action)
-        if e.type == "access" and e.success and perm not in authority[e.actor]:
+        if e.type == "access" and e.success and perm not in authority[e.actor] and perm not in on_day.held(e.actor, e.ts):
             seen.setdefault((e.actor, perm), e.ts)
     extra = tuple(Grant(f"observed-{i:03}", who, perm, ts, basis="observed")
                   for i, ((who, perm), ts) in enumerate(seen.items(), 1))
     return replace(base, grants=base.grants + extra)
+
+
+class _History:
+    """Who held what on an earlier day. It only changes when a grant or delegation starts or ends."""
+
+    def __init__(self, world: World):
+        self.world, self.known = world, {}
+        self.turns = sorted({t for r in (*world.grants, *world.delegations)
+                             for t in (getattr(r, "granted_at", None) or r.created_at, r.ended_at) if t})
+
+    def held(self, who: str, at: datetime):
+        period = bisect_right(self.turns, at)
+        if period not in self.known:
+            self.known[period]: Authority = effective_authority(self.world, at)
+        return self.known[period][who]
 
 
 def _issues(world: World, full: World) -> list[Issue]:
@@ -192,7 +216,9 @@ def _issues(world: World, full: World) -> list[Issue]:
             continue
         ev = tuple(e.id for e in by_actor[n.id])
         if not n.registered:
-            issues.append(Issue("unregistered-identity", n.id, f"active in {len(ev)} log events, not in registry", ev))
+            named = ev or tuple(e.id for e in world.events if e.target == n.id)
+            issues.append(Issue("unregistered-identity", n.id, f"active in {len(ev)} log events, not in registry" if ev
+                                else "received a token but has not acted yet, not in registry", named))
         elif n.owner is None and n.type != "human":
             issues.append(Issue("no-owner", n.id, "nobody is accountable for this identity", ev[-5:]))
         if n.id in retired and ev:

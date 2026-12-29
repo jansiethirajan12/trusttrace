@@ -85,16 +85,16 @@ def build_debt(found: Discovery, signals: dict[str, list[Signal]], cfg: Config |
                 continue  # the unapproved permission behind it is already counted
             points = cfg.debt_points[s.kind] * s.confidence if s.kind in cfg.debt_points else s.amount
             items.append(DebtItem(identity, s.kind, s.key, points, s.start, s.detail, s.evidence))
-    return TrustDebt(items + _dormant(found.world, cfg), cfg)
+    return TrustDebt(items + dormant_credentials(found.world, cfg), cfg)
 
 
-def _dormant(world: World, cfg: Config) -> list[DebtItem]:
+def dormant_credentials(world: World, cfg: Config) -> list[DebtItem]:
     last = {e.credential: e for e in world.events if e.credential}
     limit, out = timedelta(days=cfg.dormant_days), []
     for c in world.credentials:
         e = last.get(c.id)
         # Without any use on record, the most we can say is "unused since our logs begin"
-        since = e.ts if e else max(c.created_at, world.events[0].ts)
+        since = e.ts if e else max(c.created_at, world.events[0].ts if world.events else world.now)
         if world.now - since > limit:
             detail = f"{c.id} last used {since:%d %b %Y}" if e else f"{c.id} never used in the available logs"
             out.append(DebtItem(c.subject, "dormant-credential", c.id, cfg.debt_points["dormant-credential"],

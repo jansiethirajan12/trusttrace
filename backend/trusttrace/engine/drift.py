@@ -48,7 +48,7 @@ class _Approvals:
     def __init__(self, world: World):
         self.by_need: dict[tuple[str, Perm], list[Approval]] = defaultdict(list)
         for a in world.approvals:
-            for perm in a.scope:
+            for perm in a.scope if a.counts else ():
                 self.by_need[(a.subject, perm)].append(a)
 
     def covered(self, who: str, perm: Perm, at: datetime) -> bool:
@@ -65,8 +65,8 @@ class _Approvals:
 def collect_signals(found: Discovery, cfg: Config | None = None) -> dict[str, list[Signal]]:
     cfg = cfg or Config()
     world = found.world
-    signals = (_authority(world, cfg) + _behaviour(world, cfg) + _ownership(world, cfg)
-               + _lifecycle(world) + _dependencies(found))
+    signals = (_authority(world, cfg) + _behaviour(world, cfg) + ownership_signals(world, cfg)
+               + lifecycle_signals(world) + _dependencies(found))
     out: dict[str, list[Signal]] = defaultdict(list)
     for s in sorted(signals, key=lambda s: (s.start, s.identity, s.kind, s.key)):
         out[s.identity].append(s)
@@ -106,7 +106,7 @@ def _behaviour(world: World, cfg: Config) -> list[Signal]:
             and not approvals.covered(e.actor, perm := Perm(e.target, e.action), e.ts)]
 
 
-def _ownership(world: World, cfg: Config) -> list[Signal]:
+def ownership_signals(world: World, cfg: Config) -> list[Signal]:
     out = []
     for n in world.nodes.values():
         if not n.is_identity or n.type == "human":
@@ -131,7 +131,7 @@ def _first_event(world: World, who: str) -> tuple[str, ...]:
     return next(((e.id,) for e in world.events if e.actor == who), ())
 
 
-def _lifecycle(world: World) -> list[Signal]:
+def lifecycle_signals(world: World) -> list[Signal]:
     out = []
     for n in world.nodes.values():
         if n.retired_at and n.runs_as:

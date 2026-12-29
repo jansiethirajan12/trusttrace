@@ -73,6 +73,7 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | `GET /projects/{id}/assessment` | The pre-deployment trust assessment: what changes, which gates fail, what evidence is missing, what is safer. | - | viewer, analyst, admin |
 | `POST /projects/{id}/assessment` | Recalculates the assessment and records it in the evidence ledger. | - | analyst, admin |
 | `POST /simulations/change` | Assess your own plan. It is not stored. | - | analyst, admin |
+| `POST /simulations/projects-together` | What would happen if all of these planned projects went live, and what does no single assessment show? | - | analyst, admin |
 
 ## Assistant
 
@@ -86,6 +87,10 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | Request | What it does | In the address | Who may |
 |---|---|---|---|
 | `GET /research` | What was measured, how, and what came out. "pending" means that nothing has been measured. | - | viewer, analyst, admin |
+| `GET /research/experiments` | The running experiment, if there is one, and the finished ones, newest first. | - | viewer, analyst, admin |
+| `POST /research/experiments` | Starts an experiment. About 7 seconds per company, twice that if records are missing. One runs at a time. | - | analyst, admin |
+| `GET /research/experiments/{id}` | One finished experiment with every single value. | - | viewer, analyst, admin |
+| `GET /research/experiments/{id}/report` | The same as a readable report, with the command that repeats it. | - | viewer, analyst, admin |
 
 ## Snapshots
 

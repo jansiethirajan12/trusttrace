@@ -1,0 +1,21 @@
+{
+ "caution": "A small experiment on made-up companies. It can show a direction, but it does not replace the evaluation: that one measured 30 companies per data set by rules fixed beforehand.",
+ "running": null,
+ "problem": null,
+ "done": [
+  {
+   "id": 1,
+   "at": "2026-12-01T09:00:00Z",
+   "by": "analyst",
+   "settings": {
+    "problems": "random",
+    "first": 1,
+    "companies": 1,
+    "lost_events": 15,
+    "lost_traces": 30,
+    "lost_approvals": 5
+   },
+   "same_code": true
+  }
+ ]
+}

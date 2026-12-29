@@ -1,0 +1,162 @@
+{
+ "warning": "Simulation. A path means the permissions allow it, not that a vulnerability was confirmed.",
+ "projects": [
+  {
+   "id": "prj-parcel-tracking",
+   "name": "Parcel tracking",
+   "verdict": "ready",
+   "added_exposure": 0,
+   "removed_exposure": 0
+  },
+  {
+   "id": "prj-message-cleanup",
+   "name": "Automatic message clean-up",
+   "verdict": "ready",
+   "added_exposure": 0,
+   "removed_exposure": 0
+  },
+  {
+   "id": "prj-pay-messages",
+   "name": "Payslip messages",
+   "verdict": "ready",
+   "added_exposure": 5.0,
+   "removed_exposure": 0
+  }
+ ],
+ "verdict": "not ready",
+ "gates": [
+  {
+   "id": "ownership",
+   "title": "Every new identity has an owner and a purpose",
+   "status": "pass",
+   "reasons": []
+  },
+  {
+   "id": "approval",
+   "title": "Every permission the change creates was approved, inherited ones included",
+   "status": "pass",
+   "reasons": []
+  },
+  {
+   "id": "existing-reach",
+   "title": "No existing identity gains a route to something sensitive",
+   "status": "fail",
+   "reasons": [
+    "ci:build-05 exposure 0 -> 5, newly reaching data:payroll"
+   ]
+  },
+  {
+   "id": "vendor",
+   "title": "No vendor account can reach something sensitive, and new vendors were reviewed",
+   "status": "pass",
+   "reasons": []
+  },
+  {
+   "id": "continuity",
+   "title": "Existing work keeps running, and the planned work can actually run",
+   "status": "pass",
+   "reasons": []
+  },
+  {
+   "id": "powerful-access",
+   "title": "New admin and deploy permissions were reviewed",
+   "status": "pass",
+   "reasons": []
+  },
+  {
+   "id": "data-protection",
+   "title": "New stores of sensitive data have a protection plan",
+   "status": "not applicable",
+   "reasons": []
+  },
+  {
+   "id": "fallback",
+   "title": "Critical services have a fallback for what they newly depend on",
+   "status": "not applicable",
+   "reasons": []
+  }
+ ],
+ "required_evidence": [
+  {
+   "kind": "vendor-review",
+   "about": "vendor:parceleye",
+   "status": "provided",
+   "why": "a vendor's weakness becomes ours"
+  },
+  {
+   "kind": "owner",
+   "about": "int:parceleye-read",
+   "status": "provided",
+   "why": "somebody must be accountable for it"
+  },
+  {
+   "kind": "purpose",
+   "about": "int:parceleye-read",
+   "status": "provided",
+   "why": "nobody can judge its permissions without knowing what it is for"
+  },
+  {
+   "kind": "owner",
+   "about": "svc:pay-messages",
+   "status": "provided",
+   "why": "somebody must be accountable for it"
+  },
+  {
+   "kind": "purpose",
+   "about": "svc:pay-messages",
+   "status": "provided",
+   "why": "nobody can judge its permissions without knowing what it is for"
+  },
+  {
+   "kind": "approval",
+   "about": "int:parceleye-read app:web-store#read",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "approval",
+   "about": "ci:build-05 app:notify-gateway#admin",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "access-review",
+   "about": "ci:build-05 app:notify-gateway#admin",
+   "status": "provided",
+   "why": "it is powerful: say why it is needed and when it ends"
+  },
+  {
+   "kind": "approval",
+   "about": "svc:pay-messages data:payroll#read",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  }
+ ],
+ "added_exposure": 10.0,
+ "removed_exposure": 0,
+ "only_together": [
+  {
+   "kind": "new-reach",
+   "subject": "ci:build-05",
+   "detail": "data:payroll",
+   "needs": [
+    "prj-message-cleanup",
+    "prj-pay-messages"
+   ],
+   "route": [
+    "ci:build-05",
+    "app:notify-gateway",
+    "svc:pay-messages",
+    "data:payroll"
+   ]
+  }
+ ],
+ "assumptions": [
+  "Logs are complete and genuine.",
+  "The attacker has full control of the identity.",
+  "Reachable means the permissions allow it; no exploit has been tested.",
+  "A stored secret whose end date has passed is a way in only if the logs show that it was still accepted.",
+  "A token derived from another identity stops working when that identity loses the permission.",
+  "All chosen projects are live at the same time. The order of their go-live dates is not examined."
+ ]
+}

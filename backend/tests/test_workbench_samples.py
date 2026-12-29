@@ -5,6 +5,7 @@ To store fresh ones, run this in the backend folder:   python tests/test_workben
 
 import json
 import sys
+import time
 from datetime import date
 from pathlib import Path
 
@@ -37,6 +38,16 @@ def collect(viewer, analyst) -> dict[str, object]:
     answers["rehearsal"] = analyst.post("/simulations/rehearse", json=AGENT).json()
     answers["containment"] = analyst.post("/simulations/containment", json=AGENT).json()
     answers["assistant"] = analyst.post("/assistant/answers", json={"task": "briefing", **AGENT}).json()
+    answers["together"] = analyst.post("/simulations/projects-together", json={
+        "projects": ["prj-parcel-tracking", "prj-message-cleanup", "prj-pay-messages"]}).json()
+    analyst.post("/research/experiments", json={"companies": 1, "lost_events": 15, "lost_traces": 30, "lost_approvals": 5})
+    while (made := viewer.get("/research/experiments").json())["running"]:
+        time.sleep(1)
+    answers["experiments"] = made
+    answers["experiment"] = viewer.get(f"/research/experiments/{made['done'][0]['id']}").json()
+    for e in (made["done"][0], answers["experiment"]):
+        e.update(id=1, at="2026-12-01T09:00:00Z")
+    answers["experiment"]["fingerprint"] = FIXED
     for i, snapshot in enumerate(answers["snapshots"]):
         snapshot["stored_at"] = f"2026-12-01T0{9 - i}:00:00Z"
     # The ledger notes the real time, which also changes every hash. Everything else is the same on every run

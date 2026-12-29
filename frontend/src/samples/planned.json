@@ -1793,6 +1793,17 @@
    "criticality": 1,
    "data_class": null,
    "drift": 0.0
+  },
+  {
+   "id": "svc:pay-messages",
+   "type": "service_account",
+   "name": "pay-messages",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "planned",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
   }
  ],
  "edges": [
@@ -6718,6 +6729,34 @@
    "detail": "read, planned by prj-parcel-tracking",
    "evidence": [
     "prj-parcel-tracking"
+   ]
+  },
+  {
+   "source": "ci:build-05",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "planned",
+   "classification": "hypothetical",
+   "confidence": 1.0,
+   "since": "2026-12-01T00:00:00Z",
+   "last_seen": null,
+   "detail": "admin, planned by prj-message-cleanup",
+   "evidence": [
+    "prj-message-cleanup"
+   ]
+  },
+  {
+   "source": "svc:pay-messages",
+   "target": "data:payroll",
+   "kind": "has_access",
+   "status": "planned",
+   "classification": "hypothetical",
+   "confidence": 1.0,
+   "since": "2026-12-01T00:00:00Z",
+   "last_seen": null,
+   "detail": "read, planned by prj-pay-messages",
+   "evidence": [
+    "prj-pay-messages"
    ]
   }
  ]

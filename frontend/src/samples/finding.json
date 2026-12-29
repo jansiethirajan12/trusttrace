@@ -469,6 +469,29 @@
     ],
     "path_count": 4,
     "path_count_is_minimum": false,
+    "business_impact": {
+     "services_disrupted": [
+      {
+       "id": "service:customer-payments",
+       "criticality": 5
+      },
+      {
+       "id": "service:daily-settlement",
+       "criticality": 5
+      }
+     ],
+     "data_exposed": [
+      {
+       "id": "data:customer-ledger",
+       "data_class": "restricted"
+      },
+      {
+       "id": "data:payment-cards",
+       "data_class": "restricted"
+      }
+     ],
+     "would_feel_it": []
+    },
     "recommendation": {
      "action": "Revoke app:payments-core#admin from agent:reconcile-assistant",
      "exposure_before": 20.0,
@@ -501,7 +524,7 @@
    ]
   },
   "snapshot": "halden-freight-seed-7",
-  "snapshot_hash": "00faf5de5bad1b2486de3e28f04685d0397b201397230ae6e7126c6523ed04fb",
+  "snapshot_hash": "f2ca66eb547ce2608e1c99bda98e8a031470e60fb64cf63b7b678d03296493be",
   "recorded_by": "analyst",
   "evidence_hashes": {
    "dlg-ev-02185": "5560ef8e70afc475ed3d9970fd04ad41b6fdc6e281cfe28579b8b78f26d25395",

@@ -19,7 +19,8 @@ COVERED = ("The hash covers the finding, when it was recorded and by whom, and t
 COVERED_BEFORE = ("The hash covers the finding, when it was recorded and by whom. It does not cover the source records, which "
                   "were read from the stored snapshot at export.")  # entries recorded before record hashes existed
 LIMIT = ("Hashes make changes visible, but whoever rewrites the whole ledger can also rebuild them. Compare the entry's "
-         "hash with a copy that was kept somewhere else.")
+         "hash with a copy that was kept somewhere else. Who exported the file, when, and what it says about the rest of the "
+         "ledger are not covered by any hash.")
 WARNING = ("All data is fictional. Reachable means that the permissions allow it, not that a vulnerability was confirmed. "
            "Nothing in a real system was changed.")
 
@@ -84,8 +85,12 @@ def check_package(package: object) -> tuple[bool, str]:
         if package["kind"] != KIND:
             return False, "This is not a TrustTrace investigation package"
         entry = Entry(**package["entry"])
-        present = {r["id"] for r in package["source_records"]} | set(package["records_not_found"])
+        enclosed = [r["id"] for r in package["source_records"]]
         unchanged, wanted = Ledger.unchanged(entry), set(cited(entry.payload["finding"]))
+        # A record that has a hash existed when the finding was recorded, so "not found" cannot excuse its absence
+        if not all(isinstance(i, str) for i in [*enclosed, *package["records_not_found"]]):
+            raise TypeError
+        excused = set(package["records_not_found"]) - set(entry.payload.get("evidence_hashes") or {})
         altered = altered_records(entry.payload, package["source_records"])
     except (KeyError, TypeError, AttributeError):
         return False, "This is not a complete TrustTrace investigation package"
@@ -94,7 +99,9 @@ def check_package(package: object) -> tuple[bool, str]:
     if altered:
         return False, (f"ALTERED: {len(altered)} source records differ from when the finding was recorded: "
                        f"{', '.join(altered[:5])}")
-    if missing := wanted - present:
-        return False, f"INCOMPLETE: {len(missing)} cited records were removed from the file"
+    if len(enclosed) > len(set(enclosed)) or set(enclosed) - wanted:
+        return False, "ALTERED: the file contains source records that the finding does not cite, or the same one twice"
+    if missing := wanted - set(enclosed) - excused:
+        return False, f"INCOMPLETE: {len(missing)} cited records are not in the file"
     return True, (f"The finding matches its hash {entry.hash}\n"
                   f"{COVERED if entry.payload.get('evidence_hashes') else COVERED_BEFORE}\n{LIMIT}")

@@ -26,7 +26,7 @@ class PolicyUnavailable(RuntimeError):
 
 class OpaPolicy:
     def __init__(self, url: str, client: httpx.Client | None = None):
-        self._client = client or httpx.Client(base_url=url, timeout=5)
+        self._client = client or httpx.Client(base_url=url, timeout=5, trust_env=False)
 
     def __call__(self, facts: dict) -> list[Gate]:
         answer = self._ask("POST", DECISION, {"input": facts})

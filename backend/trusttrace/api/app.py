@@ -16,9 +16,10 @@ from ..assistant.models import model_from
 from ..config import Config
 from ..db.companies import NoSnapshot
 from ..db.engine import connect
+from ..observe import Monitor, configure_logging
 from ..policy.opa import PolicyUnavailable, policy_from
 from ..settings import Settings, load_settings
-from . import assistant, changes, company, lab, people, research, snapshots
+from . import assistant, changes, company, lab, people, research, snapshots, status
 from .analysis import AnalysisStore
 
 
@@ -26,6 +27,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="TrustTrace", version="0.1.0",
                   description="Research prototype on fictional data. It recommends; it never changes a real system.")
     app.state.settings = settings or load_settings()
+    configure_logging(app.state.settings.log_format)
+    app.state.monitor = Monitor()
+    app.add_middleware(app.state.monitor.middleware)
     app.state.db = connect(app.state.settings.database_url)
     app.state.model = model_from(app.state.settings)
     app.state.analyses = AnalysisStore(app.state.db, Config(), policy_from(app.state.settings.opa_url))
@@ -36,6 +40,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(assistant.router)
     app.include_router(research.router)
     app.include_router(snapshots.router)
+    app.include_router(status.router)
 
     @app.get("/health", tags=["status"])
     def health() -> dict[str, str]:

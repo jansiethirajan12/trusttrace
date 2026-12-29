@@ -24,6 +24,7 @@ def need(capability: str) -> Callable[..., Account]:
             if account and not account.may(capability):
                 audit(conn, account.username, "access.denied", f"{request.method} {request.url.path}", "refused",
                       needed=capability)
+        request.state.user = account.username if account else None  # for the log line of this request
         if account is None:
             raise HTTPException(401, "log in first", {"WWW-Authenticate": "Bearer"})
         if not account.may(capability):

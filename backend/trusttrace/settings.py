@@ -32,6 +32,7 @@ class Settings:
     assistant: str = "built-in"
     assistant_model: str = ""
     ollama_url: str = "http://127.0.0.1:11434"
+    log_format: str = "json"  # "text" is easier to read while developing
     opa_url: str = ""  # empty: the built-in rules judge the security gates
 
     def __post_init__(self) -> None:
@@ -46,6 +47,8 @@ class Settings:
         if urlsplit(self.ollama_url).hostname not in ("127.0.0.1", "localhost", "::1"):
             # The website says that nothing leaves this computer when Ollama is used. This keeps that true
             raise SettingsError("TRUSTTRACE_OLLAMA_URL must point to this computer")
+        if self.log_format not in ("json", "text"):
+            raise SettingsError("TRUSTTRACE_LOG must be json or text")
         if self.opa_url and urlsplit(self.opa_url).scheme not in ("http", "https"):
             raise SettingsError("TRUSTTRACE_OPA_URL must start with http:// or https://")
 
@@ -63,7 +66,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         raise SettingsError("TRUSTTRACE_TOKEN_MINUTES must be a whole number") from None
     return Settings(env["TRUSTTRACE_DATABASE_URL"], env["TRUSTTRACE_JWT_SECRET"], minutes,
                     env.get("TRUSTTRACE_ASSISTANT") or Settings.assistant, env.get("TRUSTTRACE_ASSISTANT_MODEL") or "",
-                    env.get("TRUSTTRACE_OLLAMA_URL") or Settings.ollama_url, env.get("TRUSTTRACE_OPA_URL") or "")
+                    env.get("TRUSTTRACE_OLLAMA_URL") or Settings.ollama_url,
+                    env.get("TRUSTTRACE_LOG") or Settings.log_format, env.get("TRUSTTRACE_OPA_URL") or "")
 
 
 def write_env_file(path: Path = ENV_FILE) -> None:

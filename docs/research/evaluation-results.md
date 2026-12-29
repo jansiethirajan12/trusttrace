@@ -11,7 +11,7 @@ Each value is the mean over 30 companies, with a 95% interval in brackets.
 | H1 | Combining trace and timing evidence finds more hidden relationships than comparing the registry with logs. | **supported** | Hidden links found (recall): 63.2% (60.7 to 65.7) | Hidden links found (recall): 53.8% (50.5 to 57.2) |
 | H2 | Following delegation lineage finds inflated authority that checking direct grants alone misses. | **supported** | Inflated identities found (recall): 8.8% (8.5 to 9.0) | Inflated identities found (recall): 8.6% (8.1 to 9.1) |
 | H3 | Scoring change cumulatively detects gradual drift sooner than a per-change threshold. | **not supported** | Days until the alert, slow accumulation: 7.2 (5.1 to 9.5) | Days until the alert, slow accumulation: 5.8 (4.0 to 7.7) |
-| H4 | Choosing a fix by attack paths and by what it breaks disrupts less work than disabling the identity, for similar risk reduction. | **supported** | Disruption points: -2.9 (-3.0 to -2.7); Exposure removed: -14.4% (-15.6 to -13.2) | Disruption points: -2.8 (-3.0 to -2.7); Exposure removed: -14.6% (-15.8 to -13.4) |
+| H4 | Choosing a fix by attack paths and by what it breaks disrupts less work than disabling the identity, for similar risk reduction. | **supported** | Disruption points: -2.9 (-3.0 to -2.8); Exposure removed: -14.9% (-16.0 to -13.7) | Disruption points: -2.9 (-3.0 to -2.7); Exposure removed: -15.1% (-16.2 to -14.0) |
 
 The last two columns show differences between two approaches, company by company. For shares, they are percentage points.
 
@@ -93,11 +93,11 @@ Ways to react to an inflated identity:
 
 | | disable | revoke-unapproved | recommended |
 |---|---|---|---|
-| Exposure removed | 100.0% (100.0 to 100.0) | 75.6% (73.9 to 77.3) | 85.6% (84.4 to 86.8) |
+| Exposure removed | 100.0% (100.0 to 100.0) | 75.6% (73.9 to 77.3) | 85.1% (84.0 to 86.3) |
 | At least half of the exposure removed | 100.0% (100.0 to 100.0) | 79.4% (77.0 to 81.7) | 100.0% (100.0 to 100.0) |
-| Stops no work | 1.7% (0.5 to 3.1) | 48.6% (45.3 to 52.0) | 75.2% (71.6 to 78.7) |
-| Pieces of work stopped | 2.0 (1.9 to 2.1) | 1.0 (0.9 to 1.1) | 0.4 (0.3 to 0.5) |
-| Disruption points | 3.7 (3.5 to 3.8) | 1.5 (1.4 to 1.7) | 0.8 (0.6 to 1.0) |
+| Stops no work | 1.7% (0.5 to 3.1) | 48.6% (45.3 to 52.0) | 76.6% (73.0 to 80.2) |
+| Pieces of work stopped | 2.0 (1.9 to 2.1) | 1.0 (0.9 to 1.1) | 0.4 (0.3 to 0.4) |
+| Disruption points | 3.7 (3.5 to 3.8) | 1.5 (1.4 to 1.7) | 0.8 (0.6 to 0.9) |
 
 Evidence: 100.0% (100.0 to 100.0) of the statements in findings lead to stored records, and 100.0% (100.0 to 100.0) lead to one that names the subject. Rehearsals that hit the limit on listed routes: 0.0% (0.0 to 0.0).
 
@@ -135,9 +135,9 @@ Ways to react to an inflated identity:
 
 | | disable | revoke-unapproved | recommended |
 |---|---|---|---|
-| Exposure removed | 100.0% (100.0 to 100.0) | 76.3% (74.5 to 78.0) | 85.4% (84.2 to 86.6) |
+| Exposure removed | 100.0% (100.0 to 100.0) | 76.3% (74.5 to 78.0) | 84.9% (83.8 to 86.0) |
 | At least half of the exposure removed | 100.0% (100.0 to 100.0) | 79.9% (77.5 to 82.2) | 99.2% (98.2 to 100.0) |
-| Stops no work | 1.7% (0.5 to 3.1) | 45.7% (42.5 to 49.2) | 72.9% (68.2 to 77.1) |
+| Stops no work | 1.7% (0.5 to 3.1) | 45.7% (42.5 to 49.2) | 74.3% (69.7 to 78.6) |
 | Pieces of work stopped | 2.0 (1.9 to 2.1) | 1.0 (0.9 to 1.1) | 0.4 (0.3 to 0.5) |
 | Disruption points | 3.7 (3.5 to 3.8) | 1.7 (1.5 to 1.8) | 0.8 (0.6 to 1.0) |
 
@@ -149,8 +149,8 @@ Median of three runs, in seconds, on one computer: Windows, 14 logical processor
 
 | Records | Events | Discover | Drift | Rehearse one identity | Recommend a fix |
 |---|---|---|---|---|---|
-| 148 | 4,110 | 0.097 | 0.013 | 0.004 | 0.214 |
-| 296 | 8,220 | 0.349 | 0.028 | 0.005 | 0.569 |
-| 592 | 16,440 | 1.335 | 0.070 | 0.012 | 1.363 |
-| 1,184 | 32,880 | 4.695 | 0.180 | 0.020 | 3.892 |
-| 2,368 | 65,760 | 18.436 | 0.691 | 0.038 | 12.754 |
+| 148 | 4,110 | 0.050 | 0.011 | 0.002 | 0.117 |
+| 296 | 8,220 | 0.177 | 0.024 | 0.005 | 0.279 |
+| 592 | 16,440 | 0.600 | 0.052 | 0.026 | 0.753 |
+| 1,184 | 32,880 | 2.272 | 0.151 | 0.024 | 2.421 |
+| 2,368 | 65,760 | 8.167 | 0.377 | 0.097 | 7.881 |

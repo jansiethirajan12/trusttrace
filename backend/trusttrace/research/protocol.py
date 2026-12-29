@@ -1,6 +1,6 @@
 """The rules of the evaluation, written down before the first run. Changing them after seeing results would be cheating.
 
-If a rule here ever has to change, say so in docs/evaluation.md and run everything again.
+If a rule here ever has to change, say so in docs/research/evaluation.md and run everything again.
 """
 
 from __future__ import annotations

@@ -49,11 +49,16 @@ rules for "supported" were written in `protocol.py` before the first full run an
 **Reach** is judged by `oracle.py`, a second program that shares no code with the engines.
 
 **Runtimes** depend on the computer and even on its power cable: the same code took about 1.8 times as long with the laptop on
-battery. The stored runtimes are from a run on battery. Read them as "how does it grow", not as "how fast is it".
+battery. The stored runtimes are from a run on mains power while tests ran beside it. Read them as "how does it grow", not as "how fast is it".
 
 **Measured again.** The Phase 1 audit corrected mistakes in the engines, so everything was calculated again on 29 December 2026 with
 the same companies and the same rules for "supported". All four verdicts stayed the same, and most values did not move. The largest
 change: with the website's alert line, new problems are reported after 29.8 days instead of 30.8.
+
+The Phase 2 audit corrected them once more, and everything was calculated again on the same day. All verdicts stayed the same. Only the
+recommended fix moved: it now stops or slows nothing in 77% of the cases instead of 75%, and removes 85.1% of the exposure instead of
+85.6%. The cause is defect P2-008. It was found with a company made by hand, not by looking at these results. Still, these companies had
+been measured before, so do not read the small gain as a separate success.
 
 ## What came out
 
@@ -62,7 +67,7 @@ change: with the website's alert line, new problems are reported after 29.8 days
 | H1: trace and timing evidence finds more hidden links than comparing the registry with logs | Supported, at a high price: about half of the links it reports are wrong |
 | H2: following delegations finds inflated authority that direct checks miss | Supported, but the gain is about 9 percentage points |
 | H3: adding up small changes detects slow accumulation sooner | **Not supported.** It was about a week slower |
-| H4: choosing fixes by path and side effect disrupts less than disabling, for similar risk reduction | Supported. It removes about 14 points less exposure |
+| H4: choosing fixes by path and side effect disrupts less than disabling, for similar risk reduction | Supported. It removes about 15 points less exposure |
 
 ### H1: more links, many of them wrong
 Timing raises the share of hidden links found from 69% to 96% on random data, while the share of correct reports falls from 100%
@@ -91,14 +96,15 @@ Taking guessed links out of the alert score is a promising change. It has not be
 that measured it would make these results worthless. It needs new test companies.
 
 ### H4: smaller fixes
-Disabling the identity removes all exposure and stops about two pieces of work. TrustTrace's choice removes 86% and stops 0.4
+Disabling the identity removes all exposure and stops about two pieces of work. TrustTrace's choice removes 85% and stops 0.4
 on average. In a quarter of the cases it still stops or slows something. "Similar" was defined beforehand as at most 20 points less;
 with a limit of 10 points this claim would have failed.
 
 ### Evidence and time
 All statements in the findings led to stored records that name the subject. This checks the link, not whether the
 statement interprets the record correctly. Discovery takes about four times as long when the company doubles, because timing
-compares every pair of machines: on one computer about 0.1 s for 148 records and 18 s for 2,368 on battery, and 0.05 s and 8 s on mains power an hour earlier.
+compares every pair of machines: on one computer about 0.05 s for 148 records and 8 s for 2,368, but up to
+18 s in other runs, depending on power and on what else was running.
 
 ## Scores of 100% that mean less than they seem
 - **Inflation and routes on complete data.** The planted answers follow the same definition as the engine: "holds something nobody

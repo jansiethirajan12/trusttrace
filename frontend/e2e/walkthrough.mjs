@@ -141,19 +141,61 @@ await step("Snapshot Comparison", async () => {
   await page.getByRole("heading", { name: "The company as a whole" }).waitFor();
   await shot("12-snapshot-comparison");
 });
+await step("Trust Drift: a problem that was solved stays in the history", async () => {
+  await page.goto(`${HOME}/drift?identity=ci%3Aweb-release`);
+  await page.getByText(/solved on 17 Sept? 2026/).waitFor();
+  await shot("14-drift-solved");
+});
+await step("Trust Debt: history, first steps, combinations, solved ones", async () => {
+  await page.goto(`${HOME}/debt`);
+  await page.getByRole("img", { name: /^Weekly trust debt/ }).waitFor();
+  await page.getByRole("heading", { name: "Harmless one by one, serious together" }).waitFor();
+  await shot("15-trust-debt");
+  await page.getByRole("heading", { name: "Already solved" }).scrollIntoViewIfNeeded();
+  await shot("16-trust-debt-solved");
+});
+await step("Breach Rehearsal: reach, routes, points to close, smallest fix", async () => {
+  await page.goto(`${HOME}/rehearsal?identity=agent%3Aledger-sweeper`);
+  await page.getByRole("button", { name: "Rehearse a breach" }).click();
+  await page.getByText("Simulation. A path means").waitFor();
+  await shot("17-rehearsal");
+  await page.getByRole("heading", { name: "Where every route must pass" }).evaluate((h) => h.scrollIntoView({ block: "start" }));
+  await shot("18-points-to-close");
+  await page.getByRole("button", { name: "Find the smallest safe fix" }).click();
+  await page.getByText("Recommended", { exact: true }).waitFor();
+  await page.getByText("It breaks no work that is documented or visible in the logs.").waitFor();
+  await page.getByRole("heading", { name: "How to contain it" }).evaluate((h) => h.scrollIntoView({ block: "start" }));
+  await shot("19-containment");
+});
+await step("Breach Rehearsal: only a stolen credential, and fewer tricks", async () => {
+  await page.goto(`${HOME}/rehearsal?identity=agent%3Aledger-sweeper`);
+  await page.getByLabel("What does the attacker have?").selectOption("cred:ledger-sweeper");
+  await page.getByRole("button", { name: "Rehearse a breach" }).click();
+  await page.getByText("was stolen.").waitFor();
+  await page.getByRole("button", { name: "Find the smallest safe fix" }).click();
+  await page.getByText("Recommended", { exact: true }).waitFor();
+  assert.equal(await page.getByText("Rotate cred:ledger-sweeper").first().isVisible(), true);
+  await page.getByText("What can the attacker do?").click();
+  await page.getByRole("checkbox", { name: /^runtime takeover/ }).uncheck();
+  await page.getByText("still shows the earlier assumptions").waitFor();
+  await shot("20-stolen-credential");
+  await page.getByRole("button", { name: "Rehearse again" }).click();
+  await page.getByText("the attacker cannot use: runtime takeover").waitFor();
+});
 await step("every screen opens, and unknown names are explained", async () => {
-  for (const path of ["drift", "rehearsal", "assistant", "changes", "research"]) {
+  for (const path of ["drift", "debt", "rehearsal", "assistant", "changes", "research"]) {
     await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
     await page.getByRole("heading", { level: 1 }).waitFor();
   }
   await page.goto(`${HOME}/authority?identity=agent%3Anobody`);
-  await page.getByRole("alert").filter({ hasText: "no identity called" }).waitFor();
+  await page.getByRole("alert").filter({ hasText: "no identity called" }).first().waitFor();
   await page.goto(`${HOME}/investigations?problem=D-nothing`);
   await page.getByRole("alert").filter({ hasText: "no problem with the id" }).waitFor();
 });
 await step("a phone-sized window has no sideways scrolling", async () => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence"]) {
+  for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence", "debt",
+    "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(600);
@@ -167,10 +209,16 @@ await step("a phone-sized window has no sideways scrolling", async () => {
 });
 await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
   const found = [];
-  for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots"]) {
+  for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots", "debt",
+    "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(1200);
+    if (path.startsWith("rehearsal")) { // the interesting part appears only after the buttons were pressed
+      await page.getByRole("button", { name: "Rehearse a breach" }).click();
+      await page.getByRole("button", { name: "Find the smallest safe fix" }).click();
+      await page.getByText("Recommended", { exact: true }).waitFor();
+    }
     await page.evaluate(axe);
     const result = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }));
     found.push(...result.violations.map((v) => `/${path}: ${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0].html.slice(0, 120)}`));

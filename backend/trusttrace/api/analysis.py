@@ -2,13 +2,14 @@
 
 from __future__ import annotations
 
+from collections import OrderedDict
 from threading import Lock
 
 import sqlalchemy as sa
 from fastapi import HTTPException, Request
 
 from ..config import Config
-from ..db.companies import latest_snapshot, load_world
+from ..db.companies import NoSnapshot, latest_snapshot, list_snapshots, load_world
 from ..domain import World
 from ..engine.authority import effective_authority
 from ..engine.change import ChangeLab
@@ -41,17 +42,31 @@ class Analysis:
 
 
 class AnalysisStore:
+    KEEP = 4  # enough to compare two states without forgetting the one everybody looks at
+
     def __init__(self, db: sa.Engine, cfg: Config):
         self.db, self.cfg, self._lock = db, cfg, Lock()
-        self._current: tuple[int, Analysis] | None = None
+        self._done: OrderedDict[int, Analysis] = OrderedDict()
 
     def latest(self) -> Analysis:
         with self.db.connect() as conn:
-            row = latest_snapshot(conn)
-            with self._lock:  # if many ask at once, only the first one does the work
-                if self._current is None or self._current[0] != row.id:
-                    self._current = row.id, Analysis(load_world(conn, row.id), row.label, self.cfg)
-                return self._current[1]
+            return self._analysis(conn, latest_snapshot(conn))
+
+    def named(self, label: str) -> Analysis:
+        with self.db.connect() as conn:
+            row = next((s for s in list_snapshots(conn) if s.label == label), None)
+            if row is None:
+                raise NoSnapshot(f"no snapshot called {label}")
+            return self._analysis(conn, row)
+
+    def _analysis(self, conn: sa.Connection, row: sa.Row) -> Analysis:
+        with self._lock:  # if many ask at once, only the first one does the work
+            if row.id not in self._done:
+                self._done[row.id] = Analysis(load_world(conn, row.id), row.label, self.cfg)
+            self._done.move_to_end(row.id)
+            while len(self._done) > self.KEEP:
+                self._done.popitem(last=False)
+            return self._done[row.id]
 
 
 def current(request: Request) -> Analysis:

@@ -120,10 +120,16 @@ def save_world(conn: sa.Connection, world: World, label: str) -> int:
 
 
 def latest_snapshot(conn: sa.Connection) -> sa.Row:
-    row = conn.execute(sa.select(t.snapshots).order_by(t.snapshots.c.id.desc()).limit(1)).first()
-    if row is None:
+    """The latest state of the company, which is not always the one stored last: earlier states can be added afterwards."""
+    rows = list_snapshots(conn)
+    if not rows:
         raise NoSnapshot("the database holds no company yet. Run: python -m trusttrace.manage seed")
-    return row
+    return rows[0]
+
+
+def list_snapshots(conn: sa.Connection) -> list[sa.Row]:
+    """Latest state first. If two describe the same moment, the one stored later counts as the correction."""
+    return list(conn.execute(sa.select(t.snapshots).order_by(t.snapshots.c.as_of.desc(), t.snapshots.c.id.desc())))
 
 
 def load_world(conn: sa.Connection, snapshot_id: int) -> World:

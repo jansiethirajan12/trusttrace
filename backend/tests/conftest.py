@@ -1,3 +1,5 @@
+from datetime import date
+
 import pytest
 from apitools import Api
 from dbtools import POSTGRES, empty_database
@@ -44,10 +46,14 @@ def api(db):
 
 @pytest.fixture(scope="module", params=["sqlite", pytest.param("postgres", marks=needs_postgres)])
 def running(request, tmp_path_factory):
-    """The API with the seed 7 company stored. Shared by a module: these tests must not disable users."""
+    """The API with the seed 7 company stored, as it is today and as it was on 1 September.
+
+    Shared by a module: these tests must not disable users.
+    """
     with empty_database(request.param, tmp_path_factory.mktemp("db")) as engine:
         migrate(engine)
         seed(engine, 7)
+        seed(engine, 7, day=date(2026, 9, 1))
         made = Api(engine.url.render_as_string(hide_password=False))
         yield made
         made.db.dispose()

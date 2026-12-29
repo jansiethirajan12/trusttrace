@@ -3,6 +3,7 @@
     python -m trusttrace.manage init-env             create .env with random secrets
     python -m trusttrace.manage migrate              create or update the database tables
     python -m trusttrace.manage seed [--seed 7]      store the synthetic company (add --label NAME to store it again)
+    python -m trusttrace.manage seed --as-of 2026-09-01    also store how the records looked on an earlier day
     python -m trusttrace.manage create-user NAME --role admin
 """
 
@@ -11,19 +12,31 @@ from __future__ import annotations
 import argparse
 import getpass
 import sys
+from datetime import UTC, date, datetime, time
 
 import sqlalchemy as sa
 
 from .auth.accounts import ROLES, AccountError, create_account
 from .db.companies import save_world
 from .db.engine import connect, migrate
+from .research.datasets import as_of
 from .settings import ENV_FILE, SettingsError, load_settings, write_env_file
 from .synth.generator import generate
 
 
-def seed(engine: sa.Engine, number: int, label: str | None = None) -> str:
+class SeedError(ValueError):
+    pass
+
+
+def seed(engine: sa.Engine, number: int, label: str | None = None, day: date | None = None) -> str:
     world, _ = generate(number)  # the ground truth is dropped here on purpose: it must never reach the database
-    label = label or f"halden-freight-seed-{number}"
+    label = label or f"halden-freight-seed-{number}" + (f"-{day}" if day else "")
+    if day:
+        end = datetime.combine(day, time.max, UTC)
+        first = min(e.ts for e in world.events)
+        if not first <= end < world.now:
+            raise SeedError(f"--as-of must be from {first:%Y-%m-%d} up to the day before {world.now:%Y-%m-%d}")
+        world = as_of(world, end)
     with engine.begin() as conn:
         save_world(conn, world, label)
     return f"Stored {label}: {len(world.nodes)} registered items, {len(world.events)} events"
@@ -46,7 +59,9 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser("migrate", help="create or update the database tables")
     company = commands.add_parser("seed", help="store the synthetic company")
     company.add_argument("--seed", type=int, default=7)
-    company.add_argument("--label", help="name of this snapshot; the newest snapshot is the one the API shows")
+    company.add_argument("--label", help="name of this snapshot; the API shows the latest state of the company")
+    company.add_argument("--as-of", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                         help="store only what was on record at the end of that day")
     user = commands.add_parser("create-user", help="add a login; asks for the password")
     user.add_argument("username")
     user.add_argument("--role", choices=list(ROLES), default="viewer")
@@ -65,10 +80,10 @@ def main(argv: list[str] | None = None) -> None:
             migrate(engine)
             print("Database tables are up to date")
         elif opts.command == "seed":
-            print(seed(engine, opts.seed, opts.label))
+            print(seed(engine, opts.seed, opts.label, opts.as_of))
         else:
             print(add_user(engine, opts.username, opts.role))
-    except (SettingsError, AccountError) as e:
+    except (SettingsError, AccountError, SeedError) as e:
         sys.exit(str(e))
     except sa.exc.IntegrityError:
         sys.exit("Nothing changed: that is already stored")

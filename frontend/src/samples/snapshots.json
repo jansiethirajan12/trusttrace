@@ -1,0 +1,14 @@
+[
+ {
+  "label": "halden-freight-seed-7",
+  "as_of": "2026-12-01T00:00:00Z",
+  "stored_at": "2026-12-01T09:00:00Z",
+  "current": true
+ },
+ {
+  "label": "halden-freight-seed-7-2026-09-01",
+  "as_of": "2026-09-01T23:59:59.999999Z",
+  "stored_at": "2026-12-01T08:00:00Z",
+  "current": false
+ }
+]

@@ -5,6 +5,7 @@ To store fresh ones, run this in the backend folder:   python tests/test_workben
 
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
 import pytest
@@ -13,6 +14,7 @@ FOLDER = Path(__file__).resolve().parents[2] / "frontend" / "src" / "samples"
 AGENT = {"identity": "agent:ledger-sweeper"}
 OF_AGENT = "/identities/agent:ledger-sweeper"
 LINEAGE = OF_AGENT + "/lineage?resource=app:payments-core&action=admin"
+COMPARISON = "/snapshots/compare?before=halden-freight-seed-7-2026-09-01&after=halden-freight-seed-7"
 FIXED = "fixed-for-the-sample"
 
 
@@ -24,11 +26,14 @@ def collect(viewer, analyst) -> dict[str, object]:
         "authority": OF_AGENT + "/authority", "lineage": LINEAGE, "behaviour": OF_AGENT + "/behaviour",
         "drift": OF_AGENT + "/drift", "evidence": "/evidence/dlg-01", "projects": "/projects",
         "assessment": "/projects/prj-cloud-settlement/assessment", "findings": "/findings",
+        "snapshots": "/snapshots", "comparison": COMPARISON,
         "research": "/research", "finding": f"/findings/{recorded['seq']}", "verify": "/ledger/verify"}
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
     answers["rehearsal"] = analyst.post("/simulations/rehearse", json=AGENT).json()
     answers["containment"] = analyst.post("/simulations/containment", json=AGENT).json()
     answers["assistant"] = analyst.post("/assistant/answers", json={"task": "briefing", **AGENT}).json()
+    for i, snapshot in enumerate(answers["snapshots"]):
+        snapshot["stored_at"] = f"2026-12-01T0{9 - i}:00:00Z"
     # The ledger notes the real time, which also changes every hash. Everything else is the same on every run
     answers["findings"] = answers["findings"][:1]
     for entry in (answers["findings"][0], answers["finding"]):
@@ -59,6 +64,7 @@ def store() -> None:
     with TemporaryDirectory() as folder, empty_database("sqlite", Path(folder)) as engine:
         migrate(engine)
         seed(engine, 7)
+        seed(engine, 7, day=date(2026, 9, 1))
         api = Api(engine.url.render_as_string(hide_password=False))
         for name, answer in collect(api.viewer, api.analyst).items():
             (FOLDER / f"{name}.json").write_text(json.dumps(answer, indent=1) + "\n", encoding="utf-8", newline="\n")

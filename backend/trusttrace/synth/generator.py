@@ -24,6 +24,7 @@ from ..domain import (
     World,
 )
 from . import catalog as c
+from .projects import plan_projects
 
 NOW = datetime(2026, 12, 1, tzinfo=UTC)
 START = NOW - timedelta(days=180)
@@ -321,8 +322,11 @@ class Builder:
         events = tuple(replace(e, id=f"ev-{i:05}") for i, e in enumerate(kept, 1))
         world = World(NOW, self.nodes, tuple(self.grants), tuple(self.delegations), tuple(self.credentials),
                       tuple(self.approvals), tuple(self.dependencies), tuple(self.workflows), events)
+        plan = plan_projects(world)
+        world = replace(world, projects=tuple(p.project for p in plan))
         truth = GroundTruth(frozenset(self.unregistered), frozenset(self.hidden_links),
-                            frozenset(self.inflated), self.lineage, self.drift_onset)
+                            frozenset(self.inflated), self.lineage, self.drift_onset,
+                            {p.project.id: p.verdict for p in plan}, {p.project.id: p.problems for p in plan})
         return world, truth
 
 

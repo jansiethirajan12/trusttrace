@@ -50,6 +50,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.get("/health", tags=["status"])
     def health() -> dict[str, str]:
+        """Is the API running, and can it reach its database?"""
         try:
             with app.state.db.connect() as conn:
                 conn.execute(sa.select(1))

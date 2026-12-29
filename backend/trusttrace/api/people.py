@@ -50,6 +50,7 @@ class User(BaseModel):
 
 @router.post("/auth/login", tags=["login"])
 def login(body: Login, request: Request) -> Token:
+    """Swap a username and password for a token."""
     state = request.app.state
     address = request.client.host if request.client else "unknown"
     try:
@@ -63,17 +64,20 @@ def login(body: Login, request: Request) -> Token:
 
 @router.get("/auth/me", tags=["login"])
 def me(account: Viewer) -> User:
+    """Who the token belongs to."""
     return User(**vars(account))
 
 
 @router.get("/users", tags=["administration"])
 def users(request: Request, _: Manager) -> list[User]:
+    """Everybody who can log in, without passwords."""
     with request.app.state.db.connect() as conn:
         return [User(**vars(a)) for a in list_accounts(conn)]
 
 
 @router.post("/users", status_code=201, tags=["administration"])
 def add_user(body: NewUser, request: Request, admin: Manager) -> User:
+    """Create a login."""
     try:
         with request.app.state.db.begin() as conn:
             made = create_account(conn, body.username, body.password.get_secret_value(), body.role, by=admin.username)
@@ -84,6 +88,7 @@ def add_user(body: NewUser, request: Request, admin: Manager) -> User:
 
 @router.patch("/users/{username}", tags=["administration"])
 def change_user(username: str, body: UserChange, request: Request, admin: Manager) -> User:
+    """Change a role or password, or disable a login. Older tokens stop working where that matters."""
     password = body.password.get_secret_value() if body.password else None
     try:
         with request.app.state.db.begin() as conn:
@@ -96,5 +101,6 @@ def change_user(username: str, body: UserChange, request: Request, admin: Manage
 @router.get("/audit", tags=["administration"])
 def audit_log(request: Request, _: Manager, limit: Annotated[int, Query(ge=1, le=500)] = 100,
               before: int | None = None) -> list[dict]:
+    """Who did what, newest first. Pass the last id as `before` to read further back."""
     with request.app.state.db.connect() as conn:
         return read_audit(conn, limit, before)

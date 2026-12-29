@@ -1,0 +1,98 @@
+# API reference
+
+Written by `python -m trusttrace.api.reference`. Do not edit it by hand; a test compares it with the code.
+
+While the API runs, http://127.0.0.1:8000/docs shows every field and lets you try each request.
+
+- Log in with `POST /auth/login` and send the token you get as `Authorization: Bearer TOKEN`.
+- 401 means "log in first", 403 "your role may not do this", 422 "the request does not make sense".
+- 503 means that the database, the stored company or the policy server is missing. There is then no result, not a guess.
+- An unexpected error (500) contains a reference. An administrator finds it in the log and under `/status`.
+- No request changes a real system. Simulations work on a copy.
+
+## Login
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `POST /auth/login` | Swap a username and password for a token. | - | everybody |
+| `GET /auth/me` | Who the token belongs to. | - | viewer, analyst, admin |
+
+## Administration
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /users` | Everybody who can log in, without passwords. | - | admin |
+| `POST /users` | Create a login. | - | admin |
+| `PATCH /users/{username}` | Change a role or password, or disable a login. Older tokens stop working where that matters. | - | admin |
+| `GET /audit` | Who did what, newest first. Pass the last id as `before` to read further back. | `limit` (optional), `before` (optional) | admin |
+
+## Company
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /overview` | The company in a few numbers. | - | viewer, analyst, admin |
+| `GET /graph` | Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's. | `at` (optional) | viewer, analyst, admin |
+| `GET /graph/changes` | What appeared, disappeared or changed between two dates. | `since`, `until` (optional) | viewer, analyst, admin |
+| `GET /issues` | What discovery found wrong, with the records that show it. | - | viewer, analyst, admin |
+| `GET /identities` | Worst drift first. | - | viewer, analyst, admin |
+| `GET /identities/{id}` | One identity, and what is wrong with it. | - | viewer, analyst, admin |
+| `GET /identities/{id}/authority` | Authority DNA: every permission this identity really has, how it got there, and whether anyone approved it. | - | viewer, analyst, admin |
+| `GET /identities/{id}/lineage` | The full story of one permission, step by step from its origin. | `resource`, `action` | viewer, analyst, admin |
+| `GET /identities/{id}/drift` | How far it has moved from what was approved, week by week. | - | viewer, analyst, admin |
+| `GET /identities/{id}/behaviour` | What was approved for this identity next to what it holds and what it really did. | - | viewer, analyst, admin |
+| `GET /debt` | All trust debt, and what is worth fixing first. | - | viewer, analyst, admin |
+| `GET /evidence/{id}` | Any evidence id shown elsewhere can be opened here, so every claim can be checked at its source. | - | viewer, analyst, admin |
+
+## Simulation
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `POST /simulations/rehearse` | If this identity were compromised, what could be reached? | - | analyst, admin |
+| `POST /simulations/containment` | Try every sensible fix on a copy and recommend the smallest effective one. | - | analyst, admin |
+| `POST /simulations/fixes` | Try your own combination of fixes on a copy. | - | analyst, admin |
+
+## Evidence
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /findings` | The recorded findings, newest first. | - | viewer, analyst, admin |
+| `POST /findings` | The server investigates and records its own result. A caller cannot submit a finding of their own making. | - | analyst, admin |
+| `GET /findings/{seq}` | One ledger entry, exactly as recorded. | - | viewer, analyst, admin |
+| `GET /findings/{seq}/package` | The investigation package: the ledger entry, every record it cites, and whether the ledger is intact. | `format` (optional) | viewer, analyst, admin |
+| `GET /ledger/verify` | Recalculates every hash. Pass a head hash you saved elsewhere to also detect a completely rebuilt ledger. | `expected_head` (optional) | viewer, analyst, admin |
+
+## Change lab
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /projects` | The planned projects, each with its verdict. | - | viewer, analyst, admin |
+| `GET /projects/{id}/assessment` | The pre-deployment trust assessment: what changes, which gates fail, what evidence is missing, what is safer. | - | viewer, analyst, admin |
+| `POST /projects/{id}/assessment` | Recalculates the assessment and records it in the evidence ledger. | - | analyst, admin |
+| `POST /simulations/change` | Assess your own plan. It is not stored. | - | analyst, admin |
+
+## Assistant
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /assistant` | Who writes the answers, and whether the facts leave this computer for that. | - | viewer, analyst, admin |
+| `POST /assistant/answers` | Facts in, checked sentences out. The answer is not stored and can never become a finding. | - | analyst, admin |
+
+## Research
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /research` | What was measured, how, and what came out. "pending" means that nothing has been measured. | - | viewer, analyst, admin |
+
+## Snapshots
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /snapshots` | Latest state first. The current one is what every other screen shows. | - | viewer, analyst, admin |
+| `GET /snapshots/compare` | What appeared, disappeared or changed, who gained power, and how drift and debt moved. | `before`, `after` | viewer, analyst, admin |
+
+## Status
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /status` | Counts since the last start, and the latest errors. Look up a reference in the log to see its details. | - | admin |
+| `GET /health` | Is the API running, and can it reach its database? | - | everybody |

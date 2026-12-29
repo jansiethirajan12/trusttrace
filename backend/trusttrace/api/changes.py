@@ -149,6 +149,7 @@ def _find(a: Analysis, id: str) -> Project:
 
 @router.get("/projects")
 def projects(_: Viewer, a: Now) -> list[ProjectRow]:
+    """The planned projects, each with its verdict."""
     judged = [(p, assess(a.changes, p)) for p in a.world.projects]
     return [ProjectRow(id=p.id, name=p.name, kind=p.kind, owner=p.owner, summary=p.summary, go_live=p.go_live,
                        verdict=x.verdict, failed_gates=list(x.failed)) for p, x in judged]

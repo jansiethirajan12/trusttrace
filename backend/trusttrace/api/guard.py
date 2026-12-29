@@ -31,6 +31,7 @@ def need(capability: str) -> Callable[..., Account]:
             raise HTTPException(403, f"your role ({account.role}) does not allow this")
         return account
 
+    check.capability = capability  # read by reference.py, so the documents name the right roles
     return check
 
 

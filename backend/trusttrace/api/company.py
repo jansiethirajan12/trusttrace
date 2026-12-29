@@ -101,6 +101,7 @@ def _row(a: Analysis, id: str) -> IdentityRow:
 
 @router.get("/overview")
 def overview(a: Now) -> Overview:
+    """The company in a few numbers."""
     people = [n for n in a.world.nodes.values() if n.is_identity]
     return Overview(
         snapshot=a.label, as_of=a.world.now, records_begin=min(e.since for e in graph_at(a.found).edges),
@@ -143,6 +144,7 @@ def graph_changes(a: Now, since: AwareDatetime, until: AwareDatetime | None = No
 
 @router.get("/issues")
 def issues(a: Now) -> list[dict]:
+    """What discovery found wrong, with the records that show it."""
     return [{"rule": i.rule, "identity": i.subject, "detail": i.detail, "evidence": i.evidence} for i in a.found.issues]
 
 
@@ -154,6 +156,7 @@ def identities(a: Now) -> list[IdentityRow]:
 
 @router.get("/identities/{id}")
 def identity(id: str, a: Now) -> dict:
+    """One identity, and what is wrong with it."""
     n = a.world.nodes[a.identity(id)]
     return {**_row(a, id).model_dump(), "name": n.name, "purpose": n.purpose, "created_at": n.created_at,
             "issues": [{"rule": i.rule, "detail": i.detail, "evidence": i.evidence}
@@ -187,6 +190,7 @@ def lineage(id: str, a: Now, perm: Annotated[Perm, Depends(permission)]) -> dict
 
 @router.get("/identities/{id}/drift")
 def drift(id: str, a: Now) -> dict:
+    """How far it has moved from what was approved, week by week."""
     h = a.stories.get(a.identity(id))
     if h is None:
         return {"identity": id, "score": 0, "pattern": "quiet", "alert_line": a.cfg.drift_alert, "by_dimension": {},
@@ -208,6 +212,7 @@ def behaviour(id: str, a: Now) -> list[dict]:
 
 @router.get("/debt")
 def debt(a: Now) -> dict:
+    """All trust debt, and what is worth fixing first."""
     now = a.world.now
     return {"total": a.debt.total(now), "unit": "points, not money", "fix_first": [
         {"identity": p.item.identity, "problem": p.item.kind, "detail": p.item.detail, "open_since": p.item.opened,

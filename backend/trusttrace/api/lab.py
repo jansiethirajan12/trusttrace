@@ -135,6 +135,7 @@ def record_finding(body: Target, request: Request, account: Recorder, a: Now) ->
 
 @router.get("/findings", tags=["evidence"])
 def findings(request: Request, _: Viewer) -> list[dict]:
+    """The recorded findings, newest first."""
     with request.app.state.db.connect() as conn:
         entries = read_ledger(conn).entries
     return [{"seq": e.seq, "recorded_at": e.recorded_at, "recorded_by": e.payload["recorded_by"], "hash": e.hash,
@@ -145,6 +146,7 @@ def findings(request: Request, _: Viewer) -> list[dict]:
 
 @router.get("/findings/{seq}", tags=["evidence"])
 def finding(seq: int, request: Request, _: Viewer) -> dict:
+    """One ledger entry, exactly as recorded."""
     with request.app.state.db.connect() as conn:
         entry = next((e for e in read_ledger(conn).entries if e.seq == seq), None)
     if entry is None:

@@ -1,10 +1,12 @@
-"""Five planned projects with their answer key. The verdicts were decided by design, before any engine existed to judge them.
+"""Seven planned projects with their answer key. The verdicts were decided by design, before any engine existed to judge them.
 
     cloud-settlement   scenario 6: a cloud migration with several hidden consequences
     refund-agent       an AI agent that inherits far more than it was approved for
     yard-planner       a sound application whose paperwork is incomplete
     parcel-tracking    a careful vendor integration; must NOT be flagged
     pipeline-cleanup   removes a dangerous permission; must NOT be flagged
+    message-cleanup    sound on its own
+    pay-messages       sound on its own. Together with message-cleanup it opens a route to the payroll
 """
 
 from __future__ import annotations
@@ -67,7 +69,11 @@ def _existing_grant(world: World, who: str, resource: str, action: str) -> str:
 
 def plan_projects(world: World) -> list[Planned]:
     return [_cloud_settlement(world), _refund_agent(world), _yard_planner(world), _parcel_tracking(world),
-            _pipeline_cleanup(world)]
+            _pipeline_cleanup(world), _message_cleanup(world), _pay_messages(world)]
+
+
+# Which of them are dangerous only as a pair, who gains what, and by which design
+ONLY_TOGETHER = (frozenset({"prj-message-cleanup", "prj-pay-messages"}), "ci:build-05", "data:payroll")
 
 
 def _cloud_settlement(world: World) -> Planned:
@@ -158,3 +164,27 @@ def _pipeline_cleanup(world: World) -> Planned:
     return Planned(_Draft(world, "pipeline-cleanup").project(
         "Pipeline clean-up", "permission-change", "Take away the mobile pipeline's right to deploy to payments.", 7,
         removes=frozenset({_existing_grant(world, "ci:mobile-release", "app:payments-core", "deploy")})), "ready")
+
+
+def _message_cleanup(world: World) -> Planned:
+    """Nothing sensitive is behind the message gateway today, so administering it is harmless."""
+    d, pipeline, app = _Draft(world, "message-cleanup"), "ci:build-05", "app:notify-gateway"
+    d.grant(pipeline, app, "admin")
+    return Planned(d.project(
+        "Automatic message clean-up", "permission-change",
+        "A pipeline may delete old messages by itself, which needs admin rights on the message gateway.", 21,
+        evidence=[("access-review", f"{pipeline} {app}#admin")],
+        workflows=(Workflow("plan-wf-cleanup", "Delete old messages", "service:marketing", (
+            Step(pipeline, Perm(app, "admin")),)),)), "ready")
+
+
+def _pay_messages(world: World) -> Planned:
+    """Nobody administers the message gateway today, so nobody can take the new secret from it."""
+    d, svc = _Draft(world, "pay-messages"), "svc:pay-messages"
+    d.node(svc, "service_account", purpose="tells people when their payslip is ready", monitored=0.7)
+    d.grant(svc, "data:payroll", "read")
+    return Planned(d.project(
+        "Payslip messages", "application", "The message gateway tells people every month that their payslip is ready.", 28,
+        credentials=(Credential("cred:pay-messages", svc, world.now, stored_in="app:notify-gateway"),),
+        workflows=(Workflow("plan-wf-pay", "Announce payslips", "service:workforce", (
+            Step(svc, Perm("data:payroll", "read")),)),)), "ready")

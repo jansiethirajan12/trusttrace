@@ -22,9 +22,10 @@ from ..domain import (
     Step,
     Workflow,
 )
-from ..engine.assessment import report
+from ..engine.assessment import report, together_report
 from ..engine.change import ChangeError
 from ..engine.gates import assess
+from ..engine.together import assess_together
 from .analysis import Analysis, current
 from .guard import Recorder, Simulator, Viewer
 from .lab import WARNING
@@ -140,6 +141,10 @@ class Plan(Body):
             removes=frozenset(self.removes)), frozenset((e.kind, e.about) for e in self.evidence))
 
 
+class Chosen(Body):
+    projects: list[str] = Field(min_length=2, max_length=10)
+
+
 def _find(a: Analysis, id: str) -> Project:
     project = next((p for p in a.world.projects if p.id == id), None)
     if project is None:
@@ -180,4 +185,17 @@ def assess_plan(body: Plan, request: Request, account: Simulator, a: Now) -> dic
         raise HTTPException(422, str(e)) from None
     with request.app.state.db.begin() as conn:
         audit(conn, account.username, "simulation.change", body.name, verdict=result["verdict"])
+    return {"warning": WARNING, **result}
+
+
+@router.post("/simulations/projects-together", tags=["simulation"])
+def assess_several(body: Chosen, request: Request, account: Simulator, a: Now) -> dict:
+    """What would happen if all of these planned projects went live, and what does no single assessment show?"""
+    chosen = [_find(a, id) for id in body.projects]
+    try:
+        result = together_report(assess_together(a.changes, chosen))
+    except ChangeError as e:
+        raise HTTPException(422, str(e)) from None
+    with request.app.state.db.begin() as conn:
+        audit(conn, account.username, "simulation.projects-together", ", ".join(body.projects), verdict=result["verdict"])
     return {"warning": WARNING, **result}

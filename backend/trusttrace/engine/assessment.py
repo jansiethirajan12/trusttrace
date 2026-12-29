@@ -9,6 +9,7 @@ from .change import ChangeLab, Impact, Link
 from .findings import ASSUMPTIONS
 from .gates import Assessment, assess
 from .safer import find_safer
+from .together import Together
 
 MAX_PATHS = 10
 
@@ -29,6 +30,17 @@ def report(lab: ChangeLab, project: Project) -> dict:
         "assumptions": [*ASSUMPTIONS, "The plan is complete: whatever it does not mention cannot be assessed.",
                         "A document counts as provided when the plan names it. Its content is not checked."],
     }
+
+
+def together_report(t: Together) -> dict:
+    return {
+        "projects": [{"id": a.project.id, "name": a.project.name, "verdict": a.verdict, "added_exposure": a.impact.added,
+                      "removed_exposure": a.impact.removed} for a in t.alone],
+        **_judgement(t.joint), "added_exposure": t.joint.impact.added, "removed_exposure": t.joint.impact.removed,
+        "only_together": [{"kind": x.kind, "subject": x.subject, "detail": x.detail, "needs": list(x.projects),
+                           "route": list(x.route)} for x in t.interactions],
+        "assumptions": [*ASSUMPTIONS, "All chosen projects are live at the same time. The order of their go-live dates is not "
+                        "examined."]}
 
 
 def _judgement(a: Assessment) -> dict:

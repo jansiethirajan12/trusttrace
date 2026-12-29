@@ -13,7 +13,7 @@ def run(monkeypatch, capsys, *args):
 
 def test_overview_lists_every_project(monkeypatch, capsys):
     out = run(monkeypatch, capsys)
-    assert out.count("prj-") == 5 and "advice" in out
+    assert out.count("prj-") == 7 and "advice" in out
 
 
 def test_full_report_names_cause_and_remedy(monkeypatch, capsys):

@@ -37,7 +37,21 @@ Then start it and open http://127.0.0.1:8000/docs:
 If you stored the company before the change lab existed, run `migrate`, then store it again with
 `python -m trusttrace.manage seed --label with-projects`. The API always shows the newest snapshot.
 
-Tests use SQLite unless `TRUSTTRACE_TEST_POSTGRES` holds the URL of a PostgreSQL test database; then they use both.
+### Website
+
+Needs Node.js 24.15 or newer (not 25), and the database and API from above. In a second terminal, in the `frontend` folder:
+
+```powershell
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:3000 and log in with the user you created. `npm test`, `npm run types` and `npm run lint` check it.
+If the API runs somewhere else, set `TRUSTTRACE_API_URL` before starting the website.
+
+### Tests
+
+Python tests use SQLite unless `TRUSTTRACE_TEST_POSTGRES` holds the URL of a PostgreSQL test database; then they use both.
 Add `-n 6` to pytest to run them in parallel.
 
 ## Status
@@ -48,7 +62,8 @@ Add `-n 6` to pytest to run them in parallel.
 | Trust drift, drift history, trust debt, terminal report | Working and tested |
 | PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
 | Security change lab: five planned projects, before/after comparison, security gates, safer version | Working and tested |
-| OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
+| Website with seven screens, trust graph on any date, comparison of two dates | Working and tested; the Research Lab only lists pending experiments |
+| OPA, AI assistant, PDF export, comparison of stored snapshots, full Docker Compose, monitoring | Not built yet |
 | Research experiments | Pending; no results are claimed |
 
 ## Read next

@@ -19,15 +19,21 @@ from ..db.engine import connect
 from ..observe import Monitor, configure_logging
 from ..policy.opa import PolicyUnavailable, policy_from
 from ..settings import Settings, load_settings
+from ..tracing import start_tracing
 from . import assistant, changes, company, lab, people, research, snapshots, status
 from .analysis import AnalysisStore
+
+# FastAPI's own tracing records full addresses and error texts, which can name people. observe.py does it without them
+FRAMEWORK_TRACING = {"tracing": False, "operation_spans": False, "metrics": False, "logs": False, "auto_configure": False}
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
     app = FastAPI(title="TrustTrace", version="0.1.0",
-                  description="Research prototype on fictional data. It recommends; it never changes a real system.")
+                  description="Research prototype on fictional data. It recommends; it never changes a real system.",
+                  telemetry=FRAMEWORK_TRACING)
     app.state.settings = settings or load_settings()
     configure_logging(app.state.settings.log_format)
+    start_tracing()
     app.state.monitor = Monitor()
     app.add_middleware(app.state.monitor.middleware)
     app.state.db = connect(app.state.settings.database_url)

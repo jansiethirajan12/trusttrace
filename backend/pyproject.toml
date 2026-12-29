@@ -2,12 +2,14 @@
 name = "trusttrace"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["fastapi", "uvicorn[standard]", "sqlalchemy", "networkx", "pyjwt", "reportlab", "httpx",
-                "alembic", "psycopg[binary]", "python-dotenv"]
+dependencies = ["fastapi>=0.169", "uvicorn[standard]", "sqlalchemy", "networkx", "pyjwt", "reportlab", "httpx",
+                "alembic", "psycopg[binary]", "python-dotenv", "opentelemetry-api"]
 
 [project.optional-dependencies]
 claude = ["anthropic>=1"]
-dev = ["pytest", "pytest-xdist", "pypdf", "ruff", "anthropic>=1"]
+tracing = ["opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http"]
+dev = ["pytest", "pytest-xdist", "pypdf", "opentelemetry-sdk",
+       "opentelemetry-exporter-otlp-proto-http", "ruff", "anthropic>=1"]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "tests"]

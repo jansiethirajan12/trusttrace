@@ -15,6 +15,7 @@ import json
 import httpx
 
 from ..engine.gates import FAIL, NOT_APPLICABLE, PASS, WAITING, Gate
+from ..tracing import step
 
 DECISION = "/v1/data/trusttrace/gates/decisions"
 STATUSES = {PASS, FAIL, WAITING, NOT_APPLICABLE}
@@ -51,9 +52,10 @@ class OpaPolicy:
 
     def _ask(self, method: str, path: str, body: dict | None = None) -> dict:
         try:
-            answer = self._client.request(method, path, json=body)
-            answer.raise_for_status()
-            return answer.json()
+            with step("ask policy server"):
+                answer = self._client.request(method, path, json=body)
+                answer.raise_for_status()
+                return answer.json()
         except (httpx.HTTPError, ValueError):
             raise PolicyUnavailable("the policy server gave no answer, so there is no verdict") from None
 

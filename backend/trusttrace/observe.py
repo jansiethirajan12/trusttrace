@@ -19,6 +19,8 @@ from contextvars import ContextVar
 from datetime import UTC, datetime
 from threading import Lock
 
+from .tracing import current_trace, failed, request_span
+
 log = logging.getLogger("trusttrace")
 request_id: ContextVar[str | None] = ContextVar("request_id", default=None)
 
@@ -28,7 +30,8 @@ class JsonLines(logging.Formatter):
 
     def format(self, record: logging.LogRecord) -> str:
         line = {"at": datetime.fromtimestamp(record.created, UTC).isoformat(), "level": record.levelname.lower(),
-                "event": record.getMessage(), "request": request_id.get(), **getattr(record, "fields", {})}
+                "event": record.getMessage(), "request": request_id.get(),
+                "trace_id": current_trace(), **getattr(record, "fields", {})}
         return json.dumps({k: v for k, v in line.items() if v is not None}, default=str)
 
 
@@ -89,6 +92,10 @@ class Monitor:
             if scope["type"] != "http":
                 await app(scope, receive, send)
                 return
+            with request_span(scope["method"], scope["headers"]) as span:
+                await watched(scope, receive, send, span)
+
+        async def watched(scope, receive, send, span) -> None:
             reference, started, status = secrets.token_hex(6), time.perf_counter(), 0
             token = request_id.set(reference)
 
@@ -104,6 +111,7 @@ class Monitor:
                     await app(scope, receive, answer)
                 except Exception as e:
                     route = _route(scope)
+                    failed(span, type(e).__name__)
                     self.error(route, reference, type(e).__name__)
                     event("error", logging.ERROR, route=route, kind=type(e).__name__,
                           trace="".join(traceback.format_exception(e)))
@@ -115,6 +123,9 @@ class Monitor:
                     await send({"type": "http.response.body", "body": json.dumps(body).encode()})
             finally:
                 route, ms = _route(scope), (time.perf_counter() - started) * 1000
+                span.update_name(route)
+                span.set_attributes({"http.request.method": scope["method"], "http.route": route.partition(" ")[2],
+                                     "http.response.status_code": status or 500})
                 self.note(route, status or 500, ms)
                 quiet = route == "GET /health" and status == 200  # asked every few seconds by Docker
                 event("request", logging.DEBUG if quiet else logging.INFO, route=route, status=status or 500,

@@ -15,6 +15,7 @@ from ..assistant.models import ModelProblem
 from ..db.records import audit
 from ..engine.findings import investigate
 from ..engine.graph import compare, graph_at
+from ..tracing import step
 from .analysis import Analysis, current
 from .company import known_date
 from .guard import Simulator, Viewer
@@ -109,7 +110,8 @@ def ask(sent: Asked, request: Request, account: Simulator, a: Now) -> AnswerOut:
     if model and not _places.acquire(blocking=False):
         raise HTTPException(429, "the assistant is busy with other questions, try again in a moment")
     try:
-        result = answer(sent.task, dossier, names, model, sent.question.strip())
+        with step("write answer", task=sent.task, uses_model=model is not None):
+            result = answer(sent.task, dossier, names, model, sent.question.strip())
     except ModelProblem as problem:
         raise HTTPException(503, f"no answer: {problem}") from None
     finally:

@@ -19,6 +19,7 @@ from ..engine.debt import build_debt
 from ..engine.discovery import discover
 from ..engine.drift import collect_signals
 from ..engine.history import drift_history
+from ..tracing import step
 
 Policy = Callable[[dict], list] | None
 
@@ -79,7 +80,10 @@ class AnalysisStore:
     def _analysis(self, conn: sa.Connection, row: sa.Row) -> Analysis:
         with self._lock:  # if many ask at once, only the first one does the work
             if row.id not in self._done:
-                self._done[row.id] = Analysis(load_world(conn, row.id), row.label, self.cfg, self.policy)
+                with step("load snapshot"):
+                    world = load_world(conn, row.id)
+                with step("analyse company", items=len(world.nodes), events=len(world.events)):
+                    self._done[row.id] = Analysis(world, row.label, self.cfg, self.policy)
             self._done.move_to_end(row.id)
             while len(self._done) > self.KEEP:
                 self._done.popitem(last=False)

@@ -32,7 +32,8 @@ def package(running, paths):
 def test_the_package_holds_every_record_it_cites(running, package):
     ids = cited(package["entry"]["payload"]["finding"])
     assert len(ids) > 100 and [r["id"] for r in package["source_records"]] == ids and not package["records_not_found"]
-    first, shown = package["source_records"][0], running.viewer.get(f"/evidence/{ids[0]}").json()
+    first = next(r for r in package["source_records"] if r["kind"] == "event")
+    shown = running.viewer.get(f"/evidence/{first['id']}").json()
     assert {**first, "ts": datetime.fromisoformat(first["ts"])} == {**shown, "ts": datetime.fromisoformat(shown["ts"])}
     assert package["integrity"]["entry_unchanged"] and package["integrity"]["ledger_intact"]
 
@@ -55,6 +56,14 @@ def test_changes_to_the_file_are_noticed(package, tmp_path):
     file.write_text(json.dumps(softer), encoding="utf-8")
     with pytest.raises(SystemExit, match="ALTERED"):
         main(["check-package", str(file)])
+
+
+def test_a_changed_source_record_is_noticed_too(package):
+    """The finding holds a hash of every record it cites, so the records cannot be exchanged after the fact."""
+    forged = copy.deepcopy(package)
+    forged["source_records"][3]["kind"] = "something else"
+    ok, message = check_package(forged)
+    assert not ok and "ALTERED: 1 source records" in message and forged["source_records"][3]["id"] in message
 
 
 def test_the_pdf_tells_the_whole_story(running, paths, package):

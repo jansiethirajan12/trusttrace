@@ -128,7 +128,7 @@ def record_finding(body: Target, request: Request, account: Recorder, a: Now) ->
     """The server investigates and records its own result. A caller cannot submit a finding of their own making."""
     finding = investigate(a.found, a.identity(body.identity), a.cfg)
     with request.app.state.db.begin() as conn:  # both are stored, or neither is
-        entry = append_to_ledger(conn, {"finding": finding, "snapshot": a.label, "recorded_by": account.username})
+        entry = append_to_ledger(conn, a.seal(finding, account.username))
         audit(conn, account.username, "finding.recorded", body.identity, seq=entry.seq, finding=finding["id"])
     return {"seq": entry.seq, "hash": entry.hash, "finding": finding}
 

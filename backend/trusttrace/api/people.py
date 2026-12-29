@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query, Request
-from pydantic import BaseModel, ConfigDict, Field, SecretStr
+from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 
 from ..auth.accounts import AccountError, TooManyFailures, change_account, create_account, list_accounts, log_in
 from ..db.records import read_audit
@@ -17,6 +17,18 @@ Role = Literal["viewer", "analyst", "admin"]
 
 class Body(BaseModel):
     model_config = ConfigDict(extra="forbid")  # a misspelled field is an error, not silently ignored
+
+    @model_validator(mode="before")
+    @classmethod
+    def storable(cls, sent: object) -> object:
+        def check(value: object) -> None:
+            if isinstance(value, str) and "\x00" in value:
+                raise ValueError("text contains a character that is not allowed")
+            for part in value.values() if isinstance(value, dict) else value if isinstance(value, list) else ():
+                check(part)
+
+        check(sent)
+        return sent
 
 
 class Login(Body):
@@ -100,7 +112,7 @@ def change_user(username: str, body: UserChange, request: Request, admin: Manage
 
 @router.get("/audit", tags=["administration"])
 def audit_log(request: Request, _: Manager, limit: Annotated[int, Query(ge=1, le=500)] = 100,
-              before: int | None = None) -> list[dict]:
+              before: Annotated[int | None, Query(ge=1, le=2**31 - 1)] = None) -> list[dict]:
     """Who did what, newest first. Pass the last id as `before` to read further back."""
     with request.app.state.db.connect() as conn:
         return read_audit(conn, limit, before)

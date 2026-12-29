@@ -2,17 +2,22 @@
 
 from __future__ import annotations
 
+from collections import Counter
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import AwareDatetime, BaseModel
 
 from ..domain import Perm
+from ..engine.attenuation import DelegationCheck, check_delegations
 from ..engine.authority import authority_inflation, trace_lineage
 from ..engine.behaviour import compare_behaviour
+from ..engine.capability import capabilities
+from ..engine.detections import RULES, Detection
 from ..engine.graph import Edge, compare, graph_at
 from ..engine.history import timeline
+from ..engine.records import story
 from .analysis import Analysis, current
 from .guard import need
 
@@ -42,6 +47,8 @@ class Overview(BaseModel):
     hidden_links: int
     drift_alerts: int
     trust_debt: float
+    alert_line: float  # drift score from which an identity counts as an alert
+    detections: dict[str, int]  # by severity
 
 
 class GraphNode(BaseModel):
@@ -59,10 +66,12 @@ class GraphNode(BaseModel):
 class GraphEdge(BaseModel):
     source: str
     target: str
-    kind: Literal["delegates_to", "runs_as", "depends_on", "has_access", "possible_link"]
-    status: Literal["declared", "observed", "inferred"]
+    kind: Literal["owns", "delegates_to", "runs_as", "holds_secret_of", "depends_on", "has_access", "possible_link"]
+    status: Literal["declared", "observed", "inferred", "planned"]
+    classification: Literal["confirmed", "inferred", "hypothetical"]
     confidence: float
-    since: datetime
+    since: datetime  # first observed
+    last_seen: datetime | None  # last observed in use; empty if no log line shows it
     detail: str
     evidence: list[str]
 
@@ -104,15 +113,17 @@ def overview(a: Now) -> Overview:
     """The company in a few numbers."""
     people = [n for n in a.world.nodes.values() if n.is_identity]
     return Overview(
-        snapshot=a.label, as_of=a.world.now, records_begin=min(e.since for e in graph_at(a.found).edges),
+        snapshot=a.label, as_of=a.world.now, records_begin=min((e.since for e in graph_at(a.found).edges), default=a.world.now),
         identities=len(people), unregistered=sum(not n.registered for n in people),
         hidden_links=len(a.found.hidden), trust_debt=a.debt.total(a.world.now),
+        alert_line=a.cfg.drift_alert,
+        detections={s: sum(d.severity == s for d in a.detections) for s in ("high", "medium", "low")},
         drift_alerts=sum(h.now.score >= a.cfg.drift_alert for h in a.stories.values()))
 
 
 def _edge(e: Edge) -> GraphEdge:
-    return GraphEdge(source=e.source, target=e.target, kind=e.kind, status=e.status, confidence=e.confidence,
-                     since=e.since, detail=e.detail, evidence=list(e.evidence))
+    return GraphEdge(source=e.source, target=e.target, kind=e.kind, status=e.status, classification=e.classification,
+                     confidence=e.confidence, since=e.since, last_seen=e.last_seen, detail=e.detail, evidence=list(e.evidence))
 
 
 def known_date(a: Analysis, when: datetime) -> datetime:
@@ -122,9 +133,11 @@ def known_date(a: Analysis, when: datetime) -> datetime:
 
 
 @router.get("/graph")
-def graph(a: Now, at: AwareDatetime | None = None) -> Graph:
-    """Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's."""
-    seen = graph_at(a.found, known_date(a, at) if at else None)
+def graph(a: Now, at: AwareDatetime | None = None, planned: bool = False) -> Graph:
+    """Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's.
+
+    With `planned`, it also contains what projects want to add. Those items are marked: nothing of them exists."""
+    seen = graph_at(a.found, known_date(a, at) if at else None, planned)
     return Graph(at=seen.at, edges=[_edge(e) for e in seen.edges], nodes=[
         GraphNode(id=n.id, type=n.type, name=n.name, owner=n.owner, registered=n.registered, criticality=n.criticality,
                   status="active" if n.retired_at and seen.at < n.retired_at else n.status,
@@ -142,16 +155,110 @@ def graph_changes(a: Now, since: AwareDatetime, until: AwareDatetime | None = No
                    gone_edges=[_edge(e) for e in c.gone_edges], changed_edges=[_edge(e) for e in c.changed_edges])
 
 
+class Issue(BaseModel):
+    id: str
+    rule: str
+    title: str
+    identity: str  # the subject; for unregistered applications it is the application
+    detail: str
+    severity: Literal["high", "medium", "low"]
+    confidence: float  # how sure the evidence makes us, not how bad it is
+    why: str
+    affected: list[str]
+    first_seen: datetime | None
+    last_seen: datetime | None
+    evidence: list[str]
+
+
+def _issue(d: Detection) -> Issue:
+    return Issue(id=d.id, identity=d.subject, title=RULES[d.rule], **{k: v for k, v in vars(d).items() if k != "subject"})
+
+
 @router.get("/issues")
-def issues(a: Now) -> list[dict]:
-    """What discovery found wrong, with the records that show it."""
-    return [{"rule": i.rule, "identity": i.subject, "detail": i.detail, "evidence": i.evidence} for i in a.found.issues]
+def issues(a: Now, rule: str | None = None, identity: str | None = None,
+           severity: Literal["high", "medium", "low"] | None = None) -> list[Issue]:
+    """Every problem that a rule detected, the most serious first, with its evidence and how sure it is.
+
+    `identity` finds everything that affects this identity or application, not only what it causes."""
+    if rule is not None and rule not in RULES:
+        raise HTTPException(422, f"unknown rule. Choose from: {', '.join(RULES)}")
+    return [_issue(d) for d in a.detections if rule in (None, d.rule) and severity in (None, d.severity)
+            and (identity is None or identity in d.affected)]
+
+
+class AffectedItem(BaseModel):
+    id: str
+    type: str
+    is_identity: bool
+
+
+class TimelineEntry(BaseModel):
+    at: datetime
+    record: str
+    kind: str
+    text: str
+
+
+class IssueDetails(BaseModel):
+    issue: Issue
+    affected: list[AffectedItem]
+    timeline: list[TimelineEntry]
+    capabilities: list[str]  # business services that depend on something involved here
+
+
+@router.get("/issues/{id}")
+def issue(id: str, a: Now) -> IssueDetails:
+    """One problem in full: the cited records in order of time, everything it touches, and what the business has at stake."""
+    d = next((d for d in a.detections if d.id == id), None)
+    if d is None:
+        raise HTTPException(404, f"no problem with the id {id}")
+    nodes = [a.world.nodes[i] for i in d.affected]
+    return IssueDetails(
+        issue=_issue(d), affected=[AffectedItem(id=n.id, type=n.type, is_identity=n.is_identity) for n in nodes],
+        timeline=[TimelineEntry(**vars(m)) for m in story(a.world, d.evidence)],
+        capabilities=list(dict.fromkeys(s.id for n in nodes if not n.is_identity for s in capabilities(a.world, n.id))))
+
+
+class DelegationRow(BaseModel):
+    id: str
+    parent: str
+    child: str
+    mode: Literal["passthrough", "scoped"]
+    status: Literal["declared", "observed"]
+    since: datetime
+    verdict: Literal["within limits", "excessive", "expands authority"]
+    attenuates: bool  # the child gets strictly less than the parent has
+    received: list[str]
+    beyond_parent: list[str]
+    unapproved: list[str]
+    withheld: list[str]
+    evidence: list[str]
+
+
+def _delegation(c: DelegationCheck) -> DelegationRow:
+    d, names = c.delegation, lambda perms: [str(p) for p in sorted(perms)]
+    return DelegationRow(
+        id=d.id, parent=d.parent, child=d.child, mode=d.mode, status=d.status, since=d.created_at, verdict=c.verdict,
+        attenuates=c.attenuates, received=names(c.received), beyond_parent=names(c.beyond_parent),
+        unapproved=names(c.unapproved), withheld=names(c.withheld), evidence=[d.id, *d.evidence])
+
+
+@router.get("/delegations")
+def delegations(a: Now, identity: str | None = None) -> list[DelegationRow]:
+    """Who passed authority to whom, and whether each step hands on more than it may. The most serious first."""
+    return [_delegation(c) for c in check_delegations(a.world, a.authority)
+            if identity in (None, c.delegation.parent, c.delegation.child)]
 
 
 @router.get("/identities")
-def identities(a: Now) -> list[IdentityRow]:
-    """Worst drift first."""
-    return sorted((_row(a, n.id) for n in a.world.nodes.values() if n.is_identity), key=lambda r: (-r.drift, r.id))
+def identities(a: Now, q: Annotated[str, Query(max_length=200)] = "", type: str | None = None,
+               registered: bool | None = None, limit: Annotated[int, Query(ge=1, le=10_000)] = 10_000) -> list[IdentityRow]:
+    """Search by part of the name, owner or purpose, by type, or for unregistered ones. Worst drift first."""
+    wanted = q.strip().lower()
+    found = [n for n in a.world.nodes.values() if n.is_identity and type in (None, n.type)
+             and registered in (None, n.registered)
+             and any(wanted in text.lower() for text in (n.id, n.owner or "", n.purpose))]
+    return sorted((_row(a, n.id) for n in found), key=lambda r: (-r.drift, r.id))[:limit]
 
 
 @router.get("/identities/{id}")
@@ -159,8 +266,21 @@ def identity(id: str, a: Now) -> dict:
     """One identity, and what is wrong with it."""
     n = a.world.nodes[a.identity(id)]
     return {**_row(a, id).model_dump(), "name": n.name, "purpose": n.purpose, "created_at": n.created_at,
-            "issues": [{"rule": i.rule, "detail": i.detail, "evidence": i.evidence}
-                       for i in a.found.issues if i.subject == id]}
+            "credentials": [{"id": c.id, "created_at": c.created_at, "expires_at": c.expires_at, "stored_in": c.stored_in}
+                            for c in a.world.credentials if c.subject == id],
+            "issues": [_issue(d) for d in a.detections if d.subject == id]}
+
+
+@router.get("/identities/{id}/instances")
+def instances(id: str, a: Now) -> list[dict]:
+    """The running copies of an agent, latest first. All of them share the agent's identity and power."""
+    a.identity(id)
+    seen = Counter(e.instance for e in a.world.events if e.actor == id and e.instance)
+    listed = [{"id": i.id, "in_inventory": True, "host": i.host, "started_at": i.started_at, "ended_at": i.ended_at,
+               "events": seen.pop(i.id, 0)} for i in a.world.instances if i.agent == id]
+    strange = [{"id": i, "in_inventory": False, "host": None, "started_at": None, "ended_at": None, "events": n}
+               for i, n in sorted(seen.items())]
+    return strange + sorted(listed, key=lambda i: i["started_at"], reverse=True)
 
 
 @router.get("/identities/{id}/authority")
@@ -173,7 +293,8 @@ def authority(id: str, a: Now) -> dict:
         "identity": id, "unapproved_share": round(inflation.share, 3),
         "approved_weight": inflation.approved, "unapproved_weight": inflation.unapproved,
         "permissions": [{"resource": p.resource, "action": p.action, "approved": p not in unapproved,
-                         "unapproved_weight": unapproved.get(p, 0), "chain": h.chain, "basis": h.basis}
+                         "unapproved_weight": unapproved.get(p, 0), "chain": h.chain, "basis": h.basis,
+                         "data_class": a.world.nodes[p.resource].data_class}
                         for p, h in sorted(held.items())]}
 
 
@@ -183,7 +304,13 @@ def lineage(id: str, a: Now, perm: Annotated[Perm, Depends(permission)]) -> dict
     x = trace_lineage(a.world, a.identity(id), perm, a.authority)
     if x is None:
         raise HTTPException(404, f"{id} does not hold {perm}")
+    target = a.world.nodes[perm.resource]
     return {"identity": id, "permission": str(perm), "accountable_human": x.origin,
+            "delegated_by": x.delegated_by, "how": "inherited" if x.held.inherited else "granted", "basis": x.held.basis,
+            "credentials": x.credentials, "instances": x.instances, "other_sources": x.other_sources,
+            "target": {"id": target.id, "type": target.type, "criticality": target.criticality,
+                       "data_class": target.data_class},
+            "capabilities": [{"id": s.id, "criticality": s.criticality} for s in capabilities(a.world, perm.resource)],
             "chain": [{"identity": who, "approval": approval} for who, approval in x.approvals],
             "approval_lost_at": x.approval_lost_at, "times_used": x.times_used, "evidence": x.evidence}
 

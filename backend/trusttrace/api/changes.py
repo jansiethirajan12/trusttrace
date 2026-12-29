@@ -166,7 +166,7 @@ def record_assessment(id: str, request: Request, account: Recorder, a: Now) -> d
     """Recalculates the assessment and records it in the evidence ledger."""
     result = report(a.changes, _find(a, id))
     with request.app.state.db.begin() as conn:
-        entry = append_to_ledger(conn, {"finding": result, "snapshot": a.label, "recorded_by": account.username})
+        entry = append_to_ledger(conn, a.seal(result, account.username))
         audit(conn, account.username, "assessment.recorded", id, seq=entry.seq, verdict=result["verdict"])
     return {"seq": entry.seq, "hash": entry.hash, "finding": result}
 

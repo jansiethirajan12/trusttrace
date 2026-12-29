@@ -27,8 +27,12 @@ def collect(viewer, analyst) -> dict[str, object]:
         "drift": OF_AGENT + "/drift", "evidence": "/evidence/dlg-01", "projects": "/projects",
         "assessment": "/projects/prj-cloud-settlement/assessment", "findings": "/findings",
         "snapshots": "/snapshots", "comparison": COMPARISON,
-        "research": "/research", "finding": f"/findings/{recorded['seq']}", "verify": "/ledger/verify"}
+        "research": "/research", "finding": f"/findings/{recorded['seq']}", "verify": "/ledger/verify",
+        "planned": "/graph?planned=true", "delegations": "/delegations?identity=agent:ledger-sweeper",
+        "instances": "/identities/agent:concierge/instances", "records": "/snapshots/verify"}
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
+    first = next(i for i in answers["issues"] if i["identity"] == AGENT["identity"])
+    answers["issue"] = viewer.get(f"/issues/{first['id']}").json()
     answers["rehearsal"] = analyst.post("/simulations/rehearse", json=AGENT).json()
     answers["containment"] = analyst.post("/simulations/containment", json=AGENT).json()
     answers["assistant"] = analyst.post("/assistant/answers", json={"task": "briefing", **AGENT}).json()

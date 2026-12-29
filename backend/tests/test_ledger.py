@@ -1,6 +1,7 @@
 from dataclasses import replace
 
 from trusttrace.engine.findings import investigate
+from trusttrace.engine.records import source_records
 from trusttrace.ledger.chain import Ledger
 
 
@@ -33,11 +34,11 @@ def test_a_full_rewrite_is_caught_only_by_the_saved_head():
     assert not rewritten.verify(original.head)[0]
 
 
-def test_every_event_cited_by_a_finding_exists(company):
-    world, _, found = company
-    known = {e.id for e in world.events}
+def test_every_record_cited_by_a_finding_exists(company):
+    _, _, found = company
+    known = source_records(found.world).keys()
     f = investigate(found, "agent:ledger-sweeper")
     cited = [x for i in f["observed"]["issues"] for x in i["evidence"]]
     cited += [x for r in f["observed"]["relationships"] + f["inferred"]["relationships"] for x in r["evidence"]]
-    cited += [x for r in f["observed"]["lineage"] for x in r["evidence"] if x.startswith("ev-")]
+    cited += [x for r in f["observed"]["lineage"] for x in r["evidence"]]
     assert cited and set(cited) <= known

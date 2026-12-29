@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 
 from ..assistant.models import model_from
 from ..config import Config
-from ..db.companies import NoSnapshot
+from ..db.companies import AlteredSnapshot, NoSnapshot
 from ..db.engine import connect
 from ..observe import Monitor, configure_logging
 from ..policy.opa import PolicyUnavailable, policy_from
@@ -22,6 +22,7 @@ from ..settings import Settings, load_settings
 from ..tracing import start_tracing
 from . import assistant, changes, company, lab, people, research, snapshots, status
 from .analysis import AnalysisStore
+from .limits import limits
 
 # FastAPI's own tracing records full addresses and error texts, which can name people. observe.py does it without them
 FRAMEWORK_TRACING = {"tracing": False, "operation_spans": False, "metrics": False, "logs": False, "auto_configure": False}
@@ -35,7 +36,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     configure_logging(app.state.settings.log_format)
     start_tracing()
     app.state.monitor = Monitor()
-    app.add_middleware(app.state.monitor.middleware)
+    app.add_middleware(limits)
+    app.add_middleware(app.state.monitor.middleware)  # added last, so it is outermost and also counts what is refused
     app.state.db = connect(app.state.settings.database_url)
     app.state.model = model_from(app.state.settings)
     app.state.analyses = AnalysisStore(app.state.db, Config(), policy_from(app.state.settings.opa_url))
@@ -60,6 +62,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @app.exception_handler(NoSnapshot)
     def no_company(_: Request, error: NoSnapshot) -> JSONResponse:
+        return JSONResponse({"detail": str(error)}, 503)
+
+    @app.exception_handler(AlteredSnapshot)
+    def altered(_: Request, error: AlteredSnapshot) -> JSONResponse:
         return JSONResponse({"detail": str(error)}, 503)
 
     @app.exception_handler(PolicyUnavailable)

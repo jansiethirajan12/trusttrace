@@ -10,6 +10,7 @@ from trusttrace.engine.drift import collect_signals
 from trusttrace.engine.findings import investigate
 from trusttrace.engine.graph import compare, graph_at
 from trusttrace.engine.history import drift_history
+from trusttrace.engine.records import source_records
 
 CFG = Config()
 SWEEPER = "agent:ledger-sweeper"
@@ -36,8 +37,7 @@ def test_facts_are_numbered_without_gaps_and_never_empty(dossiers):
 
 
 def test_every_quoted_record_exists_and_observed_facts_have_one(company, dossiers):
-    w = company[2].world
-    records = {r.id for group in (w.events, w.grants, w.delegations, w.approvals, w.credentials) for r in group}
+    records = source_records(company[2].world).keys()
     for d in dossiers.values():
         for f in d.facts:
             assert set(f.evidence) <= records

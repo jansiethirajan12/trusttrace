@@ -31,11 +31,14 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | Request | What it does | In the address | Who may |
 |---|---|---|---|
 | `GET /overview` | The company in a few numbers. | - | viewer, analyst, admin |
-| `GET /graph` | Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's. | `at` (optional) | viewer, analyst, admin |
+| `GET /graph` | Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's. | `at` (optional), `planned` (optional) | viewer, analyst, admin |
 | `GET /graph/changes` | What appeared, disappeared or changed between two dates. | `since`, `until` (optional) | viewer, analyst, admin |
-| `GET /issues` | What discovery found wrong, with the records that show it. | - | viewer, analyst, admin |
-| `GET /identities` | Worst drift first. | - | viewer, analyst, admin |
+| `GET /issues` | Every problem that a rule detected, the most serious first, with its evidence and how sure it is. | `rule` (optional), `identity` (optional), `severity` (optional) | viewer, analyst, admin |
+| `GET /issues/{id}` | One problem in full: the cited records in order of time, everything it touches, and what the business has at stake. | - | viewer, analyst, admin |
+| `GET /delegations` | Who passed authority to whom, and whether each step hands on more than it may. The most serious first. | `identity` (optional) | viewer, analyst, admin |
+| `GET /identities` | Search by part of the name, owner or purpose, by type, or for unregistered ones. Worst drift first. | `q` (optional), `type` (optional), `registered` (optional), `limit` (optional) | viewer, analyst, admin |
 | `GET /identities/{id}` | One identity, and what is wrong with it. | - | viewer, analyst, admin |
+| `GET /identities/{id}/instances` | The running copies of an agent, latest first. All of them share the agent's identity and power. | - | viewer, analyst, admin |
 | `GET /identities/{id}/authority` | Authority DNA: every permission this identity really has, how it got there, and whether anyone approved it. | - | viewer, analyst, admin |
 | `GET /identities/{id}/lineage` | The full story of one permission, step by step from its origin. | `resource`, `action` | viewer, analyst, admin |
 | `GET /identities/{id}/drift` | How far it has moved from what was approved, week by week. | - | viewer, analyst, admin |
@@ -88,6 +91,8 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | Request | What it does | In the address | Who may |
 |---|---|---|---|
 | `GET /snapshots` | Latest state first. The current one is what every other screen shows. | - | viewer, analyst, admin |
+| `POST /snapshots` | Generate a fictional company and store it. If it is the latest state, every screen shows it from then on. | - | admin |
+| `GET /snapshots/verify` | Reads every stored source record again and compares each company with the hash made when it was stored. | - | viewer, analyst, admin |
 | `GET /snapshots/compare` | What appeared, disappeared or changed, who gained power, and how drift and debt moved. | `before`, `after` | viewer, analyst, admin |
 
 ## Status

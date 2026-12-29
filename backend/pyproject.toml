@@ -8,7 +8,7 @@ dependencies = ["fastapi>=0.169", "uvicorn[standard]", "sqlalchemy", "networkx",
 [project.optional-dependencies]
 claude = ["anthropic>=1"]
 tracing = ["opentelemetry-sdk", "opentelemetry-exporter-otlp-proto-http"]
-dev = ["pytest", "pytest-xdist", "pypdf", "opentelemetry-sdk",
+dev = ["pytest", "pytest-xdist", "pytest-timeout", "hypothesis", "pypdf", "opentelemetry-sdk",
        "opentelemetry-exporter-otlp-proto-http", "ruff", "anthropic>=1"]
 
 [tool.pytest.ini_options]

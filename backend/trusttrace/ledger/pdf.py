@@ -96,6 +96,13 @@ def _identity(f: dict) -> list:
     out += [_p(" -> ".join(p["nodes"]), SMALL) for p in sim["paths"][:5]]
     if len(sim["paths"]) > 5:
         out.append(_p("Five example routes are shown. The JSON package holds more.", SMALL))
+    if impact := sim.get("business_impact"):  # entries recorded before Phase 3 do not have it
+        services = [f"{x['id']} (criticality {x['criticality']})" for x in impact["services_disrupted"]]
+        lines = (("Services it could disrupt", services),
+                 ("Data it could read", [f"{x['id']} ({x['data_class']})" for x in impact["data_exposed"]]),
+                 ("Depends on what it could change", [x["id"] for x in impact["would_feel_it"]]))
+        out += [*_h("Simulated: what that would mean for the business"),
+                _table([[name, ", ".join(items) or "none"] for name, items in lines], [0.32, 0.68], False)]
     return out + (_outcome(sim["recommendation"]) if sim["recommendation"] else [_p("No fix was recommended.")])
 
 

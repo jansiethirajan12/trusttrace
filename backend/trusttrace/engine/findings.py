@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from collections.abc import Iterable
 
 from ..config import Config
 from ..domain import World
@@ -32,6 +33,14 @@ def outcome_summary(o: Outcome) -> dict:
         "services_disrupted": list(o.services), "work_slowed": [w.name for w in o.slowed],
         "breaks_nothing_known": o.safe, "note": o.note, "counts_are_minimum": o.counts_are_minimum,
     }
+
+
+def business_impact(world: World, targets: Iterable[str], downstream: Iterable[tuple[str, int]]) -> dict:
+    """What a takeover would mean for the business, in its own terms: services, kinds of data, and who depends on them."""
+    reached = [world.nodes[t] for t in sorted(targets)]
+    return {"services_disrupted": [{"id": n.id, "criticality": n.criticality} for n in reached if n.type == "business_service"],
+            "data_exposed": [{"id": n.id, "data_class": n.data_class} for n in reached if n.data_class],
+            "would_feel_it": [{"id": id, "steps": steps} for id, steps in downstream if id not in targets]}
 
 
 def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) -> dict:
@@ -81,6 +90,7 @@ def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) 
             "targets": lab.before.targets,
             "paths": [{"nodes": p.nodes, "rules": list(p.rules)} for p in lab.before.paths[:20]],
             "path_count": len(lab.before.paths), "path_count_is_minimum": lab.before.truncated,
+            "business_impact": business_impact(world, lab.before.targets, lab.before.downstream),
             "recommendation": outcome_summary(best) if best else None,
         },
         "assumptions": ASSUMPTIONS,

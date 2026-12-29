@@ -25,6 +25,22 @@ export interface GraphChanges {
   since: string; until: string; new_nodes: string[]; new_edges: GraphEdge[]; gone_edges: GraphEdge[]; changed_edges: GraphEdge[];
 }
 
+export interface Snapshot { label: string; as_of: string; stored_at: string; current: boolean }
+
+export interface Power { permission: string; approved: boolean; weight: number }
+
+export interface IdentityChange {
+  identity: string; gained: Power[]; lost: Power[]; drift_before: number; drift_after: number; debt_before: number; debt_after: number;
+}
+
+export interface SnapshotComparison {
+  before: Overview; after: Overview; new_nodes: string[]; gone_nodes: string[];
+  changed_nodes: { id: string; field: string; before: string | null; after: string | null }[];
+  new_edges: GraphEdge[]; gone_edges: GraphEdge[];
+  changed_edges: { source: string; target: string; kind: string; before: string; after: string }[];
+  identities: IdentityChange[];
+}
+
 export interface IdentityRow {
   id: string; type: string; owner: string | null; status: string; registered: boolean; permissions: number;
   unapproved_share: number; drift: number; pattern: string; trust_debt: number;
@@ -85,7 +101,7 @@ export interface Gate { id: string; title: string; status: string; reasons: stri
 export interface Relationship { source: string; target: string; kind: string; detail: string }
 
 export interface Assessment {
-  id: string; project: string; name: string; kind: string; assessed_at: string; rules: string[]; verdict: string; gates: Gate[];
+  id: string; project: string; name: string; kind: string; assessed_at: string; rules: string[]; judged_by?: string; verdict: string; gates: Gate[];
   required_evidence: { kind: string; about: string; status: string; why: string }[];
   impact: {
     new_identities: string[]; new_systems: string[]; new_trust_relationships: Relationship[]; new_privilege_dependencies: Relationship[];

@@ -1,0 +1,31 @@
+358 possible changes, 120 tried (random seed 1): 90 noticed, 30 not noticed
+engine/attenuation.py line 48: given | beyond  ->  given & beyond
+engine/authority.py line 101: at < a.expires_at  ->  at <= a.expires_at
+engine/authority.py line 106: True  ->  False
+engine/authority.py line 112: str | None  ->  str & None
+engine/authority.py line 131: Lineage | None  ->  Lineage & None
+engine/authority.py line 15: True  ->  False
+engine/authority.py line 33: datetime | None  ->  datetime & None
+engine/detections.py line 112: e.target == n.id  ->  e.target != n.id
+engine/detections.py line 132: 0.95  ->  1.95
+engine/detections.py line 184: True  ->  False
+engine/detections.py line 65: Authority | None  ->  Authority & None
+engine/detections.py line 79: e.type == 'access'  ->  e.type != 'access'
+engine/detections.py line 88: first or min(times, default=None)  ->  first and min(times, default=None)
+engine/discovery.py line 106: 2  ->  3
+engine/discovery.py line 125: 1  ->  2
+engine/discovery.py line 130: (y, x) in known  ->  (y, x) not in known
+engine/discovery.py line 135: 0  ->  1
+engine/discovery.py line 135: i >= 0  ->  i > 0
+engine/discovery.py line 144: 0.3 + 0.5 * k / n  ->  0.3 - 0.5 * k / n
+engine/discovery.py line 144: 0.5  ->  1.5
+engine/discovery.py line 163: 1  ->  2
+engine/discovery.py line 163: kind in ('ai_agent', 'unknown')  ->  kind not in ('ai_agent', 'unknown')
+engine/discovery.py line 21: True  ->  False
+engine/discovery.py line 77: e.type == 'access' and e.success  ->  e.type == 'access' or e.success
+engine/graph.py line 111: c.stored_in and c.created_at <= at  ->  c.stored_in or c.created_at <= at
+engine/graph.py line 123: r.first_seen <= at  ->  r.first_seen < at
+engine/graph.py line 41: True  ->  False
+engine/graph.py line 94: n.created_at <= at  ->  n.created_at < at
+ledger/package.py line 63: 1  ->  2
+ledger/package.py line 78: 2  ->  3

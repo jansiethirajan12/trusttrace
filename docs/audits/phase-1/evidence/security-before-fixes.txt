@@ -1,0 +1,9 @@
+Security audit tests before the fixes, 29 December 2026, on SQLite and PostgreSQL 17:
+FAILED tests/audit/test_security.py::test_p1_019_a_huge_request_is_refused[sqlite]
+FAILED tests/audit/test_security.py::test_limits_are_checked[sqlite-/audit?before=-1]
+FAILED tests/audit/test_security.py::test_p1_018_a_number_too_large_for_the_database_is_refused[sqlite-/audit?before=99999999999999999999999]
+FAILED tests/audit/test_security.py::test_p1_019_a_huge_request_is_refused[postgres]
+FAILED tests/audit/test_security.py::test_p1_017_text_that_the_database_cannot_store_is_refused_not_a_crash[postgres]
+FAILED tests/audit/test_security.py::test_limits_are_checked[postgres-/audit?before=-1]
+FAILED tests/audit/test_security.py::test_p1_018_a_number_too_large_for_the_database_is_refused[postgres-/audit?before=99999999999999999999999]
+7 failed, 48 passed in 18.00s

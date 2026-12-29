@@ -1,0 +1,16 @@
+P1-033, 29 December 2026: the regression tests against the calculation BEFORE the fix.
+old copy
+F.F                                                                      [100%]
+E   AssertionError: assert {'d0': frozen...ion='read')})} == {'d0': frozen...tion='read')}}
+      
+      Omitting 1 identical items, use -vv to show
+      Differing items:
+      {'d0': frozenset({Perm(resource='app:x', action='read')})} != {'d0': frozenset()}
+      Use -v to get more diff
+tests\audit\test_regressions.py:136: AssertionError: assert {'d0': frozen...ion='read')})} == {'d0': frozen...tion='read')}}
+E   AssertionError: assert (2 == 1)
+     +  where 2 = len({'d0', 'd1'})
+tests\audit\test_regressions.py:144: AssertionError: assert (2 == 1)
+FAILED tests/audit/test_regressions.py::test_p1_033_only_the_source_is_blamed_if_two_delegations_begin_at_the_same_moment[ids0]
+FAILED tests/audit/test_regressions.py::test_p1_033_a_circle_from_nowhere_has_exactly_one_source
+2 failed, 1 passed, 19 deselected in 0.05s

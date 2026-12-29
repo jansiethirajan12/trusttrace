@@ -1,0 +1,16 @@
+Regression tests run on 2026-12-29 against the code BEFORE the fixes. Every FAILED line is a confirmed defect.
+
+13 failed, 1 passed in 37.36s
+FAILED tests/audit/test_regressions.py::test_p1_001_a_permission_that_was_ended_does_not_come_back_through_its_old_use
+FAILED tests/audit/test_regressions.py::test_p1_002_a_child_loses_what_its_parent_lost
+FAILED tests/audit/test_regressions.py::test_p1_003_a_refused_token_request_gives_nothing
+FAILED tests/audit/test_regressions.py::test_p1_004_one_strange_log_line_does_not_stop_the_analysis
+FAILED tests/audit/test_regressions.py::test_p1_005_a_company_without_logs_can_be_analysed
+FAILED tests/audit/test_regressions.py::test_p1_006_an_identity_that_only_received_a_token_is_discovered
+FAILED tests/audit/test_regressions.py::test_p1_007_the_story_of_a_permission_does_not_depend_on_the_order_of_the_records
+FAILED tests/audit/test_regressions.py::test_p1_008_a_persons_own_permission_is_accounted_for_by_that_person
+FAILED tests/audit/test_regressions.py::test_p1_009_the_lineage_names_the_credential_that_was_really_used
+FAILED tests/audit/test_regressions.py::test_p1_010_nobody_can_approve_their_own_power
+FAILED tests/audit/test_regressions.py::test_p1_011_every_connection_on_the_map_can_be_traced_to_a_record
+FAILED tests/audit/test_regressions.py::test_p1_012_many_loops_do_not_freeze_the_search
+FAILED tests/audit/test_regressions.py::test_p1_013_an_earlier_state_does_not_know_the_later_owner

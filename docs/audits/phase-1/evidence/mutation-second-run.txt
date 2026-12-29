@@ -1,0 +1,15 @@
+323 possible changes, 100 tried (random seed 2): 86 noticed, 14 not noticed
+engine/capability.py line 14: d.since <= world.now  ->  d.since < world.now
+engine/detections.py line 208: len(h.delegations) > len(deepest.get(who, ((),))[0])  ->  len(h.delegations) >= len(deepest.get(who, ((),))[0])
+engine/detections.py line 61: 1  ->  2
+engine/detections.py line 79: e.type == 'access' and e.success  ->  e.type == 'access' or e.success
+engine/discovery.py line 125: 1  ->  2
+engine/discovery.py line 189: 1  ->  2
+engine/discovery.py line 223: 5  ->  6
+engine/discovery.py line 225: 5  ->  6
+engine/graph.py line 123: r.first_seen <= at  ->  r.first_seen < at
+engine/records.py line 38: r.basis == 'declared'  ->  r.basis != 'declared'
+engine/records.py line 40: ', '.join(sorted(map(str, r.scope))) or 'nothing'  ->  ', '.join(sorted(map(str, r.scope))) and 'nothing'
+ledger/chain.py line 14: 64  ->  65
+ledger/chain.py line 63: 2  ->  3
+ledger/package.py line 78: 2  ->  3

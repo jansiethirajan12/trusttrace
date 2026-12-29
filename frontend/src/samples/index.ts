@@ -17,4 +17,5 @@ export { default as lineage } from "./lineage.json";
 export { default as overview } from "./overview.json";
 export { default as projects } from "./projects.json";
 export { default as rehearsal } from "./rehearsal.json";
+export { default as research } from "./research.json";
 export { default as verify } from "./verify.json";

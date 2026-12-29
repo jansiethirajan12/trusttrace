@@ -1,8 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { EvidenceRoom } from "@/components/evidence-room";
-import { ResearchLab } from "@/components/research";
 import * as sample from "@/samples";
 import { show } from "./fake-api";
 import { address } from "./fake-navigation";
@@ -47,10 +46,4 @@ test("an entry downloads exactly as the ledger holds it", async () => {
   expect(click).toHaveBeenCalledOnce();
   const text = await new Promise<string>((done) => { const r = new FileReader(); r.onload = () => done(String(r.result)); r.readAsText(saved!); });
   expect(JSON.parse(text)).toEqual(sample.finding);
-});
-
-test("the research lab claims no results", () => {
-  render(<ResearchLab />);
-  expect(screen.getAllByText("pending")).toHaveLength(10);
-  expect(screen.queryByRole("button")).toBeNull();
 });

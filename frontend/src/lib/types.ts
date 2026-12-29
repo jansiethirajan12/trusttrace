@@ -146,3 +146,20 @@ export interface AssistantAnswer {
   statements: { text: string; kind: string; status: string; sources: string[] }[];
   withheld: { text: string; reason: string }[]; facts: AssistantFact[];
 }
+
+/** A mean with its 95% interval. All three are null when there was nothing to measure. */
+export type Interval = { mean: number; low: number; high: number; n: number } | { mean: null; low: null; high: null; n: number };
+type Measures = Record<string, Interval | undefined>;
+export type Approach = "static" | "graph" | "temporal";
+export type Reaction = "disable" | "revoke-unapproved" | "recommended";
+export type DataSet = "company" | "random" | "damaged";
+
+export interface ResearchResults {
+  state: "current" | "outdated";
+  setup: { test_seeds: number[]; calibration_seeds: number[]; datasets: Record<DataSet, string>; verdict_rule: string };
+  hypotheses: { id: string; claim: string; rule: string; verdict: string; differences: Partial<Record<DataSet, Measures>> }[];
+  summary: Record<DataSet, { approaches: Record<Approach, Measures>; containment: Record<Reaction, Measures>; evidence: { all: Measures } }>;
+  timing: { computer: string; rows: { copies: number; nodes: number; events: number; seconds: { discover: number; drift: number; rehearse: number; contain: number } }[] };
+}
+
+export type Research = { state: "pending" } | ResearchResults;

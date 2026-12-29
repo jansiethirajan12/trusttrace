@@ -24,7 +24,7 @@ def collect(viewer, analyst) -> dict[str, object]:
         "authority": OF_AGENT + "/authority", "lineage": LINEAGE, "behaviour": OF_AGENT + "/behaviour",
         "drift": OF_AGENT + "/drift", "evidence": "/evidence/dlg-01", "projects": "/projects",
         "assessment": "/projects/prj-cloud-settlement/assessment", "findings": "/findings",
-        "finding": f"/findings/{recorded['seq']}", "verify": "/ledger/verify"}
+        "research": "/research", "finding": f"/findings/{recorded['seq']}", "verify": "/ledger/verify"}
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
     answers["rehearsal"] = analyst.post("/simulations/rehearse", json=AGENT).json()
     answers["containment"] = analyst.post("/simulations/containment", json=AGENT).json()

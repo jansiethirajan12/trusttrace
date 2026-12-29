@@ -37,6 +37,15 @@ export async function request<T>(url: string, method = "GET", body?: unknown): P
 export const get = <T>(path: string) => request<T>(`/api${path}`);
 export const post = <T>(path: string, body?: unknown) => request<T>(`/api${path}`, "POST", body);
 
+/** Saves a file from the API. A failed request is reported like any other, instead of being saved as if it were the file. */
+export async function download(path: string, name: string): Promise<void> {
+  const answer = await fetch(`/api${path}`).catch(() => { throw new ApiError(0, "The TrustTrace website cannot be reached."); });
+  if (!answer.ok) throw new ApiError(answer.status, explain((await answer.json().catch(() => null))?.detail));
+  const url = URL.createObjectURL(await answer.blob());
+  Object.assign(document.createElement("a"), { href: url, download: name }).click();
+  URL.revokeObjectURL(url);
+}
+
 /** Only ever go to a page of this website after logging in, whatever the address bar says. */
 export function safeNext(next: string | null): string {
   if (!next?.startsWith("/")) return "/";

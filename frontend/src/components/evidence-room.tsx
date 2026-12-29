@@ -2,11 +2,12 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Assumptions, Figure, Id, Provenance, Section, Wait } from "./basics";
+import { Assumptions, Figure, Id, Problem, Provenance, Section, Wait } from "./basics";
 import { AssessmentView } from "./changes/assessment-view";
 import { Chain } from "./chain";
 import { Evidence } from "./evidence";
 import { Result } from "./rehearsal/contain";
+import { download } from "@/lib/api";
 import { count, day, moment, percent, words } from "@/lib/format";
 import type { Assessment, FindingRow, FoundRelationship, IdentityFinding, LedgerEntry, Verification } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
@@ -62,11 +63,23 @@ function Integrity() {
   );
 }
 
-function download(entry: LedgerEntry) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(entry, null, 2)], { type: "application/json" }));
-  const link = Object.assign(document.createElement("a"), { href: url, download: `trusttrace-entry-${entry.seq}.json` });
-  link.click();
-  URL.revokeObjectURL(url);
+/** The entry with every record it cites and the state of the ledger, for somebody without access to TrustTrace. */
+function Export({ seq }: { seq: string }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string>();
+  const save = async (format: "pdf" | "json") => {
+    setBusy(true);
+    setError(undefined);
+    await download(`/findings/${seq}/package?format=${format}`, `trusttrace-package-${seq}.${format}`).catch((e: Error) => setError(e.message));
+    setBusy(false);
+  };
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      {error && <Problem>{error}</Problem>}
+      <button type="button" className="button-quiet" disabled={busy} onClick={() => save("pdf")}>Download as PDF</button>
+      <button type="button" className="button-quiet" disabled={busy} onClick={() => save("json")}>Download as JSON</button>
+    </div>
+  );
 }
 
 function Entry({ seq }: { seq: string }) {
@@ -76,7 +89,7 @@ function Entry({ seq }: { seq: string }) {
       const f = e.payload.finding;
       return (
         <>
-          <Section title={`Entry ${e.seq}`} aside={<button type="button" className="button-quiet" onClick={() => download(e)}>Download as JSON</button>}>
+          <Section title={`Entry ${e.seq}`} aside={<Export seq={seq} />}>
             <dl className="grid grid-cols-[9rem_1fr] gap-y-1.5">
               <dt className="text-muted">Recorded</dt><dd>{moment(e.recorded_at)} by {e.payload.recorded_by}</dd>
               <dt className="text-muted">Company snapshot</dt><dd className="font-mono text-xs">{e.payload.snapshot}</dd>

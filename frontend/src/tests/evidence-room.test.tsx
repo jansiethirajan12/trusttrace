@@ -36,14 +36,26 @@ test("a recorded project assessment is shown with its gates", async () => {
   expect(await screen.findByText(sample.assessment.gates[0]!.title)).toBeInTheDocument();
 });
 
-test("an entry downloads exactly as the ledger holds it", async () => {
+test.each(["pdf", "json"])("the investigation package downloads as %s, unchanged", async (format) => {
   address.set("/evidence?entry=1");
-  show(<EvidenceRoom />, answers);
+  const asked = show(<EvidenceRoom />, { ...answers, [`GET /api/findings/1/package?format=${format}`]: new Response("the file") });
   let saved: Blob | undefined;
   Object.assign(URL, { createObjectURL: (b: Blob) => { saved = b; return "blob:test"; }, revokeObjectURL: () => {} });
   const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
-  await userEvent.click(await screen.findByRole("button", { name: "Download as JSON" }));
-  expect(click).toHaveBeenCalledOnce();
-  const text = await new Promise<string>((done) => { const r = new FileReader(); r.onload = () => done(String(r.result)); r.readAsText(saved!); });
-  expect(JSON.parse(text)).toEqual(sample.finding);
+  await userEvent.click(await screen.findByRole("button", { name: `Download as ${format.toUpperCase()}` }));
+  await vi.waitFor(() => expect(click).toHaveBeenCalledOnce());
+  expect((click.mock.contexts[0] as HTMLAnchorElement).download).toBe(`trusttrace-package-1.${format}`);
+  expect(saved!.size).toBe("the file".length);
+  expect(asked.mock.calls.some(([url]) => url.endsWith(`format=${format}`))).toBe(true);
+  click.mockRestore();
+});
+
+test("a failed download is explained and saves nothing", async () => {
+  address.set("/evidence?entry=1");
+  show(<EvidenceRoom />, answers);
+  const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  await userEvent.click(await screen.findByRole("button", { name: "Download as PDF" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent(/nothing at/);
+  expect(click).not.toHaveBeenCalled();
+  click.mockRestore();
 });

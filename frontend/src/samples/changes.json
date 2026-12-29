@@ -1,0 +1,336 @@
+{
+ "since": "2026-08-01T00:00:00Z",
+ "until": "2026-12-01T00:00:00Z",
+ "new_nodes": [
+  "wl:shadow-exporter",
+  "agent:ledger-sweeper"
+ ],
+ "new_edges": [
+  {
+   "source": "agent:reconcile-assistant",
+   "target": "agent:ledger-sweeper",
+   "kind": "delegates_to",
+   "status": "observed",
+   "confidence": 1.0,
+   "since": "2026-09-17T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "source": "ci:mobile-release",
+   "target": "app:payments-core",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-10-02T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-142"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-08-06T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-146"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-08-27T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-147"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:procurement",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-09-17T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-148"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-10-08T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-149"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:web-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-10-29T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-150"
+   ]
+  },
+  {
+   "source": "agent:campaign-writer",
+   "target": "data:payroll",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-11-01T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-151"
+   ]
+  },
+  {
+   "source": "ci:build-08",
+   "target": "app:secrets-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-08-23T00:00:00Z",
+   "detail": "admin",
+   "evidence": [
+    "grant-152"
+   ]
+  },
+  {
+   "source": "wl:shadow-exporter",
+   "target": "app:analytics-lake",
+   "kind": "has_access",
+   "status": "observed",
+   "confidence": 1.0,
+   "since": "2026-08-27T22:59:16.399194Z",
+   "detail": "read",
+   "evidence": [
+    "observed-001"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-06",
+   "target": "wl:batch-runner-08",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.92,
+   "since": "2026-08-26T17:28:56.925496Z",
+   "detail": "wl:batch-runner-08 acted after wl:batch-runner-06 within the same trace 12 times",
+   "evidence": [
+    "ev-01724",
+    "ev-01725",
+    "ev-01954",
+    "ev-01955",
+    "ev-02048",
+    "ev-02049",
+    "ev-02140",
+    "ev-02141",
+    "ev-02514",
+    "ev-02515",
+    "ev-02755",
+    "ev-02756",
+    "ev-02783",
+    "ev-02784",
+    "ev-02878",
+    "ev-02879",
+    "ev-02903",
+    "ev-02904",
+    "ev-02958",
+    "ev-02959",
+    "ev-03288",
+    "ev-03289",
+    "ev-03544",
+    "ev-03545"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-12",
+   "target": "wl:shadow-exporter",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.95,
+   "since": "2026-08-27T22:59:11.289482Z",
+   "detail": "wl:shadow-exporter acted after wl:batch-runner-12 within the same trace 20 times",
+   "evidence": [
+    "ev-01760",
+    "ev-01761",
+    "ev-01970",
+    "ev-01971",
+    "ev-01980",
+    "ev-01981",
+    "ev-02073",
+    "ev-02074",
+    "ev-02174",
+    "ev-02175",
+    "ev-02268",
+    "ev-02269",
+    "ev-02293",
+    "ev-02294",
+    "ev-02538",
+    "ev-02539",
+    "ev-02549",
+    "ev-02550",
+    "ev-02692",
+    "ev-02693",
+    "ev-02699",
+    "ev-02700",
+    "ev-02703",
+    "ev-02704",
+    "ev-02950",
+    "ev-02951",
+    "ev-03017",
+    "ev-03018",
+    "ev-03083",
+    "ev-03084",
+    "ev-03161",
+    "ev-03162",
+    "ev-03593",
+    "ev-03594",
+    "ev-03734",
+    "ev-03735",
+    "ev-03793",
+    "ev-03794",
+    "ev-03972",
+    "ev-03973"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-11",
+   "target": "wl:batch-runner-04",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.37,
+   "since": "2026-08-29T15:31:05.188647Z",
+   "detail": "6 of 44 actions by wl:batch-runner-04 came within 10s of wl:batch-runner-11; probability by coincidence 3e-21. A shared schedule could also explain this",
+   "evidence": [
+    "ev-01799",
+    "ev-01800",
+    "ev-02212",
+    "ev-02213",
+    "ev-02818",
+    "ev-02819",
+    "ev-02865",
+    "ev-02866",
+    "ev-03412",
+    "ev-03413",
+    "ev-03480",
+    "ev-03481"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-07",
+   "target": "wl:batch-runner-05",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.45,
+   "since": "2026-10-05T04:00:00Z",
+   "detail": "15 of 51 actions by wl:batch-runner-05 came within 10s of wl:batch-runner-07; probability by coincidence 4e-55. A shared schedule could also explain this",
+   "evidence": [
+    "ev-02641",
+    "ev-02642",
+    "ev-02744",
+    "ev-02745",
+    "ev-02846",
+    "ev-02847",
+    "ev-02968",
+    "ev-02969",
+    "ev-03070",
+    "ev-03071",
+    "ev-03159",
+    "ev-03160",
+    "ev-03258",
+    "ev-03259",
+    "ev-03358",
+    "ev-03359",
+    "ev-03465",
+    "ev-03466",
+    "ev-03557",
+    "ev-03558",
+    "ev-03662",
+    "ev-03663",
+    "ev-03770",
+    "ev-03771",
+    "ev-03861",
+    "ev-03862",
+    "ev-03951",
+    "ev-03952",
+    "ev-04059",
+    "ev-04060"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-09",
+   "target": "wl:batch-runner-10",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.45,
+   "since": "2026-08-24T11:06:28.835889Z",
+   "detail": "14 of 48 actions by wl:batch-runner-10 came within 10s of wl:batch-runner-09; probability by coincidence 2e-52. A shared schedule could also explain this",
+   "evidence": [
+    "ev-01677",
+    "ev-01678",
+    "ev-01742",
+    "ev-01743",
+    "ev-01988",
+    "ev-01989",
+    "ev-02201",
+    "ev-02202",
+    "ev-02614",
+    "ev-02615",
+    "ev-02682",
+    "ev-02683",
+    "ev-02736",
+    "ev-02737",
+    "ev-02792",
+    "ev-02793",
+    "ev-03053",
+    "ev-03054",
+    "ev-03177",
+    "ev-03178",
+    "ev-03309",
+    "ev-03310",
+    "ev-03564",
+    "ev-03565",
+    "ev-03633",
+    "ev-03634",
+    "ev-03657",
+    "ev-03658"
+   ]
+  }
+ ],
+ "gone_edges": [],
+ "changed_edges": [
+  {
+   "source": "int:courierlink-sync",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "admin, read",
+   "evidence": [
+    "grant-042",
+    "grant-143"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "snapshot": "halden-freight-seed-7",
+ "as_of": "2026-12-01T00:00:00Z",
+ "records_begin": "2025-11-16T00:00:00Z",
+ "identities": 107,
+ "unregistered": 2,
+ "hidden_links": 6,
+ "drift_alerts": 7,
+ "trust_debt": 528.5
+}

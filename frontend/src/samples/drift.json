@@ -1,0 +1,200 @@
+{
+ "identity": "agent:ledger-sweeper",
+ "score": 68.2,
+ "pattern": "sudden",
+ "alert_line": 30,
+ "by_dimension": {
+  "delegation": 43.1,
+  "behaviour": 17.7,
+  "ownership": 20.0,
+  "dependency": 15.0
+ },
+ "first_alert": "2026-09-22T00:00:00Z",
+ "history": [
+  {
+   "date": "2026-06-09T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-06-16T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-06-23T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-06-30T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-07-07T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-07-14T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-07-21T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-07-28T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-08-04T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-08-11T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-08-18T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-08-25T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-09-01T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-09-08T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-09-15T00:00:00Z",
+   "score": 0.0
+  },
+  {
+   "date": "2026-09-22T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-09-29T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-10-06T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-10-13T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-10-20T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-10-27T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-11-03T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-11-10T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-11-17T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-11-24T00:00:00Z",
+   "score": 68.2
+  },
+  {
+   "date": "2026-12-01T00:00:00Z",
+   "score": 68.2
+  }
+ ],
+ "timeline": [
+  {
+   "date": "2026-09-17T00:00:00Z",
+   "dimension": "delegation",
+   "rule": "inherited-excess",
+   "detail": "app:payments-core#admin inherited from agent:reconcile-assistant, without approval",
+   "confidence": 1.0,
+   "evidence": [
+    "grant-128",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "date": "2026-09-17T00:00:00Z",
+   "dimension": "delegation",
+   "rule": "inherited-excess",
+   "detail": "app:payments-core#read inherited from agent:reconcile-assistant, without approval",
+   "confidence": 1.0,
+   "evidence": [
+    "grant-127",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "date": "2026-09-17T00:00:00Z",
+   "dimension": "delegation",
+   "rule": "inherited-excess",
+   "detail": "app:report-store#write inherited from agent:reconcile-assistant, without approval",
+   "confidence": 1.0,
+   "evidence": [
+    "grant-130",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "date": "2026-09-17T00:00:00Z",
+   "dimension": "dependency",
+   "rule": "undeclared-link",
+   "detail": "undeclared link agent:reconcile-assistant -> agent:ledger-sweeper",
+   "confidence": 1.0,
+   "evidence": [
+    "ev-02179"
+   ]
+  },
+  {
+   "date": "2026-09-17T02:08:26.723330Z",
+   "dimension": "behaviour",
+   "rule": "unapproved-use",
+   "detail": "used app:payments-core#read without approval",
+   "confidence": 1.0,
+   "evidence": [
+    "ev-02181"
+   ]
+  },
+  {
+   "date": "2026-09-17T02:08:26.723330Z",
+   "dimension": "ownership",
+   "rule": "unregistered",
+   "detail": "active but not in the registry",
+   "confidence": 1.0,
+   "evidence": [
+    "ev-02181"
+   ]
+  },
+  {
+   "date": "2026-09-17T02:08:32.723330Z",
+   "dimension": "behaviour",
+   "rule": "unapproved-use",
+   "detail": "used app:report-store#write without approval",
+   "confidence": 1.0,
+   "evidence": [
+    "ev-02182"
+   ]
+  }
+ ]
+}

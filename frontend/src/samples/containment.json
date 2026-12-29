@@ -1,0 +1,1056 @@
+{
+ "warning": "Simulation. A path means the permissions allow it, not that a vulnerability was confirmed.",
+ "assumptions": [
+  "Logs are complete and genuine.",
+  "The attacker has full control of the identity.",
+  "Reachable means the permissions allow it; no exploit has been tested.",
+  "A token derived from another identity stops working when that identity loses the permission."
+ ],
+ "identity": "agent:ledger-sweeper",
+ "recommendation": {
+  "action": "Revoke app:payments-core#admin from agent:reconcile-assistant",
+  "exposure_before": 20.0,
+  "exposure_after": 5.0,
+  "reduction": 0.75,
+  "paths_before": 4,
+  "paths_after": 1,
+  "now_safe": [
+   "data:customer-ledger",
+   "data:payment-cards",
+   "service:customer-payments"
+  ],
+  "still_exposed": [
+   "service:daily-settlement"
+  ],
+  "work_broken": [],
+  "work_slowed": [],
+  "breaks_nothing_known": true,
+  "note": "",
+  "fixes": [
+   {
+    "kind": "revoke-permission",
+    "identity": "agent:reconcile-assistant",
+    "ref": "",
+    "resource": "app:payments-core",
+    "action": "admin"
+   }
+  ]
+ },
+ "options": [
+  {
+   "action": "Revoke app:payments-core#admin from agent:reconcile-assistant",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "agent:reconcile-assistant",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Revoke app:payments-core#admin from agent:ledger-sweeper",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "agent:ledger-sweeper",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Let app:payments-core#admin expire for agent:reconcile-assistant",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "agent:reconcile-assistant",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Let app:payments-core#admin expire for agent:ledger-sweeper",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "agent:ledger-sweeper",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when agent:ledger-sweeper uses app:payments-core#admin",
+   "exposure_before": 20.0,
+   "exposure_after": 9.5,
+   "reduction": 0.525,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "agent:ledger-sweeper",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when agent:reconcile-assistant uses app:payments-core#admin",
+   "exposure_before": 20.0,
+   "exposure_after": 20.0,
+   "reduction": 0.0,
+   "paths_before": 4,
+   "paths_after": 4,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "agent:reconcile-assistant",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when agent:reconcile-assistant uses app:report-store#write",
+   "exposure_before": 20.0,
+   "exposure_after": 20.0,
+   "reduction": 0.0,
+   "paths_before": 4,
+   "paths_after": 4,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "agent:reconcile-assistant",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Rotate cred:ledger-sweeper",
+   "exposure_before": 20.0,
+   "exposure_after": 20.0,
+   "reduction": 0.0,
+   "paths_before": 4,
+   "paths_after": 4,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [],
+   "breaks_nothing_known": true,
+   "note": "Evicts an attacker who holds the old secret. It removes no authority, and does not help if the identity itself is hijacked.",
+   "fixes": [
+    {
+     "kind": "rotate-credential",
+     "identity": "agent:ledger-sweeper",
+     "ref": "cred:ledger-sweeper"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when agent:ledger-sweeper uses app:report-store#write",
+   "exposure_before": 20.0,
+   "exposure_after": 16.5,
+   "reduction": 0.175,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "breaks_nothing_known": false,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "agent:ledger-sweeper",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when svc:payments-core uses data:customer-ledger#read",
+   "exposure_before": 20.0,
+   "exposure_after": 16.5,
+   "reduction": 0.175,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [
+    "payments-core data access"
+   ],
+   "breaks_nothing_known": false,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "svc:payments-core",
+     "ref": "",
+     "resource": "data:customer-ledger",
+     "action": "read"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when svc:payments-core uses data:payment-cards#read",
+   "exposure_before": 20.0,
+   "exposure_after": 16.5,
+   "reduction": 0.175,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [
+    "payments-core data access"
+   ],
+   "breaks_nothing_known": false,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "svc:payments-core",
+     "ref": "",
+     "resource": "data:payment-cards",
+     "action": "read"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when agent:ops-orchestrator uses app:payments-core#admin",
+   "exposure_before": 20.0,
+   "exposure_after": 20.0,
+   "reduction": 0.0,
+   "paths_before": 4,
+   "paths_after": 4,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [
+    "Payment batch recovery"
+   ],
+   "breaks_nothing_known": false,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "agent:ops-orchestrator",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Require human approval when agent:ops-orchestrator uses app:report-store#write",
+   "exposure_before": 20.0,
+   "exposure_after": 20.0,
+   "reduction": 0.0,
+   "paths_before": 4,
+   "paths_after": 4,
+   "now_safe": [],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [],
+   "work_slowed": [
+    "agent:ops-orchestrator regularly uses app:report-store#write"
+   ],
+   "breaks_nothing_known": false,
+   "note": "The path still exists, but a person must approve its use.",
+   "fixes": [
+    {
+     "kind": "require-approval",
+     "identity": "agent:ops-orchestrator",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Block agent:ledger-sweeper from app:report-store",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "restrict-tool",
+     "identity": "agent:ledger-sweeper",
+     "ref": "app:report-store"
+    }
+   ]
+  },
+  {
+   "action": "Block agent:reconcile-assistant from app:report-store",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "restrict-tool",
+     "identity": "agent:reconcile-assistant",
+     "ref": "app:report-store"
+    }
+   ]
+  },
+  {
+   "action": "Revoke app:report-store#write from agent:ledger-sweeper",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "agent:ledger-sweeper",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Revoke app:report-store#write from agent:reconcile-assistant",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "agent:reconcile-assistant",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Let app:report-store#write expire for agent:ledger-sweeper",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "agent:ledger-sweeper",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Let app:report-store#write expire for agent:reconcile-assistant",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "agent:reconcile-assistant",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Block agent:ops-orchestrator from app:report-store",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ops-orchestrator regularly uses app:report-store#write",
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "restrict-tool",
+     "identity": "agent:ops-orchestrator",
+     "ref": "app:report-store"
+    }
+   ]
+  },
+  {
+   "action": "Revoke app:report-store#write from agent:ops-orchestrator",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ops-orchestrator regularly uses app:report-store#write",
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "agent:ops-orchestrator",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Let app:report-store#write expire for agent:ops-orchestrator",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "service:daily-settlement"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "work_broken": [
+    "agent:ops-orchestrator regularly uses app:report-store#write",
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "agent:ops-orchestrator",
+     "ref": "",
+     "resource": "app:report-store",
+     "action": "write"
+    }
+   ]
+  },
+  {
+   "action": "Block agent:reconcile-assistant from app:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:payments-core#read"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "restrict-tool",
+     "identity": "agent:reconcile-assistant",
+     "ref": "app:payments-core"
+    }
+   ]
+  },
+  {
+   "action": "Block agent:ledger-sweeper from app:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:payments-core#read"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "restrict-tool",
+     "identity": "agent:ledger-sweeper",
+     "ref": "app:payments-core"
+    }
+   ]
+  },
+  {
+   "action": "Disable agent:ledger-sweeper",
+   "exposure_before": 20.0,
+   "exposure_after": 0,
+   "reduction": 1.0,
+   "paths_before": 4,
+   "paths_after": 0,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "still_exposed": [],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:payments-core#read",
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "disable-identity",
+     "identity": "agent:ledger-sweeper",
+     "ref": ""
+    }
+   ]
+  },
+  {
+   "action": "Remove delegation dlg-ev-02179",
+   "exposure_before": 20.0,
+   "exposure_after": 0,
+   "reduction": 1.0,
+   "paths_before": 4,
+   "paths_after": 0,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "still_exposed": [],
+   "work_broken": [
+    "agent:ledger-sweeper regularly uses app:payments-core#read",
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "remove-delegation",
+     "identity": "",
+     "ref": "dlg-ev-02179"
+    }
+   ]
+  },
+  {
+   "action": "Revoke app:payments-core#admin from agent:ops-orchestrator",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "Payment batch recovery"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "agent:ops-orchestrator",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Let app:payments-core#admin expire for agent:ops-orchestrator",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "Payment batch recovery"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "agent:ops-orchestrator",
+     "ref": "",
+     "resource": "app:payments-core",
+     "action": "admin"
+    }
+   ]
+  },
+  {
+   "action": "Revoke data:customer-ledger#read from svc:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "data:customer-ledger"
+   ],
+   "still_exposed": [
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "payments-core data access"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "svc:payments-core",
+     "ref": "",
+     "resource": "data:customer-ledger",
+     "action": "read"
+    }
+   ]
+  },
+  {
+   "action": "Revoke data:payment-cards#read from svc:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "data:payment-cards"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "payments-core data access"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "revoke-permission",
+     "identity": "svc:payments-core",
+     "ref": "",
+     "resource": "data:payment-cards",
+     "action": "read"
+    }
+   ]
+  },
+  {
+   "action": "Let data:customer-ledger#read expire for svc:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "data:customer-ledger"
+   ],
+   "still_exposed": [
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "payments-core data access"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "svc:payments-core",
+     "ref": "",
+     "resource": "data:customer-ledger",
+     "action": "read"
+    }
+   ]
+  },
+  {
+   "action": "Let data:payment-cards#read expire for svc:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 15.0,
+   "reduction": 0.25,
+   "paths_before": 4,
+   "paths_after": 3,
+   "now_safe": [
+    "data:payment-cards"
+   ],
+   "still_exposed": [
+    "data:customer-ledger",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "payments-core data access"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "Exposure stays the same until the permission expires; figures show the state afterwards.",
+   "fixes": [
+    {
+     "kind": "time-limit",
+     "identity": "svc:payments-core",
+     "ref": "",
+     "resource": "data:payment-cards",
+     "action": "read"
+    }
+   ]
+  },
+  {
+   "action": "Remove delegation dlg-01",
+   "exposure_before": 20.0,
+   "exposure_after": 0,
+   "reduction": 1.0,
+   "paths_before": 4,
+   "paths_after": 0,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments",
+    "service:daily-settlement"
+   ],
+   "still_exposed": [],
+   "work_broken": [
+    "Daily settlement check",
+    "agent:ledger-sweeper regularly uses app:payments-core#read",
+    "agent:ledger-sweeper regularly uses app:report-store#write"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "remove-delegation",
+     "identity": "",
+     "ref": "dlg-01"
+    }
+   ]
+  },
+  {
+   "action": "Block agent:ops-orchestrator from app:payments-core",
+   "exposure_before": 20.0,
+   "exposure_after": 5.0,
+   "reduction": 0.75,
+   "paths_before": 4,
+   "paths_after": 1,
+   "now_safe": [
+    "data:customer-ledger",
+    "data:payment-cards",
+    "service:customer-payments"
+   ],
+   "still_exposed": [
+    "service:daily-settlement"
+   ],
+   "work_broken": [
+    "Payment batch recovery",
+    "agent:ops-orchestrator regularly uses app:payments-core#read",
+    "agent:ledger-sweeper regularly uses app:payments-core#read"
+   ],
+   "work_slowed": [],
+   "breaks_nothing_known": false,
+   "note": "",
+   "fixes": [
+    {
+     "kind": "restrict-tool",
+     "identity": "agent:ops-orchestrator",
+     "ref": "app:payments-core"
+    }
+   ]
+  }
+ ]
+}

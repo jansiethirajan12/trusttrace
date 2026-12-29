@@ -1,0 +1,13 @@
+{
+ "kind": "delegation",
+ "id": "dlg-01",
+ "parent": "agent:ops-orchestrator",
+ "child": "agent:reconcile-assistant",
+ "mode": "passthrough",
+ "created_at": "2025-11-16T00:00:00Z",
+ "scope": [],
+ "ended_at": null,
+ "status": "declared",
+ "evidence": [],
+ "beyond_parent": []
+}

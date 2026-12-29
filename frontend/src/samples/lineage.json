@@ -1,0 +1,27 @@
+{
+ "identity": "agent:ledger-sweeper",
+ "permission": "app:payments-core#admin",
+ "accountable_human": "human:mara-lindqvist",
+ "chain": [
+  {
+   "identity": "agent:ops-orchestrator",
+   "approval": "appr-128"
+  },
+  {
+   "identity": "agent:reconcile-assistant",
+   "approval": null
+  },
+  {
+   "identity": "agent:ledger-sweeper",
+   "approval": null
+  }
+ ],
+ "approval_lost_at": "agent:reconcile-assistant",
+ "times_used": 0,
+ "evidence": [
+  "grant-128",
+  "dlg-01",
+  "dlg-ev-02179",
+  "ev-02179"
+ ]
+}

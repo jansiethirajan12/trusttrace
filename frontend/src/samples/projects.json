@@ -1,0 +1,60 @@
+[
+ {
+  "id": "prj-cloud-settlement",
+  "name": "Move settlement to the cloud",
+  "kind": "cloud-migration",
+  "owner": "human:mara-lindqvist",
+  "summary": "Run a copy of the settlement engine at a cloud vendor and switch the daily settlement over to it.",
+  "go_live": "2027-01-15T00:00:00Z",
+  "verdict": "not ready",
+  "failed_gates": [
+   "ownership",
+   "approval",
+   "existing-reach",
+   "vendor",
+   "continuity"
+  ]
+ },
+ {
+  "id": "prj-refund-agent",
+  "name": "Refund assistant",
+  "kind": "ai-agent",
+  "owner": "human:mara-lindqvist",
+  "summary": "A new sub-agent reads claims and payments and drafts refunds for a person.",
+  "go_live": "2026-12-21T00:00:00Z",
+  "verdict": "not ready",
+  "failed_gates": [
+   "approval"
+  ]
+ },
+ {
+  "id": "prj-yard-planner",
+  "name": "Yard planner",
+  "kind": "application",
+  "owner": "human:mara-lindqvist",
+  "summary": "A small tool that plans which truck uses which gate.",
+  "go_live": "2026-12-31T00:00:00Z",
+  "verdict": "evidence needed",
+  "failed_gates": []
+ },
+ {
+  "id": "prj-parcel-tracking",
+  "name": "Parcel tracking",
+  "kind": "integration",
+  "owner": "human:mara-lindqvist",
+  "summary": "A vendor shows parcel status in the web store, read-only.",
+  "go_live": "2026-12-15T00:00:00Z",
+  "verdict": "ready",
+  "failed_gates": []
+ },
+ {
+  "id": "prj-pipeline-cleanup",
+  "name": "Pipeline clean-up",
+  "kind": "permission-change",
+  "owner": "human:mara-lindqvist",
+  "summary": "Take away the mobile pipeline's right to deploy to payments.",
+  "go_live": "2026-12-08T00:00:00Z",
+  "verdict": "ready",
+  "failed_gates": []
+ }
+]

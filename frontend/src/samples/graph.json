@@ -1,0 +1,4286 @@
+{
+ "at": "2026-12-01T00:00:00Z",
+ "nodes": [
+  {
+   "id": "human:mara-lindqvist",
+   "type": "human",
+   "name": "mara-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:ravi-vesely",
+   "type": "human",
+   "name": "ravi-vesely",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:pavel-okoro",
+   "type": "human",
+   "name": "pavel-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:ines-haugen",
+   "type": "human",
+   "name": "ines-haugen",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:emil-lindqvist",
+   "type": "human",
+   "name": "emil-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:pavel-lindqvist",
+   "type": "human",
+   "name": "pavel-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:yuna-demir",
+   "type": "human",
+   "name": "yuna-demir",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:oskar-okoro",
+   "type": "human",
+   "name": "oskar-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:zara-vesely",
+   "type": "human",
+   "name": "zara-vesely",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:selma-moreau",
+   "type": "human",
+   "name": "selma-moreau",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:jonas-lindqvist",
+   "type": "human",
+   "name": "jonas-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:selma-demir",
+   "type": "human",
+   "name": "selma-demir",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:jonas-brandt",
+   "type": "human",
+   "name": "jonas-brandt",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:selma-lindqvist",
+   "type": "human",
+   "name": "selma-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:ravi-okoro",
+   "type": "human",
+   "name": "ravi-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:priya-haugen",
+   "type": "human",
+   "name": "priya-haugen",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:aiko-haugen",
+   "type": "human",
+   "name": "aiko-haugen",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:yuna-lindqvist",
+   "type": "human",
+   "name": "yuna-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:ines-castellan",
+   "type": "human",
+   "name": "ines-castellan",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:lena-okoro",
+   "type": "human",
+   "name": "lena-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:dario-haugen",
+   "type": "human",
+   "name": "dario-haugen",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:leila-lindqvist",
+   "type": "human",
+   "name": "leila-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:priya-okoro",
+   "type": "human",
+   "name": "priya-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:yuna-brandt",
+   "type": "human",
+   "name": "yuna-brandt",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:pavel-demir",
+   "type": "human",
+   "name": "pavel-demir",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:marek-moreau",
+   "type": "human",
+   "name": "marek-moreau",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:leila-moreau",
+   "type": "human",
+   "name": "leila-moreau",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:marek-brandt",
+   "type": "human",
+   "name": "marek-brandt",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:priya-lindqvist",
+   "type": "human",
+   "name": "priya-lindqvist",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:jonas-okoro",
+   "type": "human",
+   "name": "jonas-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:jonas-castellan",
+   "type": "human",
+   "name": "jonas-castellan",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:lena-moreau",
+   "type": "human",
+   "name": "lena-moreau",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:marek-okoro",
+   "type": "human",
+   "name": "marek-okoro",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:selma-castellan",
+   "type": "human",
+   "name": "selma-castellan",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:leila-demir",
+   "type": "human",
+   "name": "leila-demir",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:zara-castellan",
+   "type": "human",
+   "name": "zara-castellan",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:mara-brandt",
+   "type": "human",
+   "name": "mara-brandt",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:priya-castellan",
+   "type": "human",
+   "name": "priya-castellan",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:oskar-haugen",
+   "type": "human",
+   "name": "oskar-haugen",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "human:aiko-vesely",
+   "type": "human",
+   "name": "aiko-vesely",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "data:customer-ledger",
+   "type": "data_asset",
+   "name": "customer-ledger",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": "restricted",
+   "drift": 0.0
+  },
+  {
+   "id": "data:payment-cards",
+   "type": "data_asset",
+   "name": "payment-cards",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": "restricted",
+   "drift": 0.0
+  },
+  {
+   "id": "data:payroll",
+   "type": "data_asset",
+   "name": "payroll",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": "restricted",
+   "drift": 0.0
+  },
+  {
+   "id": "data:identity-directory",
+   "type": "data_asset",
+   "name": "identity-directory",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": "restricted",
+   "drift": 0.0
+  },
+  {
+   "id": "data:settlement-ledger",
+   "type": "data_asset",
+   "name": "settlement-ledger",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": "confidential",
+   "drift": 0.0
+  },
+  {
+   "id": "data:customer-profiles",
+   "type": "data_asset",
+   "name": "customer-profiles",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": "confidential",
+   "drift": 0.0
+  },
+  {
+   "id": "data:shipment-records",
+   "type": "data_asset",
+   "name": "shipment-records",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": "confidential",
+   "drift": 0.0
+  },
+  {
+   "id": "data:employee-files",
+   "type": "data_asset",
+   "name": "employee-files",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": "confidential",
+   "drift": 0.0
+  },
+  {
+   "id": "data:analytics-warehouse",
+   "type": "data_asset",
+   "name": "analytics-warehouse",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": "internal",
+   "drift": 0.0
+  },
+  {
+   "id": "data:report-archive",
+   "type": "data_asset",
+   "name": "report-archive",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": "internal",
+   "drift": 0.0
+  },
+  {
+   "id": "svc:payments-core",
+   "type": "service_account",
+   "name": "payments-core",
+   "owner": "human:selma-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:payments-core",
+   "type": "application",
+   "name": "payments-core",
+   "owner": "human:selma-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 5,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:settlement-engine",
+   "type": "service_account",
+   "name": "settlement-engine",
+   "owner": "human:mara-brandt",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:settlement-engine",
+   "type": "application",
+   "name": "settlement-engine",
+   "owner": "human:mara-brandt",
+   "registered": true,
+   "status": "active",
+   "criticality": 5,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:identity-broker",
+   "type": "service_account",
+   "name": "identity-broker",
+   "owner": "human:yuna-brandt",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:identity-broker",
+   "type": "application",
+   "name": "identity-broker",
+   "owner": "human:yuna-brandt",
+   "registered": true,
+   "status": "active",
+   "criticality": 5,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:secrets-hub",
+   "type": "service_account",
+   "name": "secrets-hub",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:secrets-hub",
+   "type": "application",
+   "name": "secrets-hub",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 5,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:web-store",
+   "type": "service_account",
+   "name": "web-store",
+   "owner": "human:aiko-vesely",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:web-store",
+   "type": "application",
+   "name": "web-store",
+   "owner": "human:aiko-vesely",
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:mobile-api",
+   "type": "service_account",
+   "name": "mobile-api",
+   "owner": "human:leila-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:mobile-api",
+   "type": "application",
+   "name": "mobile-api",
+   "owner": "human:leila-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:shipping-hub",
+   "type": "service_account",
+   "name": "shipping-hub",
+   "owner": "human:dario-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:shipping-hub",
+   "type": "application",
+   "name": "shipping-hub",
+   "owner": "human:dario-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:ci-forge",
+   "type": "service_account",
+   "name": "ci-forge",
+   "owner": "human:jonas-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:ci-forge",
+   "type": "application",
+   "name": "ci-forge",
+   "owner": "human:jonas-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:claims-portal",
+   "type": "service_account",
+   "name": "claims-portal",
+   "owner": "human:priya-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:claims-portal",
+   "type": "application",
+   "name": "claims-portal",
+   "owner": "human:priya-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:hr-suite",
+   "type": "service_account",
+   "name": "hr-suite",
+   "owner": "human:priya-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:hr-suite",
+   "type": "application",
+   "name": "hr-suite",
+   "owner": "human:priya-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:crm",
+   "type": "service_account",
+   "name": "crm",
+   "owner": "human:lena-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:crm",
+   "type": "application",
+   "name": "crm",
+   "owner": "human:lena-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:analytics-lake",
+   "type": "service_account",
+   "name": "analytics-lake",
+   "owner": "human:leila-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:analytics-lake",
+   "type": "application",
+   "name": "analytics-lake",
+   "owner": "human:leila-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:procurement",
+   "type": "service_account",
+   "name": "procurement",
+   "owner": "human:ines-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:procurement",
+   "type": "application",
+   "name": "procurement",
+   "owner": "human:ines-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:ml-platform",
+   "type": "service_account",
+   "name": "ml-platform",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:ml-platform",
+   "type": "application",
+   "name": "ml-platform",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:report-store",
+   "type": "service_account",
+   "name": "report-store",
+   "owner": "human:leila-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:report-store",
+   "type": "application",
+   "name": "report-store",
+   "owner": "human:leila-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:ticketing",
+   "type": "service_account",
+   "name": "ticketing",
+   "owner": "human:leila-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:ticketing",
+   "type": "application",
+   "name": "ticketing",
+   "owner": "human:leila-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:marketing-studio",
+   "type": "service_account",
+   "name": "marketing-studio",
+   "owner": "human:lena-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:marketing-studio",
+   "type": "application",
+   "name": "marketing-studio",
+   "owner": "human:lena-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:notify-gateway",
+   "type": "service_account",
+   "name": "notify-gateway",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:notify-gateway",
+   "type": "application",
+   "name": "notify-gateway",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:legacy-billing",
+   "type": "service_account",
+   "name": "legacy-billing",
+   "owner": "human:mara-brandt",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 25.0
+  },
+  {
+   "id": "app:legacy-billing",
+   "type": "application",
+   "name": "legacy-billing",
+   "owner": "human:mara-brandt",
+   "registered": true,
+   "status": "decommissioned",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "svc:wiki",
+   "type": "service_account",
+   "name": "wiki",
+   "owner": "human:dario-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "app:wiki",
+   "type": "application",
+   "name": "wiki",
+   "owner": "human:dario-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:customer-payments",
+   "type": "business_service",
+   "name": "customer-payments",
+   "owner": "human:priya-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 5,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:daily-settlement",
+   "type": "business_service",
+   "name": "daily-settlement",
+   "owner": "human:oskar-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 5,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:online-store",
+   "type": "business_service",
+   "name": "online-store",
+   "owner": "human:lena-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:freight-delivery",
+   "type": "business_service",
+   "name": "freight-delivery",
+   "owner": "human:priya-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 4,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:claims-handling",
+   "type": "business_service",
+   "name": "claims-handling",
+   "owner": "human:jonas-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:workforce",
+   "type": "business_service",
+   "name": "workforce",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:supplier-management",
+   "type": "business_service",
+   "name": "supplier-management",
+   "owner": "human:pavel-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 3,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "service:marketing",
+   "type": "business_service",
+   "name": "marketing",
+   "owner": "human:yuna-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 2,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:web-release",
+   "type": "service_account",
+   "name": "web-release",
+   "owner": "human:jonas-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:mobile-release",
+   "type": "service_account",
+   "name": "mobile-release",
+   "owner": "human:emil-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 55.2
+  },
+  {
+   "id": "ci:build-01",
+   "type": "service_account",
+   "name": "build-01",
+   "owner": "human:ines-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-02",
+   "type": "service_account",
+   "name": "build-02",
+   "owner": "human:lena-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-03",
+   "type": "service_account",
+   "name": "build-03",
+   "owner": "human:mara-brandt",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-04",
+   "type": "service_account",
+   "name": "build-04",
+   "owner": "human:priya-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-05",
+   "type": "service_account",
+   "name": "build-05",
+   "owner": "human:ines-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-06",
+   "type": "service_account",
+   "name": "build-06",
+   "owner": "human:pavel-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-07",
+   "type": "service_account",
+   "name": "build-07",
+   "owner": "human:priya-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "ci:build-08",
+   "type": "service_account",
+   "name": "build-08",
+   "owner": "human:ravi-vesely",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 60.0
+  },
+  {
+   "id": "wl:batch-runner-01",
+   "type": "cloud_workload",
+   "name": "batch-runner-01",
+   "owner": "human:jonas-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "wl:batch-runner-02",
+   "type": "cloud_workload",
+   "name": "batch-runner-02",
+   "owner": "human:jonas-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "wl:batch-runner-03",
+   "type": "cloud_workload",
+   "name": "batch-runner-03",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 66.2
+  },
+  {
+   "id": "wl:batch-runner-04",
+   "type": "cloud_workload",
+   "name": "batch-runner-04",
+   "owner": "human:ines-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 8.1
+  },
+  {
+   "id": "wl:batch-runner-05",
+   "type": "cloud_workload",
+   "name": "batch-runner-05",
+   "owner": "human:ines-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 9.3
+  },
+  {
+   "id": "wl:batch-runner-06",
+   "type": "cloud_workload",
+   "name": "batch-runner-06",
+   "owner": "human:priya-haugen",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 14.4
+  },
+  {
+   "id": "wl:batch-runner-07",
+   "type": "cloud_workload",
+   "name": "batch-runner-07",
+   "owner": "human:marek-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 9.3
+  },
+  {
+   "id": "wl:batch-runner-08",
+   "type": "cloud_workload",
+   "name": "batch-runner-08",
+   "owner": "human:pavel-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 14.4
+  },
+  {
+   "id": "wl:batch-runner-09",
+   "type": "cloud_workload",
+   "name": "batch-runner-09",
+   "owner": "human:priya-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 9.3
+  },
+  {
+   "id": "wl:batch-runner-10",
+   "type": "cloud_workload",
+   "name": "batch-runner-10",
+   "owner": "human:zara-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 9.3
+  },
+  {
+   "id": "wl:batch-runner-11",
+   "type": "cloud_workload",
+   "name": "batch-runner-11",
+   "owner": "human:zara-vesely",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 8.1
+  },
+  {
+   "id": "wl:batch-runner-12",
+   "type": "cloud_workload",
+   "name": "batch-runner-12",
+   "owner": "human:zara-castellan",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 14.6
+  },
+  {
+   "id": "machine:gateway-1",
+   "type": "service_account",
+   "name": "gateway-1",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "machine:gateway-2",
+   "type": "service_account",
+   "name": "gateway-2",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 20.0
+  },
+  {
+   "id": "machine:gateway-3",
+   "type": "service_account",
+   "name": "gateway-3",
+   "owner": "human:pavel-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "vendor:courierlink",
+   "type": "vendor",
+   "name": "courierlink",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "int:courierlink-sync",
+   "type": "service_account",
+   "name": "courierlink-sync",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 56.3
+  },
+  {
+   "id": "vendor:mailbright",
+   "type": "vendor",
+   "name": "mailbright",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "int:mailbright-send",
+   "type": "service_account",
+   "name": "mailbright-send",
+   "owner": "human:selma-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "vendor:supplynet",
+   "type": "vendor",
+   "name": "supplynet",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "int:supplynet-feed",
+   "type": "service_account",
+   "name": "supplynet-feed",
+   "owner": "human:pavel-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 25.0
+  },
+  {
+   "id": "vendor:adpulse",
+   "type": "vendor",
+   "name": "adpulse",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "int:adpulse-import",
+   "type": "service_account",
+   "name": "adpulse-import",
+   "owner": "human:selma-demir",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "vendor:surveyfox",
+   "type": "vendor",
+   "name": "surveyfox",
+   "owner": null,
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "int:surveyfox-pull",
+   "type": "service_account",
+   "name": "surveyfox-pull",
+   "owner": "human:selma-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:ops-orchestrator",
+   "type": "ai_agent",
+   "name": "ops-orchestrator",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:reconcile-assistant",
+   "type": "sub_agent",
+   "name": "reconcile-assistant",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 50.1
+  },
+  {
+   "id": "agent:dispatch-planner",
+   "type": "sub_agent",
+   "name": "dispatch-planner",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:concierge",
+   "type": "ai_agent",
+   "name": "concierge",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:doc-summariser",
+   "type": "sub_agent",
+   "name": "doc-summariser",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 24.7
+  },
+  {
+   "id": "agent:ticket-triage",
+   "type": "sub_agent",
+   "name": "ticket-triage",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:growth-lead",
+   "type": "ai_agent",
+   "name": "growth-lead",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:campaign-writer",
+   "type": "sub_agent",
+   "name": "campaign-writer",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 20.8
+  },
+  {
+   "id": "agent:segment-finder",
+   "type": "sub_agent",
+   "name": "segment-finder",
+   "owner": "human:ravi-okoro",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:dev-companion",
+   "type": "ai_agent",
+   "name": "dev-companion",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:code-reviewer",
+   "type": "sub_agent",
+   "name": "code-reviewer",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:test-writer",
+   "type": "sub_agent",
+   "name": "test-writer",
+   "owner": "human:mara-lindqvist",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:insight-lead",
+   "type": "ai_agent",
+   "name": "insight-lead",
+   "owner": "human:lena-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:query-runner",
+   "type": "sub_agent",
+   "name": "query-runner",
+   "owner": "human:lena-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "agent:chart-maker",
+   "type": "sub_agent",
+   "name": "chart-maker",
+   "owner": "human:lena-moreau",
+   "registered": true,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 0.0
+  },
+  {
+   "id": "wl:shadow-exporter",
+   "type": "unknown",
+   "name": "shadow-exporter",
+   "owner": null,
+   "registered": false,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 41.1
+  },
+  {
+   "id": "agent:ledger-sweeper",
+   "type": "ai_agent",
+   "name": "ledger-sweeper",
+   "owner": null,
+   "registered": false,
+   "status": "active",
+   "criticality": 1,
+   "data_class": null,
+   "drift": 68.2
+  }
+ ],
+ "edges": [
+  {
+   "source": "agent:ops-orchestrator",
+   "target": "agent:reconcile-assistant",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "passthrough delegation",
+   "evidence": [
+    "dlg-01"
+   ]
+  },
+  {
+   "source": "agent:ops-orchestrator",
+   "target": "agent:dispatch-planner",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-02"
+   ]
+  },
+  {
+   "source": "agent:concierge",
+   "target": "agent:doc-summariser",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "passthrough delegation",
+   "evidence": [
+    "dlg-03"
+   ]
+  },
+  {
+   "source": "agent:concierge",
+   "target": "agent:ticket-triage",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-04"
+   ]
+  },
+  {
+   "source": "agent:growth-lead",
+   "target": "agent:campaign-writer",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-05"
+   ]
+  },
+  {
+   "source": "agent:growth-lead",
+   "target": "agent:segment-finder",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-06"
+   ]
+  },
+  {
+   "source": "agent:dev-companion",
+   "target": "agent:code-reviewer",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-07"
+   ]
+  },
+  {
+   "source": "agent:dev-companion",
+   "target": "agent:test-writer",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-08"
+   ]
+  },
+  {
+   "source": "agent:insight-lead",
+   "target": "agent:query-runner",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-09"
+   ]
+  },
+  {
+   "source": "agent:insight-lead",
+   "target": "agent:chart-maker",
+   "kind": "delegates_to",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-10"
+   ]
+  },
+  {
+   "source": "agent:reconcile-assistant",
+   "target": "agent:ledger-sweeper",
+   "kind": "delegates_to",
+   "status": "observed",
+   "confidence": 1.0,
+   "since": "2026-09-17T00:00:00Z",
+   "detail": "scoped delegation",
+   "evidence": [
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "source": "app:payments-core",
+   "target": "svc:payments-core",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:settlement-engine",
+   "target": "svc:settlement-engine",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:identity-broker",
+   "target": "svc:identity-broker",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:secrets-hub",
+   "target": "svc:secrets-hub",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:web-store",
+   "target": "svc:web-store",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:mobile-api",
+   "target": "svc:mobile-api",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:shipping-hub",
+   "target": "svc:shipping-hub",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:ci-forge",
+   "target": "svc:ci-forge",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:claims-portal",
+   "target": "svc:claims-portal",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:hr-suite",
+   "target": "svc:hr-suite",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:crm",
+   "target": "svc:crm",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:analytics-lake",
+   "target": "svc:analytics-lake",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:procurement",
+   "target": "svc:procurement",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:ml-platform",
+   "target": "svc:ml-platform",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:report-store",
+   "target": "svc:report-store",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:ticketing",
+   "target": "svc:ticketing",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:marketing-studio",
+   "target": "svc:marketing-studio",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:notify-gateway",
+   "target": "svc:notify-gateway",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:legacy-billing",
+   "target": "svc:legacy-billing",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:wiki",
+   "target": "svc:wiki",
+   "kind": "runs_as",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "runs as this account",
+   "evidence": []
+  },
+  {
+   "source": "app:payments-core",
+   "target": "data:customer-ledger",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:payments-core",
+   "target": "data:payment-cards",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:settlement-engine",
+   "target": "data:settlement-ledger",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:identity-broker",
+   "target": "data:identity-directory",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:web-store",
+   "target": "data:customer-profiles",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:mobile-api",
+   "target": "data:customer-profiles",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:shipping-hub",
+   "target": "data:shipment-records",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:shipping-hub",
+   "target": "data:customer-profiles",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:claims-portal",
+   "target": "data:customer-profiles",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:hr-suite",
+   "target": "data:payroll",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:hr-suite",
+   "target": "data:employee-files",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:crm",
+   "target": "data:customer-profiles",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:analytics-lake",
+   "target": "data:analytics-warehouse",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:ml-platform",
+   "target": "data:analytics-warehouse",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:report-store",
+   "target": "data:report-archive",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "app:legacy-billing",
+   "target": "data:customer-ledger",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:customer-payments",
+   "target": "app:payments-core",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:customer-payments",
+   "target": "app:settlement-engine",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:daily-settlement",
+   "target": "app:settlement-engine",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:daily-settlement",
+   "target": "app:report-store",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:online-store",
+   "target": "app:web-store",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:online-store",
+   "target": "app:mobile-api",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:freight-delivery",
+   "target": "app:shipping-hub",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:claims-handling",
+   "target": "app:claims-portal",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:workforce",
+   "target": "app:hr-suite",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:supplier-management",
+   "target": "app:procurement",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:marketing",
+   "target": "app:marketing-studio",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "service:marketing",
+   "target": "app:crm",
+   "kind": "depends_on",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "needs this to work",
+   "evidence": []
+  },
+  {
+   "source": "svc:payments-core",
+   "target": "data:customer-ledger",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-001"
+   ]
+  },
+  {
+   "source": "svc:payments-core",
+   "target": "data:payment-cards",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-002"
+   ]
+  },
+  {
+   "source": "svc:settlement-engine",
+   "target": "data:settlement-ledger",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-003"
+   ]
+  },
+  {
+   "source": "svc:identity-broker",
+   "target": "data:identity-directory",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-004"
+   ]
+  },
+  {
+   "source": "svc:web-store",
+   "target": "data:customer-profiles",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-005"
+   ]
+  },
+  {
+   "source": "svc:mobile-api",
+   "target": "data:customer-profiles",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-006"
+   ]
+  },
+  {
+   "source": "svc:shipping-hub",
+   "target": "data:shipment-records",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-007"
+   ]
+  },
+  {
+   "source": "svc:shipping-hub",
+   "target": "data:customer-profiles",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-008"
+   ]
+  },
+  {
+   "source": "svc:claims-portal",
+   "target": "data:customer-profiles",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-009"
+   ]
+  },
+  {
+   "source": "svc:hr-suite",
+   "target": "data:payroll",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-010"
+   ]
+  },
+  {
+   "source": "svc:hr-suite",
+   "target": "data:employee-files",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-011"
+   ]
+  },
+  {
+   "source": "svc:crm",
+   "target": "data:customer-profiles",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-012"
+   ]
+  },
+  {
+   "source": "svc:analytics-lake",
+   "target": "data:analytics-warehouse",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-013"
+   ]
+  },
+  {
+   "source": "svc:ml-platform",
+   "target": "data:analytics-warehouse",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-014"
+   ]
+  },
+  {
+   "source": "svc:report-store",
+   "target": "data:report-archive",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-015"
+   ]
+  },
+  {
+   "source": "svc:legacy-billing",
+   "target": "data:customer-ledger",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-016"
+   ]
+  },
+  {
+   "source": "ci:web-release",
+   "target": "app:web-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-017"
+   ]
+  },
+  {
+   "source": "ci:mobile-release",
+   "target": "app:mobile-api",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-018"
+   ]
+  },
+  {
+   "source": "ci:build-01",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-019"
+   ]
+  },
+  {
+   "source": "ci:build-02",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-020"
+   ]
+  },
+  {
+   "source": "ci:build-03",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-021"
+   ]
+  },
+  {
+   "source": "ci:build-04",
+   "target": "app:ml-platform",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-022"
+   ]
+  },
+  {
+   "source": "ci:build-05",
+   "target": "app:analytics-lake",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-023"
+   ]
+  },
+  {
+   "source": "ci:build-06",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-024"
+   ]
+  },
+  {
+   "source": "ci:build-07",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-025"
+   ]
+  },
+  {
+   "source": "ci:build-08",
+   "target": "app:procurement",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-026"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-01",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-027"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-02",
+   "target": "app:analytics-lake",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-028"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-029"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-04",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-030"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-05",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-031"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-06",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-032"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-07",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-033"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-08",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-034"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-09",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-035"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-10",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-036"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-11",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-037"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-12",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-038"
+   ]
+  },
+  {
+   "source": "machine:gateway-1",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-039"
+   ]
+  },
+  {
+   "source": "machine:gateway-2",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-040"
+   ]
+  },
+  {
+   "source": "machine:gateway-3",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-041"
+   ]
+  },
+  {
+   "source": "int:courierlink-sync",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "admin, read",
+   "evidence": [
+    "grant-042",
+    "grant-143"
+   ]
+  },
+  {
+   "source": "int:mailbright-send",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-043"
+   ]
+  },
+  {
+   "source": "int:supplynet-feed",
+   "target": "app:procurement",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-044"
+   ]
+  },
+  {
+   "source": "int:adpulse-import",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-045"
+   ]
+  },
+  {
+   "source": "int:surveyfox-pull",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-046"
+   ]
+  },
+  {
+   "source": "human:mara-lindqvist",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-047"
+   ]
+  },
+  {
+   "source": "human:mara-lindqvist",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-048"
+   ]
+  },
+  {
+   "source": "human:ravi-vesely",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-049"
+   ]
+  },
+  {
+   "source": "human:ravi-vesely",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-050"
+   ]
+  },
+  {
+   "source": "human:pavel-okoro",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-051"
+   ]
+  },
+  {
+   "source": "human:pavel-okoro",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-052"
+   ]
+  },
+  {
+   "source": "human:ines-haugen",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-053"
+   ]
+  },
+  {
+   "source": "human:ines-haugen",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-054"
+   ]
+  },
+  {
+   "source": "human:emil-lindqvist",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-055"
+   ]
+  },
+  {
+   "source": "human:emil-lindqvist",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-056"
+   ]
+  },
+  {
+   "source": "human:pavel-lindqvist",
+   "target": "app:identity-broker",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-057"
+   ]
+  },
+  {
+   "source": "human:pavel-lindqvist",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-058"
+   ]
+  },
+  {
+   "source": "human:yuna-demir",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-059"
+   ]
+  },
+  {
+   "source": "human:yuna-demir",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-060"
+   ]
+  },
+  {
+   "source": "human:oskar-okoro",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-061"
+   ]
+  },
+  {
+   "source": "human:oskar-okoro",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-062"
+   ]
+  },
+  {
+   "source": "human:zara-vesely",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-063"
+   ]
+  },
+  {
+   "source": "human:zara-vesely",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-064"
+   ]
+  },
+  {
+   "source": "human:selma-moreau",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-065"
+   ]
+  },
+  {
+   "source": "human:selma-moreau",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-066"
+   ]
+  },
+  {
+   "source": "human:jonas-lindqvist",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-067"
+   ]
+  },
+  {
+   "source": "human:jonas-lindqvist",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-068"
+   ]
+  },
+  {
+   "source": "human:selma-demir",
+   "target": "app:identity-broker",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-069"
+   ]
+  },
+  {
+   "source": "human:selma-demir",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-070"
+   ]
+  },
+  {
+   "source": "human:jonas-brandt",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-071"
+   ]
+  },
+  {
+   "source": "human:jonas-brandt",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-072"
+   ]
+  },
+  {
+   "source": "human:selma-lindqvist",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-073"
+   ]
+  },
+  {
+   "source": "human:selma-lindqvist",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-074"
+   ]
+  },
+  {
+   "source": "human:ravi-okoro",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-075"
+   ]
+  },
+  {
+   "source": "human:ravi-okoro",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-076"
+   ]
+  },
+  {
+   "source": "human:priya-haugen",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-077"
+   ]
+  },
+  {
+   "source": "human:priya-haugen",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-078"
+   ]
+  },
+  {
+   "source": "human:aiko-haugen",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-079"
+   ]
+  },
+  {
+   "source": "human:aiko-haugen",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-080"
+   ]
+  },
+  {
+   "source": "human:yuna-lindqvist",
+   "target": "app:identity-broker",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-081"
+   ]
+  },
+  {
+   "source": "human:yuna-lindqvist",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-082"
+   ]
+  },
+  {
+   "source": "human:ines-castellan",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-083"
+   ]
+  },
+  {
+   "source": "human:ines-castellan",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-084"
+   ]
+  },
+  {
+   "source": "human:lena-okoro",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-085"
+   ]
+  },
+  {
+   "source": "human:lena-okoro",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-086"
+   ]
+  },
+  {
+   "source": "human:dario-haugen",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-087"
+   ]
+  },
+  {
+   "source": "human:dario-haugen",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-088"
+   ]
+  },
+  {
+   "source": "human:leila-lindqvist",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-089"
+   ]
+  },
+  {
+   "source": "human:leila-lindqvist",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-090"
+   ]
+  },
+  {
+   "source": "human:priya-okoro",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-091"
+   ]
+  },
+  {
+   "source": "human:priya-okoro",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-092"
+   ]
+  },
+  {
+   "source": "human:yuna-brandt",
+   "target": "app:identity-broker",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-093"
+   ]
+  },
+  {
+   "source": "human:yuna-brandt",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-094"
+   ]
+  },
+  {
+   "source": "human:pavel-demir",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-095"
+   ]
+  },
+  {
+   "source": "human:pavel-demir",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-096"
+   ]
+  },
+  {
+   "source": "human:marek-moreau",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-097"
+   ]
+  },
+  {
+   "source": "human:marek-moreau",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-098"
+   ]
+  },
+  {
+   "source": "human:leila-moreau",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-099"
+   ]
+  },
+  {
+   "source": "human:leila-moreau",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-100"
+   ]
+  },
+  {
+   "source": "human:marek-brandt",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-101"
+   ]
+  },
+  {
+   "source": "human:marek-brandt",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-102"
+   ]
+  },
+  {
+   "source": "human:priya-lindqvist",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-103"
+   ]
+  },
+  {
+   "source": "human:priya-lindqvist",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-104"
+   ]
+  },
+  {
+   "source": "human:jonas-okoro",
+   "target": "app:identity-broker",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-105"
+   ]
+  },
+  {
+   "source": "human:jonas-okoro",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-106"
+   ]
+  },
+  {
+   "source": "human:jonas-castellan",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-107"
+   ]
+  },
+  {
+   "source": "human:jonas-castellan",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-108"
+   ]
+  },
+  {
+   "source": "human:lena-moreau",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-109"
+   ]
+  },
+  {
+   "source": "human:lena-moreau",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-110"
+   ]
+  },
+  {
+   "source": "human:marek-okoro",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-111"
+   ]
+  },
+  {
+   "source": "human:marek-okoro",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-112"
+   ]
+  },
+  {
+   "source": "human:selma-castellan",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-113"
+   ]
+  },
+  {
+   "source": "human:selma-castellan",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-114"
+   ]
+  },
+  {
+   "source": "human:leila-demir",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-115"
+   ]
+  },
+  {
+   "source": "human:leila-demir",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-116"
+   ]
+  },
+  {
+   "source": "human:zara-castellan",
+   "target": "app:identity-broker",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-117"
+   ]
+  },
+  {
+   "source": "human:zara-castellan",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-118"
+   ]
+  },
+  {
+   "source": "human:mara-brandt",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-119"
+   ]
+  },
+  {
+   "source": "human:mara-brandt",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-120"
+   ]
+  },
+  {
+   "source": "human:priya-castellan",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-121"
+   ]
+  },
+  {
+   "source": "human:priya-castellan",
+   "target": "app:claims-portal",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-122"
+   ]
+  },
+  {
+   "source": "human:oskar-haugen",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-123"
+   ]
+  },
+  {
+   "source": "human:oskar-haugen",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-124"
+   ]
+  },
+  {
+   "source": "human:aiko-vesely",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-125"
+   ]
+  },
+  {
+   "source": "human:aiko-vesely",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-126"
+   ]
+  },
+  {
+   "source": "agent:ops-orchestrator",
+   "target": "app:payments-core",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "admin, read",
+   "evidence": [
+    "grant-127",
+    "grant-128"
+   ]
+  },
+  {
+   "source": "agent:ops-orchestrator",
+   "target": "app:settlement-engine",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-129"
+   ]
+  },
+  {
+   "source": "agent:ops-orchestrator",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-130"
+   ]
+  },
+  {
+   "source": "agent:ops-orchestrator",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-131"
+   ]
+  },
+  {
+   "source": "agent:concierge",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-132"
+   ]
+  },
+  {
+   "source": "agent:concierge",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-133"
+   ]
+  },
+  {
+   "source": "agent:concierge",
+   "target": "app:hr-suite",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read, write",
+   "evidence": [
+    "grant-134",
+    "grant-135"
+   ]
+  },
+  {
+   "source": "agent:growth-lead",
+   "target": "app:marketing-studio",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-136"
+   ]
+  },
+  {
+   "source": "agent:growth-lead",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-137"
+   ]
+  },
+  {
+   "source": "agent:dev-companion",
+   "target": "app:ci-forge",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-138"
+   ]
+  },
+  {
+   "source": "agent:dev-companion",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-139"
+   ]
+  },
+  {
+   "source": "agent:insight-lead",
+   "target": "app:analytics-lake",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-140"
+   ]
+  },
+  {
+   "source": "agent:insight-lead",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-141"
+   ]
+  },
+  {
+   "source": "ci:mobile-release",
+   "target": "app:payments-core",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-10-02T00:00:00Z",
+   "detail": "deploy",
+   "evidence": [
+    "grant-142"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:wiki",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-06-25T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-144"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:ticketing",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-07-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-145"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-08-06T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-146"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:crm",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-08-27T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-147"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:procurement",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-09-17T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-148"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:shipping-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-10-08T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-149"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-03",
+   "target": "app:web-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-10-29T00:00:00Z",
+   "detail": "write",
+   "evidence": [
+    "grant-150"
+   ]
+  },
+  {
+   "source": "agent:campaign-writer",
+   "target": "data:payroll",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-11-01T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-151"
+   ]
+  },
+  {
+   "source": "ci:build-08",
+   "target": "app:secrets-hub",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2026-08-23T00:00:00Z",
+   "detail": "admin",
+   "evidence": [
+    "grant-152"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-12",
+   "target": "app:notify-gateway",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-153"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-07",
+   "target": "app:report-store",
+   "kind": "has_access",
+   "status": "declared",
+   "confidence": 1.0,
+   "since": "2025-11-16T00:00:00Z",
+   "detail": "read",
+   "evidence": [
+    "grant-154"
+   ]
+  },
+  {
+   "source": "wl:shadow-exporter",
+   "target": "app:analytics-lake",
+   "kind": "has_access",
+   "status": "observed",
+   "confidence": 1.0,
+   "since": "2026-08-27T22:59:16.399194Z",
+   "detail": "read",
+   "evidence": [
+    "observed-001"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-06",
+   "target": "wl:batch-runner-08",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.92,
+   "since": "2026-08-26T17:28:56.925496Z",
+   "detail": "wl:batch-runner-08 acted after wl:batch-runner-06 within the same trace 12 times",
+   "evidence": [
+    "ev-01724",
+    "ev-01725",
+    "ev-01954",
+    "ev-01955",
+    "ev-02048",
+    "ev-02049",
+    "ev-02140",
+    "ev-02141",
+    "ev-02514",
+    "ev-02515",
+    "ev-02755",
+    "ev-02756",
+    "ev-02783",
+    "ev-02784",
+    "ev-02878",
+    "ev-02879",
+    "ev-02903",
+    "ev-02904",
+    "ev-02958",
+    "ev-02959",
+    "ev-03288",
+    "ev-03289",
+    "ev-03544",
+    "ev-03545"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-12",
+   "target": "wl:shadow-exporter",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.95,
+   "since": "2026-08-27T22:59:11.289482Z",
+   "detail": "wl:shadow-exporter acted after wl:batch-runner-12 within the same trace 20 times",
+   "evidence": [
+    "ev-01760",
+    "ev-01761",
+    "ev-01970",
+    "ev-01971",
+    "ev-01980",
+    "ev-01981",
+    "ev-02073",
+    "ev-02074",
+    "ev-02174",
+    "ev-02175",
+    "ev-02268",
+    "ev-02269",
+    "ev-02293",
+    "ev-02294",
+    "ev-02538",
+    "ev-02539",
+    "ev-02549",
+    "ev-02550",
+    "ev-02692",
+    "ev-02693",
+    "ev-02699",
+    "ev-02700",
+    "ev-02703",
+    "ev-02704",
+    "ev-02950",
+    "ev-02951",
+    "ev-03017",
+    "ev-03018",
+    "ev-03083",
+    "ev-03084",
+    "ev-03161",
+    "ev-03162",
+    "ev-03593",
+    "ev-03594",
+    "ev-03734",
+    "ev-03735",
+    "ev-03793",
+    "ev-03794",
+    "ev-03972",
+    "ev-03973"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-11",
+   "target": "wl:batch-runner-04",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.37,
+   "since": "2026-08-29T15:31:05.188647Z",
+   "detail": "6 of 44 actions by wl:batch-runner-04 came within 10s of wl:batch-runner-11; probability by coincidence 3e-21. A shared schedule could also explain this",
+   "evidence": [
+    "ev-01799",
+    "ev-01800",
+    "ev-02212",
+    "ev-02213",
+    "ev-02818",
+    "ev-02819",
+    "ev-02865",
+    "ev-02866",
+    "ev-03412",
+    "ev-03413",
+    "ev-03480",
+    "ev-03481"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-07",
+   "target": "wl:batch-runner-05",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.45,
+   "since": "2026-10-05T04:00:00Z",
+   "detail": "15 of 51 actions by wl:batch-runner-05 came within 10s of wl:batch-runner-07; probability by coincidence 4e-55. A shared schedule could also explain this",
+   "evidence": [
+    "ev-02641",
+    "ev-02642",
+    "ev-02744",
+    "ev-02745",
+    "ev-02846",
+    "ev-02847",
+    "ev-02968",
+    "ev-02969",
+    "ev-03070",
+    "ev-03071",
+    "ev-03159",
+    "ev-03160",
+    "ev-03258",
+    "ev-03259",
+    "ev-03358",
+    "ev-03359",
+    "ev-03465",
+    "ev-03466",
+    "ev-03557",
+    "ev-03558",
+    "ev-03662",
+    "ev-03663",
+    "ev-03770",
+    "ev-03771",
+    "ev-03861",
+    "ev-03862",
+    "ev-03951",
+    "ev-03952",
+    "ev-04059",
+    "ev-04060"
+   ]
+  },
+  {
+   "source": "wl:batch-runner-09",
+   "target": "wl:batch-runner-10",
+   "kind": "possible_link",
+   "status": "inferred",
+   "confidence": 0.45,
+   "since": "2026-08-24T11:06:28.835889Z",
+   "detail": "14 of 48 actions by wl:batch-runner-10 came within 10s of wl:batch-runner-09; probability by coincidence 2e-52. A shared schedule could also explain this",
+   "evidence": [
+    "ev-01677",
+    "ev-01678",
+    "ev-01742",
+    "ev-01743",
+    "ev-01988",
+    "ev-01989",
+    "ev-02201",
+    "ev-02202",
+    "ev-02614",
+    "ev-02615",
+    "ev-02682",
+    "ev-02683",
+    "ev-02736",
+    "ev-02737",
+    "ev-02792",
+    "ev-02793",
+    "ev-03053",
+    "ev-03054",
+    "ev-03177",
+    "ev-03178",
+    "ev-03309",
+    "ev-03310",
+    "ev-03564",
+    "ev-03565",
+    "ev-03633",
+    "ev-03634",
+    "ev-03657",
+    "ev-03658"
+   ]
+  }
+ ]
+}

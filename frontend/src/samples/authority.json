@@ -1,0 +1,44 @@
+{
+ "identity": "agent:ledger-sweeper",
+ "unapproved_share": 1.0,
+ "approved_weight": 0.0,
+ "unapproved_weight": 51,
+ "permissions": [
+  {
+   "resource": "app:payments-core",
+   "action": "admin",
+   "approved": false,
+   "unapproved_weight": 40,
+   "chain": [
+    "agent:ops-orchestrator",
+    "agent:reconcile-assistant",
+    "agent:ledger-sweeper"
+   ],
+   "basis": "declared"
+  },
+  {
+   "resource": "app:payments-core",
+   "action": "read",
+   "approved": false,
+   "unapproved_weight": 5,
+   "chain": [
+    "agent:ops-orchestrator",
+    "agent:reconcile-assistant",
+    "agent:ledger-sweeper"
+   ],
+   "basis": "declared"
+  },
+  {
+   "resource": "app:report-store",
+   "action": "write",
+   "approved": false,
+   "unapproved_weight": 6,
+   "chain": [
+    "agent:ops-orchestrator",
+    "agent:reconcile-assistant",
+    "agent:ledger-sweeper"
+   ],
+   "basis": "declared"
+  }
+ ]
+}

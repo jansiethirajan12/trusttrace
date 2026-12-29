@@ -1,0 +1,201 @@
+{
+ "warning": "Simulation. A path means the permissions allow it, not that a vulnerability was confirmed.",
+ "assumptions": [
+  "Logs are complete and genuine.",
+  "The attacker has full control of the identity.",
+  "Reachable means the permissions allow it; no exploit has been tested.",
+  "A token derived from another identity stops working when that identity loses the permission."
+ ],
+ "identity": "agent:ledger-sweeper",
+ "exposure": 20.0,
+ "targets": {
+  "data:customer-ledger": 5,
+  "data:payment-cards": 5,
+  "service:customer-payments": 5.0,
+  "service:daily-settlement": 5.0
+ },
+ "direct": [
+  "app:payments-core",
+  "app:report-store"
+ ],
+ "indirect": [
+  "data:customer-ledger",
+  "data:payment-cards"
+ ],
+ "identities": [
+  "svc:payments-core"
+ ],
+ "path_count": 4,
+ "path_count_is_minimum": false,
+ "paths": [
+  {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "service:customer-payments"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "app:payments-core|write",
+    "service:customer-payments|disrupted"
+   ],
+   "rules": [
+    "use-permission",
+    "implied-access",
+    "service-disruption"
+   ],
+   "target": "service:customer-payments",
+   "needs_approval": false
+  },
+  {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:report-store",
+    "service:daily-settlement"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:report-store|write",
+    "service:daily-settlement|disrupted"
+   ],
+   "rules": [
+    "use-permission",
+    "service-disruption"
+   ],
+   "target": "service:daily-settlement",
+   "needs_approval": false
+  },
+  {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "svc:payments-core",
+    "data:customer-ledger"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "svc:payments-core|control",
+    "data:customer-ledger|read"
+   ],
+   "rules": [
+    "use-permission",
+    "runtime-takeover",
+    "use-permission"
+   ],
+   "target": "data:customer-ledger",
+   "needs_approval": false
+  },
+  {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "svc:payments-core",
+    "data:payment-cards"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "svc:payments-core|control",
+    "data:payment-cards|read"
+   ],
+   "rules": [
+    "use-permission",
+    "runtime-takeover",
+    "use-permission"
+   ],
+   "target": "data:payment-cards",
+   "needs_approval": false
+  }
+ ],
+ "notable_paths": {
+  "shortest": {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "service:customer-payments"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "app:payments-core|write",
+    "service:customer-payments|disrupted"
+   ],
+   "rules": [
+    "use-permission",
+    "implied-access",
+    "service-disruption"
+   ],
+   "target": "service:customer-payments",
+   "needs_approval": false
+  },
+  "highest impact": {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "service:customer-payments"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "app:payments-core|write",
+    "service:customer-payments|disrupted"
+   ],
+   "rules": [
+    "use-permission",
+    "implied-access",
+    "service-disruption"
+   ],
+   "target": "service:customer-payments",
+   "needs_approval": false
+  },
+  "highest privilege": {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "service:customer-payments"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "app:payments-core|write",
+    "service:customer-payments|disrupted"
+   ],
+   "rules": [
+    "use-permission",
+    "implied-access",
+    "service-disruption"
+   ],
+   "target": "service:customer-payments",
+   "needs_approval": false
+  },
+  "least monitored": {
+   "nodes": [
+    "agent:ledger-sweeper",
+    "app:payments-core",
+    "service:customer-payments"
+   ],
+   "states": [
+    "agent:ledger-sweeper|control",
+    "app:payments-core|admin",
+    "app:payments-core|write",
+    "service:customer-payments|disrupted"
+   ],
+   "rules": [
+    "use-permission",
+    "implied-access",
+    "service-disruption"
+   ],
+   "target": "service:customer-payments",
+   "needs_approval": false
+  },
+  "through a third party": null
+ },
+ "rules": {
+  "implied-access": "admin includes write, and write includes read",
+  "runtime-takeover": "admin or deploy on an application gives control of the account it runs as",
+  "service-disruption": "write access to an application can disrupt the business services that need it",
+  "use-permission": "a compromised identity can use every permission it effectively holds"
+ }
+}

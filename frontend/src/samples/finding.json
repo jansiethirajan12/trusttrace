@@ -1,0 +1,454 @@
+{
+ "seq": 1,
+ "recorded_at": "2026-12-01T09:00:00+00:00",
+ "payload": {
+  "finding": {
+   "id": "F-564744b8",
+   "identity": "agent:ledger-sweeper",
+   "rules": [
+    "unregistered-identity",
+    "authority-inflation"
+   ],
+   "assessed_at": "2026-12-01T00:00:00+00:00",
+   "observed": {
+    "issues": [
+     {
+      "rule": "unregistered-identity",
+      "detail": "active in 150 log events, not in registry",
+      "evidence": [
+       "ev-02181",
+       "ev-02182",
+       "ev-02208",
+       "ev-02209",
+       "ev-02233",
+       "ev-02234",
+       "ev-02252",
+       "ev-02253",
+       "ev-02281",
+       "ev-02282",
+       "ev-02304",
+       "ev-02305",
+       "ev-02328",
+       "ev-02329",
+       "ev-02347",
+       "ev-02348",
+       "ev-02374",
+       "ev-02375",
+       "ev-02399",
+       "ev-02400",
+       "ev-02427",
+       "ev-02428",
+       "ev-02452",
+       "ev-02453",
+       "ev-02472",
+       "ev-02473",
+       "ev-02497",
+       "ev-02498",
+       "ev-02521",
+       "ev-02522",
+       "ev-02555",
+       "ev-02556",
+       "ev-02576",
+       "ev-02577",
+       "ev-02607",
+       "ev-02608",
+       "ev-02639",
+       "ev-02640",
+       "ev-02663",
+       "ev-02664",
+       "ev-02689",
+       "ev-02690",
+       "ev-02715",
+       "ev-02716",
+       "ev-02742",
+       "ev-02743",
+       "ev-02773",
+       "ev-02774",
+       "ev-02797",
+       "ev-02798",
+       "ev-02824",
+       "ev-02825",
+       "ev-02843",
+       "ev-02844",
+       "ev-02881",
+       "ev-02882",
+       "ev-02911",
+       "ev-02912",
+       "ev-02939",
+       "ev-02940",
+       "ev-02962",
+       "ev-02963",
+       "ev-02988",
+       "ev-02989",
+       "ev-03008",
+       "ev-03009",
+       "ev-03030",
+       "ev-03031",
+       "ev-03063",
+       "ev-03064",
+       "ev-03091",
+       "ev-03092",
+       "ev-03113",
+       "ev-03114",
+       "ev-03136",
+       "ev-03137",
+       "ev-03156",
+       "ev-03157",
+       "ev-03191",
+       "ev-03192",
+       "ev-03214",
+       "ev-03215",
+       "ev-03234",
+       "ev-03235",
+       "ev-03255",
+       "ev-03256",
+       "ev-03278",
+       "ev-03279",
+       "ev-03305",
+       "ev-03306",
+       "ev-03326",
+       "ev-03327",
+       "ev-03352",
+       "ev-03353",
+       "ev-03380",
+       "ev-03381",
+       "ev-03405",
+       "ev-03406",
+       "ev-03436",
+       "ev-03437",
+       "ev-03459",
+       "ev-03460",
+       "ev-03483",
+       "ev-03484",
+       "ev-03511",
+       "ev-03512",
+       "ev-03535",
+       "ev-03536",
+       "ev-03553",
+       "ev-03554",
+       "ev-03575",
+       "ev-03576",
+       "ev-03610",
+       "ev-03611",
+       "ev-03637",
+       "ev-03638",
+       "ev-03660",
+       "ev-03661",
+       "ev-03690",
+       "ev-03691",
+       "ev-03715",
+       "ev-03716",
+       "ev-03739",
+       "ev-03740",
+       "ev-03767",
+       "ev-03768",
+       "ev-03803",
+       "ev-03804",
+       "ev-03825",
+       "ev-03826",
+       "ev-03841",
+       "ev-03842",
+       "ev-03858",
+       "ev-03859",
+       "ev-03886",
+       "ev-03887",
+       "ev-03909",
+       "ev-03910",
+       "ev-03932",
+       "ev-03933",
+       "ev-03948",
+       "ev-03949",
+       "ev-03979",
+       "ev-03980",
+       "ev-03999",
+       "ev-04000",
+       "ev-04029",
+       "ev-04030",
+       "ev-04057",
+       "ev-04058"
+      ]
+     }
+    ],
+    "relationships": [
+     {
+      "from": "agent:reconcile-assistant",
+      "to": "agent:ledger-sweeper",
+      "kind": "delegates_to",
+      "confidence": 1.0,
+      "first_seen": "2026-09-17T00:00:00+00:00",
+      "last_seen": "2026-09-17T00:00:00+00:00",
+      "explanation": "agent:reconcile-assistant issued agent:ledger-sweeper a token covering app:payments-core#admin, app:payments-core#read, app:report-store#write",
+      "evidence": [
+       "ev-02179"
+      ]
+     }
+    ],
+    "lineage": [
+     {
+      "permission": "app:payments-core#admin",
+      "chain": [
+       "human:mara-lindqvist",
+       "agent:ops-orchestrator",
+       "agent:reconcile-assistant",
+       "agent:ledger-sweeper"
+      ],
+      "approval_lost_at": "agent:reconcile-assistant",
+      "times_used": 0,
+      "evidence": [
+       "grant-128",
+       "dlg-01",
+       "dlg-ev-02179",
+       "ev-02179"
+      ]
+     },
+     {
+      "permission": "app:report-store#write",
+      "chain": [
+       "human:mara-lindqvist",
+       "agent:ops-orchestrator",
+       "agent:reconcile-assistant",
+       "agent:ledger-sweeper"
+      ],
+      "approval_lost_at": "agent:ledger-sweeper",
+      "times_used": 75,
+      "evidence": [
+       "grant-130",
+       "dlg-01",
+       "dlg-ev-02179",
+       "ev-02179",
+       "ev-03949",
+       "ev-03980",
+       "ev-04000",
+       "ev-04030",
+       "ev-04058"
+      ]
+     },
+     {
+      "permission": "app:payments-core#read",
+      "chain": [
+       "human:mara-lindqvist",
+       "agent:ops-orchestrator",
+       "agent:reconcile-assistant",
+       "agent:ledger-sweeper"
+      ],
+      "approval_lost_at": "agent:ledger-sweeper",
+      "times_used": 75,
+      "evidence": [
+       "grant-127",
+       "dlg-01",
+       "dlg-ev-02179",
+       "ev-02179",
+       "ev-03948",
+       "ev-03979",
+       "ev-03999",
+       "ev-04029",
+       "ev-04057"
+      ]
+     }
+    ]
+   },
+   "inferred": {
+    "relationships": []
+   },
+   "calculated": {
+    "authority_inflation": 1.0,
+    "contributions": [
+     {
+      "permission": "app:payments-core#admin",
+      "weight": 40
+     },
+     {
+      "permission": "app:report-store#write",
+      "weight": 6
+     },
+     {
+      "permission": "app:payments-core#read",
+      "weight": 5
+     }
+    ],
+    "drift": {
+     "score": 68.2,
+     "by_dimension": {
+      "delegation": 43.1,
+      "behaviour": 17.7,
+      "ownership": 20.0,
+      "dependency": 15.0
+     },
+     "timeline": [
+      {
+       "date": "2026-09-17T00:00:00+00:00",
+       "dimension": "delegation",
+       "rule": "inherited-excess",
+       "detail": "app:payments-core#admin inherited from agent:reconcile-assistant, without approval",
+       "confidence": 1.0,
+       "evidence": [
+        "grant-128",
+        "dlg-01",
+        "dlg-ev-02179",
+        "ev-02179"
+       ]
+      },
+      {
+       "date": "2026-09-17T00:00:00+00:00",
+       "dimension": "delegation",
+       "rule": "inherited-excess",
+       "detail": "app:payments-core#read inherited from agent:reconcile-assistant, without approval",
+       "confidence": 1.0,
+       "evidence": [
+        "grant-127",
+        "dlg-01",
+        "dlg-ev-02179",
+        "ev-02179"
+       ]
+      },
+      {
+       "date": "2026-09-17T00:00:00+00:00",
+       "dimension": "delegation",
+       "rule": "inherited-excess",
+       "detail": "app:report-store#write inherited from agent:reconcile-assistant, without approval",
+       "confidence": 1.0,
+       "evidence": [
+        "grant-130",
+        "dlg-01",
+        "dlg-ev-02179",
+        "ev-02179"
+       ]
+      },
+      {
+       "date": "2026-09-17T00:00:00+00:00",
+       "dimension": "dependency",
+       "rule": "undeclared-link",
+       "detail": "undeclared link agent:reconcile-assistant -> agent:ledger-sweeper",
+       "confidence": 1.0,
+       "evidence": [
+        "ev-02179"
+       ]
+      },
+      {
+       "date": "2026-09-17T02:08:26.723330+00:00",
+       "dimension": "behaviour",
+       "rule": "unapproved-use",
+       "detail": "used app:payments-core#read without approval",
+       "confidence": 1.0,
+       "evidence": [
+        "ev-02181"
+       ]
+      },
+      {
+       "date": "2026-09-17T02:08:26.723330+00:00",
+       "dimension": "ownership",
+       "rule": "unregistered",
+       "detail": "active but not in the registry",
+       "confidence": 1.0,
+       "evidence": [
+        "ev-02181"
+       ]
+      },
+      {
+       "date": "2026-09-17T02:08:32.723330+00:00",
+       "dimension": "behaviour",
+       "rule": "unapproved-use",
+       "detail": "used app:report-store#write without approval",
+       "confidence": 1.0,
+       "evidence": [
+        "ev-02182"
+       ]
+      }
+     ]
+    },
+    "trust_debt": 110.1
+   },
+   "simulated": {
+    "targets": {
+     "data:customer-ledger": 5,
+     "data:payment-cards": 5,
+     "service:customer-payments": 5.0,
+     "service:daily-settlement": 5.0
+    },
+    "paths": [
+     {
+      "nodes": [
+       "agent:ledger-sweeper",
+       "app:payments-core",
+       "service:customer-payments"
+      ],
+      "rules": [
+       "use-permission",
+       "implied-access",
+       "service-disruption"
+      ]
+     },
+     {
+      "nodes": [
+       "agent:ledger-sweeper",
+       "app:report-store",
+       "service:daily-settlement"
+      ],
+      "rules": [
+       "use-permission",
+       "service-disruption"
+      ]
+     },
+     {
+      "nodes": [
+       "agent:ledger-sweeper",
+       "app:payments-core",
+       "svc:payments-core",
+       "data:customer-ledger"
+      ],
+      "rules": [
+       "use-permission",
+       "runtime-takeover",
+       "use-permission"
+      ]
+     },
+     {
+      "nodes": [
+       "agent:ledger-sweeper",
+       "app:payments-core",
+       "svc:payments-core",
+       "data:payment-cards"
+      ],
+      "rules": [
+       "use-permission",
+       "runtime-takeover",
+       "use-permission"
+      ]
+     }
+    ],
+    "path_count": 4,
+    "path_count_is_minimum": false,
+    "recommendation": {
+     "action": "Revoke app:payments-core#admin from agent:reconcile-assistant",
+     "exposure_before": 20.0,
+     "exposure_after": 5.0,
+     "reduction": 0.75,
+     "paths_before": 4,
+     "paths_after": 1,
+     "now_safe": [
+      "data:customer-ledger",
+      "data:payment-cards",
+      "service:customer-payments"
+     ],
+     "still_exposed": [
+      "service:daily-settlement"
+     ],
+     "work_broken": [],
+     "work_slowed": [],
+     "breaks_nothing_known": true,
+     "note": ""
+    }
+   },
+   "assumptions": [
+    "Logs are complete and genuine.",
+    "The attacker has full control of the identity.",
+    "Reachable means the permissions allow it; no exploit has been tested.",
+    "A token derived from another identity stops working when that identity loses the permission."
+   ]
+  },
+  "snapshot": "halden-freight-seed-7",
+  "recorded_by": "analyst"
+ },
+ "previous": "fixed-for-the-sample",
+ "hash": "fixed-for-the-sample"
+}

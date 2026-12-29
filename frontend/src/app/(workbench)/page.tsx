@@ -1,3 +1,3 @@
 export default function Home() {
-  return <main className="p-6">You are logged in.</main>;
+  return <p className="p-6">Choose a screen from the menu.</p>;
 }

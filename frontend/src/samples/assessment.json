@@ -1,0 +1,771 @@
+{
+ "warning": "Simulation. A path means the permissions allow it, not that a vulnerability was confirmed.",
+ "id": "C-24b5260f",
+ "project": "prj-cloud-settlement",
+ "name": "Move settlement to the cloud",
+ "kind": "cloud-migration",
+ "assessed_at": "2026-12-01T00:00:00+00:00",
+ "rules": [
+  "ownership",
+  "approval",
+  "existing-reach",
+  "vendor",
+  "continuity"
+ ],
+ "verdict": "not ready",
+ "gates": [
+  {
+   "id": "ownership",
+   "title": "Every new identity has an owner and a purpose",
+   "status": "fail",
+   "reasons": [
+    "wl:settlement-sync: somebody must be accountable for it"
+   ]
+  },
+  {
+   "id": "approval",
+   "title": "Every permission the change creates was approved, inherited ones included",
+   "status": "fail",
+   "reasons": [
+    "svc:migration-runner gets app:secrets-hub#admin"
+   ]
+  },
+  {
+   "id": "existing-reach",
+   "title": "No existing identity gains a route to something sensitive",
+   "status": "fail",
+   "reasons": [
+    "ci:build-08 exposure 15 -> 23, newly reaching data:settlement-replica, service:daily-settlement, because ci:build-08 holds app:secrets-hub#admin without approval"
+   ]
+  },
+  {
+   "id": "vendor",
+   "title": "No vendor account can reach something sensitive, and new vendors were reviewed",
+   "status": "fail",
+   "reasons": [
+    "int:skyharbor-deploy exposure 0 -> 8, newly reaching data:settlement-replica, service:daily-settlement",
+    "vendor:skyharbor: a vendor's weakness becomes ours"
+   ]
+  },
+  {
+   "id": "continuity",
+   "title": "Existing work keeps running, and the planned work can actually run",
+   "status": "fail",
+   "reasons": [
+    "would stop: Daily settlement check"
+   ]
+  },
+  {
+   "id": "powerful-access",
+   "title": "New admin and deploy permissions were reviewed",
+   "status": "evidence missing",
+   "reasons": [
+    "int:skyharbor-deploy app:settlement-cloud#deploy: it is powerful: say why it is needed and when it ends",
+    "svc:migration-runner app:secrets-hub#admin: it is powerful: say why it is needed and when it ends"
+   ]
+  },
+  {
+   "id": "data-protection",
+   "title": "New stores of sensitive data have a protection plan",
+   "status": "evidence missing",
+   "reasons": [
+    "data:settlement-replica: it will hold confidential data"
+   ]
+  },
+  {
+   "id": "fallback",
+   "title": "Critical services have a fallback for what they newly depend on",
+   "status": "evidence missing",
+   "reasons": [
+    "service:daily-settlement: it will stop if app:settlement-cloud stops"
+   ]
+  }
+ ],
+ "required_evidence": [
+  {
+   "kind": "vendor-review",
+   "about": "vendor:skyharbor",
+   "status": "missing",
+   "why": "a vendor's weakness becomes ours"
+  },
+  {
+   "kind": "protection-plan",
+   "about": "data:settlement-replica",
+   "status": "missing",
+   "why": "it will hold confidential data"
+  },
+  {
+   "kind": "owner",
+   "about": "wl:settlement-cloud",
+   "status": "provided",
+   "why": "somebody must be accountable for it"
+  },
+  {
+   "kind": "purpose",
+   "about": "wl:settlement-cloud",
+   "status": "provided",
+   "why": "nobody can judge its permissions without knowing what it is for"
+  },
+  {
+   "kind": "owner",
+   "about": "wl:settlement-sync",
+   "status": "missing",
+   "why": "somebody must be accountable for it"
+  },
+  {
+   "kind": "purpose",
+   "about": "wl:settlement-sync",
+   "status": "provided",
+   "why": "nobody can judge its permissions without knowing what it is for"
+  },
+  {
+   "kind": "owner",
+   "about": "int:skyharbor-deploy",
+   "status": "provided",
+   "why": "somebody must be accountable for it"
+  },
+  {
+   "kind": "purpose",
+   "about": "int:skyharbor-deploy",
+   "status": "provided",
+   "why": "nobody can judge its permissions without knowing what it is for"
+  },
+  {
+   "kind": "owner",
+   "about": "svc:migration-runner",
+   "status": "provided",
+   "why": "somebody must be accountable for it"
+  },
+  {
+   "kind": "purpose",
+   "about": "svc:migration-runner",
+   "status": "provided",
+   "why": "nobody can judge its permissions without knowing what it is for"
+  },
+  {
+   "kind": "approval",
+   "about": "wl:settlement-cloud data:settlement-replica#read",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "approval",
+   "about": "wl:settlement-sync data:settlement-ledger#read",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "approval",
+   "about": "wl:settlement-sync data:settlement-replica#write",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "approval",
+   "about": "int:skyharbor-deploy app:settlement-cloud#deploy",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "access-review",
+   "about": "int:skyharbor-deploy app:settlement-cloud#deploy",
+   "status": "missing",
+   "why": "it is powerful: say why it is needed and when it ends"
+  },
+  {
+   "kind": "approval",
+   "about": "svc:migration-runner app:secrets-hub#read",
+   "status": "provided",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "approval",
+   "about": "svc:migration-runner app:secrets-hub#admin",
+   "status": "missing",
+   "why": "every permission needs a named approval"
+  },
+  {
+   "kind": "access-review",
+   "about": "svc:migration-runner app:secrets-hub#admin",
+   "status": "missing",
+   "why": "it is powerful: say why it is needed and when it ends"
+  },
+  {
+   "kind": "fallback-plan",
+   "about": "service:daily-settlement",
+   "status": "missing",
+   "why": "it will stop if app:settlement-cloud stops"
+  }
+ ],
+ "impact": {
+  "new_identities": [
+   "wl:settlement-cloud",
+   "wl:settlement-sync",
+   "int:skyharbor-deploy",
+   "svc:migration-runner"
+  ],
+  "new_systems": [
+   "vendor:skyharbor",
+   "data:settlement-replica",
+   "app:settlement-cloud"
+  ],
+  "new_trust_relationships": [
+   {
+    "source": "wl:settlement-cloud",
+    "target": "data:settlement-replica",
+    "kind": "has_access",
+    "detail": "read"
+   },
+   {
+    "source": "wl:settlement-sync",
+    "target": "data:settlement-ledger",
+    "kind": "has_access",
+    "detail": "read"
+   },
+   {
+    "source": "wl:settlement-sync",
+    "target": "data:settlement-replica",
+    "kind": "has_access",
+    "detail": "write"
+   },
+   {
+    "source": "int:skyharbor-deploy",
+    "target": "app:settlement-cloud",
+    "kind": "has_access",
+    "detail": "deploy"
+   },
+   {
+    "source": "svc:migration-runner",
+    "target": "app:secrets-hub",
+    "kind": "has_access",
+    "detail": "read"
+   },
+   {
+    "source": "svc:migration-runner",
+    "target": "app:secrets-hub",
+    "kind": "has_access",
+    "detail": "admin"
+   },
+   {
+    "source": "app:secrets-hub",
+    "target": "int:skyharbor-deploy",
+    "kind": "stores_secret_of",
+    "detail": "cred:skyharbor-deploy"
+   },
+   {
+    "source": "service:daily-settlement",
+    "target": "app:settlement-cloud",
+    "kind": "depends_on",
+    "detail": "needs this to work"
+   },
+   {
+    "source": "app:settlement-cloud",
+    "target": "data:settlement-replica",
+    "kind": "depends_on",
+    "detail": "needs this to work"
+   },
+   {
+    "source": "app:settlement-cloud",
+    "target": "app:secrets-hub",
+    "kind": "depends_on",
+    "detail": "needs this to work"
+   },
+   {
+    "source": "app:settlement-cloud",
+    "target": "wl:settlement-cloud",
+    "kind": "runs_as",
+    "detail": "runs as this account"
+   },
+   {
+    "source": "vendor:skyharbor",
+    "target": "int:skyharbor-deploy",
+    "kind": "operates",
+    "detail": "the vendor uses this account"
+   }
+  ],
+  "new_privilege_dependencies": [
+   {
+    "source": "app:settlement-cloud",
+    "target": "wl:settlement-cloud",
+    "kind": "runtime-takeover",
+    "detail": "administering or deploying app:settlement-cloud gives control of wl:settlement-cloud"
+   },
+   {
+    "source": "app:secrets-hub",
+    "target": "int:skyharbor-deploy",
+    "kind": "stored-secrets",
+    "detail": "administering app:secrets-hub exposes the credentials of int:skyharbor-deploy"
+   }
+  ],
+  "existing_items_named": [
+   "agent:ops-orchestrator",
+   "app:secrets-hub",
+   "app:settlement-engine",
+   "data:settlement-ledger",
+   "service:daily-settlement"
+  ],
+  "existing_systems_newly_reachable": [
+   "app:secrets-hub",
+   "data:customer-ledger",
+   "data:identity-directory",
+   "data:payment-cards",
+   "data:settlement-ledger",
+   "service:daily-settlement"
+  ],
+  "unapproved_authority": [
+   {
+    "identity": "svc:migration-runner",
+    "permission": "app:secrets-hub#admin",
+    "weight": 40,
+    "chain": [
+     "svc:migration-runner"
+    ]
+   }
+  ],
+  "added_exposure": 48.0,
+  "removed_exposure": 0,
+  "path_counts_are_minimum": false,
+  "reach": [
+   {
+    "identity": "svc:migration-runner",
+    "is_new": true,
+    "before": 0,
+    "after": 23.0,
+    "new_targets": [
+     "data:customer-ledger",
+     "data:identity-directory",
+     "data:payment-cards",
+     "data:settlement-replica",
+     "service:daily-settlement"
+    ],
+    "relies_on": [],
+    "new_path_count": 5,
+    "new_paths": [
+     {
+      "nodes": [
+       "svc:migration-runner",
+       "app:secrets-hub",
+       "svc:identity-broker",
+       "data:identity-directory"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission"
+      ]
+     },
+     {
+      "nodes": [
+       "svc:migration-runner",
+       "app:secrets-hub",
+       "svc:payments-core",
+       "data:customer-ledger"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission"
+      ]
+     },
+     {
+      "nodes": [
+       "svc:migration-runner",
+       "app:secrets-hub",
+       "svc:payments-core",
+       "data:payment-cards"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission"
+      ]
+     },
+     {
+      "nodes": [
+       "svc:migration-runner",
+       "app:secrets-hub",
+       "int:skyharbor-deploy",
+       "app:settlement-cloud",
+       "service:daily-settlement"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission",
+       "implied-access",
+       "service-disruption"
+      ]
+     },
+     {
+      "nodes": [
+       "svc:migration-runner",
+       "app:secrets-hub",
+       "int:skyharbor-deploy",
+       "app:settlement-cloud",
+       "wl:settlement-cloud",
+       "data:settlement-replica"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission",
+       "runtime-takeover",
+       "use-permission"
+      ]
+     }
+    ]
+   },
+   {
+    "identity": "ci:build-08",
+    "is_new": false,
+    "before": 15,
+    "after": 23.0,
+    "new_targets": [
+     "data:settlement-replica",
+     "service:daily-settlement"
+    ],
+    "relies_on": [
+     "ci:build-08 holds app:secrets-hub#admin"
+    ],
+    "new_path_count": 2,
+    "new_paths": [
+     {
+      "nodes": [
+       "ci:build-08",
+       "app:secrets-hub",
+       "int:skyharbor-deploy",
+       "app:settlement-cloud",
+       "service:daily-settlement"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission",
+       "implied-access",
+       "service-disruption"
+      ]
+     },
+     {
+      "nodes": [
+       "ci:build-08",
+       "app:secrets-hub",
+       "int:skyharbor-deploy",
+       "app:settlement-cloud",
+       "wl:settlement-cloud",
+       "data:settlement-replica"
+      ],
+      "rules": [
+       "use-permission",
+       "stored-secrets",
+       "use-permission",
+       "runtime-takeover",
+       "use-permission"
+      ]
+     }
+    ]
+   },
+   {
+    "identity": "int:skyharbor-deploy",
+    "is_new": true,
+    "before": 0,
+    "after": 8.0,
+    "new_targets": [
+     "data:settlement-replica",
+     "service:daily-settlement"
+    ],
+    "relies_on": [],
+    "new_path_count": 2,
+    "new_paths": [
+     {
+      "nodes": [
+       "int:skyharbor-deploy",
+       "app:settlement-cloud",
+       "service:daily-settlement"
+      ],
+      "rules": [
+       "use-permission",
+       "implied-access",
+       "service-disruption"
+      ]
+     },
+     {
+      "nodes": [
+       "int:skyharbor-deploy",
+       "app:settlement-cloud",
+       "wl:settlement-cloud",
+       "data:settlement-replica"
+      ],
+      "rules": [
+       "use-permission",
+       "runtime-takeover",
+       "use-permission"
+      ]
+     }
+    ]
+   },
+   {
+    "identity": "wl:settlement-sync",
+    "is_new": true,
+    "before": 0,
+    "after": 6,
+    "new_targets": [
+     "data:settlement-ledger",
+     "data:settlement-replica"
+    ],
+    "relies_on": [],
+    "new_path_count": 2,
+    "new_paths": [
+     {
+      "nodes": [
+       "wl:settlement-sync",
+       "data:settlement-ledger"
+      ],
+      "rules": [
+       "use-permission"
+      ]
+     },
+     {
+      "nodes": [
+       "wl:settlement-sync",
+       "data:settlement-replica"
+      ],
+      "rules": [
+       "use-permission",
+       "implied-access"
+      ]
+     }
+    ]
+   },
+   {
+    "identity": "wl:settlement-cloud",
+    "is_new": true,
+    "before": 0,
+    "after": 3,
+    "new_targets": [
+     "data:settlement-replica"
+    ],
+    "relies_on": [],
+    "new_path_count": 1,
+    "new_paths": [
+     {
+      "nodes": [
+       "wl:settlement-cloud",
+       "data:settlement-replica"
+      ],
+      "rules": [
+       "use-permission"
+      ]
+     }
+    ]
+   }
+  ],
+  "disruption": {
+   "work_that_stops": [
+    {
+     "name": "Daily settlement check",
+     "documented": true
+    }
+   ],
+   "planned_but_impossible": []
+  }
+ },
+ "safer_version": {
+  "changes": [
+   {
+    "suggestion": "Leave out app:secrets-hub#admin for svc:migration-runner: nobody approved it",
+    "exposure_saved": 23.0,
+    "unapproved_authority_saved": 40,
+    "work_kept": []
+   },
+   {
+    "suggestion": "Do not store cred:skyharbor-deploy in app:secrets-hub: use a short-lived token instead",
+    "exposure_saved": 8.0,
+    "unapproved_authority_saved": 0,
+    "work_kept": []
+   },
+   {
+    "suggestion": "Keep app:settlement-engine#read for agent:ops-orchestrator until the work that needs it has moved",
+    "exposure_saved": 0.0,
+    "unapproved_authority_saved": 0,
+    "work_kept": [
+     "Daily settlement check"
+    ]
+   }
+  ],
+  "verdict": "not ready",
+  "gates": [
+   {
+    "id": "ownership",
+    "title": "Every new identity has an owner and a purpose",
+    "status": "fail",
+    "reasons": [
+     "wl:settlement-sync: somebody must be accountable for it"
+    ]
+   },
+   {
+    "id": "approval",
+    "title": "Every permission the change creates was approved, inherited ones included",
+    "status": "pass",
+    "reasons": []
+   },
+   {
+    "id": "existing-reach",
+    "title": "No existing identity gains a route to something sensitive",
+    "status": "pass",
+    "reasons": []
+   },
+   {
+    "id": "vendor",
+    "title": "No vendor account can reach something sensitive, and new vendors were reviewed",
+    "status": "fail",
+    "reasons": [
+     "int:skyharbor-deploy exposure 0 -> 8, newly reaching data:settlement-replica, service:daily-settlement",
+     "vendor:skyharbor: a vendor's weakness becomes ours"
+    ]
+   },
+   {
+    "id": "continuity",
+    "title": "Existing work keeps running, and the planned work can actually run",
+    "status": "pass",
+    "reasons": []
+   },
+   {
+    "id": "powerful-access",
+    "title": "New admin and deploy permissions were reviewed",
+    "status": "evidence missing",
+    "reasons": [
+     "int:skyharbor-deploy app:settlement-cloud#deploy: it is powerful: say why it is needed and when it ends"
+    ]
+   },
+   {
+    "id": "data-protection",
+    "title": "New stores of sensitive data have a protection plan",
+    "status": "evidence missing",
+    "reasons": [
+     "data:settlement-replica: it will hold confidential data"
+    ]
+   },
+   {
+    "id": "fallback",
+    "title": "Critical services have a fallback for what they newly depend on",
+    "status": "evidence missing",
+    "reasons": [
+     "service:daily-settlement: it will stop if app:settlement-cloud stops"
+    ]
+   }
+  ],
+  "required_evidence": [
+   {
+    "kind": "vendor-review",
+    "about": "vendor:skyharbor",
+    "status": "missing",
+    "why": "a vendor's weakness becomes ours"
+   },
+   {
+    "kind": "protection-plan",
+    "about": "data:settlement-replica",
+    "status": "missing",
+    "why": "it will hold confidential data"
+   },
+   {
+    "kind": "owner",
+    "about": "wl:settlement-cloud",
+    "status": "provided",
+    "why": "somebody must be accountable for it"
+   },
+   {
+    "kind": "purpose",
+    "about": "wl:settlement-cloud",
+    "status": "provided",
+    "why": "nobody can judge its permissions without knowing what it is for"
+   },
+   {
+    "kind": "owner",
+    "about": "wl:settlement-sync",
+    "status": "missing",
+    "why": "somebody must be accountable for it"
+   },
+   {
+    "kind": "purpose",
+    "about": "wl:settlement-sync",
+    "status": "provided",
+    "why": "nobody can judge its permissions without knowing what it is for"
+   },
+   {
+    "kind": "owner",
+    "about": "int:skyharbor-deploy",
+    "status": "provided",
+    "why": "somebody must be accountable for it"
+   },
+   {
+    "kind": "purpose",
+    "about": "int:skyharbor-deploy",
+    "status": "provided",
+    "why": "nobody can judge its permissions without knowing what it is for"
+   },
+   {
+    "kind": "owner",
+    "about": "svc:migration-runner",
+    "status": "provided",
+    "why": "somebody must be accountable for it"
+   },
+   {
+    "kind": "purpose",
+    "about": "svc:migration-runner",
+    "status": "provided",
+    "why": "nobody can judge its permissions without knowing what it is for"
+   },
+   {
+    "kind": "approval",
+    "about": "wl:settlement-cloud data:settlement-replica#read",
+    "status": "provided",
+    "why": "every permission needs a named approval"
+   },
+   {
+    "kind": "approval",
+    "about": "wl:settlement-sync data:settlement-ledger#read",
+    "status": "provided",
+    "why": "every permission needs a named approval"
+   },
+   {
+    "kind": "approval",
+    "about": "wl:settlement-sync data:settlement-replica#write",
+    "status": "provided",
+    "why": "every permission needs a named approval"
+   },
+   {
+    "kind": "approval",
+    "about": "int:skyharbor-deploy app:settlement-cloud#deploy",
+    "status": "provided",
+    "why": "every permission needs a named approval"
+   },
+   {
+    "kind": "access-review",
+    "about": "int:skyharbor-deploy app:settlement-cloud#deploy",
+    "status": "missing",
+    "why": "it is powerful: say why it is needed and when it ends"
+   },
+   {
+    "kind": "approval",
+    "about": "svc:migration-runner app:secrets-hub#read",
+    "status": "provided",
+    "why": "every permission needs a named approval"
+   },
+   {
+    "kind": "fallback-plan",
+    "about": "service:daily-settlement",
+    "status": "missing",
+    "why": "it will stop if app:settlement-cloud stops"
+   }
+  ],
+  "added_exposure": 17.0
+ },
+ "assumptions": [
+  "Logs are complete and genuine.",
+  "The attacker has full control of the identity.",
+  "Reachable means the permissions allow it; no exploit has been tested.",
+  "A token derived from another identity stops working when that identity loses the permission.",
+  "The plan is complete: whatever it does not mention cannot be assessed.",
+  "A document counts as provided when the plan names it. Its content is not checked."
+ ]
+}

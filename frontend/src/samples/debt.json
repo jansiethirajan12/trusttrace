@@ -1,0 +1,226 @@
+{
+ "total": 528.5,
+ "unit": "points, not money",
+ "fix_first": [
+  {
+   "identity": "agent:reconcile-assistant",
+   "problem": "inherited-excess",
+   "detail": "app:payments-core#admin inherited from agent:ops-orchestrator, without approval",
+   "open_since": "2025-11-16T00:00:00Z",
+   "saves": 92.8,
+   "evidence": [
+    "grant-128",
+    "dlg-01"
+   ]
+  },
+  {
+   "identity": "agent:ledger-sweeper",
+   "problem": "inherited-excess",
+   "detail": "app:payments-core#admin inherited from agent:reconcile-assistant, without approval",
+   "open_since": "2026-09-17T00:00:00Z",
+   "saves": 67.8,
+   "evidence": [
+    "grant-128",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "identity": "ci:build-08",
+   "problem": "excess-permission",
+   "detail": "app:secrets-hub#admin held directly, without approval",
+   "open_since": "2026-08-23T00:00:00Z",
+   "saves": 47.1,
+   "evidence": [
+    "grant-152"
+   ]
+  },
+  {
+   "identity": "int:courierlink-sync",
+   "problem": "excess-permission",
+   "detail": "app:shipping-hub#admin held directly, without approval",
+   "open_since": "2026-09-02T00:00:00Z",
+   "saves": 37.0,
+   "evidence": [
+    "grant-143"
+   ]
+  },
+  {
+   "identity": "ci:mobile-release",
+   "problem": "excess-permission",
+   "detail": "app:payments-core#deploy held directly, without approval",
+   "open_since": "2026-10-02T00:00:00Z",
+   "saves": 33.1,
+   "evidence": [
+    "grant-142"
+   ]
+  },
+  {
+   "identity": "agent:ledger-sweeper",
+   "problem": "unregistered",
+   "detail": "active but not in the registry",
+   "open_since": "2026-09-17T02:08:26.723330Z",
+   "saves": 32.5,
+   "evidence": [
+    "ev-02181"
+   ]
+  },
+  {
+   "identity": "agent:reconcile-assistant",
+   "problem": "undeclared-link",
+   "detail": "undeclared link agent:reconcile-assistant -> agent:ledger-sweeper",
+   "open_since": "2026-09-17T00:00:00Z",
+   "saves": 26.1,
+   "evidence": [
+    "ev-02179"
+   ]
+  },
+  {
+   "identity": "wl:batch-runner-03",
+   "problem": "no-owner",
+   "detail": "has no owner",
+   "open_since": "2025-11-16T00:00:00Z",
+   "saves": 25.3,
+   "evidence": [
+    "ev-00093"
+   ]
+  },
+  {
+   "identity": "agent:ledger-sweeper",
+   "problem": "undeclared-link",
+   "detail": "undeclared link agent:reconcile-assistant -> agent:ledger-sweeper",
+   "open_since": "2026-09-17T00:00:00Z",
+   "saves": 24.0,
+   "evidence": [
+    "ev-02179"
+   ]
+  },
+  {
+   "identity": "wl:shadow-exporter",
+   "problem": "unregistered",
+   "detail": "active but not in the registry",
+   "open_since": "2026-08-27T22:59:16.399194Z",
+   "saves": 19.5,
+   "evidence": [
+    "ev-01761"
+   ]
+  },
+  {
+   "identity": "agent:doc-summariser",
+   "problem": "inherited-excess",
+   "detail": "app:hr-suite#write inherited from agent:concierge, without approval",
+   "open_since": "2025-11-16T00:00:00Z",
+   "saves": 16.7,
+   "evidence": [
+    "grant-134",
+    "dlg-03"
+   ]
+  },
+  {
+   "identity": "wl:batch-runner-03",
+   "problem": "excess-permission",
+   "detail": "app:shipping-hub#write held directly, without approval",
+   "open_since": "2026-10-08T00:00:00Z",
+   "saves": 16.4,
+   "evidence": [
+    "grant-149"
+   ]
+  },
+  {
+   "identity": "wl:batch-runner-03",
+   "problem": "excess-permission",
+   "detail": "app:web-store#write held directly, without approval",
+   "open_since": "2026-10-29T00:00:00Z",
+   "saves": 15.8,
+   "evidence": [
+    "grant-150"
+   ]
+  },
+  {
+   "identity": "wl:batch-runner-03",
+   "problem": "excess-permission",
+   "detail": "app:procurement#write held directly, without approval",
+   "open_since": "2026-09-17T00:00:00Z",
+   "saves": 12.7,
+   "evidence": [
+    "grant-148"
+   ]
+  },
+  {
+   "identity": "wl:shadow-exporter",
+   "problem": "undeclared-link",
+   "detail": "undeclared link wl:batch-runner-12 -> wl:shadow-exporter",
+   "open_since": "2026-08-27T22:59:11.289482Z",
+   "saves": 10.4,
+   "evidence": [
+    "ev-01760",
+    "ev-01761",
+    "ev-01970",
+    "ev-01971",
+    "ev-01980"
+   ]
+  },
+  {
+   "identity": "agent:ledger-sweeper",
+   "problem": "inherited-excess",
+   "detail": "app:report-store#write inherited from agent:reconcile-assistant, without approval",
+   "open_since": "2026-09-17T00:00:00Z",
+   "saves": 10.2,
+   "evidence": [
+    "grant-130",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "identity": "agent:reconcile-assistant",
+   "problem": "inherited-excess",
+   "detail": "app:shipping-hub#read inherited from agent:ops-orchestrator, without approval",
+   "open_since": "2025-11-16T00:00:00Z",
+   "saves": 9.3,
+   "evidence": [
+    "grant-131",
+    "dlg-01"
+   ]
+  },
+  {
+   "identity": "svc:legacy-billing",
+   "problem": "orphaned-account",
+   "detail": "still active although app:legacy-billing was retired",
+   "open_since": "2026-09-02T00:00:00Z",
+   "saves": 9.3,
+   "evidence": [
+    "ev-01924",
+    "ev-02024",
+    "ev-02093",
+    "ev-02153",
+    "ev-02217"
+   ]
+  },
+  {
+   "identity": "wl:shadow-exporter",
+   "problem": "excess-permission",
+   "detail": "app:analytics-lake#read held directly, without approval",
+   "open_since": "2026-08-27T22:59:16.399194Z",
+   "saves": 9.3,
+   "evidence": [
+    "observed-001"
+   ]
+  },
+  {
+   "identity": "agent:ledger-sweeper",
+   "problem": "inherited-excess",
+   "detail": "app:payments-core#read inherited from agent:reconcile-assistant, without approval",
+   "open_since": "2026-09-17T00:00:00Z",
+   "saves": 8.5,
+   "evidence": [
+    "grant-127",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  }
+ ]
+}

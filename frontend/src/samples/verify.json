@@ -1,0 +1,6 @@
+{
+ "intact": true,
+ "message": "1 entries verified",
+ "head": "fixed-for-the-sample",
+ "note": "Tamper-evident, not tamper-proof: keep a copy of the head hash somewhere else."
+}

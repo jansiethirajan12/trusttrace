@@ -1,6 +1,7 @@
 """Decides which sentences of an answer may be shown. This is ordinary code, so a model cannot talk its way past it.
 
-A sentence must cite facts, and may only use names, numbers, dates and serious words that occur in the facts it cites.
+A statement must cite facts, and may only use names, numbers, dates and serious words that occur in the facts it cites.
+Its meaning is checked sentence by sentence, and part by part, so a harmless half cannot cover for an invented one.
 This proves that nothing was invented out of thin air. It does NOT prove that the sentence understood its facts, which is
 why the website always shows the cited facts next to it.
 """
@@ -8,6 +9,7 @@ why the website always shows the cited facts next to it.
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Iterable
 from dataclasses import dataclass
 
@@ -19,15 +21,27 @@ MAX_LENGTH, MAX_STATEMENTS = 500, 14
 ID = re.compile(r"\b[a-z]{2,12}:[a-z0-9][\w.-]*(?:#\w+)?", re.I)
 NUMBER = re.compile(r"(?<![\w.])(\d+(?:,\d{3})*(?:\.\d+)?)\s*(%|percent\b)?", re.I)
 MONTHS = "January February March April May June July August September October November December".split()
-SMALL = {w: i for i, w in enumerate("two three four five six seven eight nine ten eleven twelve".split(), 2)}
+DAYS = "Monday Tuesday Wednesday Thursday Friday Saturday Sunday".split()
+SMALL = {w: i for i, w in enumerate("two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen "
+                                    "sixteen seventeen eighteen nineteen".split(), 2)}
+TENS = {w: 10 * i for i, w in enumerate("twenty thirty forty fifty sixty seventy eighty ninety".split(), 2)}
+LARGE = re.compile(r"\b(half|dozen|hundred|thousand|million|billion)s?\b", re.I)  # allowed only if a cited fact says it, too
+RECENT = re.compile(r"\b(yesterday|last (?:night|week|month|year))\b", re.I)
 NOTED = re.compile(r"[\s(\[]*\bS\d+(?:\s*,\s*S\d+)*[)\]]*\.?$")  # models like to repeat their sources in the text
 MAYBE = re.compile(r"\b(may|might|could|possible|possibly|perhaps)\b", re.I)
-IMAGINED = re.compile(r"\b(if|could|would|might|may|simulat\w+|rehears\w+)\b", re.I)
+IMAGINED = re.compile(r"\b(if|whether|could|would|might|may|possible|possibly|perhaps|simulat\w+|rehears\w+)\b", re.I)
 # Words that would change what a reader does. They need a cited fact that uses the same word
 SERIOUS = re.compile(r"\b(safe|harmless|secure|vulnerab|exploit|breach|compromis|malicious|attack|steal|stole|hack|legitimate|"
                      r"intentional|deliberate|confirm|prove|guarantee|risk|admin|deploy|approv|unapprov|regist|unregist)", re.I)
 HAPPENED = re.compile(r"\b(?:was|were|is|are|been|got|being)\s+(?:\w+\s+)?(?:compromised|breached|hacked|exploited|attacked|"
-                      r"stolen)\b", re.I)
+                      r"stolen)\b|\b(?:attackers?|hackers?|intruders?|criminals?)\s+(?:\w+ly\s+)?(?:has|have|had|is|are|was|were|"
+                      r"stole|broke|got|took|\w+ed)\b", re.I)
+# A next step may ask about serious things ("find out whether it was approved") but may not claim them
+CLAIMED = re.compile(r"\b(?:safe|safely|harmless|secure|malicious|vulnerabilit\w+|vulnerable|exploit\w*|breach\w*|"
+                     r"compromised|hacked|stolen|confirmed|proven|proved|guaranteed?|intentional\w*|deliberate\w*)\b", re.I)
+JUDGED = re.compile(r"\b(?:is|are|was|were|been)\s+(?:\w+\s+)?(?:un)?(?:approved|registered)\b", re.I)
+SENTENCE = re.compile(r"(?<=[.!?])\s+")
+PART = re.compile(r"[,;:]\s|\b(?:and|but|because|so|since|while|although|after|which|who)\b", re.I)
 NEGATION = re.compile(r"\b(?:not|no|never|without|nobody|lacks?|lacking|missing|\w+n't)\b", re.I)
 
 
@@ -67,13 +81,31 @@ def _with_words(text: str) -> str:
 def _numbers(text: str) -> set[tuple[float, bool]]:
     text = ID.sub(" ", _with_words(text))
     found = {(float(m[1].replace(",", "")), bool(m[2])) for m in NUMBER.finditer(text)}
-    return found | {(float(SMALL[w]), False) for w in _plain(text).split() if w in SMALL}
+    words = _plain(text).split()
+    for i, w in enumerate(words):
+        after = SMALL.get(words[i + 1], 1 if words[i + 1] == "one" else 99) if i + 1 < len(words) else 99
+        if w in TENS:
+            found.add((float(TENS[w] + (after if after < 10 else 0)), False))
+        elif w in SMALL and not (i and words[i - 1] in TENS and SMALL[w] < 10):
+            found.add((float(SMALL[w]), False))
+    return found
+
+
+def _foreign(text: str, cited: str) -> bool:
+    """Characters that nobody sees, or letters that only look like Latin ones, could hide a name or a word from the check."""
+    return any(ch not in cited and (unicodedata.category(ch) in ("Cf", "Cc", "Co", "Cn")
+                                    or ch.isalpha() and not unicodedata.name(ch, "").startswith("LATIN")) for ch in text)
+
+
+def _same(text: str) -> str:
+    return _plain(text).strip()
 
 
 def _months(text: str) -> set[str]:
     # "may" is usually the verb, so May only counts as a month next to a number
     text = ID.sub(" ", _with_words(text))
-    return {m for m in MONTHS if re.search(r"\d May\b|\bMay \d" if m == "May" else rf"\b{m}\b", text)}
+    return {m for m in MONTHS if re.search(r"\d May\b|\bMay \d" if m == "May" else rf"\b{m}\b", text)} | {
+        d for d in DAYS if re.search(rf"\b{d}s?\b", text, re.I)}
 
 
 def _polarity(text: str, stem: str) -> set[bool]:
@@ -105,8 +137,16 @@ class Checker:
         if unknown := [x for x in s.sources if x not in self.facts]:
             return f"cites {unknown[0]}, which does not exist"
         cited = " ".join(self.facts[x].text for x in s.sources)
-        return (self._names(s.text, cited) or self._numbers(s.text, cited)
-                or (self._claims(s, cited) if s.kind == "fact" else self._guess(s)))
+        if _foreign(s.text, cited):
+            return "contains hidden or foreign characters"
+        if s.kind == "hypothesis" and not MAYBE.search(s.text):
+            return "is a guess that is not worded as one"
+        found = self._names(s.text, cited) or self._numbers(s.text, cited)
+        quoted = {_same(q) for x in s.sources for q in SENTENCE.split(self.facts[x].text)}
+        for sentence in SENTENCE.split(s.text):
+            if _same(sentence) not in quoted:  # what a fact says word for word needs no further check
+                found = found or self._meaning(sentence, s, cited)
+        return found
 
     def _names(self, text: str, cited: str) -> str | None:
         known = f"{cited} {self.dossier.about}"
@@ -127,24 +167,44 @@ class Checker:
                 return f"says {value:g}{'%' if percent else ''}, which its facts do not"
         if other := _months(text) - _months(cited):
             return f"says {min(other)}, which its facts do not"
+        for pattern in (LARGE, RECENT):
+            if other := {w.lower() for w in pattern.findall(text)} - {w.lower() for w in pattern.findall(cited)}:
+                return f'says "{min(other)}", which its facts do not'
         return None
 
-    def _claims(self, s: Statement, cited: str) -> str | None:
-        for word in SERIOUS.findall(s.text):
+    def _meaning(self, sentence: str, s: Statement, cited: str) -> str | None:
+        """One sentence. A guess may be bold as long as it is worded as a guess; everything else is held to the facts."""
+        parts = PART.split(sentence)
+        happened = ("presents a possible attack as something that happened"
+                    if any(HAPPENED.search(p) and not IMAGINED.search(p) for p in parts) else None)
+        if s.kind == "next-step":
+            return happened or self._advice(parts, cited)
+        if s.kind == "hypothesis" and MAYBE.search(sentence):
+            return happened
+        for word in SERIOUS.findall(sentence):
             stem = word.lower().removeprefix("un")
             if stem not in cited.lower():
                 return f'uses a word like "{word.lower()}", which its facts do not'
-        for stem in ("approv", "regist"):
-            if not _polarity(s.text, stem) <= _polarity(cited, stem):
-                return "turns what its facts say about approval or registration around"
-        if HAPPENED.search(s.text) and not IMAGINED.search(s.text):
-            return "presents a possible attack as something that happened"
-        if any(self.facts[x].status == "simulated" for x in s.sources) and not IMAGINED.search(s.text):
+        for stem in ("approv", "regist", "safe", "harmless", "secure"):
+            if not _polarity(sentence, stem) <= _polarity(cited, stem):
+                return "turns what its facts say about approval, registration or safety around"
+        if happened:
+            return happened
+        if (said := _polarity(sentence, "reach")) and (there := _polarity(cited, "reach")) and not said <= there:
+            return "turns what its facts say about what can be reached around"
+        if any(self.facts[x].status == "simulated" for x in s.sources) and not IMAGINED.search(sentence):
             return "presents a simulation as a fact"
         return None
 
-    def _guess(self, s: Statement) -> str | None:
-        return "is a guess that is not worded as one" if s.kind == "hypothesis" and not MAYBE.search(s.text) else None
+    def _advice(self, parts: list[str], cited: str) -> str | None:
+        for part in parts:
+            if IMAGINED.search(part):
+                continue
+            if m := CLAIMED.search(part):
+                return f'claims something with the word "{m[0].lower()}", although it should only suggest a next step'
+            if JUDGED.search(part) and not all(_polarity(part, x) <= _polarity(cited, x) for x in ("approv", "regist")):
+                return "turns what its facts say about approval, registration or safety around"
+        return None
 
     def split(self, statements: Iterable[Statement], allowed: Iterable[str]) -> tuple[list[Shown], list[Withheld]]:
         shown: list[Shown] = []

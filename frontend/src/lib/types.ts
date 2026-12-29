@@ -136,3 +136,13 @@ export interface LedgerEntry {
 }
 
 export interface Verification { intact: boolean; message: string; head: string; note: string }
+
+export interface Writer { name: string; is_model: boolean; leaves_computer: boolean }
+
+export interface AssistantFact { id: string; status: string; text: string; evidence: string[] }
+
+export interface AssistantAnswer {
+  task: string; about: string; writer: string; note: string;
+  statements: { text: string; kind: string; status: string; sources: string[] }[];
+  withheld: { text: string; reason: string }[]; facts: AssistantFact[];
+}

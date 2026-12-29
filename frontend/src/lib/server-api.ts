@@ -13,10 +13,14 @@ export function isFromThisSite(request: Request): boolean {
   return origin !== null && URL.canParse(origin) && new URL(origin).host === request.headers.get("host");
 }
 
+/** A model on your own computer may need two or three minutes for an answer. Everything else is quick. */
+const patience = (path: string) => (path === "/assistant/answers" ? 200_000 : 30_000);
+
 export async function callApi(path: string, init: RequestInit = {}): Promise<Response> {
   try {
-    return await fetch(API_URL + path, { ...init, cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(30_000) });
-  } catch {
+    return await fetch(API_URL + path, { ...init, cache: "no-store", redirect: "manual", signal: AbortSignal.timeout(patience(path)) });
+  } catch (error) {
+    if ((error as Error).name === "TimeoutError") return problem(504, "The TrustTrace API took too long to answer.");
     return problem(502, "The TrustTrace API cannot be reached. Is it running?");
   }
 }

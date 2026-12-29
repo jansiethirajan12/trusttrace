@@ -73,8 +73,9 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
 - `frontend/src/components/`: the ten screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
+- `docs/architecture/`, `docs/threat-model/`, `docs/research/`: how it is built, what it defends against, how well it works
 - `docs/learn/`: one lesson per step
-- `docs/audits/phase-1/`: the audit of the core: reports, findings register, exit gate; its tests are in `backend/tests/audit/`
+- `docs/audits/phase-1/`: the audit of the core: reports, findings register, exit report; its tests are in `backend/tests/audit/`
 
 ## Status
 

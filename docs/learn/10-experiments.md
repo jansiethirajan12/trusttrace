@@ -1,6 +1,6 @@
 # Lesson 10: Finding out whether it works
 
-**Files:** `backend/trusttrace/research/`, `api/research.py`, `frontend/src/components/research.tsx`, `docs/evaluation.md`
+**Files:** `backend/trusttrace/research/`, `api/research.py`, `frontend/src/components/research.tsx`, `docs/research/evaluation.md`
 
 ## The problem
 A demo shows that something *can* work once. An experiment asks how often it works, compared with what, and it must be able to
@@ -38,7 +38,7 @@ the average moves. The middle 95% of those averages is the interval.
 
 ## The claim that failed
 We expected the drift score to notice slow accumulation first. It was about a week later than the rule "report every permission
-without an approval". The reason is in `docs/evaluation.md`: guessed links give healthy identities a score, so the alert line must
+without an approval". The reason is in `docs/research/evaluation.md`: guessed links give healthy identities a score, so the alert line must
 be high, and small changes stay below it for a while.
 
 Two tempting mistakes come next. One is to leave it out of the report. The other is to adjust the weights until it wins, on the same
@@ -56,5 +56,5 @@ companies. Then we would have measured our own patience, not the idea.
 3. Why must the engines never import anything from `research/` or `synth/`?
 
 ## Limits
-Read "Limitations" in `docs/evaluation.md` before you quote a number. The short version: made-up data, by the same project that
+Read "Limitations" in `docs/research/evaluation.md` before you quote a number. The short version: made-up data, by the same project that
 built the detectors.

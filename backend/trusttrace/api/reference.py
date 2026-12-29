@@ -1,4 +1,4 @@
-"""Writes docs/api.md from the running code, so that the list of endpoints can never be out of date unnoticed:
+"""Writes docs/architecture/api.md from the running code, so that the list of endpoints can never be out of date unnoticed:
 
     python -m trusttrace.api.reference
 """
@@ -11,7 +11,7 @@ from ..auth.accounts import ROLES
 from ..settings import Settings
 from .app import create_app
 
-FILE = Path(__file__).resolve().parents[3] / "docs" / "api.md"
+FILE = Path(__file__).resolve().parents[3] / "docs" / "architecture" / "api.md"
 HEAD = """# API reference
 
 Written by `python -m trusttrace.api.reference`. Do not edit it by hand; a test compares it with the code.

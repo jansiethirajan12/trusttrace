@@ -46,7 +46,7 @@ the whole program. API times are medians inside one process with SQLite, without
 
 ## The four research claims
 Calculated again on the corrected engines, with the rules for "supported" unchanged: H1, H2 and H4 supported, **H3 not supported**.
-Method, numbers and limits: [evaluation](../../evaluation.md).
+Method, numbers and limits: [evaluation](../../research/evaluation.md).
 
 ## Limitations
 - Made-up data of one kind of company. Nothing was measured on real records, and no commercial product was compared.

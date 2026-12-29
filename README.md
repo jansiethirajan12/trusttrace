@@ -99,15 +99,20 @@ Add `-n 6` to pytest to run them in parallel.
 | Security gates judged by an OPA policy, or by the same rules built in | Working and tested |
 | Logs, error references, status page for administrators, optional OpenTelemetry traces | Working and tested; nothing sends alerts |
 | The whole system in Docker Compose | Working and tested on one Windows computer |
-| Research experiments: three approaches, 30 companies per data set | Done on fictional data; three of four claims supported, one not: see `docs/evaluation.md` |
+| Research experiments: three approaches, 30 companies per data set | Done on fictional data; three of four claims supported, one not: see `docs/research/evaluation.md` |
 
 ## Audit
 
-The core was audited by the project itself, not by an outside party: [reports, findings register and exit gate](docs/audits/phase-1/README.md).
+The core was audited by the project itself, not by an outside party: [reports, findings register and exit report](docs/audits/phase-1/README.md).
 
 ## Read next
 
-Start with the lessons in `docs/learn/`, then `docs/architecture.md`, `threat-model.md`, `graph-model.md`, `positioning.md`, `api.md` and `evaluation.md`.
+Start with the lessons in `docs/learn/`. Then:
+
+- [Architecture](docs/architecture/architecture.md), [graph model](docs/architecture/graph-model.md) and [API reference](docs/architecture/api.md)
+- [Threat model](docs/threat-model/threat-model.md)
+- Research: [evaluation](docs/research/evaluation.md), [all results](docs/research/evaluation-results.md) and [what is and is not new](docs/research/positioning.md)
+- Audits: [Phase 1](docs/audits/phase-1/README.md)
 
 ## Known limits
 

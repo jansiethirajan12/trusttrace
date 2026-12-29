@@ -1,4 +1,4 @@
-"""Writes the tables of docs/evaluation-results.md from the stored results, so that no number is ever copied by hand.
+"""Writes the tables of docs/research/evaluation-results.md from the stored results, so that no number is ever copied by hand.
 
     python -m trusttrace.research.report
 """
@@ -9,7 +9,7 @@ from pathlib import Path
 
 from .results import fingerprint, read_results
 
-FILE = Path(__file__).resolve().parents[3] / "docs" / "evaluation-results.md"
+FILE = Path(__file__).resolve().parents[3] / "docs" / "research" / "evaluation-results.md"
 SHARES = {
     "links_recall": "Hidden links found (recall)", "links_precision": "Reported links that are real (precision)",
     "lineage_accuracy": "Permission routes reconstructed exactly", "inflation_recall": "Inflated identities found (recall)",

@@ -1,4 +1,4 @@
-# Phase 1 exit gate
+# Phase 1 exit report
 
 **Date:** 29 December 2026. **Auditor:** the project itself, not an outside party.
 **Method:** each criterion was judged on the final code, by the evidence named beside it. A failed one would stay visible here.
@@ -15,10 +15,10 @@
 | 8 | Historical comparison works | **pass** | D-09, [picture](screenshots/12-snapshot-comparison.png) |
 | 9 | Core investigations work in the website from end to end | **pass** | [Frontend audit](frontend-audit.md) |
 | 10 | Automated tests pass | **pass** | 902 backend, 73 website, 15 browser steps; none skipped |
-| 11 | Critical and High defects are resolved | **pass** | No Critical one; all 6 High ones fixed and retested, [register](defect-register.md) |
+| 11 | Critical and High defects are resolved | **pass** | No Critical one; all 6 High ones fixed and retested, [register](findings-register.md) |
 | 12 | Security audit complete | **pass** | [Security audit](security-audit.md); not a penetration test |
-| 13 | Data integrity audit complete | **pass** | [Data integrity audit](data-integrity-audit.md), with a deliberate change |
-| 14 | Research evaluation complete | **pass** | [Research validation](research-validation.md), [evaluation](../../evaluation.md) |
+| 13 | Data integrity audit complete | **pass** | [Evidence integrity audit](evidence-integrity-audit.md), with a deliberate change |
+| 14 | Research evaluation complete | **pass** | [Research validation](research-validation.md), [evaluation](../../research/evaluation.md) |
 | 15 | Deployment instructions verified | **pass** | [Deployment audit](deployment-audit.md), from a clean copy |
 
 ## Decision

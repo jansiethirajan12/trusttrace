@@ -17,7 +17,7 @@
 | Misconfiguration | Security headers, container user, writable files, open ports | Not root, read-only files, ports only on this computer |
 | Vulnerable components | `npm audit`: 0. `pip-audit`: `pillow` (P1-026), and `pip` itself, which is only used to install | One open, Low |
 | Login failures | Guessing, disabled accounts, old tokens | After too many failures, 15 minutes of waiting; a disabled login loses its power at once |
-| Data integrity | Records and findings changed in the database | Noticed, see [data integrity](data-integrity-audit.md); before: P1-021 |
+| Data integrity | Records and findings changed in the database | Noticed, see [evidence integrity](evidence-integrity-audit.md); before: P1-021 |
 | Logging | Errors, actions of administrators | Logged without secrets; the user sees only a reference number |
 | Requests to other servers | Can a user make the server call an address? | No field accepts one |
 

@@ -182,6 +182,51 @@ await step("Breach Rehearsal: only a stolen credential, and fewer tricks", async
   await page.getByRole("button", { name: "Rehearse again" }).click();
   await page.getByText("the attacker cannot use: runtime takeover").waitFor();
 });
+await step("Change Lab: harmless alone, dangerous together", async () => {
+  await page.goto(`${HOME}/changes?project=together`);
+  await page.getByRole("button", { name: "Assess them together" }).click();
+  await page.getByText("could newly reach").waitFor();
+  await page.getByText(/^It takes .* and .*\. Leaving out any one of them avoids it/).waitFor();
+  await shot("21-projects-together");
+  await page.getByRole("checkbox", { name: /Pay slip messages|pay/i }).first().uncheck();
+  await page.getByText("still shows your earlier choice").waitFor();
+  await page.getByRole("button", { name: "Assess them together" }).click();
+  await page.getByText("Nothing. Together these projects").waitFor();
+});
+await step("Change Lab: a stored project, its gates and a safer version", async () => {
+  await page.goto(`${HOME}/changes?project=prj-refund-agent`);
+  await page.getByRole("heading", { name: /safer/i }).first().waitFor();
+  await shot("22-project-gates");
+});
+await step("Evidence Room: business impact", async () => {
+  await page.goto(`${HOME}/evidence?entry=1`);
+  await page.getByText("Services it could disrupt").waitFor();
+  await page.getByRole("heading", { name: "What the rehearsal showed" }).evaluate((h) => h.scrollIntoView({ block: "start" }));
+  await shot("23-business-impact");
+});
+await step("Research Assistant: weigh the fixes", async () => {
+  await page.goto(`${HOME}/assistant?identity=agent%3Aledger-sweeper`);
+  await page.getByLabel("What do you need?").selectOption({ label: "Weigh the fixes against each other" });
+  await page.getByRole("button", { name: "Write it" }).click();
+  await page.getByText(/exposure/i).first().waitFor();
+  await shot("24-trade-offs");
+});
+await step("Research Lab: run an experiment and download its report", async () => {
+  await page.goto(`${HOME}/research`);
+  await page.getByRole("heading", { name: "Run your own experiment" }).waitFor();
+  await page.getByLabel(/How many companies/).fill("1");
+  for (const [name, percent] of [[/Missing log lines/, "15"], [/Missing trace ids/, "30"], [/Missing approvals/, "5"]]) await page.getByLabel(name).fill(percent);
+  const before = await page.getByRole("button", { name: /^\d+\. / }).count();
+  await page.getByRole("button", { name: "Run it" }).click();
+  await page.getByText(/^Measuring: /).waitFor();
+  await page.waitForFunction((n) => [...document.querySelectorAll("button")].filter((b) => /^\d+\. /.test(b.textContent)).length > n, before, { timeout: 90_000 });
+  await page.getByRole("button", { name: /^\d+\. / }).first().click();
+  await page.getByText("Every value equals the published one").waitFor();
+  const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Download the report" }).click()]);
+  await file.saveAs(`${process.env.TT_DOWNLOADS ?? folder}/experiment.md`);
+  await page.getByRole("heading", { name: "Run your own experiment" }).evaluate((h) => h.scrollIntoView({ block: "start" }));
+  await shot("25-own-experiment");
+});
 await step("every screen opens, and unknown names are explained", async () => {
   for (const path of ["drift", "debt", "rehearsal", "assistant", "changes", "research"]) {
     await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
@@ -195,7 +240,8 @@ await step("every screen opens, and unknown names are explained", async () => {
 await step("a phone-sized window has no sideways scrolling", async () => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence", "debt",
-    "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper"]) {
+    "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=together", "changes?project=prj-refund-agent",
+    "evidence?entry=1", "assistant", "research"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(600);
@@ -210,10 +256,15 @@ await step("a phone-sized window has no sideways scrolling", async () => {
 await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
   const found = [];
   for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots", "debt",
-    "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper"]) {
+    "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=prj-refund-agent", "changes?project=own",
+    "changes?project=together", "evidence?entry=1", "assistant", "research"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(1200);
+    if (path.endsWith("together")) {
+      await page.getByRole("button", { name: "Assess them together" }).click();
+      await page.getByText("could newly reach").waitFor();
+    }
     if (path.startsWith("rehearsal")) { // the interesting part appears only after the buttons were pressed
       await page.getByRole("button", { name: "Rehearse a breach" }).click();
       await page.getByRole("button", { name: "Find the smallest safe fix" }).click();

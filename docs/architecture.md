@@ -27,7 +27,7 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | Interventions build a modified copy of the world | A simulation cannot change the original, by construction |
 | NetworkX, not Neo4j | A few hundred nodes fit in memory. Neo4j would add a second source of truth for no gain at this size |
 | PostgreSQL for storage | Relational integrity for entities; triggers make the ledger and audit log append-only |
-| The company is stored as whole snapshots, never edited | Results can be cached safely, and snapshots can be compared later |
+| The company is stored as whole snapshots, never edited | Results can be cached safely, and stored states can be compared |
 | Events have no foreign keys to identities | Unknown identities in the logs are evidence and must not be rejected |
 | The browser talks only to the website's server | The login token stays in an HttpOnly cookie, and the API needs no cross-site access |
 | Screens calculate no security result | One place to test the logic; the website cannot disagree with the engines |
@@ -36,7 +36,14 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | A planned change is assessed by running the existing engines on a changed copy | No second set of security rules that could disagree |
 | Security gates instead of one score | Every verdict can be traced to a named rule and a reason |
 | The API only calls engines | Terminal, API and website cannot give different answers |
-| OPA for policy gates | Policy can change without editing engine code |
+| OPA for the security gates | The engine finds facts, the policy judges them, so rules can change without a new release |
+| No verdict when OPA is unreachable | Falling back to other rules would hide that the chosen policy was not applied |
+| The built-in gates stay, and a test compares them with the OPA file | The terminal and most tests need no server, and the two cannot drift apart unnoticed |
+| User roles are checked in Python, not OPA | Four fixed permissions that never vary; a policy server would add a way for logins to fail |
+| An assessment records who judged it, with a hash of the policy | Rules change, so an old verdict must name the rules it came from |
+| A package holds the source records and can be checked offline | The person who has to believe a finding usually has no access |
+| Logs show address patterns and usernames, never addresses, input or error texts to visitors | A log file is copied and shared more easily than a database |
+| FastAPI's own tracing is switched off | It records full addresses and error texts |
 | No Redis | Nothing here is slow enough to need a queue |
 | LLM explains, never decides | Findings come from rules and graph analysis; the LLM only words them, with citations |
 | Ordinary code checks every assistant sentence against the facts it cites | A model cannot be trusted to check itself, and code cannot be persuaded |
@@ -49,15 +56,17 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/config.py`: every tunable weight, in one place
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
 - `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt,
-  change (before/after), gates, safer, graph (any date), behaviour (approved against used)
+  change (before/after), gates, safer, snapshots (two stored states), graph (any date), behaviour (approved against used)
 - `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
-- `backend/trusttrace/ledger/`: hash-chained evidence
+- `backend/trusttrace/ledger/`: hash-chained evidence, investigation packages, PDF
+- `backend/trusttrace/policy/` and `policies/`: the OPA client, and the rules it asks for
+- `backend/trusttrace/observe.py`, `tracing.py`: logs, error references, counters, traces
 - `backend/trusttrace/research/`: the evaluation: protocol, data, rival approaches, measures, stored results
 - `backend/trusttrace/db/`: tables, migrations, snapshots, append-only records
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
 - `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, stored research results
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
-- `frontend/src/components/`: the eight screens and their shared parts
+- `frontend/src/components/`: the nine screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
 - `docs/learn/`: one lesson per step
 
@@ -65,5 +74,4 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
 terminal demo and report, database and migrations, API, login and roles, change lab, workbench,
-assistant, experiments.
-Pending: OPA, PDF export, Docker Compose.
+assistant, experiments, snapshot comparison, investigation packages, OPA gates, logging and tracing, Docker Compose.

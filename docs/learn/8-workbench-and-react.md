@@ -107,5 +107,4 @@ website cannot be tested against an API that no longer exists.
 - A past date shows what we know *today* about that day. Owners and drift scores on the map are always today's.
 - Logging out removes the cookie. A token copied before that still works until it runs out (60 minutes by default).
 - The page rules (Content-Security-Policy) must allow inline scripts, because Next.js uses them.
-- Two *stored* snapshots cannot be compared yet, only two dates within one.
-- PDF export is not built. The Research Lab came later: see lesson 10.
+- The Research Lab came later (lesson 10), as did the Snapshot Comparison and PDF export (lesson 11).

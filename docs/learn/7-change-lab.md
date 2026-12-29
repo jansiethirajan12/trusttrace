@@ -66,7 +66,7 @@ Your position changes only if you can reach the start of an arrow that was added
 - The five projects and their answer key were written by the same hand as the engine. All verdicts match, but that shows the
   rules work as designed, not that they are the right rules for a real company.
 - Added exposure is summed over all identities. It is good for comparing versions of one plan, not for comparing companies.
-- The gates are Python code for now. Moving them to OPA, so they can change without a new release, is still to come.
+- The gates exist twice: in Python, and as an OPA policy that can change without a new release. See lesson 11.
 
 ## Try it
 In `synth/projects.py`, give the migration's copy job an owner (`d.node(sync, "cloud_workload", MARA, ...)`). Which gate

@@ -30,4 +30,11 @@ never *this is exploitable*.
 | Another website sends requests in a user's name | Origin check on everything that starts something; SameSite=Strict cookie | Relies on the browser sending a truthful Origin |
 | Plan written to look harmless | Unknown names are refused; documents cannot outweigh facts | Whatever a plan leaves out, and false claims of approval, are not detected |
 | Invented finding | The server records only findings it calculated itself | False source data still gives false findings |
+| Policy file weakened | Every assessment records a hash of the policy that judged it | Whoever can edit `policies/` decides the verdicts; review changes to it like code |
+| Policy server down or manipulated | No answer means no verdict; malformed answers are refused | The connection to OPA is not encrypted or signed; keep it on the same private network |
+| Personal data in logs or traces | Only address patterns, usernames and outcomes are written; input never is | The full text of an unexpected error is in the log, so protect the log |
+| Exported package leaks | Every export is in the audit log | A downloaded file is out of our control |
+| Exported package altered | Its hash exposes a changed finding, and removed records are noticed | The hash does not cover the content of the source records |
+| Hostile names inside a PDF | All text is escaped before it is drawn | - |
+| Break-in through a container | No root, read-only files, no extra rights, ports only on this computer | The database container keeps its normal rights |
 | Recommendation applied blindly | Simulation only; no code path changes a real system | A human can still misapply advice |

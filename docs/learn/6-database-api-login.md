@@ -73,8 +73,7 @@ Someone who can do both *and* rebuild every hash is only caught if you saved the
 - Many guesses sent at the same instant can slip a few past the limit of five.
 - Logging out only means forgetting the token. It stays valid until it expires, unless the account is disabled or its
   password changes.
-- The API uses only the newest snapshot. Comparing two comes later.
-- OPA policies are not connected yet. Roles are checked in Python.
+- Roles are checked in Python, on purpose. OPA judges the security gates only: see lesson 11.
 
 ## Try it
 Log in as an admin, create a viewer, and call `/simulations/rehearse` as that viewer. Then read `/audit` as the admin.

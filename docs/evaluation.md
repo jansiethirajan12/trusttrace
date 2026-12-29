@@ -48,6 +48,9 @@ rules for "supported" were written in `protocol.py` before the first full run an
 
 **Reach** is judged by `oracle.py`, a second program that shares no code with the engines.
 
+**Runtimes** depend on the computer and even on its power cable: the same code took about 1.8 times as long with the laptop on
+battery. The stored runtimes are from a run on battery. Read them as "how does it grow", not as "how fast is it".
+
 ## What came out
 
 | Claim | Result |

@@ -12,6 +12,7 @@ py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m trusttrace.demo
 .venv\Scripts\python -m trusttrace.watch
+.venv\Scripts\python -m trusttrace.changes
 .venv\Scripts\python -m pytest
 ```
 
@@ -33,6 +34,9 @@ Then start it and open http://127.0.0.1:8000/docs:
 .venv\Scripts\python -m uvicorn trusttrace.api.app:create_app --factory
 ```
 
+If you stored the company before the change lab existed, run `migrate`, then store it again with
+`python -m trusttrace.manage seed --label with-projects`. The API always shows the newest snapshot.
+
 Tests use SQLite unless `TRUSTTRACE_TEST_POSTGRES` holds the URL of a PostgreSQL test database; then they use both.
 Add `-n 6` to pytest to run them in parallel.
 
@@ -43,7 +47,8 @@ Add `-n 6` to pytest to run them in parallel.
 | Synthetic company, discovery, Authority DNA, rehearsal, containment, evidence ledger, terminal demo | Working and tested |
 | Trust drift, drift history, trust debt, terminal report | Working and tested |
 | PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
-| Change lab, OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
+| Security change lab: five planned projects, before/after comparison, security gates, safer version | Working and tested |
+| OPA, workbench, AI assistant, PDF export, Docker Compose | Not built yet |
 | Research experiments | Pending; no results are claimed |
 
 ## Read next

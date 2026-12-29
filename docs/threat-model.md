@@ -8,6 +8,7 @@
 | Stolen credential | Attacker acts as the credential's subject |
 | Over-delegation | A child agent holds authority nobody approved for it |
 | Application takeover | Admin or deploy on an app gives control of the account it runs as |
+| Risky planned change | The change is applied to a copy, then every affected identity is rehearsed before and after |
 | Compromised vendor | Attacker controls the vendor's integration identity |
 
 Out of scope: software exploits, network-level attacks and social engineering. A path means *the permissions allow it*,
@@ -23,5 +24,6 @@ never *this is exploitable*.
 | Attacker reads TrustTrace's own map | Every endpoint except login and health needs a login; three roles | It is a high-value target. No HTTPS yet, so keep it on one computer |
 | Password guessing | Slow hashes, lock after five failures, all attempts audited | An attacker can lock a name on purpose |
 | Forged or stolen token | Fixed signing algorithm, short lifetime, revoked by disabling the account or changing the password | A stolen token works until then |
+| Plan written to look harmless | Unknown names are refused; documents cannot outweigh facts | Whatever a plan leaves out, and false claims of approval, are not detected |
 | Invented finding | The server records only findings it calculated itself | False source data still gives false findings |
 | Recommendation applied blindly | Simulation only; no code path changes a real system | A human can still misapply advice |

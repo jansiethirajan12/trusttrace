@@ -30,6 +30,8 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | The company is stored as whole snapshots, never edited | Results can be cached safely, and snapshots can be compared later |
 | Events have no foreign keys to identities | Unknown identities in the logs are evidence and must not be rejected |
 | Tokens hold no role | Role changes and disabled accounts take effect on the next request |
+| A planned change is assessed by running the existing engines on a changed copy | No second set of security rules that could disagree |
+| Security gates instead of one score | Every verdict can be traced to a named rule and a reason |
 | The API only calls engines | Terminal, API and website cannot give different answers |
 | OPA for policy gates | Policy can change without editing engine code |
 | No Redis | Nothing here is slow enough to need a queue |
@@ -40,7 +42,8 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/domain.py`: vocabulary (nodes, grants, delegations, events)
 - `backend/trusttrace/config.py`: every tunable weight, in one place
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
-- `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt
+- `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt,
+  change (before/after), gates, safer
 - `backend/trusttrace/ledger/`: hash-chained evidence
 - `backend/trusttrace/db/`: tables, migrations, snapshots, append-only records
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
@@ -50,5 +53,5 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 ## Status
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
-terminal demo and report, database and migrations, API, login and roles.
-Pending: OPA, workbench, assistant, change lab, experiments, Docker Compose.
+terminal demo and report, database and migrations, API, login and roles, change lab.
+Pending: OPA, workbench, assistant, experiments, Docker Compose.

@@ -138,6 +138,8 @@ class Reach:
     new_targets: tuple[str, ...]
     new_paths: tuple[Path, ...]
     relies_on: tuple[str, ...]  # unapproved permissions that ALREADY exist and that the new paths make use of
+    gained: float  # exposure of what became reachable, not offset by what was lost at the same time
+    lost: float
 
     @property
     def rise(self) -> float:
@@ -169,11 +171,11 @@ class Impact:
 
     @property
     def added(self) -> float:
-        return round(sum(r.rise for r in self.reach if r.rise > 0), 2)
+        return round(sum(r.gained for r in self.reach), 2)
 
     @property
     def removed(self) -> float:
-        return round(-sum(r.rise for r in self.reach if r.rise < 0), 2)
+        return round(sum(r.lost for r in self.reach), 2)
 
 
 class ChangeLab:
@@ -229,7 +231,8 @@ class ChangeLab:
             cut = cut or old.truncated or now.truncated
             exposed |= {*now.direct, *now.indirect, *now.targets} - {*old.direct, *old.indirect, *old.targets}
             out.append(Reach(n.id, n.id in new, old.exposure, now.exposure,
-                             tuple(t for t in now.targets if t not in old.targets), paths, self._weak_spots(graph, paths)))
+                             tuple(t for t in now.targets if t not in old.targets), paths, self._weak_spots(graph, paths),
+                             _more(old.targets, now.targets), _more(now.targets, old.targets)))
         out.sort(key=lambda r: (-r.rise, r.identity))
         return tuple(out), exposed, cut
 
@@ -246,6 +249,10 @@ class ChangeLab:
         named |= {x for d in w.delegations if d.id in change.removes for x in (d.parent, d.child)}
         named |= {c.subject for c in w.credentials if c.id in change.removes}
         return tuple(sorted(named - new))
+
+
+def _more(before: dict[str, float], after: dict[str, float]) -> float:
+    return round(sum(max(0.0, value - before.get(target, 0.0)) for target, value in after.items()), 2)
 
 
 def _stands_on(graph: nx.DiGraph, start: str, states: set[str]) -> bool:

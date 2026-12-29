@@ -94,7 +94,8 @@ def _facts(lab: ChangeLab, project: Project, impact: Impact, evidence: tuple[Evi
         targets = ", ".join(r.new_targets) or "nothing"
         return f"{r.identity} exposure {r.before:g} -> {r.after:g}, newly reaching {targets}{weak}"
 
-    risen = [r for r in impact.reach if r.rise > 0]
+    # Not `rise`: a plan that takes one sensitive target away and opens another one has opened something
+    risen = [r for r in impact.reach if r.gained > 0]
     asked = {e.kind for e in evidence}
     problems = {
         "ownership": [f"{e.about}: {e.why}" for kind in ("owner", "purpose") for e in evidence

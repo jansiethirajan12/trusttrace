@@ -76,7 +76,7 @@ function Result({ c }: { c: SnapshotComparison }) {
           <thead className="table-head"><tr><th><span className="sr-only">Measure</span></th><th className="text-right">{day(c.before.as_of)}</th><th className="text-right">{day(c.after.as_of)}</th></tr></thead>
           <tbody>{TOTALS.map(([key, label]) => (
             <tr key={key} className="border-line border-b"><td className="py-1.5">{label}</td>
-              <td className="text-muted text-right tabular-nums">{c.before[key]}</td><td className="text-right tabular-nums">{c.after[key]}</td></tr>
+              <td className="text-muted pr-4 text-right tabular-nums">{c.before[key]}</td><td className="pr-4 text-right tabular-nums">{c.after[key]}</td></tr>
           ))}</tbody>
         </table>
       </Section>

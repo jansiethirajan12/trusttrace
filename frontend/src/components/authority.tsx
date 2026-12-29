@@ -61,7 +61,7 @@ function Powers({ authority: a }: { authority: Authority }) {
     <>
       <Section title="Authority inflation">
         <div className="flex flex-wrap items-end gap-8">
-          <Figure value={percent(a.unapproved_share)} label="of its authority was never approved" alarming={a.unapproved_share > 0} />
+          <Figure value={percent(a.unapproved_share)} label="of its authority has no valid approval" alarming={a.unapproved_share > 0} />
           <p className="text-muted max-w-lg">
             {a.unapproved_weight} of {total} points. A permission&apos;s points are how powerful the action is times how sensitive the target is.
             The weights are this prototype&apos;s own judgement, not an industry standard.

@@ -22,6 +22,8 @@
 @layer base {
   html {
     color-scheme: dark;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line) transparent;
   }
   body {
     @apply bg-page text-text font-sans text-sm antialiased;

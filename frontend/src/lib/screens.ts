@@ -2,4 +2,5 @@
 export const SCREENS: { path: string; name: string; step: string }[] = [
   { path: "/", name: "Trust Universe", step: "Discover" },
   { path: "/authority", name: "Authority DNA", step: "Investigate" },
+  { path: "/drift", name: "Trust Drift", step: "Investigate" },
 ];

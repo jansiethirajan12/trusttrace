@@ -10,10 +10,11 @@ export function Chain({ links, joins = [], color = "var(--color-muted)", dash }:
       {links.map((l, i) => (
         <Fragment key={`${l.id}-${i}`}>
           {i > 0 && (
-            <li aria-hidden={!joins[i - 1]} className="flex w-28 flex-col items-center justify-center px-1 text-center">
+            <li aria-hidden={!joins[i - 1]} className={`flex flex-col items-center justify-center px-1 text-center ${joins[i - 1] ? "w-28" : "w-12"}`}>
               <span className="text-muted text-xs">{joins[i - 1]}</span>
               <svg width="100%" height="10" aria-hidden="true">
                 <line x1="0" y1="5" x2="100%" y2="5" stroke={color} strokeWidth="2" strokeDasharray={dash} />
+                <svg x="100%" overflow="visible"><path d="M-8 0 L0 5 L-8 10 Z" fill={color} /></svg>
               </svg>
             </li>
           )}

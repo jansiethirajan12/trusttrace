@@ -28,6 +28,7 @@ def collect(viewer, analyst) -> dict[str, object]:
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
     answers["rehearsal"] = analyst.post("/simulations/rehearse", json=AGENT).json()
     answers["containment"] = analyst.post("/simulations/containment", json=AGENT).json()
+    answers["assistant"] = analyst.post("/assistant/answers", json={"task": "briefing", **AGENT}).json()
     # The ledger notes the real time, which also changes every hash. Everything else is the same on every run
     answers["findings"] = answers["findings"][:1]
     for entry in (answers["findings"][0], answers["finding"]):

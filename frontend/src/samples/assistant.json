@@ -1,0 +1,390 @@
+{
+ "task": "briefing",
+ "about": "agent:ledger-sweeper",
+ "writer": "built-in",
+ "note": "",
+ "statements": [
+  {
+   "text": "The registry has no entry for agent:ledger-sweeper, so no owner and no purpose are on record for it.",
+   "kind": "fact",
+   "status": "observed",
+   "sources": [
+    "S1"
+   ]
+  },
+  {
+   "text": "agent:ledger-sweeper: active in 150 log events, not in registry.",
+   "kind": "fact",
+   "status": "observed",
+   "sources": [
+    "S2"
+   ]
+  },
+  {
+   "text": "agent:ledger-sweeper holds app:payments-core#admin without approval and never used it. It was handed down along human:mara-lindqvist -> agent:ops-orchestrator -> agent:reconcile-assistant -> agent:ledger-sweeper, and no approval exists from agent:reconcile-assistant onwards.",
+   "kind": "fact",
+   "status": "observed",
+   "sources": [
+    "S3"
+   ]
+  },
+  {
+   "text": "agent:ledger-sweeper holds app:report-store#write without approval and used it 75 times. It was handed down along human:mara-lindqvist -> agent:ops-orchestrator -> agent:reconcile-assistant -> agent:ledger-sweeper, and no approval exists from agent:ledger-sweeper onwards.",
+   "kind": "fact",
+   "status": "observed",
+   "sources": [
+    "S4"
+   ]
+  },
+  {
+   "text": "agent:ledger-sweeper holds app:payments-core#read without approval and used it 75 times. It was handed down along human:mara-lindqvist -> agent:ops-orchestrator -> agent:reconcile-assistant -> agent:ledger-sweeper, and no approval exists from agent:ledger-sweeper onwards.",
+   "kind": "fact",
+   "status": "observed",
+   "sources": [
+    "S5"
+   ]
+  },
+  {
+   "text": "100% of the authority of agent:ledger-sweeper, by weight, has no valid approval.",
+   "kind": "fact",
+   "status": "calculated",
+   "sources": [
+    "S7"
+   ]
+  },
+  {
+   "text": "The trust drift of agent:ledger-sweeper is 68.2 out of 100, at or above the alert line of 30. It first crossed the line on 22 September 2026.",
+   "kind": "fact",
+   "status": "calculated",
+   "sources": [
+    "S8"
+   ]
+  },
+  {
+   "text": "If agent:ledger-sweeper were compromised, the attacker could reach data:customer-ledger, data:payment-cards, service:customer-payments, service:daily-settlement over 4 routes. This was calculated on a copy; no exploit was tested.",
+   "kind": "fact",
+   "status": "simulated",
+   "sources": [
+    "S15"
+   ]
+  },
+  {
+   "text": "The best fix found in the simulation is: Revoke app:payments-core#admin from agent:reconcile-assistant. It would lower the exposure of agent:ledger-sweeper by 75%. It would stop no known work.",
+   "kind": "fact",
+   "status": "simulated",
+   "sources": [
+    "S16"
+   ]
+  },
+  {
+   "text": "Ask the owners of everything this fix touches before anyone carries it out.",
+   "kind": "next-step",
+   "status": "",
+   "sources": [
+    "S16"
+   ]
+  }
+ ],
+ "withheld": [],
+ "facts": [
+  {
+   "id": "S1",
+   "status": "observed",
+   "text": "The registry has no entry for agent:ledger-sweeper, so no owner and no purpose are on record for it.",
+   "evidence": []
+  },
+  {
+   "id": "S2",
+   "status": "observed",
+   "text": "agent:ledger-sweeper: active in 150 log events, not in registry.",
+   "evidence": [
+    "ev-02181",
+    "ev-02182",
+    "ev-02208",
+    "ev-02209",
+    "ev-02233",
+    "ev-02234",
+    "ev-02252",
+    "ev-02253",
+    "ev-02281",
+    "ev-02282",
+    "ev-02304",
+    "ev-02305",
+    "ev-02328",
+    "ev-02329",
+    "ev-02347",
+    "ev-02348",
+    "ev-02374",
+    "ev-02375",
+    "ev-02399",
+    "ev-02400",
+    "ev-02427",
+    "ev-02428",
+    "ev-02452",
+    "ev-02453",
+    "ev-02472",
+    "ev-02473",
+    "ev-02497",
+    "ev-02498",
+    "ev-02521",
+    "ev-02522",
+    "ev-02555",
+    "ev-02556",
+    "ev-02576",
+    "ev-02577",
+    "ev-02607",
+    "ev-02608",
+    "ev-02639",
+    "ev-02640",
+    "ev-02663",
+    "ev-02664",
+    "ev-02689",
+    "ev-02690",
+    "ev-02715",
+    "ev-02716",
+    "ev-02742",
+    "ev-02743",
+    "ev-02773",
+    "ev-02774",
+    "ev-02797",
+    "ev-02798",
+    "ev-02824",
+    "ev-02825",
+    "ev-02843",
+    "ev-02844",
+    "ev-02881",
+    "ev-02882",
+    "ev-02911",
+    "ev-02912",
+    "ev-02939",
+    "ev-02940",
+    "ev-02962",
+    "ev-02963",
+    "ev-02988",
+    "ev-02989",
+    "ev-03008",
+    "ev-03009",
+    "ev-03030",
+    "ev-03031",
+    "ev-03063",
+    "ev-03064",
+    "ev-03091",
+    "ev-03092",
+    "ev-03113",
+    "ev-03114",
+    "ev-03136",
+    "ev-03137",
+    "ev-03156",
+    "ev-03157",
+    "ev-03191",
+    "ev-03192",
+    "ev-03214",
+    "ev-03215",
+    "ev-03234",
+    "ev-03235",
+    "ev-03255",
+    "ev-03256",
+    "ev-03278",
+    "ev-03279",
+    "ev-03305",
+    "ev-03306",
+    "ev-03326",
+    "ev-03327",
+    "ev-03352",
+    "ev-03353",
+    "ev-03380",
+    "ev-03381",
+    "ev-03405",
+    "ev-03406",
+    "ev-03436",
+    "ev-03437",
+    "ev-03459",
+    "ev-03460",
+    "ev-03483",
+    "ev-03484",
+    "ev-03511",
+    "ev-03512",
+    "ev-03535",
+    "ev-03536",
+    "ev-03553",
+    "ev-03554",
+    "ev-03575",
+    "ev-03576",
+    "ev-03610",
+    "ev-03611",
+    "ev-03637",
+    "ev-03638",
+    "ev-03660",
+    "ev-03661",
+    "ev-03690",
+    "ev-03691",
+    "ev-03715",
+    "ev-03716",
+    "ev-03739",
+    "ev-03740",
+    "ev-03767",
+    "ev-03768",
+    "ev-03803",
+    "ev-03804",
+    "ev-03825",
+    "ev-03826",
+    "ev-03841",
+    "ev-03842",
+    "ev-03858",
+    "ev-03859",
+    "ev-03886",
+    "ev-03887",
+    "ev-03909",
+    "ev-03910",
+    "ev-03932",
+    "ev-03933",
+    "ev-03948",
+    "ev-03949",
+    "ev-03979",
+    "ev-03980",
+    "ev-03999",
+    "ev-04000",
+    "ev-04029",
+    "ev-04030",
+    "ev-04057",
+    "ev-04058"
+   ]
+  },
+  {
+   "id": "S3",
+   "status": "observed",
+   "text": "agent:ledger-sweeper holds app:payments-core#admin without approval and never used it. It was handed down along human:mara-lindqvist -> agent:ops-orchestrator -> agent:reconcile-assistant -> agent:ledger-sweeper, and no approval exists from agent:reconcile-assistant onwards.",
+   "evidence": [
+    "grant-128",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "id": "S4",
+   "status": "observed",
+   "text": "agent:ledger-sweeper holds app:report-store#write without approval and used it 75 times. It was handed down along human:mara-lindqvist -> agent:ops-orchestrator -> agent:reconcile-assistant -> agent:ledger-sweeper, and no approval exists from agent:ledger-sweeper onwards.",
+   "evidence": [
+    "grant-130",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179",
+    "ev-03949",
+    "ev-03980",
+    "ev-04000",
+    "ev-04030",
+    "ev-04058"
+   ]
+  },
+  {
+   "id": "S5",
+   "status": "observed",
+   "text": "agent:ledger-sweeper holds app:payments-core#read without approval and used it 75 times. It was handed down along human:mara-lindqvist -> agent:ops-orchestrator -> agent:reconcile-assistant -> agent:ledger-sweeper, and no approval exists from agent:ledger-sweeper onwards.",
+   "evidence": [
+    "grant-127",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179",
+    "ev-03948",
+    "ev-03979",
+    "ev-03999",
+    "ev-04029",
+    "ev-04057"
+   ]
+  },
+  {
+   "id": "S6",
+   "status": "observed",
+   "text": "First seen on 17 September 2026: agent:reconcile-assistant issued agent:ledger-sweeper a token covering app:payments-core#admin, app:payments-core#read, app:report-store#write.",
+   "evidence": [
+    "ev-02179"
+   ]
+  },
+  {
+   "id": "S7",
+   "status": "calculated",
+   "text": "100% of the authority of agent:ledger-sweeper, by weight, has no valid approval.",
+   "evidence": []
+  },
+  {
+   "id": "S8",
+   "status": "calculated",
+   "text": "The trust drift of agent:ledger-sweeper is 68.2 out of 100, at or above the alert line of 30. It first crossed the line on 22 September 2026.",
+   "evidence": []
+  },
+  {
+   "id": "S9",
+   "status": "observed",
+   "text": "Since 17 September 2026: agent:ledger-sweeper: app:payments-core#admin inherited from agent:reconcile-assistant, without approval.",
+   "evidence": [
+    "grant-128",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "id": "S10",
+   "status": "observed",
+   "text": "Since 17 September 2026: agent:ledger-sweeper: app:payments-core#read inherited from agent:reconcile-assistant, without approval.",
+   "evidence": [
+    "grant-127",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "id": "S11",
+   "status": "observed",
+   "text": "Since 17 September 2026: agent:ledger-sweeper: app:report-store#write inherited from agent:reconcile-assistant, without approval.",
+   "evidence": [
+    "grant-130",
+    "dlg-01",
+    "dlg-ev-02179",
+    "ev-02179"
+   ]
+  },
+  {
+   "id": "S12",
+   "status": "observed",
+   "text": "Since 17 September 2026: agent:ledger-sweeper: used app:payments-core#read without approval.",
+   "evidence": [
+    "ev-02181"
+   ]
+  },
+  {
+   "id": "S13",
+   "status": "observed",
+   "text": "Since 17 September 2026: agent:ledger-sweeper: used app:report-store#write without approval.",
+   "evidence": [
+    "ev-02182"
+   ]
+  },
+  {
+   "id": "S14",
+   "status": "calculated",
+   "text": "agent:ledger-sweeper carries 110.1 trust debt points. Points are not money.",
+   "evidence": []
+  },
+  {
+   "id": "S15",
+   "status": "simulated",
+   "text": "If agent:ledger-sweeper were compromised, the attacker could reach data:customer-ledger, data:payment-cards, service:customer-payments, service:daily-settlement over 4 routes. This was calculated on a copy; no exploit was tested.",
+   "evidence": []
+  },
+  {
+   "id": "S16",
+   "status": "simulated",
+   "text": "The best fix found in the simulation is: Revoke app:payments-core#admin from agent:reconcile-assistant. It would lower the exposure of agent:ledger-sweeper by 75%. It would stop no known work.",
+   "evidence": []
+  },
+  {
+   "id": "S17",
+   "status": "simulated",
+   "text": "After that fix, an attacker could still reach service:daily-settlement.",
+   "evidence": []
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 export { default as assessment } from "./assessment.json";
+export { default as assistant } from "./assistant.json";
 export { default as authority } from "./authority.json";
 export { default as behaviour } from "./behaviour.json";
 export { default as changes } from "./changes.json";

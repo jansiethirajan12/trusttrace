@@ -115,7 +115,7 @@ def _edge(e: Edge) -> GraphEdge:
                      since=e.since, detail=e.detail, evidence=list(e.evidence))
 
 
-def _past(a: Analysis, when: datetime) -> datetime:
+def known_date(a: Analysis, when: datetime) -> datetime:
     if when > a.world.now:
         raise HTTPException(422, f"this company is only known up to {a.world.now:%Y-%m-%d}")
     return when
@@ -124,7 +124,7 @@ def _past(a: Analysis, when: datetime) -> datetime:
 @router.get("/graph")
 def graph(a: Now, at: AwareDatetime | None = None) -> Graph:
     """Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's."""
-    seen = graph_at(a.found, _past(a, at) if at else None)
+    seen = graph_at(a.found, known_date(a, at) if at else None)
     return Graph(at=seen.at, edges=[_edge(e) for e in seen.edges], nodes=[
         GraphNode(id=n.id, type=n.type, name=n.name, owner=n.owner, registered=n.registered, criticality=n.criticality,
                   status="active" if n.retired_at and seen.at < n.retired_at else n.status,
@@ -134,7 +134,7 @@ def graph(a: Now, at: AwareDatetime | None = None) -> Graph:
 @router.get("/graph/changes")
 def graph_changes(a: Now, since: AwareDatetime, until: AwareDatetime | None = None) -> Changes:
     """What appeared, disappeared or changed between two dates."""
-    until = _past(a, until) if until else a.world.now
+    until = known_date(a, until) if until else a.world.now
     if since >= until:
         raise HTTPException(422, "the first date must be earlier than the second")
     c = compare(graph_at(a.found, since), graph_at(a.found, until))

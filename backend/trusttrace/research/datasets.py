@@ -18,6 +18,15 @@ ACTIONS = ("read", "read", "read", "write", "write", "deploy", "admin")
 
 
 @dataclass(frozen=True)
+class Losses:
+    """Shares of the records that are missing."""
+
+    events: float = LOST_EVENTS
+    traces: float = LOST_TRACES
+    approvals: float = LOST_APPROVALS
+
+
+@dataclass(frozen=True)
 class Case:
     dataset: str
     seed: int
@@ -27,7 +36,9 @@ class Case:
     gradual: frozenset[str]  # identities whose unapproved authority grew step by step
 
 
-def make_case(dataset: str, seed: int) -> Case:
+def make_case(dataset: str, seed: int, lost: Losses | None = None) -> Case:
+    """`lost` takes records away from any data set. The damaged one always has the losses that the protocol fixed."""
+    lost = Losses() if dataset == "damaged" else lost
     world, truth = generate(seed, identity_problems=False)
     # Without an owner from the start, so this identity was never in an approved state
     truth = replace(truth, drift_onset={**truth.drift_onset, "wl:batch-runner-03": START})
@@ -36,7 +47,7 @@ def make_case(dataset: str, seed: int) -> Case:
         extra = _Extra(world, truth, random.Random(f"problems-{seed}"))
         world, truth, more = extra.build()
         gradual |= more
-    seen = _damage(world, random.Random(f"damage-{seed}")) if dataset == "damaged" else world
+    seen = _damage(world, random.Random(f"damage-{seed}"), lost) if lost else world
     return Case(dataset, seed, seen, world, truth, frozenset(gradual))
 
 
@@ -201,10 +212,11 @@ class _Extra:
                 self._event(t + timedelta(seconds=self.r.uniform(1, 5)), y, Perm("app:wiki", "read"))
 
 
-def _damage(world: World, rng: random.Random) -> World:
-    events = [replace(e, trace=None) if e.trace and rng.random() < LOST_TRACES else e
-              for e in world.events if rng.random() >= LOST_EVENTS]
-    approvals = [a for a in world.approvals if rng.random() >= LOST_APPROVALS]
+def _damage(world: World, rng: random.Random, lost: Losses | None = None) -> World:
+    lost = lost or Losses()
+    events = [replace(e, trace=None) if e.trace and rng.random() < lost.traces else e
+              for e in world.events if rng.random() >= lost.events]
+    approvals = [a for a in world.approvals if rng.random() >= lost.approvals]
     return replace(world, events=tuple(events), approvals=tuple(approvals))
 
 

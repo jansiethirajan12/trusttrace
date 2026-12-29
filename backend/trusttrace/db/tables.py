@@ -120,6 +120,12 @@ audit_log = sa.Table(
     _col("at", UtcTime), _col("actor"), _col("action"), _col("target"), _col("outcome"), _col("detail", sa.JSON),
     sa.Index("ix_audit_log_actor", "actor", "action", "at"))
 
+# Results of the Research Lab. All of them stay, so nobody can keep only the ones they like
+experiments = sa.Table(
+    "experiments", metadata,
+    sa.Column("id", sa.Integer, primary_key=True),
+    _col("at", UtcTime), _col("by"), _col("settings", sa.JSON), _col("result", sa.JSON), _col("fingerprint"))
+
 users = sa.Table(
     "users", metadata,
     sa.Column("username", sa.Text, primary_key=True),

@@ -1,4 +1,4 @@
-"""Hands out the stored results of the evaluation. The API can neither run experiments nor change results."""
+"""Hands out the stored results of the evaluation. The API cannot change them; own experiments are kept apart from them."""
 
 from __future__ import annotations
 

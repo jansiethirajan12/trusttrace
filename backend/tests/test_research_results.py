@@ -12,7 +12,7 @@ from trusttrace.research import protocol
 from trusttrace.research.report import FILE as REPORT
 from trusttrace.research.report import render
 from trusttrace.research.results import fingerprint, read_results
-from trusttrace.research.run import _measure_company, judge
+from trusttrace.research.run import judge, measure_company
 from trusttrace.research.statistics import summary
 
 
@@ -35,7 +35,7 @@ def test_every_company_was_measured(stored):
 @pytest.mark.parametrize("dataset", protocol.DATASETS)
 def test_measuring_a_company_again_gives_the_stored_numbers(stored, dataset):
     """One company per dataset is repeated here. `python -m trusttrace.research.run --check` repeats all of them."""
-    again = _measure_company((dataset, 1, stored["setup"]["alert_lines"][dataset]))
+    again = measure_company((dataset, 1, stored["setup"]["alert_lines"][dataset], None))
     for group, names in stored["companies"][dataset].items():
         for name, measures in names.items():
             for m, values in measures.items():

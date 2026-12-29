@@ -27,7 +27,7 @@ from ..engine.drift import collect_signals
 from ..engine.remediation import ContainmentLab
 from ..synth.generator import generate
 from . import protocol as p
-from .datasets import make_case
+from .datasets import Losses, make_case
 from .measures import (
     alert_quality,
     containment,
@@ -67,9 +67,9 @@ def _calibrate(pool: ProcessPoolExecutor) -> dict[str, dict[str, float]]:
     return lines
 
 
-def _measure_company(job: tuple[str, int, dict[str, float]]) -> dict:
-    dataset, seed, lines = job
-    case = make_case(dataset, seed)
+def measure_company(job: tuple[str, int, dict[str, float], Losses | None]) -> dict:
+    dataset, seed, lines, lost = job
+    case = make_case(dataset, seed, lost)
     rows: dict[str, dict] = defaultdict(dict)
     for part in (discovery_and_authority(case, CFG), reach_coverage(case, CFG),
                  alert_quality(case, weekly_scores(case, CFG), lines)):
@@ -78,7 +78,7 @@ def _measure_company(job: tuple[str, int, dict[str, float]]) -> dict:
     return {"approaches": rows, "containment": containment(case, CFG), "evidence": {"all": traceability(case, CFG)}}
 
 
-def _collect(companies: list[dict], group: str) -> Values:
+def collect(companies: list[dict], group: str) -> Values:
     out: Values = defaultdict(lambda: defaultdict(list))
     for company in companies:
         for name, measures in company[group].items():
@@ -174,11 +174,11 @@ def evaluate(workers: int) -> dict:
     raw: dict[str, dict[str, Values]] = {}
     with ProcessPoolExecutor(workers) as pool:
         lines = _calibrate(pool)
-        jobs = [(dataset, seed, lines[dataset]) for dataset in p.DATASETS for seed in p.TEST_SEEDS]
-        done = list(pool.map(_measure_company, jobs))
+        jobs = [(dataset, seed, lines[dataset], None) for dataset in p.DATASETS for seed in p.TEST_SEEDS]
+        done = list(pool.map(measure_company, jobs))
     for i, dataset in enumerate(p.DATASETS):
         mine = done[i * len(p.TEST_SEEDS):(i + 1) * len(p.TEST_SEEDS)]
-        raw[dataset] = {group: _collect(mine, group) for group in ("approaches", "containment", "evidence")}
+        raw[dataset] = {group: collect(mine, group) for group in ("approaches", "containment", "evidence")}
     return {
         "setup": {"test_seeds": list(p.TEST_SEEDS), "calibration_seeds": list(p.CALIBRATION_SEEDS), "datasets": p.DATASETS,
                   "approaches": p.APPROACHES, "review_days": p.REVIEW_DAYS, "max_false_alarms": p.MAX_FALSE_ALARMS,

@@ -20,7 +20,7 @@ from ..observe import Monitor, configure_logging
 from ..policy.opa import PolicyUnavailable, policy_from
 from ..settings import Settings, load_settings
 from ..tracing import start_tracing
-from . import assistant, changes, company, lab, people, research, snapshots, status
+from . import assistant, changes, company, experiments, lab, people, research, snapshots, status
 from .analysis import AnalysisStore
 from .limits import limits
 
@@ -39,6 +39,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(limits)
     app.add_middleware(app.state.monitor.middleware)  # added last, so it is outermost and also counts what is refused
     app.state.db = connect(app.state.settings.database_url)
+    app.state.bench = experiments.Bench(app.state.db)
     app.state.model = model_from(app.state.settings)
     app.state.analyses = AnalysisStore(app.state.db, Config(), policy_from(app.state.settings.opa_url))
     app.include_router(people.router)
@@ -47,6 +48,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(changes.router)
     app.include_router(assistant.router)
     app.include_router(research.router)
+    app.include_router(experiments.router)
     app.include_router(snapshots.router)
     app.include_router(status.router)
 

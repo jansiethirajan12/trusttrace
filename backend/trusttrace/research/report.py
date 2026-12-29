@@ -27,6 +27,8 @@ def show(x: dict, percent: bool) -> str:
         return "nothing to measure"
     def one(v: float) -> str:
         return f"{100 * v:.1f}" if percent else f"{v:.1f}"
+    if x["n"] == 1:  # one company says nothing about how much companies differ
+        return f"{one(x['mean'])}{'%' if percent else ''}"
     return f"{one(x['mean'])}{'%' if percent else ''} ({one(x['low'])} to {one(x['high'])})"
 
 

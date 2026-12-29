@@ -1,6 +1,6 @@
 """PART 4, mutation testing: break the code on purpose, one small change at a time. If no test notices, a test is missing.
 
-    python tests/audit/mutate.py [how many] [random seed]        run in the backend folder, needs about two minutes
+    python tests/audit/mutate.py [how many] [random seed] [phase]     run it in the backend folder
 
 The well-known tools for this do not run on Windows. This one works on copies in a temporary folder, never on the project.
 """
@@ -17,11 +17,17 @@ from queue import Queue
 from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[2]
-TARGETS = ["engine/authority.py", "engine/attenuation.py", "engine/discovery.py", "engine/detections.py", "engine/graph.py",
-           "engine/records.py", "engine/capability.py", "ledger/chain.py", "ledger/package.py"]
-TESTS = [f"tests/{t}.py" for t in (  # the quickest first, because the first failure ends a run
+PHASES = {"1": ["engine/authority.py", "engine/attenuation.py", "engine/discovery.py", "engine/detections.py",
+                "engine/graph.py",
+           "engine/records.py", "engine/capability.py", "ledger/chain.py", "ledger/package.py"],
+          "2": ["engine/attack.py", "engine/remediation.py", "engine/drift.py", "engine/history.py", "engine/debt.py"]}
+PHASE = sys.argv[3] if len(sys.argv) > 3 else "1"
+TARGETS = PHASES[PHASE]
+TESTS = [f"tests/{t}.py" for t in {"1": (  # the quickest first: a failure ends the run
     "audit/test_units", "audit/test_regressions", "test_authority", "test_ledger", "test_company_and_discovery",
-    "test_graph_over_time", "audit/test_functional", "audit/test_integrity", "test_package", "audit/test_properties")]
+    "test_graph_over_time", "audit/test_functional", "audit/test_integrity", "test_package", "audit/test_properties"),
+    "2": ("test_debt", "test_drift", "test_history", "test_rehearse_and_contain", "audit/test_response",
+          "test_research_data")}[PHASE]]
 WORKERS = 6
 SWAP = {ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt,
         ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is, ast.And: ast.Or, ast.Or: ast.And,

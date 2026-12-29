@@ -16,12 +16,13 @@ from trusttrace.api.analysis import Analysis
 from trusttrace.config import Config
 from trusttrace.db.companies import content_hash
 from trusttrace.domain import Event, Perm
+from trusttrace.engine.attack import rehearse
 from trusttrace.engine.attenuation import check_delegations
 from trusttrace.engine.authority import authority_inflation, circular_trust, effective_authority, trace_lineage
 from trusttrace.engine.detections import detect
 from trusttrace.engine.discovery import discover
 from trusttrace.engine.graph import compare, graph_at
-from trusttrace.engine.remediation import Fix, apply_fix
+from trusttrace.engine.remediation import ContainmentLab, Fix, apply_fix
 from trusttrace.ledger.chain import Entry, Ledger
 
 # More examples find rarer mistakes: P1-033 slipped through several runs with 150. AUDIT_EXAMPLES=3000 searches deeper
@@ -212,6 +213,7 @@ def test_no_log_line_can_stop_the_analysis(events):
     for id in a.world.nodes:
         if a.world.nodes[id].is_identity:
             assert a.debt.of(id, NOW) >= 0
+            assert ContainmentLab(a.world, id, a.cfg).recommend() is not None or not rehearse(a.world, id).targets
     assert a.world.nodes["agent:a"].registered
     graph_at(a.found, NOW - timedelta(days=5))
 

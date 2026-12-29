@@ -26,6 +26,8 @@ def reachable_targets(world: World, start: str) -> set[str]:
                 return True
         return False
 
+    ends = {c.id: c.expires_at for c in world.credentials if c.expires_at}
+    accepted_late = {e.credential for e in world.events if e.success and e.credential in ends and e.ts >= ends[e.credential]}
     resources = [n for n in world.nodes.values() if n.type in ("application", "data_asset")]
     owned, power, size = {start}, set(), -1
     while size != len(owned) + len(power):
@@ -40,7 +42,8 @@ def reachable_targets(world: World, start: str) -> set[str]:
                     owned.add(n.runs_as)
             if (n.id, "write") in power:
                 power.add((n.id, "read"))
-        owned |= {c.subject for c in world.credentials if (c.stored_in, "admin") in power}
+        owned |= {c.subject for c in world.credentials if (c.stored_in, "admin") in power
+                  and (c.expires_at is None or c.expires_at > now or c.id in accepted_late)}
         owned |= {d.child for d in links if d.parent in owned}
 
     data = {n.id for n in resources if n.data_class in ("confidential", "restricted") and (n.id, "read") in power}

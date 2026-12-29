@@ -24,6 +24,7 @@ class Config:
     # Rehearsal
     critical_service_level: int = 4
     max_path_steps: int = 14
+    attack_rules_off: tuple[str, ...] = ()  # names from RULES in engine/attack.py that should not be used
     max_paths: int = 2000
     # Containment
     approval_credit: float = 0.7  # value of putting a path behind human approval vs removing it

@@ -14,7 +14,7 @@ import networkx as nx
 
 from ..config import Config
 from ..domain import Change, Perm, World
-from .attack import Path, Rehearsal, attack_graph, rehearse
+from .attack import Path, Rehearsal, attack_graph, place, rehearse
 from .authority import approvals_for, effective_authority, perm_weight, with_unbacked_scope
 from .remediation import Work, legitimate_work
 
@@ -183,14 +183,14 @@ class ChangeLab:
         self.world, self.cfg = world, cfg or Config()
         self.policy = policy  # judges the security gates; None means the built-in rules
         self.authority = effective_authority(world)
-        self.graph = attack_graph(world, self.authority)
+        self.graph = attack_graph(world, self.authority, cfg)
         self.work = [w for w in legitimate_work(world, self.cfg) if all(p in self.authority[who] for who, p in w.needs)]
 
     def impact(self, change: Change) -> Impact:
         check_change(self.world, change, self.cfg)
         after = apply_change(self.world, change)
         authority = effective_authority(after)
-        graph = attack_graph(after, authority)
+        graph = attack_graph(after, authority, self.cfg)
         new = {n.id for n in change.nodes}
         reach, exposed, cut = self._reach(after, graph, new)
         unapproved = tuple(sorted(
@@ -268,6 +268,6 @@ def _control_links(before: nx.DiGraph, after: nx.DiGraph) -> tuple[Link, ...]:
     out = set()
     for a, b, info in after.edges(data=True):
         if info["rule"] in CONTROL and not before.has_edge(a, b):
-            source, target = a.split("|")[0], b.split("|")[0]
+            source, target = place(a)[0], place(b)[0]
             out.add(Link(source, target, info["rule"], CONTROL[info["rule"]].format(a=source, b=target)))
     return tuple(sorted(out, key=lambda x: (x.kind, x.source, x.target)))

@@ -1,0 +1,29 @@
+323 possible changes, 100 tried (random seed 1): 72 noticed, 28 not noticed
+engine/attack.py line 201: 1  ->  2
+engine/attack.py line 205: truncated or {p[-1] for p in chosen} != goals  ->  truncated and {p[-1] for p in chosen} != goals
+engine/attack.py line 253: cfg or Config()  ->  cfg and Config()
+engine/attack.py line 255: not result.targets or start not in g  ->  not result.targets and start not in g
+engine/attack.py line 63: 2  ->  3
+engine/attack.py line 68: world.now < c.expires_at  ->  world.now <= c.expires_at
+engine/attack.py line 69: e.credential == c.id and e.success and (e.ts >= c.expires_at)  ->  e.credential == c.id or e.success or e.ts >= c.expires_at
+engine/debt.py line 110: world.now - since > limit  ->  world.now - since >= limit
+engine/debt.py line 67: 1  ->  2
+engine/debt.py line 78: 0  ->  1
+engine/debt.py line 78: 1  ->  2
+engine/drift.py line 142: approved > e.ts + grace  ->  approved >= e.ts + grace
+engine/drift.py line 143: 1  ->  2
+engine/drift.py line 149: e.actor == who  ->  e.actor != who
+engine/drift.py line 158: 1  ->  2
+engine/drift.py line 165: 5  ->  6
+engine/drift.py line 183: 0  ->  1
+engine/history.py line 41: current.score >= cfg.drift_alert  ->  current.score > cfg.drift_alert
+engine/history.py line 52: max(scores, default=0) < cfg.drift_alert  ->  max(scores, default=0) <= cfg.drift_alert
+engine/history.py line 54: scores[0] >= cfg.drift_alert  ->  scores[0] > cfg.drift_alert
+engine/history.py line 56: s >= cfg.drift_alert  ->  s > cfg.drift_alert
+engine/history.py line 57: 1  ->  2
+engine/remediation.py line 100: e.actor == identity and e.credential and (e.credential not in registered)  ->  e.actor == identity or e.credential or e.credential not in registered
+engine/remediation.py line 169: False  ->  True
+engine/remediation.py line 236: o.reduction > 0  ->  o.reduction >= 0
+engine/remediation.py line 255: o.reduction >= self.cfg.minimum_reduction  ->  o.reduction > self.cfg.minimum_reduction
+engine/remediation.py line 50: world.denied | {(fix.identity, fix.perm)}  ->  world.denied & {(fix.identity, fix.perm)}
+engine/remediation.py line 87: e.type == 'access' and e.success  ->  e.type == 'access' or e.success

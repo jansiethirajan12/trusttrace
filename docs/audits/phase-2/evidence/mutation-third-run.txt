@@ -1,0 +1,17 @@
+323 possible changes, 100 tried (random seed 3): 84 noticed, 16 not noticed
+engine/attack.py line 121: False  ->  True
+engine/attack.py line 145: False  ->  True
+engine/attack.py line 183: False  ->  True
+engine/attack.py line 194: 2  ->  3
+engine/attack.py line 219: False  ->  True
+engine/attack.py line 253: cfg or Config()  ->  cfg and Config()
+engine/attack.py line 255: not result.targets or start not in g  ->  not result.targets and start not in g
+engine/drift.py line 141: a.granted_at >= e.ts  ->  a.granted_at > e.ts
+engine/drift.py line 188: 1  ->  2
+engine/drift.py line 32: 1.0  ->  2.0
+engine/drift.py line 64: a.expires_at <= at  ->  a.expires_at < at
+engine/history.py line 54: 0  ->  1
+engine/history.py line 57: 1  ->  2
+engine/remediation.py line 132: False  ->  True
+engine/remediation.py line 236: o.reduction > 0  ->  o.reduction >= 0
+engine/remediation.py line 257: len(fixes) < 2  ->  len(fixes) <= 2

@@ -1,0 +1,27 @@
+323 possible changes, 100 tried (random seed 2): 74 noticed, 26 not noticed
+engine/attack.py line 164: 0  ->  1
+engine/attack.py line 183: False  ->  True
+engine/attack.py line 194: 2  ->  3
+engine/attack.py line 253: cfg or Config()  ->  cfg and Config()
+engine/attack.py line 63: 2  ->  3
+engine/debt.py line 140: 2  ->  3
+engine/debt.py line 146: False  ->  True
+engine/debt.py line 150: exposure({extra[i.key] for i in minor}) - base  ->  exposure({extra[i.key] for i in minor}) + base
+engine/debt.py line 78: 0  ->  1
+engine/drift.py line 131: 1  ->  2
+engine/drift.py line 156: e.actor == n.runs_as and e.success and (e.ts > n.retired_at)  ->  e.actor == n.runs_as or e.success or e.ts > n.retired_at
+engine/drift.py line 156: e.ts > n.retired_at  ->  e.ts >= n.retired_at
+engine/drift.py line 158: 1  ->  2
+engine/drift.py line 172: 5  ->  6
+engine/drift.py line 32: 1.0  ->  2.0
+engine/history.py line 33: t >= start  ->  t > start
+engine/history.py line 52: 0  ->  1
+engine/remediation.py line 197: 2  ->  3
+engine/remediation.py line 206: (self.identity, perm) in spots  ->  (self.identity, perm) not in spots
+engine/remediation.py line 214: e.actor == self.identity  ->  e.actor != self.identity
+engine/remediation.py line 224: 4  ->  5
+engine/remediation.py line 246: best.reduction >= self.cfg.minimum_reduction  ->  best.reduction > self.cfg.minimum_reduction
+engine/remediation.py line 257: len(fixes) < 2  ->  len(fixes) <= 2
+engine/remediation.py line 263: len(best.fixes) <= self.cfg.max_changes  ->  len(best.fixes) < self.cfg.max_changes
+engine/remediation.py line 90: len(used) >= cfg.recurring_days  ->  len(used) > cfg.recurring_days
+engine/remediation.py line 92: False  ->  True

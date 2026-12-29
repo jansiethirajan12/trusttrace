@@ -1,0 +1,4 @@
+Demo company, 107 identities, one computer on mains power, engines only (without the API)
+rehearsal with containment points: median 3 ms, slowest 12 ms
+search for a fix: median 9 ms, slowest 113 ms (agent:ledger-sweeper)
+drift of the whole company: 12 ms

@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+import hashlib
+import json
 from collections.abc import Iterable
-from dataclasses import fields
+from dataclasses import dataclass, fields
 from datetime import UTC, datetime
 
 import sqlalchemy as sa
 
 from ..domain import (
+    AgentInstance,
     Approval,
     Change,
     Credential,
@@ -29,13 +32,17 @@ from . import tables as t
 PARTS = {"grants": (t.grants, Grant), "delegations": (t.delegations, Delegation),
          "credentials": (t.credentials, Credential), "approvals": (t.approvals, Approval),
          "dependencies": (t.dependencies, Dependency), "workflows": (t.workflows, Workflow), "events": (t.events, Event),
-         "projects": (t.projects, Project)}
+         "projects": (t.projects, Project), "instances": (t.agent_instances, AgentInstance)}
 CHANGE_PARTS = {"nodes": Node, **{name: PARTS[name][1] for name in (
     "grants", "delegations", "credentials", "approvals", "dependencies", "workflows")}}
 
 
 class NoSnapshot(LookupError):
     pass
+
+
+class AlteredSnapshot(RuntimeError):
+    """The stored records no longer match their hash, so nothing may be concluded from them."""
 
 
 def _perms(scope: Iterable[Perm]) -> list[list[str]]:
@@ -96,11 +103,24 @@ def _to_record(kind: type, row: dict):
     return kind(**row)
 
 
+def content_hash(world: World) -> str:
+    """One hash over every record. Empty fields are left out, so adding an optional field later changes no old hash."""
+    def plain(value: object) -> str:
+        if isinstance(value, datetime):
+            return value.astimezone(UTC).isoformat()
+        raise TypeError(f"cannot hash {type(value).__name__}")
+
+    parts = {name: [{k: v for k, v in _to_row(r).items() if v not in (None, "", [])} for r in records]
+             for name, records in (("nodes", world.nodes.values()), *((n, getattr(world, n)) for n in PARTS)) if records}
+    body = json.dumps([world.now, parts], sort_keys=True, separators=(",", ":"), default=plain)
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
 def save_world(conn: sa.Connection, world: World, label: str) -> int:
     if world.denied or world.gated or world.disabled:
         raise ValueError("this world was changed by a simulation and must not be stored as fact")
     snapshot = conn.execute(sa.insert(t.snapshots).values(
-        label=label, as_of=world.now, created_at=datetime.now(UTC))).inserted_primary_key[0]
+        label=label, as_of=world.now, created_at=datetime.now(UTC), content_hash=content_hash(world))).inserted_primary_key[0]
 
     def rows(records) -> list[dict]:
         return [{"id": str(i), **_to_row(r), "snapshot_id": snapshot, "position": i} for i, r in enumerate(records)]
@@ -143,3 +163,29 @@ def load_world(conn: sa.Connection, snapshot_id: int) -> World:
 
     return World(now=now, nodes={n.id: n for n in read(t.nodes, Node)},
                  **{name: read(table, kind) for name, (table, kind) in PARTS.items()})
+
+
+@dataclass(frozen=True)
+class SnapshotCheck:
+    label: str
+    intact: bool | None  # None: there is no hash to compare with
+    message: str
+
+
+def check_world(row: sa.Row, world: World) -> SnapshotCheck:
+    if row.content_hash is None:
+        return SnapshotCheck(row.label, None, "cannot be checked: it was stored before hashes were kept")
+    if content_hash(world) == row.content_hash:
+        return SnapshotCheck(row.label, True, "matches its hash")
+    return SnapshotCheck(row.label, False, "ALTERED: the records do not match the hash made when they were stored")
+
+
+def check_snapshots(conn: sa.Connection) -> list[SnapshotCheck]:
+    """Reads every stored record again. An edit that broke a record completely counts as altered too."""
+    out = []
+    for row in list_snapshots(conn):
+        try:
+            out.append(check_world(row, load_world(conn, row.id)))
+        except (TypeError, ValueError, KeyError):
+            out.append(SnapshotCheck(row.label, False, "ALTERED: a record cannot even be read any more"))
+    return out

@@ -19,13 +19,13 @@ def connect(url: str) -> Engine:
     return engine
 
 
-def migrate(engine: Engine, revision: str = "head") -> None:
+def migrate(engine: Engine, revision: str = "head", undo: bool = False) -> None:
     """A migration is a numbered, repeatable change to the table structure. This applies the missing ones."""
     config = AlembicConfig()
     config.set_main_option("script_location", str(Path(__file__).parent / "migrations").replace("%", "%%"))
     with engine.begin() as conn:
         config.attributes["connection"] = conn
-        if revision == "base":
+        if undo or revision == "base":
             command.downgrade(config, revision)
         else:
             command.upgrade(config, revision)

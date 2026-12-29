@@ -1,11 +1,12 @@
 """The investigation package: one recorded finding with everything needed to question it, for somebody without access.
 
-The ledger's hash covers the finding, its time and who recorded it. The source records are added at export and are NOT
-covered by it; they come from a stored snapshot, which is never edited. The package says so itself.
+The ledger's hash covers the finding, its time, who recorded it, and a hash of every source record it cites. The records
+themselves are added at export and compared with those hashes, here and again by whoever receives the package.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Callable
 from dataclasses import asdict
@@ -14,8 +15,9 @@ from datetime import date, datetime
 from .chain import Entry, Ledger
 
 KIND = "trusttrace-investigation-package"
-COVERED = ("The hash covers the finding, when it was recorded and by whom. It does not cover the source records, which "
-           "were read from the stored snapshot at export.")
+COVERED = ("The hash covers the finding, when it was recorded and by whom, and the hash of every source record it cites.")
+COVERED_BEFORE = ("The hash covers the finding, when it was recorded and by whom. It does not cover the source records, which "
+                  "were read from the stored snapshot at export.")  # entries recorded before record hashes existed
 LIMIT = ("Hashes make changes visible, but whoever rewrites the whole ledger can also rebuild them. Compare the entry's "
          "hash with a copy that was kept somewhere else.")
 WARNING = ("All data is fictional. Reachable means that the permissions allow it, not that a vulnerability was confirmed. "
@@ -40,16 +42,30 @@ def cited(finding: object) -> list[str]:
     return list(out)
 
 
+def digest(record: dict) -> str:
+    """Hash of one source record, taken over exactly what an exported file contains."""
+    body = json.dumps(json.loads(to_json(record)), sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(body.encode()).hexdigest()
+
+
+def altered_records(payload: dict, records: list[dict]) -> list[str]:
+    """Records that differ from what they were when the finding was recorded."""
+    noted = payload.get("evidence_hashes") or {}
+    return [r["id"] for r in records if r["id"] in noted and digest(r) != noted[r["id"]]]
+
+
 def build_package(entry: Entry, ledger: Ledger, find: Callable[[str], dict | None], by: str, at: datetime) -> dict:
     ids = cited(entry.payload["finding"])
     records = {id: find(id) for id in ids}
     intact, message = ledger.verify()
+    present = [r for r in records.values() if r]
     return json.loads(to_json({
         "kind": KIND, "version": 1, "exported_at": at, "exported_by": by, "warning": WARNING,
         "entry": asdict(entry),
         "integrity": {"entry_unchanged": Ledger.unchanged(entry), "ledger_intact": intact, "message": message,
-                      "ledger_head": ledger.head, "covered": COVERED, "limit": LIMIT},
-        "source_records": [r for r in records.values() if r],
+                      "ledger_head": ledger.head, "limit": LIMIT, "altered_records": altered_records(entry.payload, present),
+                      "covered": COVERED if entry.payload.get("evidence_hashes") else COVERED_BEFORE},
+        "source_records": present,
         "records_not_found": [id for id, r in records.items() if not r]}))
 
 
@@ -70,10 +86,15 @@ def check_package(package: object) -> tuple[bool, str]:
         entry = Entry(**package["entry"])
         present = {r["id"] for r in package["source_records"]} | set(package["records_not_found"])
         unchanged, wanted = Ledger.unchanged(entry), set(cited(entry.payload["finding"]))
-    except (KeyError, TypeError):
+        altered = altered_records(entry.payload, package["source_records"])
+    except (KeyError, TypeError, AttributeError):
         return False, "This is not a complete TrustTrace investigation package"
     if not unchanged:
         return False, "ALTERED: the finding does not match its hash"
+    if altered:
+        return False, (f"ALTERED: {len(altered)} source records differ from when the finding was recorded: "
+                       f"{', '.join(altered[:5])}")
     if missing := wanted - present:
         return False, f"INCOMPLETE: {len(missing)} cited records were removed from the file"
-    return True, (f"The finding matches its hash {entry.hash}\n{COVERED}\n{LIMIT}")
+    return True, (f"The finding matches its hash {entry.hash}\n"
+                  f"{COVERED if entry.payload.get('evidence_hashes') else COVERED_BEFORE}\n{LIMIT}")

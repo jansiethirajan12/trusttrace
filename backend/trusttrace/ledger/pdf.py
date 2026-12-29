@@ -75,7 +75,8 @@ def _identity(f: dict) -> list:
     seen, calc, sim = f["observed"], f["calculated"], f["simulated"]
     out = [*_h("Observed: what the records and logs show")]
     for i in seen["issues"]:
-        out += [_p(f"{_words(i['rule'])}: {i['detail']}."), _evidence(i["evidence"])]
+        sure = f"Severity {i['severity']}, confidence {i['confidence']:.0%}. {i['why']}" if "why" in i else ""
+        out += [_p(f"{_words(i['rule'])}: {i['detail']}."), *([_p(sure, SMALL)] if sure else []), _evidence(i["evidence"])]
     out += _relationships(seen["relationships"])
     for x in seen["lineage"]:
         end = f" The approval ends at {x['approval_lost_at']}." if x["approval_lost_at"] else ""
@@ -134,12 +135,16 @@ def to_pdf(package: dict) -> bytes:
     f, saved = entry["payload"]["finding"], entry["payload"]
     about = f.get("identity") or f["name"]
     state = "yes" if check["entry_unchanged"] and check["ledger_intact"] else "NO"
+    altered = check["altered_records"]
+    records = (f"NO: {', '.join(altered)}" if altered else "yes" if saved.get("evidence_hashes")
+               else "not known: recorded before this was checked")
     parts = [
         _p("Investigation package", TITLE), _p(f"{f['id']}: {about}"), _p(package["warning"], SMALL), Spacer(1, 6),
         _table([["Recorded", f"{_when(entry['recorded_at'])} by {saved['recorded_by']}"], ["Ledger entry", entry["seq"]],
                 ["Company snapshot", saved["snapshot"]], ["State of the company", _when(f["assessed_at"])],
                 ["Exported", f"{_when(package['exported_at'])} by {package['exported_by']}"],
-                ["Ledger intact at export", f"{state}: {check['message']}"], ["Hash of this entry", entry["hash"]]],
+                ["Ledger intact at export", f"{state}: {check['message']}"], ["Source records unchanged", records],
+                ["Hash of this entry", entry["hash"]]],
                [0.26, 0.74], False),
         *(_identity(f) if "identity" in f else _assessment(f)),
         *_h("Assumptions"), *[_p(f"- {a}") for a in f["assumptions"]], *_records(package),

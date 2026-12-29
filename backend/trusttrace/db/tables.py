@@ -55,7 +55,8 @@ snapshots = sa.Table(
     "snapshots", metadata,
     sa.Column("id", sa.Integer, primary_key=True),
     sa.Column("label", sa.Text, nullable=False, unique=True),
-    _col("as_of", UtcTime), _col("created_at", UtcTime))
+    _col("as_of", UtcTime), _col("created_at", UtcTime),
+    _col("content_hash", optional=True))  # empty for snapshots stored before this check existed
 
 nodes = _company_table(
     "nodes", _col("type"), _col("name"), _col("created_at", UtcTime), _col("owner", optional=True), _col("purpose"),
@@ -91,8 +92,13 @@ workflows = _company_table("workflows", _col("name"), _col("service"), _col("ste
 # and those are exactly what discovery looks for. A foreign key would reject the evidence.
 events = _company_table(
     "events", _col("ts", UtcTime), _col("source"), _col("type"), _col("actor"), _col("target"), _col("action"),
-    _col("credential", optional=True), _col("trace", optional=True), _col("success", sa.Boolean), _col("scope", sa.JSON))
+    _col("credential", optional=True), _col("trace", optional=True), _col("success", sa.Boolean), _col("scope", sa.JSON),
+    _col("instance", optional=True), _col("old_value", optional=True))
 sa.Index("ix_events_actor", events.c.snapshot_id, events.c.actor)
+
+# Only registered agents. A copy that is missing here but appears in an event is a finding, not an error
+agent_instances = _company_table("agent_instances", _col("agent"), _col("started_at", UtcTime),
+                                 _col("ended_at", UtcTime, optional=True), _col("host"), nodes=("agent",))
 
 # A plan is one document: its parts do not exist in the company yet, so there is nothing to point foreign keys at
 projects = _company_table(

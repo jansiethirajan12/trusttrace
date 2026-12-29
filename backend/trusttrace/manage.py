@@ -5,6 +5,7 @@
     python -m trusttrace.manage setup                migrate, then store the company if there is none yet
     python -m trusttrace.manage seed [--seed 7]      store the synthetic company (add --label NAME to store it again)
     python -m trusttrace.manage seed --as-of 2026-09-01    also store how the records looked on an earlier day
+    python -m trusttrace.manage check-records        was any stored source record altered?
     python -m trusttrace.manage check-package FILE   was an exported JSON package altered? Needs no database
     python -m trusttrace.manage create-user NAME --role admin
 """
@@ -15,36 +16,17 @@ import argparse
 import getpass
 import json
 import sys
-from datetime import UTC, date, datetime, time
+from datetime import date
 from pathlib import Path
 
 import sqlalchemy as sa
 
 from .auth.accounts import ROLES, AccountError, create_account
-from .db.companies import list_snapshots, save_world
+from .db.companies import check_snapshots, list_snapshots
 from .db.engine import connect, migrate
 from .ledger.package import check_package
-from .research.datasets import as_of
+from .seeding import SeedError, seed
 from .settings import ENV_FILE, SettingsError, load_settings, write_env_file
-from .synth.generator import generate
-
-
-class SeedError(ValueError):
-    pass
-
-
-def seed(engine: sa.Engine, number: int, label: str | None = None, day: date | None = None) -> str:
-    world, _ = generate(number)  # the ground truth is dropped here on purpose: it must never reach the database
-    label = label or f"halden-freight-seed-{number}" + (f"-{day}" if day else "")
-    if day:
-        end = datetime.combine(day, time.max, UTC)
-        first = min(e.ts for e in world.events)
-        if not first <= end < world.now:
-            raise SeedError(f"--as-of must be from {first:%Y-%m-%d} up to the day before {world.now:%Y-%m-%d}")
-        world = as_of(world, end)
-    with engine.begin() as conn:
-        save_world(conn, world, label)
-    return f"Stored {label}: {len(world.nodes)} registered items, {len(world.events)} events"
 
 
 def setup(engine: sa.Engine) -> str:
@@ -76,6 +58,7 @@ def main(argv: list[str] | None = None) -> None:
     company.add_argument("--label", help="name of this snapshot; the API shows the latest state of the company")
     company.add_argument("--as-of", type=date.fromisoformat, metavar="YYYY-MM-DD",
                          help="store only what was on record at the end of that day")
+    commands.add_parser("check-records", help="compare every stored company with its hash")
     package = commands.add_parser("check-package", help="check an exported JSON package")
     package.add_argument("file", type=Path)
     user = commands.add_parser("create-user", help="add a login; asks for the password")
@@ -106,6 +89,12 @@ def main(argv: list[str] | None = None) -> None:
             print("Database tables are up to date")
         elif opts.command == "setup":
             print(setup(engine))
+        elif opts.command == "check-records":
+            with engine.connect() as conn:
+                checks = check_snapshots(conn)
+            print("\n".join(f"{c.label}: {c.message}" for c in checks) or "Nothing is stored yet")
+            if any(c.intact is False for c in checks):
+                sys.exit("ALTERED: do not rely on anything calculated from this data")
         elif opts.command == "seed":
             print(seed(engine, opts.seed, opts.label, opts.as_of))
         else:

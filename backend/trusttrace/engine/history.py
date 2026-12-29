@@ -59,10 +59,11 @@ def _pattern(points: tuple[tuple[datetime, float], ...], cfg: Config) -> str:
 
 
 def timeline(signals: list[Signal]) -> list[Signal]:
-    """First occurrence of each distinct problem, in date order."""
+    """Each distinct problem once, in date order. One that was solved and came back is listed again."""
     seen, out = set(), []
     for s in sorted(signals, key=lambda s: s.start):
-        if (s.kind, s.key) not in seen:
-            seen.add((s.kind, s.key))
+        again = None if s.dimension == "behaviour" else s.start  # repeating an action is not a new problem
+        if (s.kind, s.key, again) not in seen:
+            seen.add((s.kind, s.key, again))
             out.append(s)
     return out

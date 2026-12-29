@@ -12,7 +12,7 @@ from datetime import datetime, timedelta
 
 from ..config import Config
 from ..domain import Approval, Perm, World
-from .authority import effective_authority, perm_weight
+from .authority import Held, effective_authority, perm_weight
 from .discovery import Discovery
 
 DIMENSIONS = ("permission", "delegation", "behaviour", "ownership", "lifecycle", "dependency")
@@ -30,6 +30,11 @@ class Signal:
     detail: str
     evidence: tuple[str, ...]
     confidence: float = 1.0
+
+    @property
+    def solved(self) -> datetime | None:
+        """An unapproved action fades from the score after a while, but that does not solve anything."""
+        return None if self.dimension == "behaviour" else self.end
 
     def active(self, at: datetime) -> bool:
         return self.start <= at and (self.end is None or at < self.end)
@@ -55,11 +60,8 @@ class _Approvals:
         return any(a.granted_at <= at and (a.expires_at is None or at < a.expires_at)
                    for a in self.by_need[(who, perm)])
 
-    def unapproved_from(self, who: str, perm: Perm, held_from: datetime, now: datetime) -> datetime | None:
-        if self.covered(who, perm, now):
-            return None
-        ended = [a.expires_at for a in self.by_need[(who, perm)] if a.expires_at and a.expires_at <= now]
-        return max([held_from, *ended])
+    def ran_out(self, who: str, perm: Perm, at: datetime) -> bool:
+        return any(a.expires_at and a.expires_at <= at for a in self.by_need[(who, perm)])
 
 
 def collect_signals(found: Discovery, cfg: Config | None = None) -> dict[str, list[Signal]]:
@@ -74,27 +76,41 @@ def collect_signals(found: Discovery, cfg: Config | None = None) -> dict[str, li
 
 
 def _authority(world: World, cfg: Config) -> list[Signal]:
-    """Unapproved authority. Given directly it is permission drift; inherited, it is delegation drift."""
+    """Unapproved authority. Given directly it is permission drift; inherited, it is delegation drift.
+
+    Power can only change on days when a grant, delegation or approval begins or ends. So we look at each of those days,
+    and note when unapproved power appeared and when it was taken away or approved. A solved problem stays in the history.
+    """
     approvals, out = _Approvals(world), []
-    grants = {g.id: g for g in world.grants}
+    grants = {g.id for g in world.grants}
     delegations = {d.id: d for d in world.delegations}
-    for who, perms in effective_authority(world).items():
-        for perm, held in perms.items():
-            links = [delegations[d] for d in held.delegations]
-            starts = [d.created_at for d in links]
-            if held.grant in grants:
-                starts.append(grants[held.grant].granted_at)
-            since = approvals.unapproved_from(who, perm, max(starts), world.now)
-            if since is None:
-                continue
-            expired = bool(approvals.by_need[(who, perm)])
-            kind = "expired-approval" if expired else "inherited-excess" if held.inherited else "excess-permission"
-            source = f"inherited from {held.chain[-2]}" if held.inherited else "held directly"
-            out.append(Signal(
-                who, "delegation" if held.inherited else "permission", kind, str(perm),
-                perm_weight(world, perm, cfg), since, None, f"{perm} {source}, without approval",
-                (held.grant, *held.delegations, *(x for d in links for x in d.evidence))))
-    return out
+    days = {world.now}
+    for g in world.grants:
+        days |= {g.granted_at, g.ended_at}
+    for d in world.delegations:
+        days |= {d.created_at, d.ended_at}
+    for a in world.approvals:
+        days |= {a.granted_at, a.expires_at} if a.counts else set()
+
+    def signal(who: str, perm: Perm, since: datetime, end: datetime | None, held: Held) -> Signal:
+        links = [delegations[d] for d in held.delegations]
+        kind = ("expired-approval" if approvals.ran_out(who, perm, since)
+                else "inherited-excess" if held.inherited else "excess-permission")
+        source = f"inherited from {held.chain[-2]}" if held.inherited else "held directly"
+        proof = ((held.grant,) if held.grant in grants else ()) + held.delegations + tuple(x for d in links for x in d.evidence)
+        return Signal(who, "delegation" if held.inherited else "permission", kind, str(perm), perm_weight(world, perm, cfg),
+                      since, end, f"{perm} {source}, without approval", proof)
+
+    still_open: dict[tuple[str, Perm], tuple[datetime, Held]] = {}
+    for day in sorted(d for d in days if d and d <= world.now):
+        excess = {(who, perm): held for who, perms in effective_authority(world, day).items()
+                  for perm, held in perms.items() if not approvals.covered(who, perm, day)}
+        for need in still_open.keys() - excess.keys():
+            since, held = still_open.pop(need)
+            out.append(signal(*need, since, day, held))
+        for need, held in excess.items():
+            still_open[need] = (still_open[need][0] if need in still_open else day, held)
+    return out + [signal(*need, since, None, held) for need, (since, held) in still_open.items()]
 
 
 def _behaviour(world: World, cfg: Config) -> list[Signal]:
@@ -120,10 +136,12 @@ def ownership_signals(world: World, cfg: Config) -> list[Signal]:
                               _first_event(world, n.id)))
     grace = timedelta(days=cfg.owner_change_grace_days)
     for e in world.events:
-        if e.type == "owner.changed" and not any(
-                a.subject == e.target and e.ts <= a.granted_at <= e.ts + grace for a in world.approvals):
-            out.append(Signal(e.target, "ownership", "ungoverned-owner-change", e.id, 1, e.ts, None,
-                              f"ownership moved to {e.actor} and nobody approved it", (e.id,)))
+        if e.type != "owner.changed":
+            continue
+        approved = min((a.granted_at for a in world.approvals if a.subject == e.target and a.granted_at >= e.ts), default=None)
+        if approved is None or approved > e.ts + grace:  # a late approval ends the problem, but it did exist
+            out.append(Signal(e.target, "ownership", "ungoverned-owner-change", e.id, 1, e.ts, approved,
+                              f"ownership moved to {e.actor} and nobody approved it{' in time' if approved else ''}", (e.id,)))
     return out
 
 
@@ -135,13 +153,13 @@ def lifecycle_signals(world: World) -> list[Signal]:
     out = []
     for n in world.nodes.values():
         if n.retired_at and n.runs_as:
-            late = [e.id for e in world.events if e.actor == n.runs_as and e.ts > n.retired_at]
+            late = [e.id for e in world.events if e.actor == n.runs_as and e.success and e.ts > n.retired_at]
             if late:
                 out.append(Signal(n.runs_as, "lifecycle", "orphaned-account", n.id, 1, n.retired_at, None,
                                   f"still active although {n.id} was retired", tuple(late[:5])))
     for c in world.credentials:
         if c.expires_at and c.expires_at <= world.now:
-            late = [e.id for e in world.events if e.credential == c.id and e.ts > c.expires_at]
+            late = [e.id for e in world.events if e.credential == c.id and e.success and e.ts >= c.expires_at]
             if late:
                 out.append(Signal(c.subject, "lifecycle", "expired-credential", c.id, 1, c.expires_at, None,
                                   f"{c.id} is still used after it expired", tuple(late[:5])))

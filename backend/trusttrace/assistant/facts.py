@@ -71,6 +71,12 @@ def _list(names: Iterable[str]) -> str:
     return ", ".join(names)
 
 
+def _period(signal: dict) -> str:
+    if not signal.get("resolved"):
+        return f"Since {date(signal['date'])}"
+    return f"From {date(signal['date'])} until {date(signal['resolved'])}, solved since"
+
+
 def about_identity(world: World, finding: dict, story: DriftHistory | None, alert_line: float) -> Dossier:
     """`finding` is what engine.findings.investigate returned, so the assistant and the ledger use the same result."""
     who, n, node = finding["identity"], _Notes(), world.nodes[finding["identity"]]
@@ -108,7 +114,7 @@ def about_identity(world: World, finding: dict, story: DriftHistory | None, aler
               f"{alert_line:g}.{alert}", key=True)
     told = {i["rule"].removesuffix("-identity") for i in seen["issues"]} | {"undeclared-link"}
     n.add_some([s for s in drift["timeline"] if s["rule"] not in told], lambda s: n.add(
-        "observed", f"Since {date(s['date'])}: {who}: {s['detail']}.", s["evidence"], s["rule"]), "drift events")
+        "observed", f"{_period(s)}: {who}: {s['detail']}.", s["evidence"], s["rule"]), "drift events")
     if calculated["trust_debt"]:
         n.add("calculated", f"{who} carries {calculated['trust_debt']:g} trust debt points. Points are not money.")
 

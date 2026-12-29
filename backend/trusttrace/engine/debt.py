@@ -33,9 +33,13 @@ class DebtItem:
     opened: datetime
     detail: str
     evidence: tuple[str, ...]
+    closed: datetime | None = None  # when it was solved; from then on it costs nothing
+
+    def open(self, at: datetime) -> bool:
+        return self.opened <= at and (self.closed is None or at < self.closed)
 
     def value(self, at: datetime, cfg: Config) -> float:
-        if at < self.opened:
+        if not self.open(at):
             return 0.0
         months = min((at - self.opened) / MONTH, cfg.debt_max_months)
         return self.points * (1 + cfg.debt_monthly_interest) ** months
@@ -55,7 +59,7 @@ class TrustDebt:
             self.by_identity[i.identity].append(i)
 
     def _cost(self, items: list[DebtItem], at: datetime) -> float:
-        still_open = [i for i in items if i.opened <= at]
+        still_open = [i for i in items if i.open(at)]
         kinds = len({i.kind for i in still_open})
         return sum(i.value(at, self.cfg) for i in still_open) * (1 + self.cfg.debt_combination * max(0, kinds - 1))
 
@@ -65,6 +69,14 @@ class TrustDebt:
     def total(self, at: datetime) -> float:
         return round(sum(self._cost(items, at) for items in self.by_identity.values()), 1)
 
+    def by_kind(self, at: datetime) -> dict[str, float]:
+        """The open items by kind of problem, without the extra for combinations. Largest first."""
+        sums: dict[str, float] = defaultdict(float)
+        for i in self.items:
+            if i.open(at):
+                sums[i.kind] += i.value(at, self.cfg)
+        return dict(sorted(((k, round(v, 1)) for k, v in sums.items()), key=lambda x: (-x[1], x[0])))
+
     def payoffs(self, at: datetime) -> list[Payoff]:
         """What resolving each single item would save today, best first.
         This includes the combination cost that disappears along with it."""
@@ -72,7 +84,7 @@ class TrustDebt:
         for items in self.by_identity.values():
             before = self._cost(items, at)
             out += [Payoff(i, round(before - self._cost([x for x in items if x is not i], at), 1))
-                    for i in items if i.opened <= at]
+                    for i in items if i.open(at)]
         return sorted(out, key=lambda p: (-p.saves, p.item.identity, p.item.key))
 
 
@@ -84,7 +96,7 @@ def build_debt(found: Discovery, signals: dict[str, list[Signal]], cfg: Config |
             if s.dimension == "behaviour":
                 continue  # the unapproved permission behind it is already counted
             points = cfg.debt_points[s.kind] * s.confidence if s.kind in cfg.debt_points else s.amount
-            items.append(DebtItem(identity, s.kind, s.key, points, s.start, s.detail, s.evidence))
+            items.append(DebtItem(identity, s.kind, s.key, points, s.start, s.detail, s.evidence, s.end))
     return TrustDebt(items + dormant_credentials(found.world, cfg), cfg)
 
 
@@ -123,6 +135,7 @@ def risky_combinations(world: World, debt: TrustDebt, cfg: Config | None = None)
     out = []
     for identity, items in debt.by_identity.items():
         extra = {str(p): p for p in authority.get(identity, {})}
+        items = [i for i in items if i.open(world.now)]
         minor = [i for i in items if i.key in extra and i.points <= cfg.low_severity]
         if len(minor) < 2:
             continue

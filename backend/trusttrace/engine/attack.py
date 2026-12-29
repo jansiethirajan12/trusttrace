@@ -102,12 +102,14 @@ def target_value(world: World, state: str, cfg: Config) -> float:
     return 0.0
 
 
-def rehearse(world: World, identity: str, cfg: Config | None = None, with_paths: bool = True) -> Rehearsal:
+def rehearse(world: World, identity: str, cfg: Config | None = None, with_paths: bool = True,
+             graph: nx.DiGraph | None = None) -> Rehearsal:
+    """Pass `graph` (from attack_graph) when rehearsing many identities in the same world, to build it only once."""
     cfg = cfg or Config()
     empty = Rehearsal(identity, (), (), (), {}, (), (), False)
     if identity in world.disabled:
         return empty
-    g, start = attack_graph(world), f"{identity}|control"
+    g, start = graph if graph is not None else attack_graph(world), f"{identity}|control"
     if start not in g:
         return empty
     reachable = nx.descendants(g, start)

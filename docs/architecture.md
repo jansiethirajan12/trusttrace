@@ -32,6 +32,10 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | The browser talks only to the website's server | The login token stays in an HttpOnly cookie, and the API needs no cross-site access |
 | Screens calculate no security result | One place to test the logic; the website cannot disagree with the engines |
 | The website is tested on stored, real API answers | A changed API breaks a test, not the website |
+| Each stored company has a hash of its records; if they differ, there is no answer | An altered record must not lead to a finding that looks sound |
+| A finding stores the hash of every record it cites | The ledger then covers the evidence as well as the conclusion |
+| All rules live in `engine/detections.py`, and severities and limits in `config.py` | Website, API, assistant and ledger cannot report different problems |
+| A detection says what its confidence rests on and what would make it wrong | A number alone cannot be questioned |
 | Tokens hold no role | Role changes and disabled accounts take effect on the next request |
 | A planned change is assessed by running the existing engines on a changed copy | No second set of security rules that could disagree |
 | Security gates instead of one score | Every verdict can be traced to a named rule and a reason |
@@ -55,7 +59,8 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/domain.py`: vocabulary (nodes, grants, delegations, events)
 - `backend/trusttrace/config.py`: every tunable weight, in one place
 - `backend/trusttrace/synth/`: the fictional company and its ground truth
-- `backend/trusttrace/engine/`: discovery, authority, attack, remediation, drift, history, debt,
+- `backend/trusttrace/seeding.py`: the only place where the generator meets the database
+- `backend/trusttrace/engine/`: discovery, authority, attenuation, detections, records (evidence by id), capability, attack, remediation, drift, history, debt,
   change (before/after), gates, safer, snapshots (two stored states), graph (any date), behaviour (approved against used)
 - `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
 - `backend/trusttrace/ledger/`: hash-chained evidence, investigation packages, PDF
@@ -66,9 +71,10 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
 - `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, stored research results
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
-- `frontend/src/components/`: the nine screens and their shared parts
+- `frontend/src/components/`: the ten screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
 - `docs/learn/`: one lesson per step
+- `docs/audits/phase-1/`: the audit of the core: reports, findings register, exit gate; its tests are in `backend/tests/audit/`
 
 ## Status
 

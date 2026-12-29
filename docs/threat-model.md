@@ -19,11 +19,14 @@ never *this is exploitable*.
 | Threat | Mitigation | Remaining risk |
 |---|---|---|
 | Forged or missing logs | Evidence and confidence attached to every relationship | False logs give false conclusions; sources must be protected |
+| Source records edited | Database triggers refuse changes; a hash per stored company exposes them if the triggers are bypassed, and then nothing is calculated from it (503) | Whoever can also change the hash is noticed only through findings recorded earlier. Changes made before storing are invisible |
 | Ledger edited | Database trigger refuses changes; hash chain exposes them if the trigger is bypassed | Someone with full write access could rebuild the whole chain. Keep the head hash somewhere else |
 | Prompt injection through log or registry text | The model has no tools and cannot record findings; code checks every sentence against its cited facts | Misleading wording is still possible |
 | Company data sent to an outside model | Off unless configured; the website says so before anything is sent; the Ollama address must be this computer | Whoever configures Claude decides this for all users |
 | Assistant used to run up costs | Only analysts and admins may ask; two questions at a time; every question is counted in the audit log | No limit per user; set a spending limit with the provider |
 | Attacker reads TrustTrace's own map | Every endpoint except login and health needs a login; three roles | It is a high-value target. No HTTPS yet, so keep it on one computer |
+| Hostile or oversized requests | Requests over 1 MB and text the database cannot store are refused; every input has a type and a limit | No limit on how many requests one person may send |
+| One strange log line blinds the analysis | Unknown names, actions and kinds of event are kept and reported, and never stop it | False but well-formed lines are believed |
 | Password guessing | Slow hashes, lock after five failures, all attempts audited | An attacker can lock a name on purpose |
 | Forged or stolen token | Fixed signing algorithm, short lifetime, revoked by disabling the account or changing the password | A stolen token works until then |
 | Malicious script steals the login | Token in an HttpOnly cookie; page rules block foreign scripts | Inline scripts must be allowed, so a script injected into a page could still act as the user |
@@ -34,7 +37,7 @@ never *this is exploitable*.
 | Policy server down or manipulated | No answer means no verdict; malformed answers are refused | The connection to OPA is not encrypted or signed; keep it on the same private network |
 | Personal data in logs or traces | Only address patterns, usernames and outcomes are written; input never is | The full text of an unexpected error is in the log, so protect the log |
 | Exported package leaks | Every export is in the audit log | A downloaded file is out of our control |
-| Exported package altered | Its hash exposes a changed finding, and removed records are noticed | The hash does not cover the content of the source records |
+| Exported package altered | Its hash exposes a changed finding; changed and removed source records are noticed too | Entries recorded before record hashes existed do not cover their source records, and say so |
 | Hostile names inside a PDF | All text is escaped before it is drawn | - |
 | Break-in through a container | No root, read-only files, no extra rights, ports only on this computer | The database container keeps its normal rights |
 | Recommendation applied blindly | Simulation only; no code path changes a real system | A human can still misapply advice |

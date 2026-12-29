@@ -30,6 +30,8 @@ Open http://127.0.0.1:3000 and log in. This starts the database, the policy serv
 fictional company. `docker compose -f ..\compose.yaml down` stops it and keeps the data. The rest of this page is for working on
 the code. The assistant cannot use Ollama from inside Docker; start the API yourself for that.
 
+To check whether any stored source record was altered, run `python -m trusttrace.manage check-records` in the same way.
+
 To fill the Snapshot Comparison screen, store an earlier state:
 
 ```powershell
@@ -88,13 +90,20 @@ Add `-n 6` to pytest to run them in parallel.
 | Trust drift, drift history, trust debt, terminal report | Working and tested |
 | PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
 | Security change lab: five planned projects, before/after comparison, security gates, safer version | Working and tested |
-| Website with nine screens, trust graph on any date, comparison of two dates | Working and tested |
+| Investigations: 19 rules, each with evidence in order of time, severity, confidence and what would make it wrong | Working and tested |
+| Attenuation check of every delegation; running copies of agents against an inventory | Working and tested |
+| Hash per stored company and per cited record, so altered source records are noticed | Working and tested |
+| Website with ten screens, trust graph on any date, comparison of two dates | Working and tested |
 | Research assistant: explanations, briefings, comparisons, hypotheses, next checks, own questions | Working and tested, also with local models; never tried with a paid Claude request |
 | Comparison of stored snapshots; investigation packages as JSON and PDF with an offline check | Working and tested |
 | Security gates judged by an OPA policy, or by the same rules built in | Working and tested |
 | Logs, error references, status page for administrators, optional OpenTelemetry traces | Working and tested; nothing sends alerts |
 | The whole system in Docker Compose | Working and tested on one Windows computer |
 | Research experiments: three approaches, 30 companies per data set | Done on fictional data; three of four claims supported, one not: see `docs/evaluation.md` |
+
+## Audit
+
+The core was audited by the project itself, not by an outside party: [reports, findings register and exit gate](docs/audits/phase-1/README.md).
 
 ## Read next
 

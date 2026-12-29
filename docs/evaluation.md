@@ -51,6 +51,10 @@ rules for "supported" were written in `protocol.py` before the first full run an
 **Runtimes** depend on the computer and even on its power cable: the same code took about 1.8 times as long with the laptop on
 battery. The stored runtimes are from a run on battery. Read them as "how does it grow", not as "how fast is it".
 
+**Measured again.** The Phase 1 audit corrected mistakes in the engines, so everything was calculated again on 29 December 2026 with
+the same companies and the same rules for "supported". All four verdicts stayed the same, and most values did not move. The largest
+change: with the website's alert line, new problems are reported after 29.8 days instead of 30.8.
+
 ## What came out
 
 | Claim | Result |
@@ -71,7 +75,7 @@ miss authority that was inherited and never used. They can also never say where 
 of the sensitive targets within reach.
 
 ### H3: why the drift score is late
-We looked for the reason afterwards, on the calibration companies, so this is an explanation and not a tested claim.
+We looked for the reason afterwards (before the audit), on the calibration companies, so this is an explanation and not a tested claim.
 
 - At the end of the records, every healthy identity with a drift score had it because of guessed links: 261 of 910.
   To keep false alarms within 5%, the alert line had to rise to about 19.
@@ -94,7 +98,7 @@ with a limit of 10 points this claim would have failed.
 ### Evidence and time
 All statements in the findings led to stored records that name the subject. This checks the link, not whether the
 statement interprets the record correctly. Discovery takes about four times as long when the company doubles, because timing
-compares every pair of machines: on one computer about 0.05 s for 148 records and 9 s for 2,368.
+compares every pair of machines: on one computer about 0.1 s for 148 records and 18 s for 2,368 on battery, and 0.05 s and 8 s on mains power an hour earlier.
 
 ## Scores of 100% that mean less than they seem
 - **Inflation and routes on complete data.** The planted answers follow the same definition as the engine: "holds something nobody

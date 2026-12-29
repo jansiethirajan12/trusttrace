@@ -75,7 +75,7 @@ The same company plus problems and harmless look-alikes placed at random.
 | Reported targets that are reachable | 100.0% (100.0 to 100.0) | 100.0% (100.0 to 100.0) | 100.0% (100.0 to 100.0) |
 | Drifted identities that raised an alert | 88.4% (88.1 to 88.7) | 96.1% (96.0 to 96.2) | 85.3% (83.2 to 87.6) |
 | Healthy identities that raised an alert | 1.5% (1.2 to 1.8) | 1.5% (1.2 to 1.8) | 4.9% (4.2 to 5.5) |
-| Days until the alert, all new problems | 9.7 (9.3 to 10.1) | 6.7 (6.6 to 6.9) | 21.6 (19.1 to 24.1) |
+| Days until the alert, all new problems | 9.7 (9.3 to 10.1) | 6.7 (6.6 to 6.9) | 21.6 (19.1 to 24.0) |
 | Days until the alert, slow accumulation | 4.8 (4.4 to 5.2) | 4.8 (4.4 to 5.2) | 12.0 (9.9 to 14.2) |
 
 Alert lines, chosen on other companies: static 0.1, graph 0.1, temporal 18.8.
@@ -86,7 +86,7 @@ With the website's own alert line (30), `temporal` gives:
 |---|---|
 | Drifted identities that raised an alert | 72.9% (71.1 to 74.8) |
 | Healthy identities that raised an alert | 0.4% (0.1 to 0.6) |
-| Days until the alert, all new problems | 30.8 (28.4 to 33.0) |
+| Days until the alert, all new problems | 29.8 (27.4 to 32.0) |
 | Days until the alert, slow accumulation | 21.5 (16.8 to 26.8) |
 
 Ways to react to an inflated identity:
@@ -117,7 +117,7 @@ The random company, with 15% of log events, 30% of trace ids and 5% of approval 
 | Reported targets that are reachable | 100.0% (100.0 to 100.0) | 100.0% (100.0 to 100.0) | 100.0% (100.0 to 100.0) |
 | Drifted identities that raised an alert | 81.9% (79.7 to 84.1) | 89.7% (87.4 to 91.8) | 84.3% (82.0 to 86.5) |
 | Healthy identities that raised an alert | 6.5% (5.8 to 7.3) | 6.5% (5.8 to 7.3) | 6.5% (5.8 to 7.3) |
-| Days until the alert, all new problems | 17.6 (14.9 to 20.6) | 15.1 (12.2 to 18.2) | 22.3 (19.8 to 24.8) |
+| Days until the alert, all new problems | 17.6 (14.9 to 20.6) | 15.1 (12.2 to 18.2) | 22.3 (19.8 to 24.7) |
 | Days until the alert, slow accumulation | 5.7 (4.8 to 6.8) | 5.6 (4.8 to 6.4) | 11.5 (9.4 to 13.9) |
 
 Alert lines, chosen on other companies: static 2.1, graph 2.1, temporal 19.5.
@@ -126,9 +126,9 @@ With the website's own alert line (30), `temporal` gives:
 
 | | temporal-shipped |
 |---|---|
-| Drifted identities that raised an alert | 72.8% (70.9 to 74.7) |
+| Drifted identities that raised an alert | 72.9% (71.0 to 74.8) |
 | Healthy identities that raised an alert | 1.1% (0.8 to 1.4) |
-| Days until the alert, all new problems | 31.2 (28.8 to 33.5) |
+| Days until the alert, all new problems | 29.9 (27.5 to 32.1) |
 | Days until the alert, slow accumulation | 21.2 (16.3 to 26.7) |
 
 Ways to react to an inflated identity:
@@ -149,8 +149,8 @@ Median of three runs, in seconds, on one computer: Windows, 14 logical processor
 
 | Records | Events | Discover | Drift | Rehearse one identity | Recommend a fix |
 |---|---|---|---|---|---|
-| 148 | 4,110 | 0.080 | 0.010 | 0.003 | 0.181 |
-| 296 | 8,220 | 0.313 | 0.023 | 0.006 | 0.450 |
-| 592 | 16,440 | 1.054 | 0.055 | 0.008 | 1.001 |
-| 1,184 | 32,880 | 4.488 | 0.172 | 0.018 | 3.046 |
-| 2,368 | 65,760 | 17.789 | 0.528 | 0.038 | 9.825 |
+| 148 | 4,110 | 0.097 | 0.013 | 0.004 | 0.214 |
+| 296 | 8,220 | 0.349 | 0.028 | 0.005 | 0.569 |
+| 592 | 16,440 | 1.335 | 0.070 | 0.012 | 1.363 |
+| 1,184 | 32,880 | 4.695 | 0.180 | 0.020 | 3.892 |
+| 2,368 | 65,760 | 18.436 | 0.691 | 0.038 | 12.754 |

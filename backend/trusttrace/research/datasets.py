@@ -28,7 +28,7 @@ class Case:
 
 
 def make_case(dataset: str, seed: int) -> Case:
-    world, truth = generate(seed)
+    world, truth = generate(seed, identity_problems=False)
     # Without an owner from the start, so this identity was never in an approved state
     truth = replace(truth, drift_onset={**truth.drift_onset, "wl:batch-runner-03": START})
     gradual = {"wl:batch-runner-03"}
@@ -212,9 +212,18 @@ def as_of(world: World, at: datetime) -> World:
     """What the records contained on an earlier day. An approach may never use information from its future."""
     nodes = {n.id: replace(n, status="active", retired_at=None) if n.retired_at and n.retired_at > at else n
              for n in world.nodes.values() if n.created_at <= at}
+    for e in reversed(world.events):  # undo later changes of owner, the last one first
+        if e.type == "owner.changed" and e.ts > at and e.target in nodes and e.old_value:
+            nodes[e.target] = replace(nodes[e.target], owner=e.old_value)
+
+    def open_end(record):  # nobody knew on that day that it would end
+        return replace(record, ended_at=None) if record.ended_at and record.ended_at > at else record
+
     return replace(
         world, now=at, nodes=nodes, projects=(), events=tuple(e for e in world.events if e.ts <= at),
-        grants=tuple(g for g in world.grants if g.granted_at <= at),
-        delegations=tuple(d for d in world.delegations if d.created_at <= at),
+        grants=tuple(open_end(g) for g in world.grants if g.granted_at <= at),
+        delegations=tuple(open_end(d) for d in world.delegations if d.created_at <= at),
         approvals=tuple(a for a in world.approvals if a.granted_at <= at),
+        dependencies=tuple(d for d in world.dependencies if d.since <= at),
+        instances=tuple(open_end(i) for i in world.instances if i.started_at <= at),
         credentials=tuple(c for c in world.credentials if c.created_at <= at))

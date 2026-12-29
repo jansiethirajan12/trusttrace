@@ -147,7 +147,7 @@ def _copies(world: World, n: int) -> World:
 
 def timing() -> dict:
     """Median of three runs, in seconds. Runs alone, after the other processes have ended."""
-    world, _ = generate(1)
+    world, _ = generate(1, identity_problems=False)
     rows = []
     for n in p.SIZES:
         big, agent = _copies(world, n), "agent:ledger-sweeper" if n == 1 else "agent:ledger-sweeper~0"

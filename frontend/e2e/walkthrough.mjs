@@ -1,0 +1,184 @@
+/**
+ * Walks through complete investigations on the RUNNING system, as a person would, and takes the screenshots of the audit.
+ * It checks what the screens say, that no script fails, and basic accessibility rules (axe-core).
+ *
+ *   docker compose up -d --build --wait, plus an analyst account and an earlier state (see README)
+ *   npm install --no-save playwright-core axe-core        (in the frontend folder; not part of the website)
+ *   $env:TT_USER="..."; $env:TT_PASSWORD="..."; node e2e/walkthrough.mjs FOLDER-FOR-SCREENSHOTS
+ */
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { readFileSync } from "node:fs";
+
+const { chromium } = await import(process.env.TT_PLAYWRIGHT ?? "playwright-core");
+const axe = readFileSync(process.env.TT_AXE ?? createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const HOME = "http://127.0.0.1:3000";
+const folder = process.argv[2] ?? ".";
+const browser = await chromium.launch({ channel: "msedge" });
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
+const page = await context.newPage();
+const problems = [];
+page.on("pageerror", (e) => problems.push(`script error on ${page.url()}: ${e.message}`));
+page.on("console", (m) => m.type() === "error" && !m.text().includes("status of 4") && problems.push(`console on ${page.url()}: ${m.text()}`));
+page.setDefaultTimeout(15_000);
+
+let failed = 0;
+async function step(name, action) {
+  const started = Date.now();
+  try {
+    await action();
+    console.log(`pass  ${name}  (${Date.now() - started} ms)`);
+  } catch (e) {
+    failed++;
+    console.log(`FAIL  ${name}: ${String(e.message).split("\n")[0]}`);
+    await page.screenshot({ path: `${folder}/FAILED-${failed}.png` });
+  }
+}
+const shot = async (name) => { await page.waitForTimeout(500); await page.screenshot({ path: `${folder}/${name}.png` }); };
+const rows = (label) => page.getByRole("complementary", { name: label }).getByRole("listitem");
+
+await step("log in, and a wrong password is explained", async () => {
+  await page.goto(`${HOME}/investigations`);
+  await page.getByLabel("Username").fill(process.env.TT_USER);
+  await page.getByLabel("Password").fill("certainly wrong");
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.getByText("wrong username or password").waitFor();
+  await page.getByLabel("Password").fill(process.env.TT_PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await page.waitForURL("**/investigations");
+});
+await step("the login token cannot be read by scripts", async () => assert.equal(await page.evaluate(() => document.cookie), ""));
+
+await step("Trust Universe: graph, search, inspect a node", async () => {
+  await page.goto(HOME);
+  await page.locator(".react-flow__node").first().waitFor();
+  assert.ok((await page.locator(".react-flow__node").count()) > 80);
+  await page.waitForTimeout(1500);
+  const [left, right] = await page.evaluate(() => {
+    const area = document.querySelector(".react-flow").getBoundingClientRect();
+    const items = [...document.querySelectorAll(".react-flow__node")].map((n) => n.getBoundingClientRect());
+    return [Math.min(...items.map((r) => r.left)) - area.left, area.right - Math.max(...items.map((r) => r.right))];
+  });
+  assert.ok(left > 8 && right > 8, `P1-032: the map is cut off, margins ${left} and ${right}`);
+  await shot("01-trust-universe");
+  await page.getByRole("searchbox").fill("ledger-sweeper");
+  await page.locator(".react-flow__node", { hasText: "ledger-sweeper" }).first().click();
+  await page.getByText("Not in the registry. It is known only from the logs.").waitFor();
+  await shot("02-inspect-a-node");
+});
+await step("Trust Universe: filter relationships", async () => {
+  await page.goto(HOME);
+  await page.locator(".react-flow__edge").first().waitFor({ state: "attached" });
+  const all = await page.locator(".react-flow__edge").count();
+  await page.getByText("Relationships", { exact: true }).click();
+  await page.getByRole("checkbox", { name: "has access" }).uncheck();
+  await page.waitForTimeout(400);
+  const fewer = await page.locator(".react-flow__edge").count();
+  assert.ok(fewer > 0 && fewer < all, `${all} then ${fewer}`);
+  await shot("03-filter-relationships");
+});
+await step("Trust Universe: hypothetical connections only on request", async () => {
+  await page.goto(HOME);
+  await page.locator(".react-flow__edge").first().waitFor({ state: "attached" });
+  const all = await page.locator(".react-flow__edge").count();
+  await page.getByRole("checkbox", { name: "planned" }).check();
+  await page.waitForFunction((n) => document.querySelectorAll(".react-flow__edge").length > n, all);
+});
+await step("Trust Universe: an earlier date and what is new since", async () => {
+  await page.goto(HOME);
+  await page.getByLabel("Mark what is new since").fill("2026-09-01");
+  await page.getByText(/^Changes from 1 Sept? 2026/).waitFor();
+  await shot("04-history");
+});
+await step("Investigations: filter, open, evidence", async () => {
+  await page.goto(`${HOME}/investigations`);
+  await page.getByText("31 problems").waitFor();
+  await page.getByLabel("Rule").selectOption("circular-trust");
+  assert.equal(await rows("Problems").count(), 1);
+  await rows("Problems").first().getByRole("button").click();
+  await page.getByRole("heading", { name: "Evidence, oldest first" }).waitFor();
+  await shot("05-investigation-circular-trust");
+  await page.goto(`${HOME}/investigations?identity=agent%3Aquery-runner`);
+  await page.getByLabel("Rule").selectOption("credential-misuse");
+  await rows("Problems").first().getByRole("button").click();
+  await page.getByRole("button", { name: /^Open evidence/ }).nth(1).click();
+  await page.getByRole("dialog").waitFor();
+  await shot("06-evidence-record");
+  await page.keyboard.press("Escape");
+  await page.getByRole("dialog").waitFor({ state: "detached" });
+});
+await step("Authority DNA: route, origin, inflation, attenuation, copies", async () => {
+  await page.goto(`${HOME}/authority?identity=agent%3Aledger-sweeper`);
+  await page.getByText("approval ends here").waitFor();
+  await page.getByText("excessive", { exact: true }).waitFor();
+  await shot("07-authority-dna");
+  await page.getByRole("heading", { name: /^Where / }).evaluate((h) => h.scrollIntoView({ block: "start" }));
+  await shot("08-authority-lineage");
+  await page.goto(`${HOME}/authority?identity=agent%3Aconcierge`);
+  await page.getByText("not in the inventory").waitFor();
+  await page.getByRole("heading", { name: "Running copies" }).scrollIntoViewIfNeeded();
+  await shot("09-running-copies");
+});
+await step("record a finding and export it as PDF and JSON", async () => {
+  await page.goto(`${HOME}/investigations?identity=agent%3Aledger-sweeper`);
+  await rows("Problems").first().getByRole("button").click();
+  await page.getByRole("button", { name: "Record this finding" }).click();
+  await page.getByRole("link", { name: "Open it in the Evidence Room" }).click();
+  for (const kind of ["PDF", "JSON"]) {
+    const [file] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: `Download as ${kind}` }).click()]);
+    await file.saveAs(`${process.env.TT_DOWNLOADS ?? folder}/package.${kind.toLowerCase()}`);
+  }
+  await shot("10-recorded-finding");
+});
+await step("Evidence Room: ledger and source records are checked", async () => {
+  await page.goto(`${HOME}/evidence`);
+  await page.getByText(/Intact:/).waitFor();
+  await page.getByText("matches its hash").first().waitFor();
+  await shot("11-integrity");
+});
+await step("Snapshot Comparison", async () => {
+  await page.goto(`${HOME}/snapshots`);
+  await page.getByRole("heading", { name: "The company as a whole" }).waitFor();
+  await shot("12-snapshot-comparison");
+});
+await step("every screen opens, and unknown names are explained", async () => {
+  for (const path of ["drift", "rehearsal", "assistant", "changes", "research"]) {
+    await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
+    await page.getByRole("heading", { level: 1 }).waitFor();
+  }
+  await page.goto(`${HOME}/authority?identity=agent%3Anobody`);
+  await page.getByRole("alert").filter({ hasText: "no identity called" }).waitFor();
+  await page.goto(`${HOME}/investigations?problem=D-nothing`);
+  await page.getByRole("alert").filter({ hasText: "no problem with the id" }).waitFor();
+});
+await step("a phone-sized window has no sideways scrolling", async () => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence"]) {
+    await page.goto(`${HOME}/${path}`);
+    await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
+    await page.waitForTimeout(600);
+    const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    assert.ok(extra <= 1, `/${path} is ${extra} px too wide`);
+  }
+  await page.goto(`${HOME}/investigations`);
+  await page.getByText("31 problems").waitFor();
+  await shot("13-phone");
+  await page.setViewportSize({ width: 1440, height: 900 });
+});
+await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
+  const found = [];
+  for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots"]) {
+    await page.goto(`${HOME}/${path}`);
+    await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
+    await page.waitForTimeout(1200);
+    await page.evaluate(axe);
+    const result = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }));
+    found.push(...result.violations.map((v) => `/${path}: ${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0].html.slice(0, 120)}`));
+  }
+  assert.deepEqual(found, [], found.join(" | "));
+});
+await step("no script failed on the way", async () => assert.deepEqual(problems, [], problems.join(" | ")));
+
+await browser.close();
+console.log(failed ? `${failed} steps failed` : "all steps passed");
+process.exit(failed ? 1 : 0);

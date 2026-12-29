@@ -20,14 +20,18 @@ ROOT = Path(__file__).resolve().parents[2]
 PHASES = {"1": ["engine/authority.py", "engine/attenuation.py", "engine/discovery.py", "engine/detections.py",
                 "engine/graph.py",
            "engine/records.py", "engine/capability.py", "ledger/chain.py", "ledger/package.py"],
-          "2": ["engine/attack.py", "engine/remediation.py", "engine/drift.py", "engine/history.py", "engine/debt.py"]}
+          "2": ["engine/attack.py", "engine/remediation.py", "engine/drift.py", "engine/history.py", "engine/debt.py"],
+          "3": ["engine/change.py", "engine/gates.py", "engine/safer.py", "engine/together.py", "engine/snapshots.py",
+                "assistant/check.py", "ledger/package.py"]}
 PHASE = sys.argv[3] if len(sys.argv) > 3 else "1"
 TARGETS = PHASES[PHASE]
 TESTS = [f"tests/{t}.py" for t in {"1": (  # the quickest first: a failure ends the run
     "audit/test_units", "audit/test_regressions", "test_authority", "test_ledger", "test_company_and_discovery",
     "test_graph_over_time", "audit/test_functional", "audit/test_integrity", "test_package", "audit/test_properties"),
     "2": ("test_debt", "test_drift", "test_history", "test_rehearse_and_contain", "audit/test_response",
-          "test_research_data")}[PHASE]]
+          "test_research_data"),
+    "3": ("test_assistant_check", "test_change_impact", "test_gates", "test_safer", "test_together", "test_package",
+          "test_projects", "test_snapshots", "audit/test_change_and_proof")}[PHASE]]
 WORKERS = 6
 SWAP = {ast.Eq: ast.NotEq, ast.NotEq: ast.Eq, ast.Lt: ast.LtE, ast.LtE: ast.Lt, ast.Gt: ast.GtE, ast.GtE: ast.Gt,
         ast.In: ast.NotIn, ast.NotIn: ast.In, ast.Is: ast.IsNot, ast.IsNot: ast.Is, ast.And: ast.Or, ast.Or: ast.And,

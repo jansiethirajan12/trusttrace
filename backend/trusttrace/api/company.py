@@ -11,6 +11,7 @@ from pydantic import AwareDatetime, BaseModel
 
 from ..domain import Perm
 from ..engine.authority import authority_inflation, trace_lineage
+from ..engine.behaviour import compare_behaviour
 from ..engine.graph import Edge, compare, graph_at
 from ..engine.history import timeline
 from .analysis import Analysis, current
@@ -196,6 +197,14 @@ def drift(id: str, a: Now) -> dict:
             "history": [{"date": when, "score": score} for when, score in h.points],
             "timeline": [{"date": s.start, "dimension": s.dimension, "rule": s.kind, "detail": s.detail,
                           "confidence": s.confidence, "evidence": s.evidence} for s in timeline(a.signals[id])]}
+
+
+@router.get("/identities/{id}/behaviour")
+def behaviour(id: str, a: Now) -> list[dict]:
+    """What was approved for this identity next to what it holds and what it really did."""
+    return [{"resource": u.perm.resource, "action": u.perm.action, "verdict": u.verdict, "times_used": u.times_used,
+             "refused": u.refused, "last_used": u.last_used, "evidence": u.evidence}
+            for u in compare_behaviour(a.world, a.identity(id), a.authority)]
 
 
 @router.get("/debt")

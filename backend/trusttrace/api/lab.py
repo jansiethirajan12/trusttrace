@@ -11,7 +11,7 @@ from ..db.records import append_to_ledger, audit, read_ledger
 from ..domain import Perm
 from ..engine.attack import RULES, compete
 from ..engine.findings import ASSUMPTIONS, investigate, outcome_summary
-from ..engine.remediation import ContainmentLab, Fix
+from ..engine.remediation import ContainmentLab, Fix, Outcome
 from .analysis import Analysis, current
 from .guard import Recorder, Simulator, Viewer
 from .people import Body
@@ -66,6 +66,16 @@ def _to_fix(sent: FixRequest, a: Analysis) -> Fix:
     return Fix(sent.kind, sent.identity, perm)
 
 
+def _from_fix(fix: Fix) -> dict:
+    """The same shape that /simulations/fixes accepts, so a suggestion can be sent straight back in."""
+    sent = {"kind": fix.kind, "identity": fix.identity, "ref": fix.ref}
+    return {**sent, "resource": fix.perm.resource, "action": fix.perm.action} if fix.perm else sent
+
+
+def _outcome(o: Outcome) -> dict:
+    return {**outcome_summary(o), "fixes": [_from_fix(f) for f in o.fixes]}
+
+
 def _log(request: Request, who: str, action: str, target: str, **detail) -> None:
     with request.app.state.db.begin() as conn:
         audit(conn, who, action, target, **detail)
@@ -96,8 +106,8 @@ def containment(body: Target, request: Request, account: Simulator, a: Now) -> d
     best = lab.recommend()
     _log(request, account.username, "simulation.containment", body.identity)
     return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity,
-            "recommendation": outcome_summary(best) if best else None,
-            "options": [outcome_summary(o) for o in lab.rank()]}
+            "recommendation": _outcome(best) if best else None,
+            "options": [_outcome(o) for o in lab.rank()]}
 
 
 @router.post("/simulations/fixes", tags=["simulation"])
@@ -106,7 +116,7 @@ def try_fixes(body: Trial, request: Request, account: Simulator, a: Now) -> dict
     lab = ContainmentLab(a.world, a.identity(body.identity), a.cfg)
     outcome = lab.test(*(_to_fix(f, a) for f in body.fixes))
     _log(request, account.username, "simulation.fixes", body.identity, fixes=outcome.label)
-    return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity, **outcome_summary(outcome)}
+    return {"warning": WARNING, "assumptions": ASSUMPTIONS, "identity": body.identity, **_outcome(outcome)}
 
 
 @router.post("/findings", status_code=201, tags=["evidence"])

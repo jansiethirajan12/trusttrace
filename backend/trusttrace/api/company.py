@@ -7,10 +7,11 @@ from datetime import datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import AwareDatetime, BaseModel
 
 from ..domain import Perm
 from ..engine.authority import authority_inflation, trace_lineage
+from ..engine.graph import Edge, compare, graph_at
 from ..engine.history import timeline
 from .analysis import Analysis, current
 from .guard import need
@@ -35,6 +36,7 @@ class IdentityRow(BaseModel):
 class Overview(BaseModel):
     snapshot: str
     as_of: datetime
+    records_begin: datetime
     identities: int
     unregistered: int
     hidden_links: int
@@ -46,6 +48,7 @@ class GraphNode(BaseModel):
     id: str
     type: str
     name: str
+    owner: str | None
     registered: bool
     status: str
     criticality: int
@@ -59,13 +62,24 @@ class GraphEdge(BaseModel):
     kind: Literal["delegates_to", "runs_as", "depends_on", "has_access", "possible_link"]
     status: Literal["declared", "observed", "inferred"]
     confidence: float
+    since: datetime
     detail: str
     evidence: list[str]
 
 
 class Graph(BaseModel):
+    at: datetime
     nodes: list[GraphNode]
     edges: list[GraphEdge]
+
+
+class Changes(BaseModel):
+    since: datetime
+    until: datetime
+    new_nodes: list[str]
+    new_edges: list[GraphEdge]
+    gone_edges: list[GraphEdge]
+    changed_edges: list[GraphEdge]
 
 
 def permission(resource: str, action: str) -> Perm:
@@ -89,34 +103,42 @@ def _row(a: Analysis, id: str) -> IdentityRow:
 def overview(a: Now) -> Overview:
     people = [n for n in a.world.nodes.values() if n.is_identity]
     return Overview(
-        snapshot=a.label, as_of=a.world.now, identities=len(people), unregistered=sum(not n.registered for n in people),
+        snapshot=a.label, as_of=a.world.now, records_begin=min(e.since for e in graph_at(a.found).edges),
+        identities=len(people), unregistered=sum(not n.registered for n in people),
         hidden_links=len(a.found.hidden), trust_debt=a.debt.total(a.world.now),
         drift_alerts=sum(h.now.score >= a.cfg.drift_alert for h in a.stories.values()))
 
 
+def _edge(e: Edge) -> GraphEdge:
+    return GraphEdge(source=e.source, target=e.target, kind=e.kind, status=e.status, confidence=e.confidence,
+                     since=e.since, detail=e.detail, evidence=list(e.evidence))
+
+
+def _past(a: Analysis, when: datetime) -> datetime:
+    if when > a.world.now:
+        raise HTTPException(422, f"this company is only known up to {a.world.now:%Y-%m-%d}")
+    return when
+
+
 @router.get("/graph")
-def graph(a: Now) -> Graph:
-    """Everything the Trust Universe screen draws. Every edge says whether it is declared, observed or inferred."""
-    w, now = a.world, a.world.now
-    edges = [GraphEdge(source=d.parent, target=d.child, kind="delegates_to", status=d.status, confidence=1,
-                       detail=f"{d.mode} delegation", evidence=[d.id, *d.evidence]) for d in w.delegations if d.active(now)]
-    edges += [GraphEdge(source=n.id, target=n.runs_as, kind="runs_as", status="declared", confidence=1,
-                        detail="runs as this account", evidence=[]) for n in w.nodes.values() if n.runs_as]
-    edges += [GraphEdge(source=d.source, target=d.target, kind="depends_on", status="declared", confidence=1,
-                        detail="needs this to work", evidence=[]) for d in w.dependencies]
-    access: dict[tuple[str, str, str], list] = {}
-    for g in w.grants:
-        if g.active(now):
-            access.setdefault((g.principal, g.perm.resource, g.basis), []).append(g)
-    edges += [GraphEdge(source=who, target=what, kind="has_access", status=basis, confidence=1,
-                        detail=", ".join(sorted({g.perm.action for g in gs})), evidence=[g.id for g in gs])
-              for (who, what, basis), gs in access.items()]
-    edges += [GraphEdge(source=r.source, target=r.target, kind="possible_link", status="inferred",
-                        confidence=r.confidence, detail=r.explanation, evidence=list(r.evidence))
-              for r in a.found.hidden if r.status == "inferred"]
-    return Graph(edges=edges, nodes=[
-        GraphNode(id=n.id, type=n.type, name=n.name, registered=n.registered, status=n.status,
-                  criticality=n.criticality, data_class=n.data_class, drift=_drift(a, n.id)) for n in w.nodes.values()])
+def graph(a: Now, at: AwareDatetime | None = None) -> Graph:
+    """Everything the Trust Universe screen draws, today or on an earlier date. The drift scores are always today's."""
+    seen = graph_at(a.found, _past(a, at) if at else None)
+    return Graph(at=seen.at, edges=[_edge(e) for e in seen.edges], nodes=[
+        GraphNode(id=n.id, type=n.type, name=n.name, owner=n.owner, registered=n.registered, criticality=n.criticality,
+                  status="active" if n.retired_at and seen.at < n.retired_at else n.status,
+                  data_class=n.data_class, drift=_drift(a, n.id)) for n in seen.nodes])
+
+
+@router.get("/graph/changes")
+def graph_changes(a: Now, since: AwareDatetime, until: AwareDatetime | None = None) -> Changes:
+    """What appeared, disappeared or changed between two dates."""
+    until = _past(a, until) if until else a.world.now
+    if since >= until:
+        raise HTTPException(422, "the first date must be earlier than the second")
+    c = compare(graph_at(a.found, since), graph_at(a.found, until))
+    return Changes(since=since, until=until, new_nodes=list(c.new_nodes), new_edges=[_edge(e) for e in c.new_edges],
+                   gone_edges=[_edge(e) for e in c.gone_edges], changed_edges=[_edge(e) for e in c.changed_edges])
 
 
 @router.get("/issues")

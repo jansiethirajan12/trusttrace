@@ -6,7 +6,8 @@ dependencies = ["fastapi", "uvicorn[standard]", "sqlalchemy", "networkx", "pyjwt
                 "alembic", "psycopg[binary]", "python-dotenv"]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-xdist", "ruff"]
+claude = ["anthropic>=1"]
+dev = ["pytest", "pytest-xdist", "ruff", "anthropic>=1"]
 
 [tool.pytest.ini_options]
 pythonpath = [".", "tests"]

@@ -10,11 +10,13 @@ import secrets
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from dotenv import load_dotenv
 
 ENV_FILE = Path(__file__).resolve().parents[2] / ".env"
 MIN_SECRET = 32
+ASSISTANTS = ("built-in", "ollama", "claude")
 
 
 class SettingsError(RuntimeError):
@@ -27,12 +29,22 @@ class Settings:
     database_url: str = field(repr=False)
     jwt_secret: str = field(repr=False)
     token_minutes: int = 60
+    assistant: str = "built-in"
+    assistant_model: str = ""
+    ollama_url: str = "http://127.0.0.1:11434"
 
     def __post_init__(self) -> None:
         if len(self.jwt_secret) < MIN_SECRET:
             raise SettingsError(f"TRUSTTRACE_JWT_SECRET must have at least {MIN_SECRET} characters")
         if not 1 <= self.token_minutes <= 24 * 60:
             raise SettingsError("TRUSTTRACE_TOKEN_MINUTES must be between 1 and 1440")
+        if self.assistant not in ASSISTANTS:
+            raise SettingsError(f"TRUSTTRACE_ASSISTANT must be one of: {', '.join(ASSISTANTS)}")
+        if self.assistant == "ollama" and not self.assistant_model:
+            raise SettingsError("TRUSTTRACE_ASSISTANT_MODEL must name a model that `ollama list` shows")
+        if urlsplit(self.ollama_url).hostname not in ("127.0.0.1", "localhost", "::1"):
+            # The website says that nothing leaves this computer when Ollama is used. This keeps that true
+            raise SettingsError("TRUSTTRACE_OLLAMA_URL must point to this computer")
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
@@ -46,7 +58,9 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         minutes = int(env.get("TRUSTTRACE_TOKEN_MINUTES") or 60)
     except ValueError:
         raise SettingsError("TRUSTTRACE_TOKEN_MINUTES must be a whole number") from None
-    return Settings(env["TRUSTTRACE_DATABASE_URL"], env["TRUSTTRACE_JWT_SECRET"], minutes)
+    return Settings(env["TRUSTTRACE_DATABASE_URL"], env["TRUSTTRACE_JWT_SECRET"], minutes,
+                    env.get("TRUSTTRACE_ASSISTANT") or Settings.assistant, env.get("TRUSTTRACE_ASSISTANT_MODEL") or "",
+                    env.get("TRUSTTRACE_OLLAMA_URL") or Settings.ollama_url)
 
 
 def write_env_file(path: Path = ENV_FILE) -> None:
@@ -56,4 +70,5 @@ def write_env_file(path: Path = ENV_FILE) -> None:
         f.write(f"POSTGRES_PASSWORD={password}\n"
                 f"TRUSTTRACE_DATABASE_URL=postgresql+psycopg://trusttrace:{password}@127.0.0.1:5432/trusttrace\n"
                 f"TRUSTTRACE_JWT_SECRET={secrets.token_urlsafe(48)}\n"
-                "TRUSTTRACE_TOKEN_MINUTES=60\n")
+                "TRUSTTRACE_TOKEN_MINUTES=60\n"
+                "TRUSTTRACE_ASSISTANT=built-in\n")

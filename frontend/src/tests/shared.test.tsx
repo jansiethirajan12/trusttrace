@@ -13,7 +13,8 @@ export const contract: {
   overview: T.Overview; graph: T.TrustGraph; changes: T.GraphChanges; identities: T.IdentityRow[]; identity: T.Identity;
   authority: T.Authority; lineage: T.Lineage; behaviour: T.Use[]; drift: T.Drift; rehearsal: T.Rehearsal;
   containment: T.Containment; projects: T.ProjectRow[]; assessment: T.Assessment; findings: T.FindingRow[];
-  finding: T.LedgerEntry; verify: T.Verification;
+  finding: T.LedgerEntry; verify: T.Verification; issues: T.Issue[]; issue: T.IssueDetails; delegations: T.Delegation[]; instances: T.Instance[];
+  records: T.RecordCheck[]; planned: T.TrustGraph;
 } = sample;
 
 test("a claim's evidence opens beside it and Escape closes it again", async () => {

@@ -8,7 +8,8 @@ import { address } from "./fake-navigation";
 
 vi.mock("next/navigation", async () => (await import("./fake-navigation")).navigation);
 
-const answers = { "GET /api/findings": sample.findings, "GET /api/findings/1": sample.finding, "GET /api/ledger/verify": sample.verify };
+const answers = { "GET /api/findings": sample.findings, "GET /api/findings/1": sample.finding, "GET /api/ledger/verify": sample.verify,
+  "GET /api/snapshots/verify": sample.records };
 beforeEach(() => address.set("/evidence"));
 
 test("the ledger is checked first, and an altered one is not called intact", async () => {
@@ -17,6 +18,12 @@ test("the ledger is checked first, and an altered one is not called intact", asy
   await userEvent.type(screen.getByLabelText(/hash you saved/), "old-hash");
   await userEvent.click(screen.getByRole("button", { name: "Check again" }));
   expect(await screen.findByText(/Altered: the last hash/)).toBeInTheDocument();
+});
+
+test("altered source records are named, and what cannot be checked is not called intact", async () => {
+  show(<EvidenceRoom />, { ...answers, "GET /api/snapshots/verify": [{ label: "a", intact: false, message: "ALTERED: it differs" }, { label: "b", intact: null, message: "cannot be checked" }] });
+  expect(await screen.findByText(/ALTERED/)).toHaveClass("text-danger");
+  expect(screen.getByText("cannot be checked")).not.toHaveClass("text-observed");
 });
 
 test("a finding keeps observed, calculated and simulated statements apart", async () => {

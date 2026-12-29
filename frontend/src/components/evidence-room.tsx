@@ -9,7 +9,7 @@ import { Evidence } from "./evidence";
 import { Result } from "./rehearsal/contain";
 import { download } from "@/lib/api";
 import { count, day, moment, percent, words } from "@/lib/format";
-import type { Assessment, FindingRow, FoundRelationship, IdentityFinding, LedgerEntry, Verification } from "@/lib/types";
+import type { Assessment, FindingRow, FoundRelationship, IdentityFinding, LedgerEntry, RecordCheck, Verification } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
 
 export function EvidenceRoom() {
@@ -59,7 +59,23 @@ function Integrity() {
         <div className="flex gap-2"><input id="saved" className="field font-mono" value={saved} onChange={(e) => setSaved(e.target.value)} /><button className="button-quiet shrink-0">Check again</button></div>
         <p className="text-muted mt-1 text-xs">It must be the hash of the latest entry. Recording something new changes it.</p>
       </form>
+      <Records />
     </Section>
+  );
+}
+
+/** The ledger protects conclusions. This checks what they rest on: the stored records themselves. */
+function Records() {
+  const checks = useApi<RecordCheck[]>("/snapshots/verify");
+  return (
+    <div className="mt-8">
+      <h3 className="mb-2 font-medium">Are the source records unchanged?</h3>
+      <Wait on={checks}>{(all) => (
+        <ul className="space-y-1.5">{all.map((c) => (
+          <li key={c.label}><span className="font-mono text-xs">{c.label}</span> <span className={c.intact ? "text-observed" : c.intact === false ? "text-danger" : "text-muted"}>{c.message}</span></li>
+        ))}</ul>
+      )}</Wait>
+    </div>
   );
 }
 
@@ -110,7 +126,7 @@ function Finding({ f }: { f: IdentityFinding }) {
     <>
       <Section title="What the records and logs show" status="observed">
         <p className="mb-4"><Id>{f.identity}</Id> <span className="text-muted">matched {f.rules.length ? f.rules.map(words).join(", ") : "no rule"}</span></p>
-        <ul className="space-y-2">{o.issues.map((i) => <li key={i.rule}>{words(i.rule)}: {i.detail}. <Evidence ids={i.evidence} /></li>)}</ul>
+        <ul className="space-y-2">{o.issues.map((i) => <li key={i.rule + i.detail}>{words(i.rule)}: {i.detail}. <Evidence ids={i.evidence} />{i.why && <p className="text-muted text-xs">Severity {i.severity}, {percent(i.confidence!)} confidence. {i.why}</p>}</li>)}</ul>
         <Links items={o.relationships} />
         {o.lineage.map((l) => (
           <div key={l.permission} className="mt-5">

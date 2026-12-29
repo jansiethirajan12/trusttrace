@@ -13,6 +13,7 @@ const PATH = `GET /api/identities/${AGENT}`;
 const answers = {
   "GET /api/identities": sample.identities, [PATH]: sample.identity, [`${PATH}/authority`]: sample.authority,
   [`${PATH}/lineage?resource=app:payments-core&action=admin`]: sample.lineage,
+  [`GET /api/delegations?identity=${AGENT}`]: sample.delegations, [`${PATH}/instances`]: sample.instances,
 };
 beforeEach(() => address.reset());
 
@@ -34,6 +35,16 @@ test("the most serious permission is traced at once, back to a person and to whe
   expect(names[0]).toContain(sample.lineage.accountable_human);
   expect(names.at(-1)).toContain(AGENT);
   expect(names.filter((n) => n)).toHaveLength(sample.lineage.chain.length + 1);
+});
+
+test("delegator, credential, target, mandate and running copies are shown apart", async () => {
+  address.set(`/?identity=${AGENT}`);
+  show(<AuthorityScreen />, answers);
+  const label = await screen.findByText("Delegated by");
+  expect(label.nextElementSibling).toHaveTextContent(sample.lineage.delegated_by);
+  expect(screen.getByText("Business depends on it").nextElementSibling).toHaveTextContent(sample.lineage.capabilities[0]!.id);
+  expect(await screen.findByText("excessive")).toBeInTheDocument();
+  expect(await screen.findByText(/not in the inventory/)).toBeInTheDocument();
 });
 
 test("an unknown identity in the address is explained, not hidden", async () => {

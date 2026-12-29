@@ -1,3 +1,5 @@
-export default function Home() {
-  return <p className="p-6">Choose a screen from the menu.</p>;
+import { Universe } from "@/components/universe/universe";
+
+export default function TrustUniversePage() {
+  return <Universe />;
 }

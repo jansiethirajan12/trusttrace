@@ -124,7 +124,8 @@ def findings(request: Request, _: Viewer) -> list[dict]:
     with request.app.state.db.connect() as conn:
         entries = read_ledger(conn).entries
     return [{"seq": e.seq, "recorded_at": e.recorded_at, "recorded_by": e.payload["recorded_by"], "hash": e.hash,
-             "id": e.payload["finding"]["id"], "identity": e.payload["finding"]["identity"],
+             "id": e.payload["finding"]["id"],
+             "subject": e.payload["finding"].get("identity") or e.payload["finding"]["project"],
              "rules": e.payload["finding"]["rules"]} for e in reversed(entries)]
 
 

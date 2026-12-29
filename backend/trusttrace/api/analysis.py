@@ -11,6 +11,7 @@ from ..config import Config
 from ..db.companies import latest_snapshot, load_world
 from ..domain import World
 from ..engine.authority import effective_authority
+from ..engine.change import ChangeLab
 from ..engine.debt import build_debt
 from ..engine.discovery import discover
 from ..engine.drift import collect_signals
@@ -27,6 +28,7 @@ class Analysis:
         first = min((e.ts for e in world.events), default=world.now)
         self.stories = {i: drift_history(i, s, first, world.now, cfg) for i, s in self.signals.items()}
         self.debt = build_debt(self.found, self.signals, cfg)
+        self.changes = ChangeLab(self.world, cfg)
         self.records = {r.id: (kind, r) for kind, group in (
             ("event", world.events), ("grant", self.world.grants), ("delegation", self.world.delegations),
             ("approval", world.approvals), ("credential", world.credentials)) for r in group}

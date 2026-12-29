@@ -19,7 +19,7 @@ export function fakeApi(answers: Answers) {
 }
 
 export const sentBodies = (asked: ReturnType<typeof fakeApi>, path: string): unknown[] =>
-  asked.mock.calls.filter(([url]) => url === path).map(([, init]) => JSON.parse(String(init!.body)));
+  asked.mock.calls.filter(([url, init]) => url === path && init?.body).map(([, init]) => JSON.parse(String(init!.body)));
 
 /** Draws a screen as someone with this role. */
 export function show(screen: ReactNode, answers: Answers, role = "analyst") {

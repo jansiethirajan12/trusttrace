@@ -6,7 +6,7 @@ import type { ResearchResults } from "@/lib/types";
 import * as sample from "@/samples";
 import { show } from "./fake-api";
 
-const open = (answer: unknown) => show(<ResearchLab />, { "GET /api/research": answer });
+const open = (answer: unknown) => show(<ResearchLab />, { "GET /api/research": answer, "GET /api/research/experiments": sample.experiments });
 const row = (name: string) => within(screen.getByRole("row", { name: new RegExp(`^${name}`) })).getAllByRole("cell").map((c) => c.textContent);
 
 test("without results it says pending and shows no numbers", async () => {

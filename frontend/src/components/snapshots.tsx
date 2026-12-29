@@ -64,8 +64,8 @@ const TOTALS: [Exclude<keyof Overview, "detections">, string][] = [
   ["drift_alerts", "Identities over the drift alert line"], ["trust_debt", "Trust debt points"]];
 
 function Result({ c }: { c: SnapshotComparison }) {
-  const power = c.identities.filter((i) => i.gained.length || i.lost.length);
-  const others = c.identities.filter((i) => !i.gained.length && !i.lost.length);
+  const moved = (i: IdentityChange) => [i.gained, i.lost, i.no_longer_approved, i.now_approved].some((x) => x.length);
+  const power = c.identities.filter(moved), others = c.identities.filter((i) => !moved(i));
   const named = (ids: string[]) => <ul className="mb-4">{ids.map((id) => <li key={id}><Id>{id}</Id></li>)}</ul>;
   const nothing = !c.identities.length && ![c.new_nodes, c.gone_nodes, c.changed_nodes, c.new_edges, c.gone_edges, c.changed_edges].some((x) => x.length);
   if (nothing) return <p>The two states are the same.</p>;
@@ -81,9 +81,9 @@ function Result({ c }: { c: SnapshotComparison }) {
         </table>
       </Section>
       {power.length > 0 && (
-        <Section title={`Who gained or lost power (${power.length})`}>
+        <Section title={`Who gained or lost power or approval (${power.length})`}>
           <ul>{power.map((i) => <PowerRow key={i.identity} change={i} />)}</ul>
-          <p className="text-muted mt-3 text-xs">Sorted by power gained without approval. This counts everything an identity can use, also through others.</p>
+          <p className="text-muted mt-3 text-xs">Sorted by power that is new or newly without approval. This counts everything an identity can use, also through others.</p>
         </Section>
       )}
       {(c.new_nodes.length > 0 || c.new_edges.length > 0) && (
@@ -119,14 +119,16 @@ function Moved({ change: c }: { change: IdentityChange }) {
 function PowerRow({ change }: { change: IdentityChange }) {
   const list = (title: string, items: Power[], sign: string) => items.map((p) => (
     <li key={title + p.permission}>
-      <span aria-hidden="true">{sign}</span><span className="sr-only">{title}</span> <Id>{p.permission}</Id>{" "}
+      <span aria-hidden="true">{sign}</span>{"+−".includes(sign) && <span className="sr-only">{title}</span>} <Id>{p.permission}</Id>{" "}
+      {sign === "!" && <span className="text-danger text-xs">still held, no longer approved</span>}
+      {sign === "=" && <span className="text-muted text-xs">still held, now approved</span>}
       {sign === "+" && <span className={p.approved ? "text-muted text-xs" : "text-danger text-xs"}>{p.approved ? "approved" : "not approved"}</span>}
     </li>
   ));
   return (
     <li className="border-line border-t py-3 first:border-t-0">
       <p className="mb-1"><Link className="hover:underline" href={`/authority?identity=${encodeURIComponent(change.identity)}`}><Id>{change.identity}</Id></Link> <Moved change={change} /></p>
-      <ul className="pl-4">{list("gained", change.gained, "+")}{list("lost", change.lost, "−")}</ul>
+      <ul className="pl-4">{list("gained", change.gained, "+")}{list("lost", change.lost, "−")}{list("still held, no longer approved", change.no_longer_approved, "!")}{list("still held, now approved", change.now_approved, "=")}</ul>
     </li>
   );
 }

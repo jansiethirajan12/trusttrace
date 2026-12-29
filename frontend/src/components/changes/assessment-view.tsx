@@ -75,7 +75,7 @@ export function AssessmentView({ a }: { a: Assessment }) {
 
 const SIGN: Record<string, [string, string]> = { pass: ["✓", "text-observed"], fail: ["✕", "text-danger"], "not applicable": ["–", "text-muted"] };
 
-function Gates({ gates }: { gates: Gate[] }) {
+export function Gates({ gates }: { gates: Gate[] }) {
   return (
     <ul>
       {gates.map((g) => {

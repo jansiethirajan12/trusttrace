@@ -32,7 +32,7 @@ export interface Snapshot { label: string; as_of: string; stored_at: string; cur
 export interface Power { permission: string; approved: boolean; weight: number }
 
 export interface IdentityChange {
-  identity: string; gained: Power[]; lost: Power[]; drift_before: number; drift_after: number; debt_before: number; debt_after: number;
+  identity: string; gained: Power[]; lost: Power[]; no_longer_approved: Power[]; now_approved: Power[]; drift_before: number; drift_after: number; debt_before: number; debt_after: number;
 }
 
 export interface SnapshotComparison {
@@ -171,6 +171,13 @@ export interface Assessment {
   assumptions: string[];
 }
 
+/** Several projects at once. `needs` is empty if leaving out a single project would not avoid it. */
+export interface TogetherAnswer {
+  warning: string; verdict: string; gates: Gate[]; added_exposure: number; removed_exposure: number; assumptions: string[];
+  projects: { id: string; name: string; verdict: string; added_exposure: number; removed_exposure: number }[];
+  only_together: { kind: string; subject: string; detail: string; needs: string[]; route: string[] }[];
+}
+
 export interface FindingRow { seq: number; recorded_at: string; recorded_by: string; hash: string; id: string; subject: string; rules: string[] }
 
 export interface IdentityFinding {
@@ -188,6 +195,9 @@ export interface IdentityFinding {
   simulated: {
     targets: Record<string, number | undefined>; paths: { nodes: string[]; rules: string[] }[]; path_count: number;
     path_count_is_minimum: boolean; recommendation: Omit<Outcome, "fixes"> | null;
+    business_impact?: {
+      services_disrupted: { id: string; criticality: number }[]; data_exposed: { id: string; data_class: string }[]; would_feel_it: { id: string; steps: number }[];
+    };
   };
   assumptions: string[];
 }
@@ -229,3 +239,20 @@ export interface ResearchResults {
 }
 
 export type Research = { state: "pending" } | ResearchResults;
+
+export interface ExperimentSettings {
+  problems: "random" | "company"; first: number; companies: number; lost_events: number; lost_traces: number; lost_approvals: number;
+}
+
+export interface ExperimentList {
+  caution: string; problem: string | null; running: { settings: ExperimentSettings; by: string; done: number; of: number } | null;
+  done: { id: number; at: string; by: string; settings: ExperimentSettings; same_code: boolean }[];
+}
+
+export interface Experiment {
+  id: number; at: string; by: string; settings: ExperimentSettings; fingerprint: string;
+  result: {
+    summary: { approaches: Record<Approach, Measures>; containment: Record<Reaction, Measures> };
+    change: Record<Approach, Measures> | null; matches_published: boolean | null;
+  };
+}

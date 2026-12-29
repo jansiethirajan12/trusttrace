@@ -19,6 +19,13 @@ test("the two latest states are compared at once, and unapproved power is marked
   expect(within(first.closest("li")!).getAllByText("not approved")).toHaveLength(3);
 });
 
+test("a permission that lost its approval is shown although nobody gained anything", async () => {
+  const one = { ...sample.comparison.identities[0]!, identity: "ci:web-release", gained: [], lost: [],
+    no_longer_approved: [{ permission: "app:payments-core#deploy", approved: false, weight: 3 }] };
+  show(<SnapshotScreen />, { ...answers, [path(then!.label, now!.label)]: { ...sample.comparison, identities: [one] } });
+  expect(await screen.findByText("still held, no longer approved")).toHaveClass("text-danger");
+});
+
 test("a single stored state explains how to get a second one", async () => {
   const asked = show(<SnapshotScreen />, { "GET /api/snapshots": [now] });
   expect(await screen.findByText(/seed --as-of/)).toBeInTheDocument();

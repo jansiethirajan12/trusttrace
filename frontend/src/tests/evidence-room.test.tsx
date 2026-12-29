@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, test, vi } from "vitest";
 import { EvidenceRoom } from "@/components/evidence-room";
@@ -35,6 +35,20 @@ test("a finding keeps observed, calculated and simulated statements apart", asyn
   expect(part("What the rehearsal showed").getByText("simulated")).toBeInTheDocument();
   expect(part("What the rehearsal showed").getByText(sample.containment.recommendation.action)).toBeInTheDocument();
   expect(screen.queryByRole("heading", { name: "What was only deduced" })).toBeNull(); // nothing was, so it says nothing
+});
+
+test("the business impact is shown, and an older entry without it still opens", async () => {
+  address.set("/evidence?entry=1");
+  show(<EvidenceRoom />, answers);
+  const term = await screen.findByText("Data it could read");
+  const impact = sample.finding.payload.finding.simulated.business_impact;
+  for (const d of impact.data_exposed) expect(term.nextElementSibling).toHaveTextContent(`${d.id} ${d.data_class}`);
+  cleanup();
+  const old = structuredClone(sample.finding) as { payload: { finding: { simulated: { business_impact?: unknown } } } };
+  delete old.payload.finding.simulated.business_impact;
+  show(<EvidenceRoom />, { ...answers, "GET /api/findings/1": old });
+  expect(await screen.findByRole("heading", { name: "What the rehearsal showed" })).toBeInTheDocument();
+  expect(screen.queryByText("Data it could read")).toBeNull();
 });
 
 test("a recorded project assessment is shown with its gates", async () => {

@@ -13,6 +13,7 @@ type About = "one" | "any" | "dates";
 const TASKS: { id: string; name: string; about: About }[] = [
   { id: "briefing", name: "Brief a manager", about: "any" },
   { id: "explain", name: "Explain an identity", about: "one" },
+  { id: "trade-offs", name: "Weigh the fixes against each other", about: "one" },
   { id: "hypotheses", name: "Suggest possible explanations", about: "one" },
   { id: "next-evidence", name: "Suggest what to check next", about: "one" },
   { id: "compare", name: "Compare two dates", about: "dates" },

@@ -145,10 +145,27 @@ function Finding({ f }: { f: IdentityFinding }) {
       </Section>
       <Section title="What the rehearsal showed" status="simulated">
         <p className="mb-4">{count(s.path_count, "route")}{s.path_count_is_minimum ? " or more" : ""} to {Object.keys(s.targets).map((t) => <span key={t} className="mr-3"><Id>{t}</Id></span>)}</p>
+        {s.business_impact && <Impact of={s.business_impact} />}
         {s.recommendation ? <><p className="text-muted mb-1">Recommended</p><Result outcome={s.recommendation} /></> : <p>No fix was recommended.</p>}
         <Assumptions items={f.assumptions} />
       </Section>
     </>
+  );
+}
+
+/** The same result in business terms. Entries recorded before this existed do not have it. */
+function Impact({ of }: { of: NonNullable<IdentityFinding["simulated"]["business_impact"]> }) {
+  const parts: [string, { id: string; note: string }[]][] = [
+    ["Services it could disrupt", of.services_disrupted.map((x) => ({ id: x.id, note: `criticality ${x.criticality}` }))],
+    ["Data it could read", of.data_exposed.map((x) => ({ id: x.id, note: x.data_class }))],
+    ["Would feel the effects", of.would_feel_it.map((x) => ({ id: x.id, note: "" }))]];
+  return (
+    <dl className="mb-5 grid gap-x-6 gap-y-1.5 sm:grid-cols-[14rem_1fr]">
+      {parts.map(([name, items]) => (
+        <div key={name} className="contents"><dt className="text-muted">{name}</dt>
+          <dd>{items.length ? items.map((x) => <span key={x.id} className="mr-4"><Id>{x.id}</Id> <span className="text-muted text-xs">{x.note}</span></span>) : "none"}</dd></div>
+      ))}
+    </dl>
   );
 }
 

@@ -6,11 +6,12 @@ import { ViewerNote, useMayAct } from "../account";
 import { Problem, Section, Wait } from "../basics";
 import { AssessmentView, Verdict } from "./assessment-view";
 import { PlanForm } from "./plan-form";
+import { Together } from "./together";
 import { day } from "@/lib/format";
 import type { Assessment, ProjectRow } from "@/lib/types";
 import { useAction, useApi } from "@/lib/use-api";
 
-const OWN = "own";
+const OWN = "own", ALL = "together";
 
 export function ChangeScreen() {
   const router = useRouter();
@@ -31,6 +32,7 @@ export function ChangeScreen() {
           </ul>
         )}</Wait>
         <button type="button" className={`${row} border-line mt-2 border`} aria-current={chosen === OWN || undefined} onClick={() => choose(OWN)}>Assess your own plan</button>
+        <button type="button" className={`${row} border-line mt-2 border`} aria-current={chosen === ALL || undefined} onClick={() => choose(ALL)}>Assess several together</button>
       </aside>
       <div className="min-w-0 flex-1 overflow-y-auto p-6">
         <header className="mb-6">
@@ -38,8 +40,8 @@ export function ChangeScreen() {
           <p className="text-muted">What would a planned change open up, before it is live?</p>
         </header>
         <div className="max-w-5xl">
-          {chosen === OWN ? <PlanForm /> : chosen ? <Stored key={chosen} id={chosen} summary={projects.data?.find((p) => p.id === chosen)?.summary} />
-            : <p>Choose a planned project from the list, or describe your own.</p>}
+          {chosen === OWN ? <PlanForm /> : chosen === ALL ? <Wait on={projects}>{(rows) => <Together projects={rows} />}</Wait> : chosen ? <Stored key={chosen} id={chosen} summary={projects.data?.find((p) => p.id === chosen)?.summary} />
+            : <p>Choose a planned project from the list, describe your own, or see what several of them do together.</p>}
         </div>
       </div>
     </div>

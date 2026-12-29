@@ -18,6 +18,7 @@ ASSUMPTIONS = [
     "Logs are complete and genuine.",
     "The attacker has full control of the identity.",
     "Reachable means the permissions allow it; no exploit has been tested.",
+    "A stored secret whose end date has passed is a way in only if the logs show that it was still accepted.",
     "A token derived from another identity stops working when that identity loses the permission.",
 ]
 
@@ -27,8 +28,9 @@ def outcome_summary(o: Outcome) -> dict:
         "action": o.label, "exposure_before": o.exposure_before, "exposure_after": o.exposure_after,
         "reduction": round(o.reduction, 3), "paths_before": o.paths_before, "paths_after": o.paths_after,
         "now_safe": list(o.now_safe), "still_exposed": list(o.still_exposed),
-        "work_broken": [w.name for w in o.broken], "work_slowed": [w.name for w in o.slowed],
-        "breaks_nothing_known": o.safe, "note": o.note,
+        "work_broken": [w.name for w in o.broken],
+        "services_disrupted": list(o.services), "work_slowed": [w.name for w in o.slowed],
+        "breaks_nothing_known": o.safe, "note": o.note, "counts_are_minimum": o.counts_are_minimum,
     }
 
 
@@ -71,7 +73,8 @@ def investigate(discovery: Discovery, identity: str, cfg: Config | None = None) 
         "calculated": {"authority_inflation": round(inflation.share, 3),
                        "contributions": [{"permission": str(p), "weight": w} for p, w in inflation.excess],
                        "drift": {"score": drift.score, "by_dimension": drift.parts, "timeline": [
-                           {"date": s.start.isoformat(), "dimension": s.dimension, "rule": s.kind, "detail": s.detail,
+                           {"date": s.start.isoformat(), "resolved": s.solved.isoformat() if s.solved else None,
+                            "dimension": s.dimension, "rule": s.kind, "detail": s.detail,
                             "confidence": s.confidence, "evidence": list(s.evidence)} for s in timeline(mine)]},
                        "trust_debt": debt.of(identity, world.now)},
         "simulated": {

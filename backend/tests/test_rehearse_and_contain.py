@@ -54,7 +54,7 @@ def test_rotation_only_helps_against_a_stolen_credential(company):
     world = company[2].world
     rotate = Fix("rotate-credential", AGENT, ref="cred:ledger-sweeper")
     assert ContainmentLab(world, AGENT).test(rotate).reduction == 0
-    assert ContainmentLab(world, AGENT, entry="credential").test(rotate).reduction == 1
+    assert ContainmentLab(world, AGENT, stolen="cred:ledger-sweeper").test(rotate).reduction == 1
 
 
 def test_unsafe_recommendation_says_so(company):

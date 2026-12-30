@@ -101,3 +101,7 @@ Python, FastAPI, NetworkX, PostgreSQL and Open Policy Agent; Next.js, React and 
   [what is and is not new](docs/research/positioning.md)
 - **Audits**, by the project itself and not by an outside party: [Phase 1](docs/audits/phase-1/README.md), [Phase 2](docs/audits/phase-2/README.md),
   [Phase 3](docs/audits/phase-3/README.md)
+
+## Licence
+
+[MIT](LICENSE): use it, change it and pass it on, as long as the copyright notice stays. It comes without any warranty.

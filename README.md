@@ -1,24 +1,48 @@
 # TrustTrace
 
-Discover hidden trust → reconstruct authority → rehearse compromise → find the safest containment → prove it.
+[![checks](https://github.com/jansiethirajan12/trusttrace/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/jansiethirajan12/trusttrace/actions/workflows/checks.yml)
 
-A research prototype on fully fictional data. It recommends; it never changes a real system.
+**Who holds power in a company's systems, who passed it on, and did anybody agree?** TrustTrace finds identities nobody registered, explains
+how they got their authority, rehearses what an attacker could do with them, and suggests the smallest fix that stops no known work. Every
+conclusion leads back to a record.
 
-## Run it (Windows, Python 3.12)
+It is a research prototype on fully fictional data. It recommends; it never changes a real system.
+
+![Map of the fictional company, with the identities furthest from what was approved](docs/demo/pictures/0-overview.png)
+
+## The demo: a forgotten AI agent
+
+| Step | What it shows |
+|---|---|
+| **1. Discover** | The agent `ledger-sweeper` acted 150 times in the logs. No registry knows it, and it has no owner. |
+| **2. Investigate** | It is an administrator of the payment system. The power came through two other agents, and the approval ended on the way. |
+| **3. Rehearse** | If it were taken over, its permissions would lead to card data, the customer ledger and two critical services. |
+| **4. Contain** | Switching it off stops two pieces of regular work. Revoking one permission one step earlier removes 75% of the exposure and stops none. |
+| **5. Prove** | The finding goes into a ledger. Each entry holds the hash of the one before it, so later changes are noticed. |
+
+**Where the approval ended** (step 2)
+
+![Authority DNA: the administrator permission came from a person through two agents, and the approval ends at the second one](docs/demo/pictures/2-investigate.png)
+
+**The smallest safe fix** (step 4)
+
+![Containment: exposure falls from 20 to 5, and no legitimate work stops](docs/demo/pictures/4-contain.png)
+
+Script for showing it in five minutes, with likely questions: [docs/demo](docs/demo/README.md).
+
+## Try it
+
+**In the terminal**, with Python 3.12 (Windows):
 
 ```powershell
-cd backend
+git clone https://github.com/jansiethirajan12/trusttrace.git
+cd trusttrace\backend
 py -3.12 -m venv .venv
 .venv\Scripts\python -m pip install -e ".[dev]"
 .venv\Scripts\python -m trusttrace.demo
-.venv\Scripts\python -m trusttrace.watch
-.venv\Scripts\python -m trusttrace.changes
-.venv\Scripts\python -m pytest
 ```
 
-### Everything at once, with Docker
-
-Needs Docker Desktop. After the steps above, in the `backend` folder:
+**With the website**, also needs Docker Desktop. After the steps above, in the same folder:
 
 ```powershell
 .venv\Scripts\python -m trusttrace.manage init-env
@@ -26,11 +50,7 @@ docker compose -f ..\compose.yaml up -d --build --wait
 docker compose -f ..\compose.yaml run --rm api python -m trusttrace.manage create-user YOUR-NAME --role admin
 ```
 
-Open http://127.0.0.1:3000 and log in. This starts the database, the policy server, the API and the website, and stores the
-fictional company. `docker compose -f ..\compose.yaml down` stops it and keeps the data. The rest of this page is for working on
-the code. The assistant cannot use Ollama from inside Docker; start the API yourself for that.
-
-To check whether any stored source record was altered, run `python -m trusttrace.manage check-records` in the same way.
+Open http://127.0.0.1:3000 and log in. `docker compose -f ..\compose.yaml down` stops it and keeps the data.
 
 To fill the Snapshot Comparison screen, store an earlier state:
 
@@ -38,92 +58,46 @@ To fill the Snapshot Comparison screen, store an earlier state:
 docker compose -f ..\compose.yaml run --rm api python -m trusttrace.manage seed --as-of 2026-09-01
 ```
 
-### Database and API
+Working on the code, the assistant's settings and the tests: [docs/setup.md](docs/setup.md).
 
-Needs Docker Desktop. In the `backend` folder, once (skip `init-env` if you have a `.env` already):
+## Does it work?
 
-```powershell
-.venv\Scripts\python -m trusttrace.manage init-env
-docker compose -f ..\compose.yaml up -d --wait db
-.venv\Scripts\python -m trusttrace.manage migrate
-.venv\Scripts\python -m trusttrace.manage seed
-.venv\Scripts\python -m trusttrace.manage create-user YOUR-NAME --role admin
-```
+It was measured on 30 made-up companies with planted problems, against rules written down beforehand. Three of four claims were supported. One failed:
+the drift score warned about a week *later* than a very simple rule. Nothing was tested on real data.
+One page with the numbers: [research summary](docs/research/summary.md).
 
-Then start it and open http://127.0.0.1:8000/docs:
-
-```powershell
-.venv\Scripts\python -m uvicorn trusttrace.api.app:create_app --factory
-```
-
-If you stored the company before the change lab existed, run `migrate`, then store it again with
-`python -m trusttrace.manage seed --label with-projects`. The API shows the latest state of the company; if two describe the same day, the one stored later.
-
-### Website
-
-Needs Node.js 24.15 or newer (not 25), and the database and API from above. In a second terminal, in the `frontend` folder:
-
-```powershell
-npm install
-npm run dev
-```
-
-Open http://127.0.0.1:3000 and log in with the user you created. `npm test`, `npm run types` and `npm run lint` check it.
-If the API runs somewhere else, set `TRUSTTRACE_API_URL` before starting the website.
-
-### Research assistant
-
-Works without any AI model. To let one write the text, see the settings in `.env.example` and lesson 9. Ollama runs on your
-computer and is free; Claude costs money and receives the facts over the internet.
-
-### Tests
-
-Python tests use SQLite unless `TRUSTTRACE_TEST_POSTGRES` holds the URL of a PostgreSQL test database; then they use both.
-`TRUSTTRACE_TEST_OPA` does the same for a policy server: `tests/test_policy.py` shows how to start one.
-Add `-n 6` to pytest to run them in parallel.
-
-## Status
+## What is in it
 
 | Area | State |
 |---|---|
-| Synthetic company, discovery, Authority DNA, rehearsal, containment, evidence ledger, terminal demo | Working and tested |
+| Discovery, Authority DNA, breach rehearsal, containment, evidence ledger | Working and tested |
+| Investigations: 19 rules, each with evidence, severity, confidence and what would make it wrong | Working and tested |
 | Trust drift and trust debt with their history, solved problems included | Working and tested |
-| PostgreSQL storage, append-only records, API, login and roles | Working and tested; for use on one computer (no HTTPS) |
-| Security change lab: seven planned projects, before/after comparison, security gates, safer version, several projects together | Working and tested |
-| Investigations: 19 rules, each with evidence in order of time, severity, confidence and what would make it wrong | Working and tested |
-| Attenuation check of every delegation; running copies of agents against an inventory | Working and tested |
-| Hash per stored company and per cited record, so altered source records are noticed | Working and tested |
-| Website with eleven screens, trust graph on any date, comparison of two dates | Working and tested |
-| Research assistant: explanations, briefings, comparisons, fixes weighed against each other, hypotheses, next checks, own questions | Working and tested, also with local models; never tried with a paid Claude request |
-| Comparison of stored snapshots; investigation packages as JSON and PDF with an offline check | Working and tested |
-| Security gates judged by an OPA policy, or by the same rules built in | Working and tested |
-| Logs, error references, status page for administrators, optional OpenTelemetry traces | Working and tested; nothing sends alerts |
-| The whole system in Docker Compose | Working and tested on one Windows computer |
-| Small experiments of your own from the Research Lab, with a report and the command that repeats them | Working and tested |
-| Research experiments: three approaches, 30 companies per data set | Done on fictional data; three of four claims supported, one not: see `docs/research/evaluation.md` |
+| Security Change Lab: planned projects before go-live, alone or together, with security gates and a safer version | Working and tested |
+| Website with eleven screens, trust graph on any date, comparison of dates and stored snapshots | Working and tested |
+| Investigation packages as JSON and PDF, with an offline check | Working and tested |
+| Research assistant: explains, compares fixes, suggests next checks | Working and tested, also with local models; never tried with a paid Claude request |
+| Research Lab: published results and small experiments of your own | Working and tested |
+| Storage in PostgreSQL, login and roles, policy server, logs, status page, Docker Compose | Working and tested; for use on one computer (no HTTPS, no alerts) |
 
-## Audit
-
-The core was audited by the project itself, not by an outside party: [reports, findings register and exit report](docs/audits/phase-1/README.md).
-
-The second half, rehearsal, containment, drift and debt, was audited the same way: [Phase 2](docs/audits/phase-2/README.md).
-So were the change lab, the evidence, the assistant and the Research Lab: [Phase 3](docs/audits/phase-3/README.md).
-
-## Read next
-
-Start with the lessons in `docs/learn/`. Then:
-
-- [Architecture](docs/architecture/architecture.md), [graph model](docs/architecture/graph-model.md) and [API reference](docs/architecture/api.md)
-- [Threat model](docs/threat-model/threat-model.md)
-- Research: [evaluation](docs/research/evaluation.md), [all results](docs/research/evaluation-results.md) and [what is and is not new](docs/research/positioning.md)
-- Audits: [Phase 1](docs/audits/phase-1/README.md), [Phase 2](docs/audits/phase-2/README.md), [Phase 3](docs/audits/phase-3/README.md)
+Python, FastAPI, NetworkX, PostgreSQL and Open Policy Agent; Next.js, React and TypeScript.
 
 ## Known limits
 
-- The assistant's sentences are checked for invented names, numbers, dates, incidents and serious words, not for wrong conclusions.
-- Two unrelated jobs on the same schedule look like a hidden link. They are reported as low-confidence inferences.
 - All measurements use fictional data that this project made itself, so they say little about real environments.
-- About half of the hidden links found by timing are wrong. The drift score reports slow accumulation later than a simple rule.
-- Weights are judgement calls (`backend/trusttrace/config.py`), not industry standards.
-- The search for a fix does not try every combination, so it may miss a better one. How often was measured on made-up companies: see the audit of Phase 2.
+- About half of the hidden links found by timing are wrong. Two unrelated jobs on the same schedule look like a link. They are reported as
+  low-confidence inferences.
 - Undocumented work is protected if it recurs, even if it is unapproved. A patient attacker's activity could look like real work.
+- The search for a fix does not try every combination, so it may miss a better one. How often was measured on made-up companies: see the audit of Phase 2.
+- The assistant's sentences are checked for invented names, numbers, dates, incidents and serious words, not for wrong conclusions.
+- Weights are judgement calls (`backend/trusttrace/config.py`), not industry standards.
+
+## Read more
+
+- **Understand it step by step:** the lessons in [docs/learn](docs/learn), starting with [the company and discovery](docs/learn/1-company-and-discovery.md)
+- **How it is built:** [architecture](docs/architecture/architecture.md), [graph model](docs/architecture/graph-model.md),
+  [API reference](docs/architecture/api.md), [threat model](docs/threat-model/threat-model.md)
+- **Research:** [summary](docs/research/summary.md), [evaluation](docs/research/evaluation.md), [all results](docs/research/evaluation-results.md),
+  [what is and is not new](docs/research/positioning.md)
+- **Audits**, by the project itself and not by an outside party: [Phase 1](docs/audits/phase-1/README.md), [Phase 2](docs/audits/phase-2/README.md),
+  [Phase 3](docs/audits/phase-3/README.md)

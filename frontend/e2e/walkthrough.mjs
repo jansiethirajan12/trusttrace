@@ -5,6 +5,8 @@
  *   docker compose up -d --build --wait, plus an analyst account and an earlier state (see README)
  *   npm install --no-save playwright-core axe-core        (in the frontend folder; not part of the website)
  *   $env:TT_USER="..."; $env:TT_PASSWORD="..."; node e2e/walkthrough.mjs FOLDER-FOR-SCREENSHOTS
+ *
+ * It uses Microsoft Edge. For Google Chrome, also set $env:TT_BROWSER="chrome".
  */
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
@@ -14,7 +16,7 @@ const { chromium } = await import(process.env.TT_PLAYWRIGHT ?? "playwright-core"
 const axe = readFileSync(process.env.TT_AXE ?? createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
 const HOME = "http://127.0.0.1:3000";
 const folder = process.argv[2] ?? ".";
-const browser = await chromium.launch({ channel: "msedge" });
+const browser = await chromium.launch({ channel: process.env.TT_BROWSER ?? "msedge" });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, acceptDownloads: true });
 const page = await context.newPage();
 const problems = [];

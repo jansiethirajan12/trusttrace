@@ -133,7 +133,7 @@ function Facts({ l }: { l: Lineage }) {
   const none = <span className="text-muted">none on record</span>;
   return (
     <dl className="mt-4 grid max-w-3xl grid-cols-[11rem_1fr] gap-y-1.5">
-      <dt className="text-muted">Used by</dt><dd><Id>{l.identity}</Id>{l.instances.length > 0 && <span className="text-muted"> through {count(l.instances.length, "running copy", "running copies")}</span>}</dd>
+      <dt className="text-muted">Held by</dt><dd><Id>{l.identity}</Id>{l.instances.length > 0 && <span className="text-muted"> through {count(l.instances.length, "running copy", "running copies")}</span>}</dd>
       <dt className="text-muted">Delegated by</dt><dd>{l.delegated_by ? <Id>{l.delegated_by}</Id> : "nobody, it holds this itself"}</dd>
       <dt className="text-muted">Credentials</dt><dd>{l.credentials.length ? <Evidence ids={l.credentials} /> : none}</dd>
       <dt className="text-muted">Target</dt><dd>{words(l.target.type)}, criticality {l.target.criticality} of 5{l.target.data_class ? `, ${l.target.data_class} data` : ""}</dd>

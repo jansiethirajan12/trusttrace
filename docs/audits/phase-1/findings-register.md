@@ -51,5 +51,5 @@ written together with the fix. Their "failed first" is not on record.
 | P1-026 | Low | CVE-2026-137940 in `pillow` 13.0.0, which `reportlab` needs; no corrected version existed on 29 December 2026 | TrustTrace puts no images into its PDFs and never opens an image | Update when a corrected version appears |
 | P1-027 | Low | Discovery takes about four times as long when the company doubles (2.2 s for 1,184 items) | The demo company takes 0.04 s | Compare only machines that were active in the same hours |
 | P1-028 | Low | The first owner of an item is known only if the change of owner was logged | The registry keeps no history of its own | Store ownership with dates |
-| P1-029 | Informational | `/docs` and `/openapi.json` can be read without a login | They describe the interface, which is public on GitHub anyway | Switch off before a real deployment |
+| P1-029 | Informational | `/docs` and `/openapi.json` can be read without a login | They describe the interface and contain no data of the company | Switch off before a real deployment |
 | P1-030 | Informational | Eleven functions have many branches; the longest are `check_change` and the generator's `company` | They are lists of simple checks, and covered by tests | Split when they change next |

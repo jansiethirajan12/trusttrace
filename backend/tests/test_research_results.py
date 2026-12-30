@@ -54,3 +54,25 @@ def test_averages_and_verdicts_follow_from_the_single_companies(stored):
 @pytest.mark.skipif(not REPORT.parent.exists(), reason="the documents are not in this copy of the project")
 def test_the_published_tables_match_the_results(stored):
     assert REPORT.read_text(encoding="utf-8") == render(stored)
+
+
+@pytest.mark.skipif(not REPORT.exists(), reason="the documents are not in this copy of the project")
+def test_the_research_summary_quotes_the_results(stored):
+    """The summary is written by hand, so its table could say something that was never measured."""
+    data = stored["summary"]["random"]
+    ways, fixes = data["approaches"], data["containment"]
+    simple, ours = ways["static"], ways["temporal"]
+    table = [[c.strip() for c in line.split("|")[2:5]] for line in
+             (REPORT.parent / "summary.md").read_text(encoding="utf-8").splitlines() if line.startswith("| ")][1:]
+
+    def row(label, a, b, percent=True):
+        return [label, *(f"{100 * x['mean']:.1f}%" if percent else f"{x['mean']:.1f}" for x in (a, b))]
+
+    assert table == [
+        row("Hidden links found", simple["links_recall"], ours["links_recall"]),
+        row("Reported links that are real", simple["links_precision"], ours["links_precision"]),
+        row("Inflated identities found", simple["inflation_recall"], ours["inflation_recall"]),
+        row("Days until the alert, slow accumulation", simple["gradual_delay_days"], ours["gradual_delay_days"], False),
+        row("Pieces of work stopped", fixes["disable"]["work_stopped"], fixes["recommended"]["work_stopped"], False),
+        row("Exposure removed", fixes["disable"]["reduction"], fixes["recommended"]["reduction"])]
+    assert [h["verdict"] for h in stored["hypotheses"]] == ["supported", "supported", "not supported", "supported"]

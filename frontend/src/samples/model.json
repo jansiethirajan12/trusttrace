@@ -403,6 +403,43 @@
      "options": [],
      "required": true,
      "decided": false
+    },
+    {
+     "name": "category",
+     "label": "Category",
+     "type": "choice",
+     "options": [
+      "identity-and-access",
+      "application-security",
+      "infrastructure",
+      "data-protection",
+      "third-party",
+      "cloud",
+      "ai-and-automation",
+      "change-and-project",
+      "operational-resilience",
+      "technology-dependency",
+      "privileged-access",
+      "control-effectiveness"
+     ],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "scope",
+     "label": "What it is done for",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "testing",
+     "label": "How it is tested",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": false
     }
    ],
    "owners": [
@@ -456,7 +493,7 @@
      "type": "date",
      "options": [],
      "required": false,
-     "decided": false
+     "decided": true
     },
     {
      "name": "remark",
@@ -465,6 +502,14 @@
      "options": [],
      "required": false,
      "decided": true
+    },
+    {
+     "name": "due",
+     "label": "Wanted by",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
     }
    ],
    "owners": [

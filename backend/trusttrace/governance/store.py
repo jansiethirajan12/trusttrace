@@ -7,6 +7,8 @@ from datetime import UTC, date, datetime
 import sqlalchemy as sa
 
 from . import tables as t
+from .controls import tables as ct
+from .controls.model import ControlTest
 from .model import (
     ACCOUNTABLE,
     KINDS,
@@ -65,7 +67,19 @@ def load(conn: sa.Connection, org: str) -> Register:
         names = [f.name for f in KINDS[kind].fields]
         for r in conn.execute(sa.select(table).where(table.c.org == org)).mappings():
             values[r["id"]] = {n: r[n] for n in names}
-    return Register(about, {r.id: Record(r.id, r.kind, r.name, r.status, values[r.id], r.version) for r in rows}, links, owners)
+    found = {r.id: Record(r.id, r.kind, r.name, r.status, values[r.id], r.version) for r in rows}
+    return Register(about, found, links, owners, _tests(conn, org))
+
+
+def _tests(conn: sa.Connection, org: str) -> tuple[ControlTest, ...]:
+    shown: dict[int, list[str]] = {}
+    e = ct.test_evidence
+    for x in conn.execute(sa.select(e).where(e.c.org == org).order_by(e.c.evidence)):
+        shown.setdefault(x.test, []).append(x.evidence)
+    rows = conn.execute(sa.select(ct.tests).where(ct.tests.c.org == org).order_by(ct.tests.c.id)).mappings()
+    return tuple(
+        ControlTest(**{k: v for k, v in r.items() if k != "org"}, evidence=tuple(shown.get(r["id"], ()))) for r in rows
+    )
 
 
 def history(conn: sa.Connection, org: str, id: str) -> list[dict]:
@@ -194,6 +208,8 @@ def change(
     table, reason = t.details[row.kind], _reason(reason)
     if row.kind == "identity" and "department" in values and id.startswith("human:") and not moving:
         raise Refused("changing the department is a move. Plan it under Access Governance, so that the access is looked at too")
+    if row.kind == "evidence" and row.status in ("submitted", "under-review", "accepted"):
+        raise Refused("this evidence was handed in, so what it says stays as it is. Ask for new evidence instead")
     new = checked_values(row.kind, values, partly=True)
     old = dict(conn.execute(sa.select(table).where(table.c.org == org, table.c.id == id)).mappings().one())
     if row.kind == "identity" and "type" in new:

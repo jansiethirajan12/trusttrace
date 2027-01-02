@@ -206,8 +206,8 @@ def test_a_new_record_starts_at_the_beginning_and_has_a_history(bank):
         (
             "evidence",
             "evidence:x1",
-            {"description": "x", "period_end": "2026-02-01", "valid_until": "2026-01-01"},
-            "stop counting",
+            {"description": "x", "period_end": "2026-02-01", "valid_until": "2026-03-01"},
+            "result of a decision",
         ),
         ("evidence", "evidence:x1", {"description": "x", "period_end": "soon"}, "must be a date"),
         ("evidence", "evidence:x1", {"description": "x", "remark": "looks fine"}, "result of a decision"),

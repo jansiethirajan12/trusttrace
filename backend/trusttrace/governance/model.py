@@ -9,6 +9,10 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 from datetime import date
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .controls.model import ControlTest
 
 LEVELS = ("low", "medium", "high", "critical")
 PEOPLE = frozenset({"employee", "contractor", "third-party"})
@@ -186,6 +190,9 @@ KINDS: dict[str, Kind] = {
                     ("continuous", "daily", "weekly", "monthly", "quarterly", "yearly", "per-event"),
                 ),
                 Field("evidence_needed", "What would show that it works"),
+                Field("category", "Category", "choice", CATEGORIES, required=False),
+                Field("scope", "What it is done for", required=False),
+                Field("testing", "How it is tested", required=False),
             ),
             ("control",),
         ),
@@ -200,8 +207,9 @@ KINDS: dict[str, Kind] = {
                 Field("description", "What it shows"),
                 Field("period_start", "Period from", "date", required=False),
                 Field("period_end", "Period to", "date", required=False),
-                Field("valid_until", "Counts until", "date", required=False),
+                Field("valid_until", "Counts until", "date", required=False, decided=True),
                 Field("remark", "Result of the review", required=False, decided=True),
+                Field("due", "Wanted by", "date", required=False),
             ),
             ("evidence",),
         ),
@@ -352,6 +360,7 @@ class Register:
     records: dict[str, Record]
     links: tuple[Link, ...]  # only those that apply now
     owners: tuple[Ownership, ...]  # past and present
+    tests: tuple[ControlTest, ...] = ()  # of controls, oldest first
 
     @property
     def today(self) -> date:

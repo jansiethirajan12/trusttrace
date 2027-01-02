@@ -455,7 +455,7 @@
    "id": "risk:release-error",
    "kind": "risk",
    "name": "A faulty version reaches payments",
-   "status": "identified",
+   "status": "assessed",
    "owners": {
     "risk": "human:katya-moreno"
    },
@@ -465,7 +465,7 @@
    "id": "risk:agent-excess-access",
    "kind": "risk",
    "name": "AI agent can do more than it needs",
-   "status": "identified",
+   "status": "assessed",
    "owners": {
     "risk": "human:sofia-lind"
    },
@@ -485,7 +485,7 @@
    "id": "risk:customer-data-disclosure",
    "kind": "risk",
    "name": "Customer data reaches a third party",
-   "status": "identified",
+   "status": "assessed",
    "owners": {
     "risk": "human:sofia-lind"
    },
@@ -505,7 +505,7 @@
    "id": "risk:messaging-outage",
    "kind": "risk",
    "name": "Messages to customers fail",
-   "status": "identified",
+   "status": "acceptance-expired",
    "owners": {
     "risk": "human:sofia-lind"
    },
@@ -515,7 +515,7 @@
    "id": "risk:privileged-misuse",
    "kind": "risk",
    "name": "Privileged access is misused",
-   "status": "identified",
+   "status": "in-treatment",
    "owners": {
     "risk": "human:henrik-solberg"
    },

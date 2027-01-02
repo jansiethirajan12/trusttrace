@@ -28,7 +28,7 @@ from .db.companies import check_snapshots, list_snapshots
 from .db.engine import connect, migrate
 from .governance.access.store import add_member
 from .governance.bank import ID as BANK
-from .governance.bank import add_access, seed_bank
+from .governance.bank import add_access, add_risks, seed_bank
 from .governance.store import Conflict, Unknown, organisations
 from .ledger.package import check_package
 from .seeding import SeedError, seed
@@ -49,8 +49,7 @@ def add_bank(engine: sa.Engine) -> list[str]:
     with engine.begin() as conn:
         if not any(o.id == BANK for o in organisations(conn)):
             return [seed_bank(conn)]
-        new = add_access(conn)
-        return [f"Added to Halden Bank: {new}"] if new else []
+        return [f"Added to Halden Bank: {new}" for new in (add_access(conn), add_risks(conn)) if new]
 
 
 def add_user(engine: sa.Engine, username: str, role: str) -> str:

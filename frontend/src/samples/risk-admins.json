@@ -1,0 +1,515 @@
+{
+ "id": "risk:privileged-misuse",
+ "name": "Privileged access is misused",
+ "category": "privileged-access",
+ "status": "in-treatment",
+ "owner": "Henrik Solberg",
+ "inherent": "high",
+ "residual": "moderate",
+ "appetite": "low",
+ "above": true,
+ "outdated": false,
+ "accepted_until": null,
+ "escalated": false,
+ "questions": 1,
+ "cause": "Administrators can change payment data directly",
+ "event": "A payment is changed without a second person",
+ "impact": "Financial loss and wrong balances",
+ "source": null,
+ "affects": [
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger"
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments"
+  }
+ ],
+ "reach": [
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger",
+   "kind": "application",
+   "route": [
+    "Core Ledger"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments",
+   "kind": "service",
+   "route": [
+    "Customer payments"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub",
+   "kind": "application",
+   "route": [
+    "Core Ledger",
+    "Payments Hub"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement",
+   "kind": "service",
+   "route": [
+    "Core Ledger",
+    "Daily settlement"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "route": [
+    "Core Ledger",
+    "Payments Hub",
+    "Customer Assist"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "route": [
+    "Core Ledger",
+    "Payments Hub",
+    "Customer Assist",
+    "Customer support"
+   ],
+   "certain": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "control:privileged-access-review",
+   "name": "Privileged access review",
+   "nature": "detective",
+   "status": "in-operation",
+   "standing": "evidence not settled",
+   "evidence": [
+    "Access review Q3 2026: incomplete"
+   ],
+   "possible": [
+    "failed",
+    "not-shown"
+   ]
+  },
+  {
+   "id": "control:four-eyes-release",
+   "name": "Two people release a payment change",
+   "nature": "preventive",
+   "status": "in-operation",
+   "standing": "evidence accepted",
+   "evidence": [
+    "Payment release records, November 2026: accepted"
+   ],
+   "possible": [
+    "effective",
+    "partly",
+    "failed",
+    "not-shown"
+   ]
+  }
+ ],
+ "current": {
+  "inherent": "high",
+  "residual": "moderate",
+  "why": [
+   "Likelihood is judged as 3 of 5, possible.",
+   "Impact counts as 4 of 5, major: the highest judgement decides (money and law).",
+   "Without controls, the matrix gives high.",
+   "Privileged access review lowers nothing: nobody has shown whether it works.",
+   "Two people release a payment change works as intended. It is preventive, so it lowers the likelihood by 2.",
+   "With controls, likelihood 1 and impact 4 give moderate."
+  ],
+  "id": 7,
+  "likelihood_after": 1,
+  "impact_after": 4,
+  "method": 2,
+  "scenario": "An administrator changes the account number of a payment in the database",
+  "likelihood": 3,
+  "likelihood_name": "possible",
+  "likelihood_reason": "The way is still open",
+  "impacts": {
+   "customers": 3,
+   "money": 4,
+   "law": 4,
+   "operations": 3
+  },
+  "impact_names": {
+   "customers": "serious",
+   "money": "major",
+   "law": "major",
+   "operations": "serious"
+  },
+  "impact_reason": "A single large payment would be enough",
+  "controls": [
+   {
+    "control": "control:privileged-access-review",
+    "name": "Privileged access review",
+    "nature": "detective",
+    "conclusion": "not-shown",
+    "meaning": "nobody has shown whether it works",
+    "reason": ""
+   },
+   {
+    "control": "control:four-eyes-release",
+    "name": "Two people release a payment change",
+    "nature": "preventive",
+    "conclusion": "effective",
+    "meaning": "works as intended",
+    "reason": "All 31 changes in November carry two different names"
+   }
+  ],
+  "person": "Jonas Feld",
+  "day": "2026-11-30",
+  "confirmed": true,
+  "decided_by": "Amara Diallo",
+  "decision_reason": "The records of November were accepted",
+  "decided_on": "2026-11-30"
+ },
+ "now": {
+  "outdated": [],
+  "rating": {
+   "inherent": "high",
+   "residual": "moderate",
+   "why": [
+    "Likelihood is judged as 3 of 5, possible.",
+    "Impact counts as 4 of 5, major: the highest judgement decides (money and law).",
+    "Without controls, the matrix gives high.",
+    "Privileged access review lowers nothing: nobody has shown whether it works.",
+    "Two people release a payment change works as intended. It is preventive, so it lowers the likelihood by 2.",
+    "With controls, likelihood 1 and impact 4 give moderate."
+   ]
+  }
+ },
+ "waiting": null,
+ "confirmers": [],
+ "treatment": {
+  "id": 2,
+  "kind": "reduce",
+  "plan": "Show that both controls work, and close the direct way into the database",
+  "rating": "high",
+  "until": null,
+  "proposed_by": "Henrik Solberg",
+  "proposed_on": "2026-10-22",
+  "agreed": true,
+  "decided_by": "Amara Diallo",
+  "decision_reason": "Both steps are needed",
+  "decided_on": "2026-10-26",
+  "ended_on": null,
+  "ended_because": null,
+  "actions": [
+   {
+    "id": 1,
+    "what": "Review the 8 privileged accounts that were left out",
+    "owner": "Jonas Feld",
+    "due": "2026-11-27",
+    "late": true,
+    "done_on": null,
+    "done_by": null,
+    "note": null,
+    "evidence": null,
+    "able": [
+     {
+      "id": "human:amara-diallo",
+      "name": "Amara Diallo"
+     },
+     {
+      "id": "human:henrik-solberg",
+      "name": "Henrik Solberg"
+     },
+     {
+      "id": "human:jonas-feld",
+      "name": "Jonas Feld"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "what": "Replace direct database access with a correction screen",
+    "owner": "Marek Dvorak",
+    "due": "2027-03-31",
+    "late": false,
+    "done_on": null,
+    "done_by": null,
+    "note": null,
+    "evidence": null,
+    "able": [
+     {
+      "id": "human:amara-diallo",
+      "name": "Amara Diallo"
+     },
+     {
+      "id": "human:henrik-solberg",
+      "name": "Henrik Solberg"
+     },
+     {
+      "id": "human:jonas-feld",
+      "name": "Jonas Feld"
+     },
+     {
+      "id": "human:marek-dvorak",
+      "name": "Marek Dvorak"
+     }
+    ]
+   }
+  ]
+ },
+ "proposal": null,
+ "deciders": [],
+ "advice": [
+  {
+   "what": "Get evidence for 'Privileged access review': a signed review of every privileged account for the quarter",
+   "would_give": "low"
+  }
+ ],
+ "obstacles": [
+  "it is still rated moderate, and the limit is low",
+  "not every action is done"
+ ],
+ "closers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "name": "NimbusReply assurance report 2025"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  }
+ ],
+ "past_assessments": [
+  {
+   "inherent": "high",
+   "residual": "high",
+   "why": [
+    "Likelihood is judged as 3 of 5, possible.",
+    "Impact counts as 4 of 5, major: the highest judgement decides (money and law).",
+    "Without controls, the matrix gives high.",
+    "Privileged access review lowers nothing: nobody has shown whether it works.",
+    "Two people release a payment change lowers nothing: nobody has shown whether it works.",
+    "So it stays high."
+   ],
+   "id": 4,
+   "likelihood_after": 3,
+   "impact_after": 4,
+   "method": 2,
+   "scenario": "An administrator changes the account number of a payment in the database",
+   "likelihood": 3,
+   "likelihood_name": "possible",
+   "likelihood_reason": "The way is open, and only few people know it",
+   "impacts": {
+    "customers": 3,
+    "money": 4,
+    "law": 4,
+    "operations": 3
+   },
+   "impact_names": {
+    "customers": "serious",
+    "money": "major",
+    "law": "major",
+    "operations": "serious"
+   },
+   "impact_reason": "A single large payment would be enough",
+   "controls": [
+    {
+     "control": "control:privileged-access-review",
+     "name": "Privileged access review",
+     "nature": "detective",
+     "conclusion": "not-shown",
+     "meaning": "nobody has shown whether it works",
+     "reason": ""
+    },
+    {
+     "control": "control:four-eyes-release",
+     "name": "Two people release a payment change",
+     "nature": "preventive",
+     "conclusion": "not-shown",
+     "meaning": "nobody has shown whether it works",
+     "reason": ""
+    }
+   ],
+   "person": "Jonas Feld",
+   "day": "2026-10-19",
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "Both controls exist only on paper so far",
+   "decided_on": "2026-10-20"
+  }
+ ],
+ "past_treatments": [],
+ "open_questions": [
+  {
+   "rule": "action-overdue",
+   "nature": "overdue",
+   "record": "risk:privileged-misuse",
+   "kind": "risk",
+   "name": "Privileged access is misused",
+   "what": "'Review the 8 privileged accounts that were left out' was due on 2026-11-27.",
+   "why": "Until it is done, the risk is as big as before.",
+   "next": "Jonas Feld: finish it. If nothing is decided by 2027-01-26, it goes to Technology Risk.",
+   "involved": [
+    "human:jonas-feld"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "risk:privileged-misuse",
+   "other": "human:henrik-solberg",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "risk",
+    "owner": null
+   },
+   "after": {
+    "role": "risk",
+    "owner": "human:henrik-solberg",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:shared-admin-account",
+   "other": "risk:privileged-misuse",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "leaves-open",
+    "target": "risk:privileged-misuse",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "issue:incomplete-access-review",
+   "other": "risk:privileged-misuse",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "concerns",
+    "target": "risk:privileged-misuse",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:four-eyes-release",
+   "other": "risk:privileged-misuse",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:privileged-misuse",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:privileged-access-review",
+   "other": "risk:privileged-misuse",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:privileged-misuse",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:privileged-misuse",
+   "other": "service:customer-payments",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "service:customer-payments",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:privileged-misuse",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "risk:privileged-misuse",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Privileged access is misused",
+    "status": "identified",
+    "category": "privileged-access",
+    "cause": "Administrators can change payment data directly",
+    "event": "A payment is changed without a second person",
+    "impact": "Financial loss and wrong balances"
+   }
+  }
+ ]
+}

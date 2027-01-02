@@ -1,0 +1,432 @@
+{
+ "id": "risk:agent-excess-access",
+ "name": "AI agent can do more than it needs",
+ "category": "ai-and-automation",
+ "status": "assessed",
+ "owner": "Sofia Lind",
+ "inherent": "high",
+ "residual": "high",
+ "appetite": "moderate",
+ "above": true,
+ "outdated": false,
+ "accepted_until": null,
+ "escalated": true,
+ "questions": 1,
+ "cause": "The Customer Assist agent works with rights that were given for testing",
+ "event": "The agent, or somebody who steers it, changes or reveals customer data",
+ "impact": "Wrong payments, disclosed data and loss of trust",
+ "source": null,
+ "affects": [
+  {
+   "id": "agent:customer-assist",
+   "name": "Customer Assist agent"
+  },
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile"
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub"
+  },
+  {
+   "id": "project:digital-payments-transformation",
+   "name": "Digital Payments Transformation"
+  }
+ ],
+ "reach": [
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile",
+   "kind": "application",
+   "route": [
+    "Customer Profile"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub",
+   "kind": "application",
+   "route": [
+    "Payments Hub"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "route": [
+    "Customer Assist agent",
+    "Customer Assist"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Customer payments"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "route": [
+    "Customer Profile",
+    "Customer support"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Daily settlement"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger",
+   "kind": "application",
+   "route": [
+    "Digital Payments Transformation",
+    "Payments Hub account",
+    "Core Ledger"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen",
+   "kind": "application",
+   "route": [
+    "Digital Payments Transformation",
+    "Payments Hub account",
+    "Fraud Screen"
+   ],
+   "certain": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "control:agent-tool-limits",
+   "name": "Limits for what the agent may do",
+   "nature": "preventive",
+   "status": "proposed",
+   "standing": "no evidence",
+   "evidence": [],
+   "possible": []
+  },
+  {
+   "id": "control:conversation-sampling",
+   "name": "Sample check of agent conversations",
+   "nature": "detective",
+   "status": "in-operation",
+   "standing": "evidence not settled",
+   "evidence": [
+    "Conversation sample, week 47: submitted"
+   ],
+   "possible": [
+    "failed",
+    "not-shown"
+   ]
+  }
+ ],
+ "current": {
+  "inherent": "high",
+  "residual": "high",
+  "why": [
+   "Likelihood is judged as 4 of 5, likely.",
+   "Impact counts as 4 of 5, major: the highest judgement decides (customers, money and law).",
+   "Without controls, the matrix gives high.",
+   "Sample check of agent conversations lowers nothing: nobody has shown whether it works.",
+   "So it stays high."
+  ],
+  "id": 5,
+  "likelihood_after": 4,
+  "impact_after": 4,
+  "method": 2,
+  "scenario": "A customer talks the agent into changing contact data, and then into a refund",
+  "likelihood": 4,
+  "likelihood_name": "likely",
+  "likelihood_reason": "The agent can do it today, and manipulating such agents is well known",
+  "impacts": {
+   "customers": 4,
+   "money": 4,
+   "law": 4,
+   "operations": 2
+  },
+  "impact_names": {
+   "customers": "major",
+   "money": "major",
+   "law": "major",
+   "operations": "limited"
+  },
+  "impact_reason": "Customers, money and personal data are all within its reach",
+  "controls": [
+   {
+    "control": "control:conversation-sampling",
+    "name": "Sample check of agent conversations",
+    "nature": "detective",
+    "conclusion": "not-shown",
+    "meaning": "nobody has shown whether it works",
+    "reason": ""
+   }
+  ],
+  "person": "Jonas Feld",
+  "day": "2026-11-10",
+  "confirmed": true,
+  "decided_by": "Amara Diallo",
+  "decision_reason": "The rights were checked and are as described",
+  "decided_on": "2026-11-12"
+ },
+ "now": {
+  "outdated": [],
+  "rating": {
+   "inherent": "high",
+   "residual": "high",
+   "why": [
+    "Likelihood is judged as 4 of 5, likely.",
+    "Impact counts as 4 of 5, major: the highest judgement decides (customers, money and law).",
+    "Without controls, the matrix gives high.",
+    "Sample check of agent conversations lowers nothing: nobody has shown whether it works.",
+    "So it stays high."
+   ]
+  }
+ },
+ "waiting": null,
+ "confirmers": [],
+ "treatment": null,
+ "proposal": null,
+ "deciders": [],
+ "advice": [
+  {
+   "what": "Customer Assist agent: Remove one half, or have security agree to a control that makes up for it.",
+   "would_give": null
+  },
+  {
+   "what": "Put 'Limits for what the agent may do' into operation, and show that it works",
+   "would_give": "moderate"
+  },
+  {
+   "what": "Get evidence for 'Sample check of agent conversations': the weekly sample with its result",
+   "would_give": "moderate"
+  }
+ ],
+ "obstacles": [
+  "it is still rated high, and the limit is moderate"
+ ],
+ "closers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "name": "NimbusReply assurance report 2025"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  }
+ ],
+ "past_assessments": [],
+ "past_treatments": [],
+ "open_questions": [
+  {
+   "rule": "no-treatment",
+   "nature": "contradiction",
+   "record": "risk:agent-excess-access",
+   "kind": "risk",
+   "name": "AI agent can do more than it needs",
+   "what": "It is rated high, and the limit for ai and automation is moderate. Nothing has been decided about it.",
+   "why": "A known risk above the limit needs a decision, even if the decision is to live with it for a while.",
+   "next": "Escalate to Technology Risk: 19 days have passed, and the method allows 14.",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "risk:agent-excess-access",
+   "other": "human:sofia-lind",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "risk",
+    "owner": null
+   },
+   "after": {
+    "role": "risk",
+    "owner": "human:sofia-lind",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:agent-without-limits",
+   "other": "risk:agent-excess-access",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "leaves-open",
+    "target": "risk:agent-excess-access",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "issue:agent-test-rights",
+   "other": "risk:agent-excess-access",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "concerns",
+    "target": "risk:agent-excess-access",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:conversation-sampling",
+   "other": "risk:agent-excess-access",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:agent-excess-access",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:agent-tool-limits",
+   "other": "risk:agent-excess-access",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:agent-excess-access",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:agent-excess-access",
+   "other": "project:digital-payments-transformation",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "project:digital-payments-transformation",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:agent-excess-access",
+   "other": "app:payments-hub",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:payments-hub",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:agent-excess-access",
+   "other": "app:customer-profile",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:customer-profile",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:agent-excess-access",
+   "other": "agent:customer-assist",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "agent:customer-assist",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "risk:agent-excess-access",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "AI agent can do more than it needs",
+    "status": "identified",
+    "category": "ai-and-automation",
+    "cause": "The Customer Assist agent works with rights that were given for testing",
+    "event": "The agent, or somebody who steers it, changes or reveals customer data",
+    "impact": "Wrong payments, disclosed data and loss of trust"
+   }
+  }
+ ]
+}

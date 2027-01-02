@@ -1,0 +1,365 @@
+{
+ "id": "risk:messaging-outage",
+ "name": "Messages to customers fail",
+ "category": "third-party",
+ "status": "acceptance-expired",
+ "owner": "Sofia Lind",
+ "inherent": "high",
+ "residual": "high",
+ "appetite": "moderate",
+ "above": true,
+ "outdated": true,
+ "accepted_until": "2026-11-20",
+ "escalated": false,
+ "questions": 2,
+ "cause": "All text messages go through CallBridge",
+ "event": "CallBridge is unavailable for hours",
+ "impact": "Customers cannot confirm payments",
+ "source": null,
+ "affects": [
+  {
+   "id": "vendor:callbridge",
+   "name": "CallBridge"
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments"
+  }
+ ],
+ "reach": [
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments",
+   "kind": "service",
+   "route": [
+    "Customer payments"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "route": [
+    "CallBridge",
+    "Customer Assist"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub",
+   "kind": "application",
+   "route": [
+    "CallBridge",
+    "Digital Payments Transformation",
+    "Payments Hub"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "route": [
+    "CallBridge",
+    "Customer Assist",
+    "Customer support"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger",
+   "kind": "application",
+   "route": [
+    "CallBridge",
+    "Digital Payments Transformation",
+    "Payments Hub account",
+    "Core Ledger"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile",
+   "kind": "application",
+   "route": [
+    "CallBridge",
+    "Digital Payments Transformation",
+    "Customer Assist agent",
+    "Customer Profile"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen",
+   "kind": "application",
+   "route": [
+    "CallBridge",
+    "Digital Payments Transformation",
+    "Payments Hub account",
+    "Fraud Screen"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement",
+   "kind": "service",
+   "route": [
+    "CallBridge",
+    "Digital Payments Transformation",
+    "Payments Hub",
+    "Daily settlement"
+   ],
+   "certain": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "control:supplier-assurance",
+   "name": "Yearly supplier assessment",
+   "nature": "detective",
+   "status": "in-operation",
+   "standing": "evidence not settled",
+   "evidence": [
+    "NimbusReply assurance report 2025: expired"
+   ],
+   "possible": [
+    "failed",
+    "not-shown"
+   ]
+  }
+ ],
+ "current": {
+  "inherent": "high",
+  "residual": "high",
+  "why": [
+   "Likelihood is judged as 4 of 5, likely.",
+   "Impact counts as 3 of 5, serious: the highest judgement decides (customers and operations).",
+   "Without controls, the matrix gives high.",
+   "No control in operation is connected, so nothing lowers it.",
+   "So it stays high."
+  ],
+  "id": 2,
+  "likelihood_after": 4,
+  "impact_after": 3,
+  "method": 2,
+  "scenario": "CallBridge is down for an afternoon, and no customer can confirm a payment",
+  "likelihood": 4,
+  "likelihood_name": "likely",
+  "likelihood_reason": "It happened once in each of the last two years",
+  "impacts": {
+   "customers": 3,
+   "money": 2,
+   "law": 1,
+   "operations": 3
+  },
+  "impact_names": {
+   "customers": "serious",
+   "money": "limited",
+   "law": "minor",
+   "operations": "serious"
+  },
+  "impact_reason": "Many customers wait, but nothing is lost",
+  "controls": [],
+  "person": "Lukas Brandt",
+  "day": "2026-09-21",
+  "confirmed": true,
+  "decided_by": "Sofia Lind",
+  "decision_reason": "Matches our experience",
+  "decided_on": "2026-09-22"
+ },
+ "now": {
+  "outdated": [
+   "Yearly supplier assessment was added and has not been judged"
+  ],
+  "rating": {
+   "inherent": "high",
+   "residual": "high",
+   "why": [
+    "Likelihood is judged as 4 of 5, likely.",
+    "Impact counts as 3 of 5, serious: the highest judgement decides (customers and operations).",
+    "Without controls, the matrix gives high.",
+    "Yearly supplier assessment lowers nothing: nobody has shown whether it works.",
+    "So it stays high."
+   ]
+  }
+ },
+ "waiting": null,
+ "confirmers": [],
+ "treatment": {
+  "id": 1,
+  "kind": "accept",
+  "plan": "A second provider costs more than an afternoon without messages. We look again in November",
+  "rating": "high",
+  "until": "2026-11-20",
+  "proposed_by": "Sofia Lind",
+  "proposed_on": "2026-09-22",
+  "agreed": true,
+  "decided_by": "Amara Diallo",
+  "decision_reason": "For this time only",
+  "decided_on": "2026-09-23",
+  "ended_on": null,
+  "ended_because": null,
+  "actions": []
+ },
+ "proposal": null,
+ "deciders": [],
+ "advice": [
+  {
+   "what": "Get evidence for 'Yearly supplier assessment': the supplier's assurance report, with our assessment of it",
+   "would_give": "low"
+  }
+ ],
+ "obstacles": [
+  "the rating is out of date: Yearly supplier assessment was added and has not been judged",
+  "it is still rated high, and the limit is moderate"
+ ],
+ "closers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "name": "NimbusReply assurance report 2025"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  }
+ ],
+ "past_assessments": [],
+ "past_treatments": [],
+ "open_questions": [
+  {
+   "rule": "acceptance-expired",
+   "nature": "overdue",
+   "record": "risk:messaging-outage",
+   "kind": "risk",
+   "name": "Messages to customers fail",
+   "what": "It was accepted until 2026-11-20. It is still there, and still rated high.",
+   "why": "An acceptance ends by itself and is never renewed by silence.",
+   "next": "Sofia Lind: reduce it, or ask for a new decision. If nothing is decided by 2026-12-04, it goes to Technology Risk.",
+   "involved": []
+  },
+  {
+   "rule": "rating-out-of-date",
+   "nature": "overdue",
+   "record": "risk:messaging-outage",
+   "kind": "risk",
+   "name": "Messages to customers fail",
+   "what": "It is rated high, but Yearly supplier assessment was added and has not been judged. The same judgements would give high today.",
+   "why": "Decisions would rest on something that is no longer so.",
+   "next": "Assess it again.",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "risk:messaging-outage",
+   "other": "human:sofia-lind",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "risk",
+    "owner": null
+   },
+   "after": {
+    "role": "risk",
+    "owner": "human:sofia-lind",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:supplier-assurance",
+   "other": "risk:messaging-outage",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:messaging-outage",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:messaging-outage",
+   "other": "service:customer-payments",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "service:customer-payments",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:messaging-outage",
+   "other": "vendor:callbridge",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "vendor:callbridge",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "risk:messaging-outage",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Messages to customers fail",
+    "status": "identified",
+    "category": "third-party",
+    "cause": "All text messages go through CallBridge",
+    "event": "CallBridge is unavailable for hours",
+    "impact": "Customers cannot confirm payments"
+   }
+  }
+ ]
+}

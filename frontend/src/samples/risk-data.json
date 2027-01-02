@@ -1,0 +1,402 @@
+{
+ "id": "risk:customer-data-disclosure",
+ "name": "Customer data reaches a third party",
+ "category": "data-protection",
+ "status": "assessed",
+ "owner": "Sofia Lind",
+ "inherent": "high",
+ "residual": "moderate",
+ "appetite": "low",
+ "above": true,
+ "outdated": true,
+ "accepted_until": null,
+ "escalated": true,
+ "questions": 2,
+ "cause": "Conversations with customers are processed by NimbusReply",
+ "event": "Personal data is stored or used outside the agreement",
+ "impact": "Harm to customers and proceedings by the authority",
+ "source": null,
+ "affects": [
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist"
+  },
+  {
+   "id": "vendor:nimbusreply",
+   "name": "NimbusReply"
+  }
+ ],
+ "reach": [
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "route": [
+    "Customer Assist"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "route": [
+    "Customer Assist",
+    "Customer support"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub",
+   "kind": "application",
+   "route": [
+    "NimbusReply",
+    "Digital Payments Transformation",
+    "Payments Hub"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger",
+   "kind": "application",
+   "route": [
+    "NimbusReply",
+    "Digital Payments Transformation",
+    "Payments Hub account",
+    "Core Ledger"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile",
+   "kind": "application",
+   "route": [
+    "NimbusReply",
+    "Digital Payments Transformation",
+    "Customer Assist agent",
+    "Customer Profile"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen",
+   "kind": "application",
+   "route": [
+    "NimbusReply",
+    "Digital Payments Transformation",
+    "Payments Hub account",
+    "Fraud Screen"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments",
+   "kind": "service",
+   "route": [
+    "NimbusReply",
+    "Digital Payments Transformation",
+    "Payments Hub",
+    "Customer payments"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement",
+   "kind": "service",
+   "route": [
+    "NimbusReply",
+    "Digital Payments Transformation",
+    "Payments Hub",
+    "Daily settlement"
+   ],
+   "certain": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "control:conversation-sampling",
+   "name": "Sample check of agent conversations",
+   "nature": "detective",
+   "status": "in-operation",
+   "standing": "evidence not settled",
+   "evidence": [
+    "Conversation sample, week 47: submitted"
+   ],
+   "possible": [
+    "failed",
+    "not-shown"
+   ]
+  },
+  {
+   "id": "control:supplier-assurance",
+   "name": "Yearly supplier assessment",
+   "nature": "detective",
+   "status": "in-operation",
+   "standing": "evidence not settled",
+   "evidence": [
+    "NimbusReply assurance report 2025: expired"
+   ],
+   "possible": [
+    "failed",
+    "not-shown"
+   ]
+  }
+ ],
+ "current": {
+  "inherent": "high",
+  "residual": "moderate",
+  "why": [
+   "Likelihood is judged as 3 of 5, possible.",
+   "Impact counts as 4 of 5, major: the highest judgement decides (law).",
+   "Without controls, the matrix gives high.",
+   "Yearly supplier assessment works as intended. It is detective, so it lowers the impact by 2.",
+   "With controls, likelihood 3 and impact 2 give moderate."
+  ],
+  "id": 1,
+  "likelihood_after": 3,
+  "impact_after": 2,
+  "method": 1,
+  "scenario": "NimbusReply keeps conversations longer than agreed, and somebody reads them",
+  "likelihood": 3,
+  "likelihood_name": "possible",
+  "likelihood_reason": "Suppliers of this kind had two known cases in three years",
+  "impacts": {
+   "customers": 3,
+   "money": 2,
+   "law": 4,
+   "operations": 1
+  },
+  "impact_names": {
+   "customers": "serious",
+   "money": "limited",
+   "law": "major",
+   "operations": "minor"
+  },
+  "impact_reason": "The authority would have to be told",
+  "controls": [
+   {
+    "control": "control:supplier-assurance",
+    "name": "Yearly supplier assessment",
+    "nature": "detective",
+    "conclusion": "effective",
+    "meaning": "works as intended",
+    "reason": "The assurance report 2025 shows no exception"
+   }
+  ],
+  "person": "Lukas Brandt",
+  "day": "2026-05-11",
+  "confirmed": true,
+  "decided_by": "Sofia Lind",
+  "decision_reason": "Agrees with what the supplier told us",
+  "decided_on": "2026-05-18"
+ },
+ "now": {
+  "outdated": [
+   "Yearly supplier assessment was judged 'effective', and its evidence no longer counts",
+   "Sample check of agent conversations was added and has not been judged",
+   "it was rated with version 1 of the method, while version 2 applies",
+   "a risk rated moderate is looked at again after 180 days, which was on 2026-11-14"
+  ],
+  "rating": {
+   "inherent": "high",
+   "residual": "high",
+   "why": [
+    "Likelihood is judged as 3 of 5, possible.",
+    "Impact counts as 4 of 5, major: the highest judgement decides (law).",
+    "Without controls, the matrix gives high.",
+    "Yearly supplier assessment lowers nothing: nobody has shown whether it works.",
+    "Sample check of agent conversations lowers nothing: nobody has shown whether it works.",
+    "So it stays high."
+   ]
+  }
+ },
+ "waiting": null,
+ "confirmers": [],
+ "treatment": null,
+ "proposal": null,
+ "deciders": [],
+ "advice": [
+  {
+   "what": "Get evidence for 'Sample check of agent conversations': the weekly sample with its result",
+   "would_give": "moderate"
+  },
+  {
+   "what": "Get evidence for 'Yearly supplier assessment': the supplier's assurance report, with our assessment of it",
+   "would_give": "moderate"
+  }
+ ],
+ "obstacles": [
+  "the rating is out of date: Yearly supplier assessment was judged 'effective', and its evidence no longer counts",
+  "the rating is out of date: Sample check of agent conversations was added and has not been judged",
+  "the rating is out of date: it was rated with version 1 of the method, while version 2 applies",
+  "the rating is out of date: a risk rated moderate is looked at again after 180 days, which was on 2026-11-14",
+  "it is still rated moderate, and the limit is low"
+ ],
+ "closers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "name": "NimbusReply assurance report 2025"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  }
+ ],
+ "past_assessments": [],
+ "past_treatments": [],
+ "open_questions": [
+  {
+   "rule": "no-treatment",
+   "nature": "contradiction",
+   "record": "risk:customer-data-disclosure",
+   "kind": "risk",
+   "name": "Customer data reaches a third party",
+   "what": "It is rated moderate, and the limit for data protection is low. Nothing has been decided about it.",
+   "why": "A known risk above the limit needs a decision, even if the decision is to live with it for a while.",
+   "next": "Escalate to Technology Risk: 197 days have passed, and the method allows 60.",
+   "involved": []
+  },
+  {
+   "rule": "rating-out-of-date",
+   "nature": "overdue",
+   "record": "risk:customer-data-disclosure",
+   "kind": "risk",
+   "name": "Customer data reaches a third party",
+   "what": "It is rated moderate, but Yearly supplier assessment was judged 'effective', and its evidence no longer counts; Sample check of agent conversations was added and has not been judged; it was rated with version 1 of the method, while version 2 applies; a risk rated moderate is looked at again after 180 days, which was on 2026-11-14. The same judgements would give high today.",
+   "why": "Decisions would rest on something that is no longer so.",
+   "next": "Assess it again.",
+   "involved": [
+    "control:supplier-assurance"
+   ]
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "risk:customer-data-disclosure",
+   "other": "human:sofia-lind",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "risk",
+    "owner": null
+   },
+   "after": {
+    "role": "risk",
+    "owner": "human:sofia-lind",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:supplier-assurance",
+   "other": "risk:customer-data-disclosure",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:customer-data-disclosure",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:conversation-sampling",
+   "other": "risk:customer-data-disclosure",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:customer-data-disclosure",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:customer-data-disclosure",
+   "other": "vendor:nimbusreply",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "vendor:nimbusreply",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:customer-data-disclosure",
+   "other": "app:customer-assist",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:customer-assist",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "risk:customer-data-disclosure",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Customer data reaches a third party",
+    "status": "identified",
+    "category": "data-protection",
+    "cause": "Conversations with customers are processed by NimbusReply",
+    "event": "Personal data is stored or used outside the agreement",
+    "impact": "Harm to customers and proceedings by the authority"
+   }
+  }
+ ]
+}

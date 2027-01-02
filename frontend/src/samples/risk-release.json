@@ -1,0 +1,289 @@
+{
+ "id": "risk:release-error",
+ "name": "A faulty version reaches payments",
+ "category": "change-and-project",
+ "status": "assessed",
+ "owner": "Katya Moreno",
+ "inherent": "high",
+ "residual": "moderate",
+ "appetite": "moderate",
+ "above": false,
+ "outdated": false,
+ "accepted_until": null,
+ "escalated": false,
+ "questions": 0,
+ "cause": "New versions are installed by one automatic runner",
+ "event": "An untested version is installed",
+ "impact": "Payments stop or are processed twice",
+ "source": null,
+ "affects": [
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub"
+  },
+  {
+   "id": "wl:release-runner",
+   "name": "Release runner"
+  }
+ ],
+ "reach": [
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub",
+   "kind": "application",
+   "route": [
+    "Payments Hub"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "route": [
+    "Payments Hub",
+    "Customer Assist"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Customer payments"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Daily settlement"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Customer Assist",
+    "Customer support"
+   ],
+   "certain": true
+  }
+ ],
+ "controls": [
+  {
+   "id": "control:release-approval",
+   "name": "Approval before a release",
+   "nature": "preventive",
+   "status": "in-operation",
+   "standing": "evidence accepted",
+   "evidence": [
+    "Release approvals Q3 2026: accepted"
+   ],
+   "possible": [
+    "effective",
+    "partly",
+    "failed",
+    "not-shown"
+   ]
+  }
+ ],
+ "current": {
+  "inherent": "high",
+  "residual": "moderate",
+  "why": [
+   "Likelihood is judged as 3 of 5, possible.",
+   "Impact counts as 4 of 5, major: the highest judgement decides (operations).",
+   "Without controls, the matrix gives high.",
+   "Approval before a release works as intended. It is preventive, so it lowers the likelihood by 2.",
+   "With controls, likelihood 1 and impact 4 give moderate."
+  ],
+  "id": 3,
+  "likelihood_after": 1,
+  "impact_after": 4,
+  "method": 2,
+  "scenario": "A version with an error in rounding reaches payments on a Friday evening",
+  "likelihood": 3,
+  "likelihood_name": "possible",
+  "likelihood_reason": "One faulty version in two years was stopped late",
+  "impacts": {
+   "customers": 3,
+   "money": 3,
+   "law": 2,
+   "operations": 4
+  },
+  "impact_names": {
+   "customers": "serious",
+   "money": "serious",
+   "law": "limited",
+   "operations": "major"
+  },
+  "impact_reason": "Payments would stop for a day",
+  "controls": [
+   {
+    "control": "control:release-approval",
+    "name": "Approval before a release",
+    "nature": "preventive",
+    "conclusion": "effective",
+    "meaning": "works as intended",
+    "reason": "All 9 releases of the quarter had a test report and an approval"
+   }
+  ],
+  "person": "Tobias Renner",
+  "day": "2026-10-12",
+  "confirmed": true,
+  "decided_by": "Katya Moreno",
+  "decision_reason": "Agrees with the records of the quarter",
+  "decided_on": "2026-10-14"
+ },
+ "now": {
+  "outdated": [],
+  "rating": {
+   "inherent": "high",
+   "residual": "moderate",
+   "why": [
+    "Likelihood is judged as 3 of 5, possible.",
+    "Impact counts as 4 of 5, major: the highest judgement decides (operations).",
+    "Without controls, the matrix gives high.",
+    "Approval before a release works as intended. It is preventive, so it lowers the likelihood by 2.",
+    "With controls, likelihood 1 and impact 4 give moderate."
+   ]
+  }
+ },
+ "waiting": null,
+ "confirmers": [],
+ "treatment": null,
+ "proposal": null,
+ "deciders": [],
+ "advice": [],
+ "obstacles": [],
+ "closers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "name": "NimbusReply assurance report 2025"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  }
+ ],
+ "past_assessments": [],
+ "past_treatments": [],
+ "open_questions": [],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "risk:release-error",
+   "other": "human:katya-moreno",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "risk",
+    "owner": null
+   },
+   "after": {
+    "role": "risk",
+    "owner": "human:katya-moreno",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:release-approval",
+   "other": "risk:release-error",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:release-error",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:release-error",
+   "other": "wl:release-runner",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "wl:release-runner",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:release-error",
+   "other": "app:payments-hub",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:payments-hub",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "risk:release-error",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "A faulty version reaches payments",
+    "status": "identified",
+    "category": "change-and-project",
+    "cause": "New versions are installed by one automatic runner",
+    "event": "An untested version is installed",
+    "impact": "Payments stop or are processed twice"
+   }
+  }
+ ]
+}

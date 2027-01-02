@@ -1,0 +1,291 @@
+{
+ "id": "risk:cloud-concentration",
+ "name": "Critical payment systems share one cloud",
+ "category": "technology-dependency",
+ "status": "identified",
+ "owner": "Henrik Solberg",
+ "inherent": null,
+ "residual": null,
+ "appetite": "moderate",
+ "above": null,
+ "outdated": false,
+ "accepted_until": null,
+ "escalated": false,
+ "questions": 1,
+ "cause": "Payments Hub and Fraud Screen both run at Ostra Cloud",
+ "event": "Ostra Cloud fails as a whole",
+ "impact": "No payments, and no check for fraud",
+ "source": null,
+ "affects": [
+  {
+   "id": "vendor:ostra-cloud",
+   "name": "Ostra Cloud"
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub"
+  },
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen"
+  }
+ ],
+ "reach": [
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen",
+   "kind": "application",
+   "route": [
+    "Fraud Screen"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub",
+   "kind": "application",
+   "route": [
+    "Payments Hub"
+   ],
+   "certain": true
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "route": [
+    "Payments Hub",
+    "Customer Assist"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Customer payments"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Daily settlement"
+   ],
+   "certain": true
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "route": [
+    "Payments Hub",
+    "Customer Assist",
+    "Customer support"
+   ],
+   "certain": true
+  }
+ ],
+ "controls": [],
+ "current": null,
+ "now": null,
+ "waiting": {
+  "inherent": "high",
+  "residual": "high",
+  "why": [
+   "Likelihood is judged as 2 of 5, unlikely.",
+   "Impact counts as 5 of 5, severe: the highest judgement decides (customers and operations).",
+   "Without controls, the matrix gives high.",
+   "No control in operation is connected, so nothing lowers it.",
+   "So it stays high."
+  ],
+  "id": 6,
+  "likelihood_after": 2,
+  "impact_after": 5,
+  "method": 2,
+  "scenario": "Ostra Cloud loses its main site, and Payments Hub and Fraud Screen stop together",
+  "likelihood": 2,
+  "likelihood_name": "unlikely",
+  "likelihood_reason": "No such case is known at Ostra Cloud, but others had them",
+  "impacts": {
+   "customers": 5,
+   "money": 4,
+   "law": 4,
+   "operations": 5
+  },
+  "impact_names": {
+   "customers": "severe",
+   "money": "major",
+   "law": "major",
+   "operations": "severe"
+  },
+  "impact_reason": "No payments at all",
+  "controls": [],
+  "person": "Henrik Solberg",
+  "day": "2026-11-27",
+  "confirmed": null,
+  "decided_by": null,
+  "decision_reason": null,
+  "decided_on": null
+ },
+ "confirmers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "treatment": null,
+ "proposal": null,
+ "deciders": [],
+ "advice": [
+  {
+   "what": "Name or introduce a control. None is connected",
+   "would_give": null
+  }
+ ],
+ "obstacles": [
+  "it has no confirmed rating"
+ ],
+ "closers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "name": "NimbusReply assurance report 2025"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  }
+ ],
+ "past_assessments": [],
+ "past_treatments": [],
+ "open_questions": [
+  {
+   "rule": "assessment-waiting",
+   "nature": "missing",
+   "record": "risk:cloud-concentration",
+   "kind": "risk",
+   "name": "Critical payment systems share one cloud",
+   "what": "Henrik Solberg rated it high on 2026-11-27, and nobody has confirmed it.",
+   "why": "One person's judgement does not count until somebody else has looked at it.",
+   "next": "Amara Diallo or Jonas Feld: confirm or reject it.",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "risk:cloud-concentration",
+   "other": "human:henrik-solberg",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "risk",
+    "owner": null
+   },
+   "after": {
+    "role": "risk",
+    "owner": "human:henrik-solberg",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:cloud-concentration",
+   "other": "app:fraud-screen",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:fraud-screen",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:cloud-concentration",
+   "other": "app:payments-hub",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:payments-hub",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:cloud-concentration",
+   "other": "vendor:ostra-cloud",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "vendor:ostra-cloud",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "risk:cloud-concentration",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Critical payment systems share one cloud",
+    "status": "identified",
+    "category": "technology-dependency",
+    "cause": "Payments Hub and Fraud Screen both run at Ostra Cloud",
+    "event": "Ostra Cloud fails as a whole",
+    "impact": "No payments, and no check for fraud"
+   }
+  }
+ ]
+}

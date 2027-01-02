@@ -141,3 +141,19 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | `POST /governance/{org}/access/reviews` | Start a review: every privileged access, or all access, has to be confirmed or removed by a day. | - | analyst, admin |
 | `POST /governance/{org}/access/reviews/entries/{id}/decision` | Keep or remove one access in a review. Removing ends it at once. | - | analyst, admin |
 | `POST /governance/{org}/access/reviews/{id}/close` | Close a review. Refused while a decision is missing. | - | analyst, admin |
+
+## Technology risk
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /governance/{org}/risks` | Every risk with its two ratings and its limit, what does not fit, access findings, and every version of the method. | - | viewer, analyst, admin |
+| `POST /governance/{org}/risks` | Register a risk together with what it would affect and who answers for it. It has no rating yet. | - | analyst, admin |
+| `GET /governance/{org}/risks/{id}` | One risk: what it would touch, its controls, both ratings with every step of the calculation, treatment and history. | - | viewer, analyst, admin |
+| `POST /governance/{org}/risks/{id}/preview` | What these judgements would give with the present method. Stores nothing. | - | viewer, analyst, admin |
+| `POST /governance/{org}/risks/{id}/assessments` | Judge a risk. The rating is calculated, and counts as soon as somebody else has confirmed it. | - | analyst, admin |
+| `POST /governance/{org}/risks/assessments/{id}/decision` | Confirm or reject the judgements of somebody else. | - | analyst, admin |
+| `POST /governance/{org}/risks/{id}/treatments` | Propose how to treat a risk. Accepting it has a last day; everything else has actions with an owner and a date. | - | analyst, admin |
+| `POST /governance/{org}/risks/treatments/{id}/decision` | Agree to a treatment or refuse it. Accepting a risk takes somebody who is entitled for its rating. | - | analyst, admin |
+| `POST /governance/{org}/risks/actions/{id}/done` | Say that an action is done. The rating stays until somebody assesses the risk again. | - | analyst, admin |
+| `POST /governance/{org}/risks/{id}/close` | Close a risk that was shown to be within the limit. Refused for an accepted, outdated or unproven one. | - | analyst, admin |
+| `POST /governance/{org}/risks/method/versions` | Write a new version of the method. Only administrators. Old ratings keep the version they were made with. | - | admin |

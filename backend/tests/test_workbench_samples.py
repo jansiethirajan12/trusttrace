@@ -37,7 +37,11 @@ def collect(viewer, analyst) -> dict[str, object]:
         "application": BANK + "/records/app:core-ledger", "application-trace": BANK + "/records/svc:report-export/trace",
         "access": BANK + "/access", "access-identity": BANK + "/access/identities/agent:customer-assist",
         "access-plan": BANK + "/access/identities/human:priya-nair/plan?role=role:platform-operations",
-        "access-leaving": BANK + "/access/identities/human:katya-moreno/plan?leaving=true"}
+        "access-leaving": BANK + "/access/identities/human:katya-moreno/plan?leaving=true",
+        "risks": BANK + "/risks", "risk-agent": BANK + "/risks/risk:agent-excess-access",
+        "risk-admins": BANK + "/risks/risk:privileged-misuse", "risk-data": BANK + "/risks/risk:customer-data-disclosure",
+        "risk-cloud": BANK + "/risks/risk:cloud-concentration", "risk-dormant": BANK + "/risks/risk:dormant-accounts",
+        "risk-release": BANK + "/risks/risk:release-error", "risk-messages": BANK + "/risks/risk:messaging-outage"}
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
     first = next(i for i in answers["issues"] if i["identity"] == AGENT["identity"])
     answers["issue"] = viewer.get(f"/issues/{first['id']}").json()
@@ -56,7 +60,7 @@ def collect(viewer, analyst) -> dict[str, object]:
     answers["experiment"]["fingerprint"] = FIXED
     for i, snapshot in enumerate(answers["snapshots"]):
         snapshot["stored_at"] = f"2026-12-01T0{9 - i}:00:00Z"
-    for entry in answers["application"]["history"]:
+    for entry in [h for k, v in answers.items() if k == "application" or k.startswith("risk-") for h in v["history"]]:
         entry["at"] = "2026-12-01T09:00:00Z"
     # The ledger notes the real time, which also changes every hash. Everything else is the same on every run
     answers["findings"] = answers["findings"][:1]

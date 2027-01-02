@@ -1,0 +1,893 @@
+{
+ "organisation": {
+  "id": "halden-bank",
+  "name": "Halden Bank",
+  "about": "A fictional bank that replaces its payment platform",
+  "today": "2026-12-01",
+  "fixed_day": true
+ },
+ "acting_as": null,
+ "may_choose": true,
+ "actors": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo",
+   "department": "Technology Risk"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik",
+   "department": "Payments"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "department": "Technology Operations"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld",
+   "department": "Information Security"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno",
+   "department": "Payments"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt",
+   "department": "Third-Party Management"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak",
+   "department": "Technology Operations"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair",
+   "department": "Payments"
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind",
+   "department": "Customer Service"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner",
+   "department": "Change Delivery"
+  }
+ ],
+ "risks": [
+  {
+   "id": "risk:release-error",
+   "name": "A faulty version reaches payments",
+   "category": "change-and-project",
+   "status": "assessed",
+   "owner": "Katya Moreno",
+   "inherent": "high",
+   "residual": "moderate",
+   "appetite": "moderate",
+   "above": false,
+   "outdated": false,
+   "accepted_until": null,
+   "escalated": false,
+   "questions": 0
+  },
+  {
+   "id": "risk:agent-excess-access",
+   "name": "AI agent can do more than it needs",
+   "category": "ai-and-automation",
+   "status": "assessed",
+   "owner": "Sofia Lind",
+   "inherent": "high",
+   "residual": "high",
+   "appetite": "moderate",
+   "above": true,
+   "outdated": false,
+   "accepted_until": null,
+   "escalated": true,
+   "questions": 1
+  },
+  {
+   "id": "risk:cloud-concentration",
+   "name": "Critical payment systems share one cloud",
+   "category": "technology-dependency",
+   "status": "identified",
+   "owner": "Henrik Solberg",
+   "inherent": null,
+   "residual": null,
+   "appetite": "moderate",
+   "above": null,
+   "outdated": false,
+   "accepted_until": null,
+   "escalated": false,
+   "questions": 1
+  },
+  {
+   "id": "risk:customer-data-disclosure",
+   "name": "Customer data reaches a third party",
+   "category": "data-protection",
+   "status": "assessed",
+   "owner": "Sofia Lind",
+   "inherent": "high",
+   "residual": "moderate",
+   "appetite": "low",
+   "above": true,
+   "outdated": true,
+   "accepted_until": null,
+   "escalated": true,
+   "questions": 2
+  },
+  {
+   "id": "risk:dormant-accounts",
+   "name": "Forgotten accounts are taken over",
+   "category": "identity-and-access",
+   "status": "identified",
+   "owner": "Jonas Feld",
+   "inherent": null,
+   "residual": null,
+   "appetite": "moderate",
+   "above": null,
+   "outdated": false,
+   "accepted_until": null,
+   "escalated": false,
+   "questions": 1
+  },
+  {
+   "id": "risk:messaging-outage",
+   "name": "Messages to customers fail",
+   "category": "third-party",
+   "status": "acceptance-expired",
+   "owner": "Sofia Lind",
+   "inherent": "high",
+   "residual": "high",
+   "appetite": "moderate",
+   "above": true,
+   "outdated": true,
+   "accepted_until": "2026-11-20",
+   "escalated": false,
+   "questions": 2
+  },
+  {
+   "id": "risk:privileged-misuse",
+   "name": "Privileged access is misused",
+   "category": "privileged-access",
+   "status": "in-treatment",
+   "owner": "Henrik Solberg",
+   "inherent": "high",
+   "residual": "moderate",
+   "appetite": "low",
+   "above": true,
+   "outdated": false,
+   "accepted_until": null,
+   "escalated": false,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "rule": "no-treatment",
+   "nature": "contradiction",
+   "record": "risk:agent-excess-access",
+   "kind": "risk",
+   "name": "AI agent can do more than it needs",
+   "what": "It is rated high, and the limit for ai and automation is moderate. Nothing has been decided about it.",
+   "why": "A known risk above the limit needs a decision, even if the decision is to live with it for a while.",
+   "next": "Escalate to Technology Risk: 19 days have passed, and the method allows 14.",
+   "involved": []
+  },
+  {
+   "rule": "no-treatment",
+   "nature": "contradiction",
+   "record": "risk:customer-data-disclosure",
+   "kind": "risk",
+   "name": "Customer data reaches a third party",
+   "what": "It is rated moderate, and the limit for data protection is low. Nothing has been decided about it.",
+   "why": "A known risk above the limit needs a decision, even if the decision is to live with it for a while.",
+   "next": "Escalate to Technology Risk: 197 days have passed, and the method allows 60.",
+   "involved": []
+  },
+  {
+   "rule": "rating-out-of-date",
+   "nature": "overdue",
+   "record": "risk:customer-data-disclosure",
+   "kind": "risk",
+   "name": "Customer data reaches a third party",
+   "what": "It is rated moderate, but Yearly supplier assessment was judged 'effective', and its evidence no longer counts; Sample check of agent conversations was added and has not been judged; it was rated with version 1 of the method, while version 2 applies; a risk rated moderate is looked at again after 180 days, which was on 2026-11-14. The same judgements would give high today.",
+   "why": "Decisions would rest on something that is no longer so.",
+   "next": "Assess it again.",
+   "involved": [
+    "control:supplier-assurance"
+   ]
+  },
+  {
+   "rule": "acceptance-expired",
+   "nature": "overdue",
+   "record": "risk:messaging-outage",
+   "kind": "risk",
+   "name": "Messages to customers fail",
+   "what": "It was accepted until 2026-11-20. It is still there, and still rated high.",
+   "why": "An acceptance ends by itself and is never renewed by silence.",
+   "next": "Sofia Lind: reduce it, or ask for a new decision. If nothing is decided by 2026-12-04, it goes to Technology Risk.",
+   "involved": []
+  },
+  {
+   "rule": "rating-out-of-date",
+   "nature": "overdue",
+   "record": "risk:messaging-outage",
+   "kind": "risk",
+   "name": "Messages to customers fail",
+   "what": "It is rated high, but Yearly supplier assessment was added and has not been judged. The same judgements would give high today.",
+   "why": "Decisions would rest on something that is no longer so.",
+   "next": "Assess it again.",
+   "involved": []
+  },
+  {
+   "rule": "action-overdue",
+   "nature": "overdue",
+   "record": "risk:privileged-misuse",
+   "kind": "risk",
+   "name": "Privileged access is misused",
+   "what": "'Review the 8 privileged accounts that were left out' was due on 2026-11-27.",
+   "why": "Until it is done, the risk is as big as before.",
+   "next": "Jonas Feld: finish it. If nothing is decided by 2027-01-26, it goes to Technology Risk.",
+   "involved": [
+    "human:jonas-feld"
+   ]
+  },
+  {
+   "rule": "assessment-waiting",
+   "nature": "missing",
+   "record": "risk:cloud-concentration",
+   "kind": "risk",
+   "name": "Critical payment systems share one cloud",
+   "what": "Henrik Solberg rated it high on 2026-11-27, and nobody has confirmed it.",
+   "why": "One person's judgement does not count until somebody else has looked at it.",
+   "next": "Amara Diallo or Jonas Feld: confirm or reject it.",
+   "involved": []
+  },
+  {
+   "rule": "not-assessed",
+   "nature": "missing",
+   "record": "risk:dormant-accounts",
+   "kind": "risk",
+   "name": "Forgotten accounts are taken over",
+   "what": "It has no rating.",
+   "why": "Not assessed does not mean small. Nobody knows how big it is.",
+   "next": "Jonas Feld: have it assessed.",
+   "involved": []
+  }
+ ],
+ "concerns": [
+  {
+   "question": {
+    "rule": "duties-in-one-hand",
+    "nature": "contradiction",
+    "record": "agent:customer-assist",
+    "kind": "identity",
+    "name": "Customer Assist agent",
+    "what": "Nobody creates and releases payments. Create a payment: Priya Nair, who passed it on to Customer Assist agent. Release a payment: Katya Moreno, who passed it on to Customer Assist agent.",
+    "why": "One person or agent alone could invent a payment and send it off.",
+    "next": "Remove one half, or have security agree to a control that makes up for it.",
+    "involved": [
+     "human:katya-moreno",
+     "human:priya-nair",
+     "app:payments-hub"
+    ]
+   },
+   "risks": [
+    {
+     "id": "risk:agent-excess-access",
+     "name": "AI agent can do more than it needs"
+    }
+   ]
+  },
+  {
+   "question": {
+    "rule": "standing-privilege",
+    "nature": "contradiction",
+    "record": "human:marek-dvorak",
+    "kind": "identity",
+    "name": "Marek Dvorak",
+    "what": "Administer the Payments Hub has no end date.",
+    "why": "People should hold far-reaching rights only while they need them.",
+    "next": "Replace it with access for a limited time.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "standing-privilege",
+    "nature": "contradiction",
+    "record": "human:marek-dvorak",
+    "kind": "identity",
+    "name": "Marek Dvorak",
+    "what": "Administer the ledger database has no end date.",
+    "why": "People should hold far-reaching rights only while they need them.",
+    "next": "Replace it with access for a limited time.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "access-after-leaving",
+    "nature": "contradiction",
+    "record": "human:nora-aziz",
+    "kind": "identity",
+    "name": "Nora Aziz",
+    "what": "The status is 'left', but Read old reports was never ended.",
+    "why": "Nobody watches an account whose owner is gone.",
+    "next": "End the access today.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "duties-in-one-hand",
+    "nature": "contradiction",
+    "record": "human:priya-nair",
+    "kind": "identity",
+    "name": "Priya Nair",
+    "what": "Nobody creates and releases payments. Create a payment: Priya Nair. Release a payment: Priya Nair.",
+    "why": "One person or agent alone could invent a payment and send it off.",
+    "next": "Remove one half, or have security agree to a control that makes up for it.",
+    "involved": [
+     "app:payments-hub"
+    ]
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "emergency-not-reviewed",
+    "nature": "overdue",
+    "record": "human:henrik-solberg",
+    "kind": "identity",
+    "name": "Henrik Solberg",
+    "what": "Correct a booking was used in an emergency on 2026-11-24, and nobody has checked it since.",
+    "why": "Emergency access skips the approval. Without a check afterwards, it is a way around every rule.",
+    "next": "Somebody else decides whether it was justified.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "confirmation-overdue",
+    "nature": "overdue",
+    "record": "human:marek-dvorak",
+    "kind": "identity",
+    "name": "Marek Dvorak",
+    "what": "Administer the ledger database was never confirmed since 2026-03-02. That counted until 2026-05-31.",
+    "why": "Needs change, and nobody has looked again.",
+    "next": "Include it in an access review.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "review-not-finished",
+    "nature": "overdue",
+    "record": "human:marek-dvorak",
+    "kind": "identity",
+    "name": "Marek Dvorak",
+    "what": "Privileged access Q4 2026, payment systems was due on 2026-11-30. 2 of its decisions about Marek Dvorak are missing.",
+    "why": "A review that leaves out accounts says nothing about them.",
+    "next": "Decide: keep or remove.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "not-used",
+    "nature": "overdue",
+    "record": "human:priya-nair",
+    "kind": "identity",
+    "name": "Priya Nair",
+    "what": "Release a payment was last used on 2026-08-14.",
+    "why": "Access that nobody uses helps only an attacker. The job may need it rarely, so ask first.",
+    "next": "Confirm the need, or end it.",
+    "involved": []
+   },
+   "risks": []
+  },
+  {
+   "question": {
+    "rule": "access-not-approved",
+    "nature": "missing",
+    "record": "human:marek-dvorak",
+    "kind": "identity",
+    "name": "Marek Dvorak",
+    "what": "Nobody is on record who approved Administer the Payments Hub.",
+    "why": "It may have been agreed and never written down. The records cannot tell.",
+    "next": "Find the approval, or ask for the access again.",
+    "involved": []
+   },
+   "risks": []
+  }
+ ],
+ "methods": [
+  {
+   "version": 2,
+   "made_by": "scenario",
+   "made_on": "2026-09-14",
+   "reason": "Lower limits for data protection and privileged access, after the yearly look at the method",
+   "body": {
+    "likelihood": [
+     {
+      "name": "rare",
+      "meaning": "Less than once in ten years"
+     },
+     {
+      "name": "unlikely",
+      "meaning": "Once in three to ten years"
+     },
+     {
+      "name": "possible",
+      "meaning": "Once in one to three years"
+     },
+     {
+      "name": "likely",
+      "meaning": "About once a year"
+     },
+     {
+      "name": "expected",
+      "meaning": "Several times a year"
+     }
+    ],
+    "impact": [
+     {
+      "name": "minor",
+      "meaning": "Noticed inside one team only"
+     },
+     {
+      "name": "limited",
+      "meaning": "Some customers wait for hours"
+     },
+     {
+      "name": "serious",
+      "meaning": "Many customers affected, or a loss that has to be reported inside"
+     },
+     {
+      "name": "major",
+      "meaning": "An important service stops for a day, or the authority has to be told"
+     },
+     {
+      "name": "severe",
+      "meaning": "The bank can no longer do its main work"
+     }
+    ],
+    "areas": [
+     "customers",
+     "money",
+     "law",
+     "operations"
+    ],
+    "ratings": [
+     "low",
+     "moderate",
+     "high",
+     "critical"
+    ],
+    "matrix": [
+     [
+      "low",
+      "low",
+      "low",
+      "moderate",
+      "moderate"
+     ],
+     [
+      "low",
+      "low",
+      "moderate",
+      "moderate",
+      "high"
+     ],
+     [
+      "low",
+      "moderate",
+      "moderate",
+      "high",
+      "high"
+     ],
+     [
+      "low",
+      "moderate",
+      "high",
+      "high",
+      "critical"
+     ],
+     [
+      "moderate",
+      "moderate",
+      "high",
+      "critical",
+      "critical"
+     ]
+    ],
+    "lowers": {
+     "effective": 2,
+     "partly": 1
+    },
+    "axis": {
+     "preventive": "likelihood",
+     "detective": "impact",
+     "corrective": "impact"
+    },
+    "combine": "strongest",
+    "most": 3,
+    "appetite": {
+     "identity-and-access": "moderate",
+     "application-security": "moderate",
+     "infrastructure": "moderate",
+     "data-protection": "low",
+     "third-party": "moderate",
+     "cloud": "moderate",
+     "ai-and-automation": "moderate",
+     "change-and-project": "moderate",
+     "operational-resilience": "moderate",
+     "technology-dependency": "moderate",
+     "privileged-access": "low",
+     "control-effectiveness": "moderate"
+    },
+    "review_days": {
+     "low": 365,
+     "moderate": 180,
+     "high": 90,
+     "critical": 30
+    },
+    "escalate_days": {
+     "low": 90,
+     "moderate": 60,
+     "high": 14,
+     "critical": 3
+    },
+    "escalate_to": "Technology Risk",
+    "accept": {
+     "low": {
+      "by": [
+       "risk-owner",
+       "Technology Risk"
+      ],
+      "days": 365
+     },
+     "moderate": {
+      "by": [
+       "Technology Risk"
+      ],
+      "days": 180
+     },
+     "high": {
+      "by": [
+       "Technology Risk"
+      ],
+      "days": 60
+     },
+     "critical": {
+      "by": [],
+      "days": 0
+     }
+    },
+    "second_line": [
+     "Information Security",
+     "Technology Risk"
+    ]
+   }
+  },
+  {
+   "version": 1,
+   "made_by": "scenario",
+   "made_on": "2026-01-12",
+   "reason": "The first method of the bank",
+   "body": {
+    "likelihood": [
+     {
+      "name": "rare",
+      "meaning": "Less than once in ten years"
+     },
+     {
+      "name": "unlikely",
+      "meaning": "Once in three to ten years"
+     },
+     {
+      "name": "possible",
+      "meaning": "Once in one to three years"
+     },
+     {
+      "name": "likely",
+      "meaning": "About once a year"
+     },
+     {
+      "name": "expected",
+      "meaning": "Several times a year"
+     }
+    ],
+    "impact": [
+     {
+      "name": "minor",
+      "meaning": "Noticed inside one team only"
+     },
+     {
+      "name": "limited",
+      "meaning": "Some customers wait for hours"
+     },
+     {
+      "name": "serious",
+      "meaning": "Many customers affected, or a loss that has to be reported inside"
+     },
+     {
+      "name": "major",
+      "meaning": "An important service stops for a day, or the authority has to be told"
+     },
+     {
+      "name": "severe",
+      "meaning": "The bank can no longer do its main work"
+     }
+    ],
+    "areas": [
+     "customers",
+     "money",
+     "law",
+     "operations"
+    ],
+    "ratings": [
+     "low",
+     "moderate",
+     "high",
+     "critical"
+    ],
+    "matrix": [
+     [
+      "low",
+      "low",
+      "low",
+      "moderate",
+      "moderate"
+     ],
+     [
+      "low",
+      "low",
+      "moderate",
+      "moderate",
+      "high"
+     ],
+     [
+      "low",
+      "moderate",
+      "moderate",
+      "high",
+      "high"
+     ],
+     [
+      "low",
+      "moderate",
+      "high",
+      "high",
+      "critical"
+     ],
+     [
+      "moderate",
+      "moderate",
+      "high",
+      "critical",
+      "critical"
+     ]
+    ],
+    "lowers": {
+     "effective": 2,
+     "partly": 1
+    },
+    "axis": {
+     "preventive": "likelihood",
+     "detective": "impact",
+     "corrective": "impact"
+    },
+    "combine": "strongest",
+    "most": 3,
+    "appetite": {
+     "identity-and-access": "moderate",
+     "application-security": "moderate",
+     "infrastructure": "moderate",
+     "data-protection": "moderate",
+     "third-party": "moderate",
+     "cloud": "moderate",
+     "ai-and-automation": "moderate",
+     "change-and-project": "moderate",
+     "operational-resilience": "moderate",
+     "technology-dependency": "moderate",
+     "privileged-access": "moderate",
+     "control-effectiveness": "moderate"
+    },
+    "review_days": {
+     "low": 365,
+     "moderate": 180,
+     "high": 90,
+     "critical": 30
+    },
+    "escalate_days": {
+     "low": 90,
+     "moderate": 60,
+     "high": 14,
+     "critical": 3
+    },
+    "escalate_to": "Technology Risk",
+    "accept": {
+     "low": {
+      "by": [
+       "risk-owner",
+       "Technology Risk"
+      ],
+      "days": 365
+     },
+     "moderate": {
+      "by": [
+       "Technology Risk"
+      ],
+      "days": 180
+     },
+     "high": {
+      "by": [
+       "Technology Risk"
+      ],
+      "days": 60
+     },
+     "critical": {
+      "by": [],
+      "days": 0
+     }
+    },
+    "second_line": [
+     "Information Security",
+     "Technology Risk"
+    ]
+   }
+  }
+ ],
+ "targets": [
+  {
+   "id": "app:access-vault",
+   "name": "Access Vault"
+  },
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger"
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist"
+  },
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile"
+  },
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen"
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub"
+  },
+  {
+   "id": "app:report-archive",
+   "name": "Report Archive"
+  },
+  {
+   "id": "service:customer-payments",
+   "name": "Customer payments"
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support"
+  },
+  {
+   "id": "service:daily-settlement",
+   "name": "Daily settlement"
+  },
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "svc:callbridge-api",
+   "name": "CallBridge API key"
+  },
+  {
+   "id": "svc:customer-assist",
+   "name": "Customer Assist account"
+  },
+  {
+   "id": "agent:customer-assist",
+   "name": "Customer Assist agent"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak"
+  },
+  {
+   "id": "human:nora-aziz",
+   "name": "Nora Aziz"
+  },
+  {
+   "id": "human:oliver-kent",
+   "name": "Oliver Kent"
+  },
+  {
+   "id": "svc:payments-hub",
+   "name": "Payments Hub account"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair"
+  },
+  {
+   "id": "wl:release-runner",
+   "name": "Release runner"
+  },
+  {
+   "id": "svc:report-export",
+   "name": "Report export account"
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner"
+  },
+  {
+   "id": "vendor:callbridge",
+   "name": "CallBridge"
+  },
+  {
+   "id": "vendor:nimbusreply",
+   "name": "NimbusReply"
+  },
+  {
+   "id": "vendor:ostra-cloud",
+   "name": "Ostra Cloud"
+  },
+  {
+   "id": "vendor:paperlane",
+   "name": "Paperlane"
+  },
+  {
+   "id": "project:digital-payments-transformation",
+   "name": "Digital Payments Transformation"
+  },
+  {
+   "id": "project:archive-retirement",
+   "name": "Report Archive retirement"
+  }
+ ]
+}

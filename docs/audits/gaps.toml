@@ -1,0 +1,585 @@
+# The gap register. Every audit page and the consolidated list are written from this file by render.py,
+# so a gap has one status in one place. A gap may only be "verified" if `proof` names what shows it.
+# severity: Critical, High, Medium, Low, Enhancement      status: open, partly, fixed, verified
+
+# ---------------------------------------------------------------- architecture
+[G-ARC-01]
+title = "No shared record of the organisation"
+severity = "Critical"
+phase = 1
+current = "`domain.py` knows identities, systems and permissions. Risk, control, control evidence, issue, exception and third-party assessment do not exist as types or tables."
+expected = "One model in which identities, applications, projects, risks, controls, evidence, issues, exceptions, business services and third parties are records that refer to each other."
+matters = "Every later module needs these relationships. Built separately, they would be ten unconnected lists."
+consequence = "No question that crosses two areas can be answered, such as: which business service depends on a control nobody tested?"
+fix = "Add a governance model beside the existing trust engines."
+approach = "New package `governance`, one table per kind of record, one table of typed connections checked by the database."
+needs = "none"
+accept = "All ten kinds can be stored and connected. A connection of the wrong kind, or to a missing record, is refused by the database itself."
+test = "Store and load the whole bank; try wrong, missing and foreign connections directly in the database."
+status = "open"
+
+[G-ARC-02]
+title = "Everything assumes exactly one company"
+severity = "High"
+phase = 1
+current = "`latest_snapshot()` picks the newest state of whatever is stored. The website's menu names Halden Freight in its code."
+expected = "Records belong to a named organisation, and a request says which one it means."
+matters = "A bank scenario stored the same way would silently replace the company the research was done on."
+consequence = "Mixed-up data, and research results that can no longer be repeated."
+fix = "Give governance records an organisation as part of their key."
+approach = "Key (organisation, id) everywhere; connections carry the organisation, so they cannot cross."
+needs = "G-ARC-01"
+accept = "Halden Freight's results are unchanged to the last digit, and no record of one organisation can refer to another."
+test = "Research fingerprint and stored samples unchanged; a cross-organisation connection fails."
+status = "open"
+
+[G-ARC-03]
+title = "Stored records cannot be changed, only replaced as a whole"
+severity = "High"
+phase = 1
+current = "A company is one immutable snapshot. That suits evidence, but no single record can be updated, for example a new owner."
+expected = "Governance records change one at a time, and every change keeps who, when, why, before and after."
+matters = "Governance is a process. Without changes there is no workflow."
+consequence = "No remediation, review or approval could ever be recorded."
+fix = "Changeable records with an append-only history."
+approach = "A version number per record and a `governance_history` table protected by a trigger."
+needs = "G-ARC-01"
+accept = "Each change adds one history entry that nobody can edit; two people who edit the same version do not overwrite each other."
+test = "Change, stale change, and a direct edit of the history in both databases."
+status = "open"
+
+[G-ARC-04]
+title = "All work is done inside the request"
+severity = "Low"
+phase = 7
+current = "Apart from experiments there are no background jobs. Nothing happens unless somebody opens a page."
+expected = "Dates such as the end of an exception are noticed without a visitor."
+matters = "Escalation depends on time passing."
+consequence = "An expired exception is seen only when somebody looks."
+fix = "Evaluate dates when reading, and offer one command that records escalations."
+approach = "A `manage` command that a scheduler can start; no queue needed at this size."
+needs = "G-ARC-03"
+accept = "Running the command twice records an escalation once."
+test = "Move the organisation's date past an expiry and run it twice."
+status = "open"
+
+# ---------------------------------------------------------------- cybersecurity
+[G-SEC-01]
+title = "The limit for wrong passwords can be passed by sending them at once"
+severity = "High"
+phase = 1
+current = "After 5 wrong passwords a name is locked for 15 minutes. Measured: 20 wrong passwords sent at the same moment were all checked. Failures are counted before the slow password check and stored after it."
+expected = "No more than 5 answers in 15 minutes, however they are sent."
+matters = "The lock is the only protection against guessing."
+consequence = "An attacker gets many times more guesses than intended."
+fix = "Count again after the check, one attempt at a time."
+approach = "A database lock per name around 'count, then record'."
+needs = "none"
+accept = "20 simultaneous wrong passwords give at most 5 answers; the others are told to wait."
+test = "Send 20 at once, on SQLite and PostgreSQL."
+status = "open"
+
+[G-SEC-02]
+title = "Logging out does not end the login on the server"
+severity = "Medium"
+phase = 2
+current = "The website deletes its cookie. The API has no logout, so a copied token works until it runs out."
+expected = "After logging out, the token is worthless."
+matters = "Somebody who suspects theft logs out, and believes that helps."
+consequence = "A stolen token stays usable for its remaining lifetime."
+fix = "A logout request that ends the account's tokens."
+approach = "Raise `token_version`, as a password change already does."
+needs = "none"
+accept = "A request with the old token is refused with 401 after logout."
+test = "Log in, log out, repeat a request with the old token."
+status = "open"
+
+[G-SEC-03]
+title = "No general limit on requests"
+severity = "Medium"
+phase = 13
+current = "Only logins are limited. Measured: 300 requests in a row by one person were all answered."
+expected = "A limit per person and per address, stricter for expensive simulations."
+matters = "Harmless on one computer, not for a public demo."
+consequence = "One visitor can make the demo unusable for the others."
+fix = "Rate limits in front of the API."
+approach = "Counter per account and address in the existing `limits` layer, or in the proxy of the demo."
+needs = "none"
+accept = "Requests over the limit get 429 and a waiting time."
+test = "Exceed the limit with one account while a second one still gets answers."
+status = "open"
+
+[G-SEC-04]
+title = "No HTTPS and no second login factor"
+severity = "Medium"
+phase = 13
+current = "Everything listens on this computer only, without encryption. Login is name and password."
+expected = "HTTPS wherever it is reachable from outside; single sign-on or a second factor for real use."
+matters = "Passwords would travel readably."
+consequence = "It must not be put on a public address as it is."
+fix = "HTTPS in front of the demo. Single sign-on stays a documented limit."
+approach = "A reverse proxy in the demo deployment; the cookie is then marked `secure` automatically."
+needs = "none"
+accept = "The demo answers only over HTTPS and its cookie is marked `secure`."
+test = "Read the headers of the deployed demo."
+status = "open"
+
+[G-SEC-05]
+title = "A login is not tied to an organisation"
+severity = "Medium"
+phase = 2
+current = "Roles are viewer, analyst and administrator for the whole system. Every login sees every stored company."
+expected = "An account sees only the organisations it belongs to."
+matters = "Tenant isolation is a basic expectation once there is more than one organisation."
+consequence = "With real data, one client would see another's records."
+fix = "Membership of accounts in organisations, checked in one place."
+approach = "A membership table, and a check in `api/guard.py` used by all governance requests."
+needs = "G-ARC-02"
+accept = "A request for a foreign organisation is answered as if it did not exist."
+test = "Every governance request tried by a member of another organisation."
+status = "open"
+
+[G-SEC-06]
+title = "One dependency has a known defect without a correction"
+severity = "Low"
+phase = 14
+current = "`pip-audit`: Pillow 13.0.0, CVE-2026-137940 (a crash when calculating with crafted images). It is installed by the PDF library. TrustTrace opens no images and never calls that function. `npm audit`: none."
+expected = "No known defect, or a stated reason why it cannot be reached."
+matters = "Reviewers look at this first."
+consequence = "None today; it would matter if uploaded images were ever processed."
+fix = "Update when a corrected version exists."
+approach = "Run `pip-audit` and `npm audit` in the automatic checks."
+needs = "none"
+accept = "The checks report new defects by themselves."
+test = "The scan in the workflow."
+status = "open"
+
+# ---------------------------------------------------------------- identity and access
+[G-IAM-01]
+title = "People have no employment type, team or manager"
+severity = "High"
+phase = 1
+current = "All 40 people are simply `human`. The team is a word in the field `purpose`. Employee, contractor, administrator and third-party person look the same."
+expected = "Identity types that matter for governance, with department and status."
+matters = "Rules differ: a contractor's access must end with the contract."
+consequence = "Joiner, mover and leaver rules have nothing to work with."
+fix = "Identity records with type, department, status and a mark for privileged ones."
+approach = "Part of the core model."
+needs = "G-ARC-01"
+accept = "All required identity types can be stored and told apart."
+test = "Store one of each; an unknown type is refused."
+status = "open"
+
+[G-IAM-02]
+title = "No joiner, mover and leaver process"
+severity = "High"
+phase = 2
+current = "Identities exist or do not. Nothing happens when somebody changes team or leaves."
+expected = "A move shows what to remove, keep and request, with reasons and approvals."
+matters = "Access collected over several jobs is the classic cause of excessive rights."
+consequence = "The mover example of the brief (Payments to Technology Operations) cannot be shown."
+fix = "Lifecycle events that compare access with the role's needs."
+approach = "Roles with expected access; a pure function returns remove, keep, request."
+needs = "G-IAM-01, G-IAM-03"
+accept = "The mover example lists all eleven points of the brief."
+test = "Mover, leaver with open access, joiner without approval."
+status = "open"
+
+[G-IAM-03]
+title = "No business roles, access requests or reviews"
+severity = "High"
+phase = 2
+current = "Permissions are single grants with an optional approval. There is no role, request, temporary or emergency access, and no recertification."
+expected = "Role-based access with attribute conditions, requests with approval, time limits, emergency access and periodic review."
+matters = "This is the daily work of access governance."
+consequence = "The system can say that access is unapproved, not how it should have been granted."
+fix = "Access governance on top of the existing grants."
+approach = "Role, request and review records that refer to grants; approval by somebody other than the requester."
+needs = "G-ARC-01"
+accept = "Nobody can approve their own request, and temporary access ends by itself."
+test = "Self-approval, expiry, rejected review, emergency access without later review."
+status = "open"
+
+[G-IAM-04]
+title = "No segregation of duties"
+severity = "High"
+phase = 2
+current = "No rule says which permissions must not be held together. Trust Debt finds risky combinations, but only by attack routes."
+expected = "Configurable conflicts, such as creating and releasing the same payment, found for direct and delegated rights."
+matters = "A standard control against fraud in payments."
+consequence = "One person or agent could hold both halves of a payment without notice."
+fix = "Conflict rules applied to effective authority."
+approach = "Pairs of duties; reuse `effective_authority`, so rights passed on by agents count."
+needs = "G-IAM-03"
+accept = "A conflict that exists only through delegation is found, with both routes."
+test = "Direct, delegated, and a harmless pair that must not be reported."
+status = "open"
+
+# ---------------------------------------------------------------- technology risk
+[G-RSK-01]
+title = "No risk assessment"
+severity = "Critical"
+phase = 3
+current = "`Trust Debt` and `exposure` are technical measures in points. There is no risk with a cause, event, impact, owner, rating or treatment. The word 'risk' appears in the interface, a risk record does not exist."
+expected = "Risks with inherent and residual rating, owner, appetite, treatment and monitoring."
+matters = "This is the central subject of the intended role."
+consequence = "A risk officer finds findings, but nothing to decide on."
+fix = "A risk assessment engine."
+approach = "Risk records in Phase 1, rating in Phase 3 as a pure function with an explanation."
+needs = "G-ARC-01, G-BMC-01"
+accept = "Inherent and residual risk are separate values, and each explains itself."
+test = "Same risk with effective, failed and untested controls."
+status = "open"
+
+[G-RSK-02]
+title = "No configurable method or appetite"
+severity = "High"
+phase = 3
+current = "Limits are constants in `config.py`. Nobody can change a scale, matrix or threshold without a new version."
+expected = "An administrator sets scales, matrix, thresholds, appetite and escalation. Each rating names the method it used."
+matters = "Every bank has its own method. A fixed one would pretend to be a standard."
+consequence = "The ratings would be arbitrary."
+fix = "Stored, versioned methods."
+approach = "A method is a record with a version; old ratings keep the version they used."
+needs = "G-RSK-01"
+accept = "Changing the method does not change old ratings, and the page says which ones are out of date."
+test = "Two methods, one risk, two explained results."
+status = "open"
+
+[G-RSK-03]
+title = "Accepting a risk cannot be expressed"
+severity = "High"
+phase = 3
+current = "No acceptance, treatment or escalation exists. A finding stays open until the data changes."
+expected = "Acceptance by an entitled owner, for a limited time, and never shown as a solution."
+matters = "Accepting and fixing are different decisions with different responsibility."
+consequence = "Known exposure and overlooked exposure look alike."
+fix = "Treatment decisions with an owner and an end date."
+approach = "Decision records; the entitled level depends on the residual rating."
+needs = "G-RSK-01"
+accept = "An accepted risk stays visible with its full residual rating."
+test = "Acceptance by a person without authority is refused."
+status = "open"
+
+# ---------------------------------------------------------------- controls
+[G-BMC-01]
+title = "No controls"
+severity = "Critical"
+phase = 4
+current = "The only 'control' is the monitored share of an identity's activity, one number."
+expected = "An inventory with objective, type, owner, frequency, covered applications, risks and required evidence."
+matters = "Without controls there is no residual risk and nothing to assure."
+consequence = "Half of the intended subject is missing."
+fix = "Control records in Phase 1, assurance in Phase 4."
+approach = "Control connected to risks and applications; testing added as its own records."
+needs = "G-ARC-01"
+accept = "A control without an owner, risk or evidence is listed as a question."
+test = "Inventory, connections and open questions of the bank."
+status = "open"
+
+[G-BMC-02]
+title = "Design and operating effectiveness cannot be told apart"
+severity = "High"
+phase = 4
+current = "Neither exists."
+expected = "Two separate conclusions, each with a tester, a period, a sample and evidence."
+matters = "A well designed control that nobody performs protects nothing."
+consequence = "A policy document could be mistaken for a working control."
+fix = "Control tests of two kinds."
+approach = "No overall 'effective' field; the conclusion is calculated from tests and accepted evidence."
+needs = "G-BMC-01, G-EVI-01"
+accept = "A control cannot be called effective without an accepted operating test for the period."
+test = "Good design and failed operation; good design and no test."
+status = "open"
+
+[G-BMC-03]
+title = "Missing evidence has no state of its own"
+severity = "High"
+phase = 4
+current = "Planned projects have documents that are 'present' or 'missing'. Nothing between."
+expected = "Confirmed failure, missing, incomplete, insufficiently tested and unverified are different answers."
+matters = "Absence of proof is not proof of failure, and not of success either."
+consequence = "Wrong conclusions in both directions."
+fix = "Evidence states, and a conclusion that says why."
+approach = "States on evidence records in Phase 1, the conclusion in Phase 4."
+needs = "G-EVI-01"
+accept = "The privileged-access review with incomplete evidence is 'not concluded', with the next step."
+test = "One case for each of the five answers."
+status = "open"
+
+# ---------------------------------------------------------------- applications
+[G-APP-01]
+title = "Applications have one owner and no business context"
+severity = "High"
+phase = 1
+current = "A system has one `owner`, a criticality from 1 to 5, and a status active or decommissioned."
+expected = "Separate business, application and technical owners, purpose, data class, hosting and a lifecycle."
+matters = "Different people answer for the use and for the operation."
+consequence = "Nobody knows whom to ask for a decision."
+fix = "Application records with owners by role."
+approach = "Fields and ownership in Phase 1, lifecycle rules and impact analysis in Phase 5."
+needs = "G-ARC-01, G-EVI-02"
+accept = "Each ownership role is recorded apart, and a missing one is reported."
+test = "An application without a technical owner appears as a question."
+status = "open"
+
+[G-APP-02]
+title = "No impact analysis across governance"
+severity = "Medium"
+phase = 5
+current = "The Security Change Lab shows what a planned change does to permissions and attack routes. Controls, risks and required approvals are not part of it."
+expected = "A change lists affected identities, controls, risks, third parties, services, and what to reassess."
+matters = "That list is what an application owner needs before agreeing."
+consequence = "A change could make an assessment worthless without notice."
+fix = "Follow the connections of the changed application."
+approach = "Reuse the trace of Phase 1 and the existing Change Lab."
+needs = "G-APP-01"
+accept = "Each affected record shows the chain that leads to it."
+test = "Change one application of the bank and compare with a list made by hand."
+status = "open"
+
+# ---------------------------------------------------------------- projects
+[G-PRJ-01]
+title = "Projects are assessed only for access"
+severity = "High"
+phase = 6
+current = "Seven planned projects are checked by security gates. There is no initiation, materiality, third-party assessment, milestone or review after go-live. Projects cannot be created; a plan typed in is not stored."
+expected = "The full life of a project, from first screening to the review after go-live."
+matters = "Project delivery in a bank is mostly these steps."
+consequence = "The project part looks like a security tool, because it is one."
+fix = "Project records with assessments and approvals."
+approach = "Project and its connections in Phase 1, lifecycle in Phase 6; the Change Lab becomes its access assessment."
+needs = "G-ARC-01, G-RSK-01, G-BMC-01"
+accept = "A project can be created, assessed and stopped by named blockers."
+test = "Digital Payments Transformation from start to go-live."
+status = "open"
+
+[G-PRJ-02]
+title = "No materiality assessment"
+severity = "High"
+phase = 6
+current = "Missing."
+expected = "Configurable questions whose result says which assessments are needed, and why."
+matters = "It decides how much governance a project gets."
+consequence = "Every project is treated alike."
+fix = "Stored, versioned questions and an explained result."
+approach = "As with risk methods: pure function, method with a version."
+needs = "G-PRJ-01"
+accept = "The result names the answers that decided it."
+test = "Two projects, and the same project under two methods."
+status = "open"
+
+# ---------------------------------------------------------------- issues and exceptions
+[G-ISS-01]
+title = "Problems are detected, not managed"
+severity = "High"
+phase = 7
+current = "'Investigations' lists what the rules find. Nobody can take one on, set a date, record a cause or close it. 'Record as finding' stores a copy."
+expected = "Issues with an owner, cause, plan, date, evidence, validation and closure by somebody else."
+matters = "Finding is the smaller half of the work."
+consequence = "Nothing shows that a problem was ever solved by a person."
+fix = "Issue workflow."
+approach = "Issue records in Phase 1, workflow in Phase 7."
+needs = "G-ARC-03"
+accept = "An issue cannot be closed without accepted evidence and a second person."
+test = "Closing without evidence, and by the person who did the work."
+status = "open"
+
+[G-ISS-02]
+title = "No exceptions"
+severity = "High"
+phase = 7
+current = "Missing. An approval of a permission can have an end date, which is the nearest thing."
+expected = "Exceptions with reason, scope, approval, compensating controls and expiry, and a reaction when they expire while the exposure remains."
+matters = "Expired exceptions are a frequent audit finding."
+consequence = "The critical scenario of the brief cannot be shown."
+fix = "Exception records and their lifecycle."
+approach = "Record and expiry check in Phase 1, decisions and escalation in Phase 7. 'Expired' is calculated from the date, never stored."
+needs = "G-ARC-01"
+accept = "An expired exception with a remaining exposure names the exposure and the accountable person."
+test = "Before, on and after the last day; compensating control without evidence."
+status = "open"
+
+# ---------------------------------------------------------------- third parties and services
+[G-TPR-01]
+title = "A third party is only a name"
+severity = "Medium"
+phase = 8
+current = "Five vendors, each connected to one account. No owner, service, data access, assessment or exit plan."
+expected = "Third parties with owner, service, criticality, assessments, review dates and what depends on them."
+matters = "Banks depend on few providers for many things."
+consequence = "Concentration and outdated assessments stay invisible."
+fix = "Third-party records and checks."
+approach = "Records in Phase 1, assessments and concentration in Phase 8."
+needs = "G-ARC-01"
+accept = "A provider shows every service that would be affected without it."
+test = "Trace from a provider to its business services."
+status = "open"
+
+[G-RES-01]
+title = "Business services have no recovery requirements"
+severity = "Medium"
+phase = 8
+current = "Services have a criticality and the systems they need. Rehearsals already show which services an attack reaches."
+expected = "Recovery targets, single points of failure and coverage by controls."
+matters = "It turns a technical finding into a business consequence."
+consequence = "'Critical' stays an unexplained number."
+fix = "Recovery requirements and a dependency check."
+approach = "Extend service records; find single points with the existing graph."
+needs = "G-ARC-01"
+accept = "Each critical service shows what it cannot do without."
+test = "A service with and without a second provider."
+status = "open"
+
+# ---------------------------------------------------------------- evidence
+[G-EVI-01]
+title = "Evidence means log lines only"
+severity = "High"
+phase = 1
+current = "Findings cite log lines and registry entries, well protected by hashes. Documents that prove a control, with period, owner and state, do not exist."
+expected = "Evidence records with a period, state, owner and what they support."
+matters = "Assurance rests on documents about a period, not on single events."
+consequence = "No statement about a control could be supported."
+fix = "Evidence records."
+approach = "Record with state and period in Phase 1; requests, review and upload in Phase 4."
+needs = "G-ARC-01"
+accept = "Seven states exist, and accepted evidence can still be too old."
+test = "Evidence of each state; evidence whose period ended too long ago."
+status = "open"
+
+[G-EVI-02]
+title = "Ownership has no history"
+severity = "High"
+phase = 1
+current = "`owner` is one field. Only an event `owner.changed` shows that it was ever different."
+expected = "Owner with role, start, end, reason and approval. Never two at the same time for one role."
+matters = "The question is often: who was responsible then?"
+consequence = "Responsibility can be disputed afterwards."
+fix = "Ownership periods."
+approach = "One row per period; the database allows only one open period per record and role."
+needs = "G-ARC-01"
+accept = "The owner on any past day has one answer."
+test = "Transfer, backdated transfer, two at once."
+status = "open"
+
+[G-EVI-03]
+title = "Exported packages are not signed"
+severity = "Medium"
+phase = 11
+current = "A package holds hashes and can be checked offline. Whoever can edit it can also recalculate the hashes around the finding (open since P3-009)."
+expected = "A signature from a standard method, with documented handling of the key."
+matters = "A hash shows that something changed, not who made it."
+consequence = "The receiver must trust the way the file arrived."
+fix = "Sign packages."
+approach = "Ed25519 from an established library; the key comes from the environment."
+needs = "none"
+accept = "A changed or re-hashed package fails the check."
+test = "Change one character, recalculate the hashes, verify."
+status = "open"
+
+[G-EVI-04]
+title = "No data from outside"
+severity = "Medium"
+phase = 11
+current = "Companies come only from the built-in generator. There is no import."
+expected = "CSV and JSON import with preview, checks and rollback; AWS policy and CloudTrail-style files."
+matters = "Anybody can find problems they planted themselves."
+consequence = "The evaluation stays 'on our own data'."
+fix = "Import with checks."
+approach = "Read, check and preview without storing; then store all or nothing."
+needs = "G-ARC-01"
+accept = "A faulty file changes nothing and lists every fault with its line."
+test = "Duplicates, missing owners, unknown references, hostile content."
+status = "open"
+
+[G-EVI-05]
+title = "Missing approval records look like missing approvals"
+severity = "Medium"
+phase = 11
+current = "With 5% of approval records lost, precision falls to about 80% (Phase 3 measurement, open since then)."
+expected = "Explicit, inferred, missing, conflicting, expired and unverified are different states, and confidence falls with them."
+matters = "Real approval records have holes."
+consequence = "False accusations."
+fix = "Approval states and separate data quality."
+approach = "Estimate the completeness of the source first, then lower the confidence."
+needs = "G-ARC-01"
+accept = "Measured again on unseen companies, with the result stated whatever it is."
+test = "The Research Lab with lost approvals."
+status = "open"
+
+# ---------------------------------------------------------------- experience
+[G-UX-01]
+title = "The screens speak to security researchers"
+severity = "High"
+phase = 13
+current = "The menu follows an attack: discover, investigate, rehearse, prove. A control owner or project manager has no entry point, and terms like 'Authority DNA' are not explained in bank language."
+expected = "Areas a bank knows, with the special tools inside them, and short explanations where a term is used."
+matters = "Visitors decide in the first minute."
+consequence = "A recruiter for technology risk may think it is the wrong project."
+fix = "New information architecture."
+approach = "Add each area when it works, never an empty menu item; reorder in Phase 13."
+needs = "G-ARC-01"
+accept = "Each of the eight roles in the brief reaches their task from the menu."
+test = "Tasks per role in the browser test."
+status = "open"
+
+[G-UX-02]
+title = "No screens for users and the audit log"
+severity = "Low"
+phase = 13
+current = "`/users`, `/audit` and `/status` work in the API; no screen uses them."
+expected = "An administrator can do this in the website."
+matters = "An audit log nobody can read helps nobody."
+consequence = "Administration needs the technical page `/docs`."
+fix = "An administration screen."
+approach = "Two tables and one form on the existing requests."
+needs = "none"
+accept = "An administrator can add a login and read who did what."
+test = "Website test and browser test."
+status = "open"
+
+# ---------------------------------------------------------------- recruiter
+[G-REC-01]
+title = "Nothing shows banking knowledge"
+severity = "High"
+phase = 13
+current = "The fictional company moves freight. No bank process, role or document appears."
+expected = "One connected bank story, and a page that leads from each competence to the working feature, its test and its limits."
+matters = "The reader compares with a job description."
+consequence = "Strong engineering, unclear fit."
+fix = "Halden Bank, then the competency explorer."
+approach = "The bank from Phase 1 on; the explorer only once the features exist."
+needs = "G-ARC-01"
+accept = "Each claim links to a feature and a test."
+test = "A test that follows those links."
+status = "open"
+
+[G-REC-02]
+title = "Visitors cannot try it"
+severity = "Medium"
+phase = 13
+current = "Pictures and a script in the repository. Trying it needs Docker and ten minutes."
+expected = "A public, read-only demo and a short video."
+matters = "Few recruiters install anything."
+consequence = "Most will only see pictures."
+fix = "Read-only demo."
+approach = "A build that holds only synthetic data and no write requests; hosting is the owner's decision."
+needs = "G-SEC-03, G-SEC-04"
+accept = "No request can change anything, and limits apply."
+test = "All write requests tried against the demo."
+status = "open"
+
+[G-REC-03]
+title = "All checks were made by the project itself"
+severity = "Medium"
+phase = 12
+current = "Generator, rules, answer key and audits come from the same hand. All documents say so."
+expected = "Scenarios from others, whose solution the system does not know."
+matters = "It is the strongest objection to the results."
+consequence = "High detection rates convince nobody by themselves."
+fix = "Blind test kit."
+approach = "Sealed answer files, compared only after the analysis is stored."
+needs = "G-EVI-04"
+accept = "Results are reported including what was missed."
+test = "At least one case that must be missed, and is reported as missed."
+status = "open"

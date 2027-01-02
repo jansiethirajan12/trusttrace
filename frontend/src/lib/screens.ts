@@ -1,5 +1,6 @@
-/** The menu follows an investigation from start to end. */
+/** First the governance of the bank, then the trust engines: that part follows an investigation from start to end. */
 export const SCREENS: { path: string; name: string; step: string }[] = [
+  { path: "/register", name: "Enterprise Register", step: "Govern the bank" },
   { path: "/", name: "Trust Universe", step: "Discover" },
   { path: "/investigations", name: "Investigations", step: "Investigate" },
   { path: "/authority", name: "Authority DNA", step: "Investigate" },

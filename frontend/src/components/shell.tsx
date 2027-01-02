@@ -43,7 +43,7 @@ function Menu() {
       <div className="mr-4 md:mr-0 md:mb-4">
         <p className="font-semibold">TrustTrace</p>
         <p className="text-muted hidden text-xs md:block">
-          {company.data ? `Halden Freight (fictional), as of ${day(company.data.as_of)}` : company.error}
+          {here === "/register" ? "Halden Bank (fictional)" : company.data ? `Halden Freight (fictional), as of ${day(company.data.as_of)}` : company.error}
         </p>
       </div>
       {SCREENS.map((s, i) => (

@@ -256,3 +256,40 @@ export interface Experiment {
     change: Record<Approach, Measures> | null; matches_published: boolean | null;
   };
 }
+
+// --- governance ---
+
+export interface Organisation { id: string; name: string; about: string; today: string; fixed_day: boolean }
+
+export interface GovernanceField { name: string; label: string; type: string; options: string[]; required: boolean; decided: boolean }
+
+export interface GovernanceKind {
+  name: string; label: string; plural: string; meaning: string; prefixes: string[]; statuses: string[]; fields: GovernanceField[]; owners: string[];
+}
+
+export interface GovernanceModel { kinds: GovernanceKind[]; relations: { name: string; source: string; target: string; says: string }[] }
+
+export interface OpenQuestion {
+  rule: string; nature: "missing" | "overdue" | "contradiction"; record: string; kind: string; name: string;
+  what: string; why: string; next: string; involved: string[];
+}
+
+export interface RegisterRow { id: string; kind: string; name: string; status: string; owners: Record<string, string | null>; questions: number }
+
+export interface RegisterSummary { organisation: Organisation; counts: Record<string, number>; records: RegisterRow[]; questions: OpenQuestion[] }
+
+export interface RecordLink {
+  id: number; relation: string; sentence: string; other: string; other_name: string; other_kind: string; outgoing: boolean;
+  basis: "declared" | "observed" | "inferred"; since: string; note: string;
+}
+
+export interface RegisterRecord {
+  id: string; kind: string; name: string; status: string; version: number; values: Record<string, string | boolean | null>; roles: string[];
+  owners: { role: string; owner: string; name: string; since: string; until: string | null; reason: string; approved_by: string | null }[];
+  links: RecordLink[]; questions: OpenQuestion[];
+  history: { at: string; by: string; action: string; record: string; other: string | null; reason: string; before: Record<string, unknown>; after: Record<string, unknown> }[];
+}
+
+export interface Affected { id: string; name: string; kind: string; certain: boolean; route: { id: string; name: string; sentence: string; basis: string }[] }
+
+export interface RegisterTrace { start: string; warning: string; could_affect: Affected[]; rests_on: Affected[] }

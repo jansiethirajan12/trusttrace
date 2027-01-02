@@ -18,7 +18,7 @@ issue ──concerns────┘                   │
 exception ─────────leaves open──────────┘
 ```
 
-The drawing shows the main connections. All 24 are in `RELATIONS` in `backend/trusttrace/governance/model.py`. Tables, input checks, forms and
+The drawing shows the main connections. All 25 are in `RELATIONS` in `backend/trusttrace/governance/model.py`. Tables, input checks, forms and
 sentences on the screen are made from that file.
 
 ## Decisions
@@ -29,10 +29,10 @@ sentences on the screen are made from that file.
 | Records can change, and every change goes into an append-only history | Governance is a process. Whole snapshots, as used for Halden Freight, know no single change | The history is protected by database triggers, not by hashes. An administrator of the database could remove a trigger |
 | One table per kind, and one table for all connections | Each kind has its own required fields; connections can be followed in one way | The database checks fields and connections, Python explains a refusal |
 | Allowed connections are rows in a table, and a foreign key points to them | A connection that makes no sense is refused even if Python is bypassed | A new kind of connection needs a migration |
-| The organisation is part of every key | A connection between two organisations cannot be stored | Longer keys. There are no access rights per organisation yet |
+| The organisation is part of every key | A connection between two organisations cannot be stored | Longer keys |
 | "Expired" and "overdue" are calculated from dates, never stored | A stored status would be wrong from the day somebody forgets to change it | The answer depends on the day, so each organisation has one |
 | Halden Bank lives on 1 December 2026 | Its story would otherwise change every day | New entries carry two dates: the day of the story, and the real time in the history |
-| Status, approval and review results cannot be typed in | They must come from a process with two people, which later phases build | Until then, the screen can show them but not change them |
+| Status, approval and review results cannot be typed in | They must come from a process with two people. For identities it exists: [access governance](access-governance.md) | For other kinds, the screen can show them but not change them yet |
 | A change names the version it is based on | Two people cannot overwrite each other without noticing | The second one has to look again |
 | Missing evidence is a question, not a failure | Nobody knows whether the control works | A reader has to understand the difference, so every question says it |
 | A guess stays a guess | A route is only as certain as its weakest connection. A known route is preferred, even if it is longer | Some routes look longer than necessary |
@@ -49,5 +49,5 @@ affected. It does not say how likely that is, or that anything has happened. Wha
 
 ## Not built yet
 
-Risk ratings, control tests, access reviews, project approvals, and the processes that change a status. See the
+Risk ratings, control tests, project approvals, and the processes that change the status of anything but an identity. See the
 [roadmap](../audits/remediation-roadmap.md).

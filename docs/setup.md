@@ -36,7 +36,11 @@ Then start it and open http://127.0.0.1:8000/docs:
 If you stored the company before the change lab existed, run `migrate`, then store it again with
 `python -m trusttrace.manage seed --label with-projects`. The API shows the latest state of the company; if two describe the same day, the one stored later.
 
-If you stored the company before the Enterprise Register existed, run `migrate`, then `python -m trusttrace.manage seed-bank`. Docker Compose does both itself.
+If you stored the company before the Enterprise Register or Access Governance existed, run `migrate`, then `python -m trusttrace.manage seed-bank`. It adds
+only what is missing. Docker Compose does both itself.
+
+Every login sees the fictional bank. An organisation of your own is seen only by its members:
+`python -m trusttrace.manage add-member ORGANISATION LOGIN --person human:SOMEBODY`. Without `--person`, the login can look but not decide.
 
 To check whether any stored source record was altered, run `python -m trusttrace.manage check-records`.
 

@@ -114,26 +114,35 @@ function Overview({ summary, model, base, onOpen, onChanged }: { summary: Regist
       </Section>
       <Section title={count(questions.length, "open question")}>
         {!questions.length && <p>Every record has its owners, connections and evidence.</p>}
-        {(["contradiction", "overdue", "missing"] as const).map((nature) => {
-          const mine = questions.filter((q) => q.nature === nature);
-          return mine.length > 0 && (
-            <div key={nature} className="mb-6 last:mb-0">
-              <h3 className="font-medium">{NATURE[nature].title}</h3>
-              <p className="text-muted mb-3 text-xs">{NATURE[nature].meaning}</p>
-              <ul className="space-y-4">{mine.map((q) => (
-                <li key={`${q.rule} ${q.record} ${q.what}`}>
-                  <button type="button" className="text-left font-medium underline-offset-3 hover:underline" onClick={() => onOpen(q.record)}>{q.name}</button>
-                  <span className="text-muted ml-2 text-xs">{words(q.kind)}</span>
-                  <QuestionText q={q} />
-                </li>
-              ))}</ul>
-            </div>
-          );
-        })}
+        <QuestionList questions={questions} onOpen={onOpen} />
       </Section>
       <Section title="Register something new">
         <NewRecordForm model={model} base={base} records={summary.records} onDone={(id) => { onChanged(); onOpen(id); }} />
       </Section>
+    </>
+  );
+}
+
+/** Open questions, sorted by what kind of question they are. */
+export function QuestionList({ questions, onOpen }: { questions: OpenQuestion[]; onOpen: (id: string) => void }) {
+  return (
+    <>
+      {(["contradiction", "overdue", "missing"] as const).map((nature) => {
+        const mine = questions.filter((q) => q.nature === nature);
+        return mine.length > 0 && (
+          <div key={nature} className="mb-6 last:mb-0">
+            <h3 className="font-medium">{NATURE[nature].title}</h3>
+            <p className="text-muted mb-3 text-xs">{NATURE[nature].meaning}</p>
+            <ul className="space-y-4">{mine.map((q) => (
+              <li key={`${q.rule} ${q.record} ${q.what}`}>
+                <button type="button" className="text-left font-medium underline-offset-3 hover:underline" onClick={() => onOpen(q.record)}>{q.name}</button>
+                <span className="text-muted ml-2 text-xs">{words(q.kind)}</span>
+                <QuestionText q={q} />
+              </li>
+            ))}</ul>
+          </div>
+        );
+      })}
     </>
   );
 }

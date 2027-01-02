@@ -160,7 +160,9 @@ function Changes({ r, path, base, model, records, onDone }: { r: RegisterRecord;
       {what === "edit" && <ChangeForm key={r.version} r={r} path={path} model={model} records={records} onDone={close} />}
       {what === "connect" && <ConnectForm r={r} base={base} model={model} records={records} onDone={close} />}
       {what === "owner" && <OwnerForm r={r} path={path} records={records} onDone={close} />}
-      <p className="text-muted mt-3 max-w-2xl text-xs">The status is the result of a process, such as a review or an approval. Those processes are not built yet, so it cannot be changed here.</p>
+      <p className="text-muted mt-3 max-w-2xl text-xs">{r.kind === "identity"
+        ? <>Access, moving and leaving are decided under <a className="underline" href={`/access?who=${encodeURIComponent(r.id)}`}>Access Governance</a>. So the status cannot be changed here.</>
+        : "The status is the result of a process, such as a review or an approval. For this kind of record that process is not built yet, so it cannot be changed here."}</p>
     </>
   );
 }

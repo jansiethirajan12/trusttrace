@@ -10,20 +10,20 @@ import { useAction } from "@/lib/use-api";
 type Values = Record<string, string | boolean | null>;
 
 /** The frame of every form here: a reason is always asked for, and a refusal by the server is shown as it is. */
-function Form({ path, body, button, onDone, children }: { path: string; body: () => object; button: string; onDone: () => void; children?: ReactNode }) {
+export function Form({ path, body, button, onDone, children, ready = true, noReason }: { path: string; body: () => object; button: string; onDone: () => void; children?: ReactNode; ready?: boolean; noReason?: boolean }) {
   const [reason, setReason] = useState("");
   const send = useAction<unknown>();
   const mayAct = useMayAct();
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (await send.run(path, { ...body(), reason })) onDone();
+    if (await send.run(path, noReason ? body() : { ...body(), reason })) onDone();
   }
   return (
     <form onSubmit={submit} className="mt-2 max-w-3xl space-y-4">
       {children}
-      <label className="block"><span className="label">Why? It is kept in the history</span>
-        <input className="field" required maxLength={2000} value={reason} onChange={(e) => setReason(e.target.value)} /></label>
-      <button className="button" disabled={!mayAct || send.busy}>{send.busy ? "Saving…" : button}</button>
+      {!noReason && <label className="block"><span className="label">Why? It is kept in the history</span>
+        <input className="field" required maxLength={2000} value={reason} onChange={(e) => setReason(e.target.value)} /></label>}
+      <button className="button" disabled={!mayAct || !ready || send.busy}>{send.busy ? "Saving…" : button}</button>
       <ViewerNote />
       {send.error && <Problem>{send.error}</Problem>}
     </form>
@@ -87,7 +87,8 @@ export function NewRecordForm({ model, base, records, onDone }: { model: Governa
 
 /** Sends only what was changed, and the version it is based on. So nobody overwrites a change they have not seen. */
 export function ChangeForm({ r, path, model, records, onDone }: { r: RegisterRecord; path: string; model: GovernanceModel; records: RegisterRow[]; onDone: () => void }) {
-  const fields = open(model.kinds.find((k) => k.name === r.kind)!.fields);
+  // A person changes the department by moving, which is part of Access Governance
+  const fields = open(model.kinds.find((k) => k.name === r.kind)!.fields).filter((f) => !(f.name === "department" && r.id.startsWith("human:")));
   const [name, setName] = useState(r.name);
   const [values, setValues] = useState<Values>(() => ({ ...empty(fields), ...Object.fromEntries(fields.map((f) => [f.name, r.values[f.name] ?? (f.type === "flag" ? false : "")])) }));
   const body = () => ({

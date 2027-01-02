@@ -293,3 +293,55 @@ export interface RegisterRecord {
 export interface Affected { id: string; name: string; kind: string; certain: boolean; route: { id: string; name: string; sentence: string; basis: string }[] }
 
 export interface RegisterTrace { start: string; warning: string; could_affect: Affected[]; rests_on: Affected[] }
+
+export interface Named { id: string; name: string }
+
+export interface AccessIdentity extends Named {
+  type: string; department: string | null; status: string; manager: string | null; access: number; privileged: number; last_used: string | null; questions: number;
+}
+
+export interface AccessRequestRow {
+  id: number; identity: string; name: string; what: string; permissions: string[]; basis: string; last_day: string | null; requested_by: string;
+  reason: string; status: string; made_on: string;
+  decisions: { step: string; person: string; approve: boolean; reason: string; day: string }[];
+  missing: { step: string; meaning: string; why: string; able: Named[] }[];
+}
+
+export interface ReviewEntry {
+  id: number; identity: string; name: string; what: string; last_used: string | null; ended: boolean;
+  person: string | null; keep: boolean | null; reason: string | null; day: string | null; able: Named[];
+}
+
+export interface AccessReview { id: number; name: string; scope: string; due: string; opened_on: string; closed_on: string | null; items: ReviewEntry[] }
+
+export interface AccessSummary {
+  organisation: Organisation; acting_as: string | null; may_choose: boolean; actors: (Named & { department: string | null })[];
+  identities: AccessIdentity[]; questions: OpenQuestion[]; requests: AccessRequestRow[]; reviews: AccessReview[];
+  roles: (Named & { purpose: string; department: string | null; types: string[]; owner: string; included: string[]; eligible: string[] })[];
+  permissions: { id: string; application: string; label: string; privileged: boolean }[];
+  conflicts: { name: string; why: string; first: string[]; second: string[] }[];
+  policy: Record<string, number | string[]>;
+}
+
+export interface AccessRight {
+  id: number; what: string; role: string | null; permissions: string[]; privileged: string[]; basis: string; since: string; last_day: string | null; active: boolean;
+  reason: string; approved_by: string | null; last_used: string | null; confirmed_on: string | null; review_due: string;
+}
+
+export interface AccessView {
+  id: string; name: string; type: string; department: string | null; purpose: string; status: string; manager: string | null; owner: string | null; last_used: string | null;
+  access: AccessRight[]; can: { permission: string; application: string; privileged: boolean; through: string[] }[];
+  conflicts: { name: string; why: string; first: string[]; second: string[] }[];
+  passed: { permission: string; giver: string; receiver: string; since: string; reason: string; works: boolean }[];
+  requests: AccessRequestRow[]; reviews: ReviewEntry[]; questions: OpenQuestion[]; related: Named[];
+}
+
+export interface AccessPlan {
+  identity: string; kind: "joiner" | "mover" | "leaver"; department: string | null; role: string | null;
+  items: {
+    action: "remove" | "keep" | "request"; what: string; why: string; permissions: string[]; privileged: string[]; applications: string[];
+    owners: string[]; approval: string; confirmation: string;
+  }[];
+  possible: string[]; conflicts_if_nothing_removed: string[]; conflicts_afterwards: string[]; passed_on: string[]; responsibilities: string[];
+  reports: string[]; implications: string[]; allowed: Named[]; seal: string;
+}

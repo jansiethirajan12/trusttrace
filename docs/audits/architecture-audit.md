@@ -17,7 +17,7 @@ Docker Compose; GitHub Actions. It matches what the brief suggests, so no techno
 <!-- gaps G-ARC -->
 ### G-ARC-01: No shared record of the organisation
 
-**Critical**, architecture, planned for Phase 1, status: **open**
+**Critical**, architecture, planned for Phase 1, status: **fixed**
 
 - **Today:** `domain.py` knows identities, systems and permissions. Risk, control, control evidence, issue, exception and third-party assessment do not exist as types or tables.
 - **Expected:** One model in which identities, applications, projects, risks, controls, evidence, issues, exceptions, business services and third parties are records that refer to each other.
@@ -28,10 +28,11 @@ Docker Compose; GitHub Actions. It matches what the brief suggests, so no techno
 - **Depends on:** none
 - **Accepted when:** All ten kinds can be stored and connected. A connection of the wrong kind, or to a missing record, is refused by the database itself.
 - **Test:** Store and load the whole bank; try wrong, missing and foreign connections directly in the database.
+- **Shown by:** `tests/test_governance_records.py`: the whole bank is stored and read back; eight impossible connections, every value list and five contradictions are refused by SQLite and PostgreSQL themselves.
 
 ### G-ARC-02: Everything assumes exactly one company
 
-**High**, architecture, planned for Phase 1, status: **open**
+**High**, architecture, planned for Phase 1, status: **fixed**
 
 - **Today:** `latest_snapshot()` picks the newest state of whatever is stored. The website's menu names Halden Freight in its code.
 - **Expected:** Records belong to a named organisation, and a request says which one it means.
@@ -42,10 +43,11 @@ Docker Compose; GitHub Actions. It matches what the brief suggests, so no techno
 - **Depends on:** G-ARC-01
 - **Accepted when:** Halden Freight's results are unchanged to the last digit, and no record of one organisation can refer to another.
 - **Test:** Research fingerprint and stored samples unchanged; a cross-organisation connection fails.
+- **Shown by:** `tests/test_governance_records.py`: connections between two organisations fail. `tests/test_research_results.py` and `tests/test_workbench_samples.py`: Halden Freight's results are unchanged. The older screens still know one company only.
 
 ### G-ARC-03: Stored records cannot be changed, only replaced as a whole
 
-**High**, architecture, planned for Phase 1, status: **open**
+**High**, architecture, planned for Phase 1, status: **fixed**
 
 - **Today:** A company is one immutable snapshot. That suits evidence, but no single record can be updated, for example a new owner.
 - **Expected:** Governance records change one at a time, and every change keeps who, when, why, before and after.
@@ -56,6 +58,7 @@ Docker Compose; GitHub Actions. It matches what the brief suggests, so no techno
 - **Depends on:** G-ARC-01
 - **Accepted when:** Each change adds one history entry that nobody can edit; two people who edit the same version do not overwrite each other.
 - **Test:** Change, stale change, and a direct edit of the history in both databases.
+- **Shown by:** `tests/test_governance_records.py`: before and after are kept, an old version is refused, and the database refuses to edit or delete history.
 
 ### G-ARC-04: All work is done inside the request
 

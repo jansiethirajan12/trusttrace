@@ -16,7 +16,7 @@
 <!-- gaps G-SEC -->
 ### G-SEC-01: The limit for wrong passwords can be passed by sending them at once
 
-**High**, cybersecurity, planned for Phase 1, status: **open**
+**High**, cybersecurity, planned for Phase 1, status: **fixed**
 
 - **Today:** After 5 wrong passwords a name is locked for 15 minutes. Measured: 20 wrong passwords sent at the same moment were all checked. Failures are counted before the slow password check and stored after it.
 - **Expected:** No more than 5 answers in 15 minutes, however they are sent.
@@ -27,6 +27,7 @@
 - **Depends on:** none
 - **Accepted when:** 20 simultaneous wrong passwords give at most 5 answers; the others are told to wait.
 - **Test:** Send 20 at once, on SQLite and PostgreSQL.
+- **Shown by:** `tests/test_accounts.py`: 20 at once give 5 answers, on SQLite, on PostgreSQL, and on PostgreSQL as if several API processes were running.
 
 ### G-SEC-02: Logging out does not end the login on the server
 

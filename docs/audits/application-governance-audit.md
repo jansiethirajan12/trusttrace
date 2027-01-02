@@ -14,7 +14,7 @@
 <!-- gaps G-APP G-TPR G-RES -->
 ### G-APP-01: Applications have one owner and no business context
 
-**High**, application governance, planned for Phase 1, status: **open**
+**High**, application governance, planned for Phase 1, status: **fixed**
 
 - **Today:** A system has one `owner`, a criticality from 1 to 5, and a status active or decommissioned.
 - **Expected:** Separate business, application and technical owners, purpose, data class, hosting and a lifecycle.
@@ -25,6 +25,7 @@
 - **Depends on:** G-ARC-01, G-EVI-02
 - **Accepted when:** Each ownership role is recorded apart, and a missing one is reported.
 - **Test:** An application without a technical owner appears as a question.
+- **Shown by:** `tests/test_governance_bank.py`: the application without a technical owner is found. `tests/test_api_governance.py`: each role is listed apart.
 
 ### G-APP-02: No impact analysis across governance
 
@@ -42,7 +43,7 @@
 
 ### G-TPR-01: A third party is only a name
 
-**Medium**, third parties, planned for Phase 8, status: **open**
+**Medium**, third parties, planned for Phase 8, status: **partly**
 
 - **Today:** Five vendors, each connected to one account. No owner, service, data access, assessment or exit plan.
 - **Expected:** Third parties with owner, service, criticality, assessments, review dates and what depends on them.
@@ -53,6 +54,7 @@
 - **Depends on:** G-ARC-01
 - **Accepted when:** A provider shows every service that would be affected without it.
 - **Test:** Trace from a provider to its business services.
+- **Shown by:** `tests/test_governance_bank.py`: from a provider to the business services it could affect. Assessments and exit plans are missing.
 
 ### G-RES-01: Business services have no recovery requirements
 

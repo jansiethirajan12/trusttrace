@@ -8,7 +8,7 @@ into a fact. The same care is needed here, where *not proven* must not become *f
 <!-- gaps G-BMC -->
 ### G-BMC-01: No controls
 
-**Critical**, controls, planned for Phase 4, status: **open**
+**Critical**, controls, planned for Phase 4, status: **partly**
 
 - **Today:** The only 'control' is the monitored share of an identity's activity, one number.
 - **Expected:** An inventory with objective, type, owner, frequency, covered applications, risks and required evidence.
@@ -19,6 +19,7 @@ into a fact. The same care is needed here, where *not proven* must not become *f
 - **Depends on:** G-ARC-01
 - **Accepted when:** A control without an owner, risk or evidence is listed as a question.
 - **Test:** Inventory, connections and open questions of the bank.
+- **Shown by:** `tests/test_governance_bank.py`: controls without accepted evidence or without a risk are found. Testing a control, and judging its design apart from its operation, is missing.
 
 ### G-BMC-02: Design and operating effectiveness cannot be told apart
 

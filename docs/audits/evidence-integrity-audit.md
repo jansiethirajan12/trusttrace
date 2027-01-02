@@ -13,7 +13,7 @@
 <!-- gaps G-EVI -->
 ### G-EVI-01: Evidence means log lines only
 
-**High**, evidence and data, planned for Phase 1, status: **open**
+**High**, evidence and data, planned for Phase 1, status: **fixed**
 
 - **Today:** Findings cite log lines and registry entries, well protected by hashes. Documents that prove a control, with period, owner and state, do not exist.
 - **Expected:** Evidence records with a period, state, owner and what they support.
@@ -24,10 +24,11 @@
 - **Depends on:** G-ARC-01
 - **Accepted when:** Seven states exist, and accepted evidence can still be too old.
 - **Test:** Evidence of each state; evidence whose period ended too long ago.
+- **Shown by:** `tests/test_governance_bank.py`: each of the seven states leads to its own next step, and accepted evidence becomes too old by itself. Moving evidence through its states is a process of Phase 4.
 
 ### G-EVI-02: Ownership has no history
 
-**High**, evidence and data, planned for Phase 1, status: **open**
+**High**, evidence and data, planned for Phase 1, status: **fixed**
 
 - **Today:** `owner` is one field. Only an event `owner.changed` shows that it was ever different.
 - **Expected:** Owner with role, start, end, reason and approval. Never two at the same time for one role.
@@ -38,6 +39,7 @@
 - **Depends on:** G-ARC-01
 - **Accepted when:** The owner on any past day has one answer.
 - **Test:** Transfer, backdated transfer, two at once.
+- **Shown by:** `tests/test_governance_records.py`: the owner on five days, a transfer dated back, and two transfers at once.
 
 ### G-EVI-03: Exported packages are not signed
 

@@ -1,5 +1,6 @@
 # The gap register. Every audit page and the consolidated list are written from this file by render.py,
-# so a gap has one status in one place. A gap may only be "verified" if `proof` names what shows it.
+# so a gap has one status in one place. Every status except "open" needs `proof`: what shows it.
+# partly: something is still missing. fixed: built, and its test passes. verified: looked at again in the final audit.
 # severity: Critical, High, Medium, Low, Enhancement      status: open, partly, fixed, verified
 
 # ---------------------------------------------------------------- architecture
@@ -16,7 +17,8 @@ approach = "New package `governance`, one table per kind of record, one table of
 needs = "none"
 accept = "All ten kinds can be stored and connected. A connection of the wrong kind, or to a missing record, is refused by the database itself."
 test = "Store and load the whole bank; try wrong, missing and foreign connections directly in the database."
-status = "open"
+status = "fixed"
+proof = "`tests/test_governance_records.py`: the whole bank is stored and read back; eight impossible connections, every value list and five contradictions are refused by SQLite and PostgreSQL themselves."
 
 [G-ARC-02]
 title = "Everything assumes exactly one company"
@@ -31,7 +33,8 @@ approach = "Key (organisation, id) everywhere; connections carry the organisatio
 needs = "G-ARC-01"
 accept = "Halden Freight's results are unchanged to the last digit, and no record of one organisation can refer to another."
 test = "Research fingerprint and stored samples unchanged; a cross-organisation connection fails."
-status = "open"
+status = "fixed"
+proof = "`tests/test_governance_records.py`: connections between two organisations fail. `tests/test_research_results.py` and `tests/test_workbench_samples.py`: Halden Freight's results are unchanged. The older screens still know one company only."
 
 [G-ARC-03]
 title = "Stored records cannot be changed, only replaced as a whole"
@@ -46,7 +49,8 @@ approach = "A version number per record and a `governance_history` table protect
 needs = "G-ARC-01"
 accept = "Each change adds one history entry that nobody can edit; two people who edit the same version do not overwrite each other."
 test = "Change, stale change, and a direct edit of the history in both databases."
-status = "open"
+status = "fixed"
+proof = "`tests/test_governance_records.py`: before and after are kept, an old version is refused, and the database refuses to edit or delete history."
 
 [G-ARC-04]
 title = "All work is done inside the request"
@@ -77,7 +81,8 @@ approach = "A database lock per name around 'count, then record'."
 needs = "none"
 accept = "20 simultaneous wrong passwords give at most 5 answers; the others are told to wait."
 test = "Send 20 at once, on SQLite and PostgreSQL."
-status = "open"
+status = "fixed"
+proof = "`tests/test_accounts.py`: 20 at once give 5 answers, on SQLite, on PostgreSQL, and on PostgreSQL as if several API processes were running."
 
 [G-SEC-02]
 title = "Logging out does not end the login on the server"
@@ -168,7 +173,8 @@ approach = "Part of the core model."
 needs = "G-ARC-01"
 accept = "All required identity types can be stored and told apart."
 test = "Store one of each; an unknown type is refused."
-status = "open"
+status = "partly"
+proof = "`tests/test_governance_records.py`: all eight types are stored and told apart. Line managers are still missing; they are needed for joiners, movers and leavers (G-IAM-02)."
 
 [G-IAM-02]
 title = "No joiner, mover and leaver process"
@@ -275,7 +281,8 @@ approach = "Control connected to risks and applications; testing added as its ow
 needs = "G-ARC-01"
 accept = "A control without an owner, risk or evidence is listed as a question."
 test = "Inventory, connections and open questions of the bank."
-status = "open"
+status = "partly"
+proof = "`tests/test_governance_bank.py`: controls without accepted evidence or without a risk are found. Testing a control, and judging its design apart from its operation, is missing."
 
 [G-BMC-02]
 title = "Design and operating effectiveness cannot be told apart"
@@ -321,7 +328,8 @@ approach = "Fields and ownership in Phase 1, lifecycle rules and impact analysis
 needs = "G-ARC-01, G-EVI-02"
 accept = "Each ownership role is recorded apart, and a missing one is reported."
 test = "An application without a technical owner appears as a question."
-status = "open"
+status = "fixed"
+proof = "`tests/test_governance_bank.py`: the application without a technical owner is found. `tests/test_api_governance.py`: each role is listed apart."
 
 [G-APP-02]
 title = "No impact analysis across governance"
@@ -398,7 +406,8 @@ approach = "Record and expiry check in Phase 1, decisions and escalation in Phas
 needs = "G-ARC-01"
 accept = "An expired exception with a remaining exposure names the exposure and the accountable person."
 test = "Before, on and after the last day; compensating control without evidence."
-status = "open"
+status = "partly"
+proof = "`tests/test_governance_bank.py`: the last day and the day after, the exposure, the person and the compensating control. Requesting, approving and renewing are missing."
 
 # ---------------------------------------------------------------- third parties and services
 [G-TPR-01]
@@ -414,7 +423,8 @@ approach = "Records in Phase 1, assessments and concentration in Phase 8."
 needs = "G-ARC-01"
 accept = "A provider shows every service that would be affected without it."
 test = "Trace from a provider to its business services."
-status = "open"
+status = "partly"
+proof = "`tests/test_governance_bank.py`: from a provider to the business services it could affect. Assessments and exit plans are missing."
 
 [G-RES-01]
 title = "Business services have no recovery requirements"
@@ -445,7 +455,8 @@ approach = "Record with state and period in Phase 1; requests, review and upload
 needs = "G-ARC-01"
 accept = "Seven states exist, and accepted evidence can still be too old."
 test = "Evidence of each state; evidence whose period ended too long ago."
-status = "open"
+status = "fixed"
+proof = "`tests/test_governance_bank.py`: each of the seven states leads to its own next step, and accepted evidence becomes too old by itself. Moving evidence through its states is a process of Phase 4."
 
 [G-EVI-02]
 title = "Ownership has no history"
@@ -460,7 +471,8 @@ approach = "One row per period; the database allows only one open period per rec
 needs = "G-ARC-01"
 accept = "The owner on any past day has one answer."
 test = "Transfer, backdated transfer, two at once."
-status = "open"
+status = "fixed"
+proof = "`tests/test_governance_records.py`: the owner on five days, a transfer dated back, and two transfers at once."
 
 [G-EVI-03]
 title = "Exported packages are not signed"

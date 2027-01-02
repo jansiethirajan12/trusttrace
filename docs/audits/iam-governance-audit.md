@@ -19,7 +19,7 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 <!-- gaps G-IAM -->
 ### G-IAM-01: People have no employment type, team or manager
 
-**High**, identity and access, planned for Phase 1, status: **open**
+**High**, identity and access, planned for Phase 1, status: **partly**
 
 - **Today:** All 40 people are simply `human`. The team is a word in the field `purpose`. Employee, contractor, administrator and third-party person look the same.
 - **Expected:** Identity types that matter for governance, with department and status.
@@ -30,6 +30,7 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 - **Depends on:** G-ARC-01
 - **Accepted when:** All required identity types can be stored and told apart.
 - **Test:** Store one of each; an unknown type is refused.
+- **Shown by:** `tests/test_governance_records.py`: all eight types are stored and told apart. Line managers are still missing; they are needed for joiners, movers and leavers (G-IAM-02).
 
 ### G-IAM-02: No joiner, mover and leaver process
 

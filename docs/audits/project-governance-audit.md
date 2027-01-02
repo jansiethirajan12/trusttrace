@@ -50,7 +50,7 @@ readiness exactly and is kept. Everything around it is missing: how a project st
 
 ### G-ISS-02: No exceptions
 
-**High**, issues and exceptions, planned for Phase 7, status: **open**
+**High**, issues and exceptions, planned for Phase 7, status: **partly**
 
 - **Today:** Missing. An approval of a permission can have an end date, which is the nearest thing.
 - **Expected:** Exceptions with reason, scope, approval, compensating controls and expiry, and a reaction when they expire while the exposure remains.
@@ -61,4 +61,5 @@ readiness exactly and is kept. Everything around it is missing: how a project st
 - **Depends on:** G-ARC-01
 - **Accepted when:** An expired exception with a remaining exposure names the exposure and the accountable person.
 - **Test:** Before, on and after the last day; compensating control without evidence.
+- **Shown by:** `tests/test_governance_bank.py`: the last day and the day after, the exposure, the person and the compensating control. Requesting, approving and renewing are missing.
 <!-- end -->

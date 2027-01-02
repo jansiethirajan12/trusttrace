@@ -164,6 +164,8 @@ KINDS: dict[str, Kind] = {
                 Field("cause", "Because of"),
                 Field("event", "This could happen"),
                 Field("impact", "Which would mean"),
+                Field("source", "Noticed through", required=False),
+                Field("accepted_until", "Accepted until", "date", required=False, decided=True),
             ),
             ("risk",),
         ),
@@ -309,9 +311,10 @@ class Record:
 
     def state(self, today: date) -> str:
         """The status as it counts today. 'expired' is never stored: a date passes without anybody pressing a button."""
-        last = {"evidence": ("accepted", "valid_until"), "exception": ("approved", "expires")}.get(self.kind)
+        last = {"evidence": ("accepted", "valid_until", "expired"), "exception": ("approved", "expires", "expired"),
+                "risk": ("accepted", "accepted_until", "acceptance-expired")}.get(self.kind)
         if last and self.status == last[0] and self[last[1]] and self[last[1]] < today:
-            return "expired"
+            return last[2]
         return self.status
 
 

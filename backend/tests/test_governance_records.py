@@ -179,7 +179,7 @@ def test_a_new_record_starts_at_the_beginning_and_has_a_history(bank):
     with bank.begin() as conn:
         add_risk(conn)
         r, past = store.load(conn, ID).records["risk:new-one"], store.history(conn, ID, "risk:new-one")
-    assert (r.status, r.version, r.values) == ("identified", 1, RISK)
+    assert (r.status, r.version, {k: v for k, v in r.values.items() if v}) == ("identified", 1, RISK)
     assert [(h["by"], h["action"], h["reason"], h["before"]) for h in past] == [("sam", "created", WHY, {})]
 
 

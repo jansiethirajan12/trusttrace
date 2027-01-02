@@ -324,6 +324,22 @@
      "options": [],
      "required": true,
      "decided": false
+    },
+    {
+     "name": "source",
+     "label": "Noticed through",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "accepted_until",
+     "label": "Accepted until",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": true
     }
    ],
    "owners": [

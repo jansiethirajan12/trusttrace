@@ -374,3 +374,25 @@ def test_a_login_gets_its_organisation_from_the_command_line(bank, monkeypatch, 
         assert access.acting_person(conn, ID, "ana", None) == KATYA
     with pytest.raises(SystemExit):
         main(["add-member", ID, "nobody"])
+
+
+# --- taking back what was passed on ----------------------------------------
+
+
+@pytest.mark.parametrize("who", [KATYA, SOFIA, JONAS])  # who gave it, who answers for the agent, security
+def test_a_passed_on_right_can_be_taken_back(bank, who):
+    release = "app:payments-hub#release-payment"
+    id = next(d.id for d in look(bank)[1].passed if d.permission == release)
+    do(bank, access.take_back, who, id, WHY)
+    assert release not in can(bank, AGENT) and release in can(bank, KATYA) and "no longer passed on" in actions(bank, KATYA)
+    with pytest.raises(store.Conflict, match="already ended"):
+        do(bank, access.take_back, who, id, WHY)
+
+
+def test_taking_back_is_not_for_everybody(unchanged):
+    id = look(unchanged)[1].passed[1].id
+    for who, says in ((MAREK, "whoever passed it on"), (AGENT, "active employee")):
+        with pytest.raises(Refused, match=says):
+            do(unchanged, access.take_back, who, id, WHY)
+    with pytest.raises(store.Unknown):
+        do(unchanged, access.take_back, KATYA, 999, WHY)

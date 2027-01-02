@@ -162,6 +162,7 @@ class EffectiveRow(BaseModel):
 
 
 class PassedRow(BaseModel):
+    id: int
     permission: str
     giver: str
     receiver: str
@@ -375,7 +376,7 @@ def _view(request: Request, org: str, id: str) -> AccessView:
                           privileged=book.permissions[p].privileged, through=[look.name(i) for i in held.chain])
              for p, held in sorted(can.items())],
         conflicts=look.found_conflicts(can),
-        passed=[PassedRow(permission=book.permissions[d.permission].label, giver=look.name(d.giver), since=d.since,
+        passed=[PassedRow(id=d.id, permission=book.permissions[d.permission].label, giver=look.name(d.giver), since=d.since,
                           receiver=look.name(d.receiver), reason=d.reason,
                           works=d.on(r.today) and d.permission in look.can.get(d.giver, {}))
                 for d in book.passed if id in (d.giver, d.receiver)],
@@ -498,6 +499,14 @@ def withdraw(org: str, id: LinkId, body: Acting, request: Request, account: Reco
 def end(org: str, id: LinkId, body: Acting, request: Request, account: Recorder) -> AccessView:
     """End one access today. It stays on record."""
     who = _act(request, org, account, body.acting, lambda *at: access.end_access(*at, id, body.reason), "access.ended", str(id))
+    return _view(request, org, who)
+
+
+@router.post("/passed/{id}/end")
+def take_back(org: str, id: LinkId, body: Acting, request: Request, account: Recorder) -> AccessView:
+    """Take back a permission that was passed on. Whoever gave it keeps it. Returns the identity that loses it."""
+    who = _act(request, org, account, body.acting, lambda *at: access.take_back(*at, id, body.reason),
+               "access.taken_back", str(id))
     return _view(request, org, who)
 
 

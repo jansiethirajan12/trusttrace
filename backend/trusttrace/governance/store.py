@@ -117,6 +117,17 @@ def _row(conn, org: str, id: str) -> sa.Row:
     return row
 
 
+def lock(conn, org: str, id: str, kind: str) -> None:
+    """Makes a second step about the same record wait until this one is finished, so it sees what was decided.
+
+    A change that changes nothing, because that holds on every database. SQLite does not know SELECT ... FOR UPDATE.
+    """
+    c = t.records.c
+    same = sa.update(t.records).where(c.org == org, c.id == id, c.kind == kind).values(version=c.version)
+    if conn.execute(same).rowcount != 1:
+        raise Unknown(f"no {kind} called {id}")
+
+
 def _insert(conn, statement, problem: str):
     """A rule of the database that is broken by this row becomes an explanation. The rest of the transaction stays usable."""
     try:

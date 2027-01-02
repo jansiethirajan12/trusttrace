@@ -65,12 +65,7 @@ def _both(conn, org: str) -> tuple[Register, Book]:
 
 
 def _lock(conn, org: str, identity: str) -> None:
-    c = store.t.records.c
-    if (
-        conn.execute(sa.select(c.id).where(c.org == org, c.id == identity, c.kind == "identity").with_for_update()).first()
-        is None
-    ):
-        raise Unknown(f"no identity called {identity}")
+    store.lock(conn, org, identity, "identity")
 
 
 def _actor(r: Register, person: str) -> None:
@@ -352,6 +347,28 @@ def end_access(conn: sa.Connection, org: str, by: str, person: str, id: int, rea
     _end(conn, org, by, person, a, book, r.today, reason)
     _follow_up(conn, org, by, identity, reason)
     return identity
+
+
+def take_back(conn: sa.Connection, org: str, by: str, person: str, id: int, reason: str) -> str:
+    """Ends today what somebody passed on. Whoever gave it keeps it. Returns the identity that loses it."""
+    reason = store._reason(reason)
+    c = t.passed.c
+    row = conn.execute(sa.select(c.giver, c.receiver).where(c.org == org, c.id == id)).first()
+    if row is None:
+        raise Unknown(f"nothing passed on has the number {id}")
+    _lock(conn, org, row.giver)
+    r, book = _both(conn, org)
+    _actor(r, person)
+    if person != row.giver and not may_manage(r, book, row.receiver, person):
+        raise Refused("this takes whoever passed it on, whoever answers for the receiver, or somebody from security or risk")
+    d = _find(book.passed, id, "passed-on right")
+    if not d.on(r.today):
+        raise Conflict("this has already ended")
+    conn.execute(sa.update(t.passed).where(c.org == org, c.id == id).values(until=r.today))
+    after = {"permission": book.permissions[d.permission].label, "person": person}
+    store._note(conn, org, by, "no longer passed on", row.giver, reason, after, {"until": r.today}, other=row.receiver)
+    _follow_up(conn, org, by, row.receiver, reason)
+    return row.receiver
 
 
 # --- joining, moving, leaving ----------------------------------------------

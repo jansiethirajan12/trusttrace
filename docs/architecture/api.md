@@ -137,6 +137,7 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | `POST /governance/{org}/access/requests/{id}/decisions` | Approve or refuse one step of a request. Never your own request, nor access for yourself. | - | analyst, admin |
 | `POST /governance/{org}/access/requests/{id}/withdrawal` | Take back your own request. | - | analyst, admin |
 | `POST /governance/{org}/access/rights/{id}/end` | End one access today. It stays on record. | - | analyst, admin |
+| `POST /governance/{org}/access/passed/{id}/end` | Take back a permission that was passed on. Whoever gave it keeps it. Returns the identity that loses it. | - | analyst, admin |
 | `POST /governance/{org}/access/reviews` | Start a review: every privileged access, or all access, has to be confirmed or removed by a day. | - | analyst, admin |
 | `POST /governance/{org}/access/reviews/entries/{id}/decision` | Keep or remove one access in a review. Removing ends it at once. | - | analyst, admin |
 | `POST /governance/{org}/access/reviews/{id}/close` | Close a review. Refused while a decision is missing. | - | analyst, admin |

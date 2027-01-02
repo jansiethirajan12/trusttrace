@@ -122,6 +122,7 @@
  ],
  "passed": [
   {
+   "id": 1,
    "permission": "Create a payment",
    "giver": "Priya Nair",
    "receiver": "Customer Assist agent",
@@ -130,6 +131,7 @@
    "works": true
   },
   {
+   "id": 2,
    "permission": "Release a payment",
    "giver": "Katya Moreno",
    "receiver": "Customer Assist agent",

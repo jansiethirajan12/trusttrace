@@ -51,4 +51,4 @@ are not written by hand for each kind: the server describes the fields, and one 
 
 ## Limits
 - A register knows only what somebody wrote into it.
-- Reviews, approvals, control tests and risk ratings are not built yet.
+- It decides nothing. Access, risks and controls have their own screens for that: lessons 17 to 19.

@@ -74,10 +74,11 @@ One page with the numbers: [research summary](docs/research/summary.md).
 | Investigations: 19 rules, each with evidence, severity, confidence and what would make it wrong | Working and tested |
 | Trust drift and trust debt with their history, solved problems included | Working and tested |
 | Security Change Lab: planned projects before go-live, alone or together, with security gates and a safer version | Working and tested |
-| Enterprise Register of a fictional bank: ten kinds of connected records, owners over time, open questions | Records and connections work and are tested. Control tests are [not built yet](docs/audits/remediation-roadmap.md) |
+| Enterprise Register of a fictional bank: ten kinds of connected records, owners over time, open questions | Records and connections work and are tested |
 | Access Governance for that bank: joining, moving, leaving, requests with approvals, emergency access, reviews, separate duties also through AI agents | Works and is tested. [Limits](docs/architecture/access-governance.md#limits) |
 | Technology Risk for that bank: a method that can be changed, ratings with and without controls that explain themselves, decisions by two people, acceptance with an end | Works and is tested. [Limits](docs/architecture/technology-risk.md#limits) |
-| Website with fourteen screens, trust graph on any date, comparison of dates and stored snapshots | Working and tested |
+| Control Assurance for that bank: design and operation tested apart, evidence that is asked for, handed in and reviewed, deficiencies until a later test shows that they are gone | Works and is tested. [Limits](docs/architecture/control-assurance.md#limits) |
+| Website with fifteen screens, trust graph on any date, comparison of dates and stored snapshots | Working and tested |
 | Investigation packages as JSON and PDF, with an offline check | Working and tested |
 | Research assistant: explains, compares fixes, suggests next checks | Working and tested, also with local models; never tried with a paid Claude request |
 | Research Lab: published results and small experiments of your own | Working and tested |
@@ -99,7 +100,7 @@ Python, FastAPI, NetworkX, PostgreSQL and Open Policy Agent; Next.js, React and 
 
 - **Understand it step by step:** the lessons in [docs/learn](docs/learn), starting with [the company and discovery](docs/learn/1-company-and-discovery.md)
 - **How it is built:** [architecture](docs/architecture/architecture.md), [graph model](docs/architecture/graph-model.md),
-  [enterprise register](docs/architecture/enterprise-register.md), [access governance](docs/architecture/access-governance.md), [technology risk](docs/architecture/technology-risk.md),
+  [enterprise register](docs/architecture/enterprise-register.md), [access governance](docs/architecture/access-governance.md), [technology risk](docs/architecture/technology-risk.md), [control assurance](docs/architecture/control-assurance.md),
   [API reference](docs/architecture/api.md), [threat model](docs/threat-model/threat-model.md)
 - **Research:** [summary](docs/research/summary.md), [evaluation](docs/research/evaluation.md), [all results](docs/research/evaluation-results.md),
   [what is and is not new](docs/research/positioning.md)

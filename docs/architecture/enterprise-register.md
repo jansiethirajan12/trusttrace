@@ -32,7 +32,7 @@ sentences on the screen are made from that file.
 | The organisation is part of every key | A connection between two organisations cannot be stored | Longer keys |
 | "Expired" and "overdue" are calculated from dates, never stored | A stored status would be wrong from the day somebody forgets to change it | The answer depends on the day, so each organisation has one |
 | Halden Bank lives on 1 December 2026 | Its story would otherwise change every day | New entries carry two dates: the day of the story, and the real time in the history |
-| Status, approval and review results cannot be typed in | They must come from a process with two people. For identities and risks it exists: [access governance](access-governance.md), [technology risk](technology-risk.md) | For other kinds, the screen can show them but not change them yet |
+| Status, approval and review results cannot be typed in | They must come from a process with two people. For identities, risks, controls and evidence it exists: [access governance](access-governance.md), [technology risk](technology-risk.md), [control assurance](control-assurance.md) | For other kinds, the screen can show them but not change them yet |
 | A change names the version it is based on | Two people cannot overwrite each other without noticing | The second one has to look again |
 | Missing evidence is a question, not a failure | Nobody knows whether the control works | A reader has to understand the difference, so every question says it |
 | A guess stays a guess | A route is only as certain as its weakest connection. A known route is preferred, even if it is longer | Some routes look longer than necessary |
@@ -49,5 +49,6 @@ affected. It does not say how likely that is, or that anything has happened. Wha
 
 ## Not built yet
 
-Control tests, project approvals, and the processes that change the status of anything but an identity or a risk. See the
+Project approvals, and the processes that change the status of applications, projects, suppliers, exceptions, and of issues that are not about a
+control. See the
 [roadmap](../audits/remediation-roadmap.md).

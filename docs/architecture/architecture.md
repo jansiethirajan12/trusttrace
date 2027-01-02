@@ -57,7 +57,7 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | The assistant works without a model; models are optional and interchangeable | Free and private by default, and no dependence on one maker |
 | Assistant answers are not stored and cannot be recorded as findings | The ledger holds only what the engines calculated |
 
-The register of the bank has its own page with its own decisions: [enterprise register](enterprise-register.md). So do [access governance](access-governance.md) and [technology risk](technology-risk.md).
+The register of the bank has its own page with its own decisions: [enterprise register](enterprise-register.md). So do [access governance](access-governance.md), [technology risk](technology-risk.md) and [control assurance](control-assurance.md).
 
 ## Layout
 
@@ -70,6 +70,7 @@ The register of the bank has its own page with its own decisions: [enterprise re
 - `backend/trusttrace/governance/`: the register of Halden Bank: vocabulary, tables, changes, what follows from what, open questions
 - `backend/trusttrace/governance/access/`: roles, access, requests, reviews, separate duties; joining, moving and leaving
 - `backend/trusttrace/governance/risk/`: the risk method, assessments, treatments, and what does not fit
+- `backend/trusttrace/governance/controls/`: control tests, the two conclusions, evidence under review, and repairs
 - `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
 - `backend/trusttrace/ledger/`: hash-chained evidence, investigation packages, PDF
 - `backend/trusttrace/policy/` and `policies/`: the OPA client, and the rules it asks for
@@ -79,7 +80,7 @@ The register of the bank has its own page with its own decisions: [enterprise re
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
 - `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, research results and experiments
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
-- `frontend/src/components/`: the fourteen screens and their shared parts
+- `frontend/src/components/`: the fifteen screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
 - `docs/architecture/`, `docs/threat-model/`, `docs/research/`: how it is built, what it defends against, how well it works
 - `docs/learn/`: one lesson per step
@@ -111,4 +112,4 @@ in the history of the score and of the debt.
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
 terminal demo and report, database and migrations, API, login and roles, change lab, workbench,
-assistant, experiments, enterprise register, access governance, technology risk, snapshot comparison, investigation packages, OPA gates, logging and tracing, Docker Compose.
+assistant, experiments, enterprise register, access governance, technology risk, control assurance, snapshot comparison, investigation packages, OPA gates, logging and tracing, Docker Compose.

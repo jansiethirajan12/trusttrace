@@ -29,10 +29,9 @@ People judge, and the method only calculates. Both are kept and shown apart.
 
 Each step is a sentence on the screen, so the rating can be worked out again by hand.
 
-**A control lowers nothing if it is only planned, if it failed, or if nobody has shown that it works.** "Works" can be chosen only if the register
-holds evidence for the control that was accepted and still counts. "Failed" and "not shown" lead to the same number, but they are different answers
-and
-are worded differently.
+**A control lowers nothing if it is only planned, if it failed, or if nobody has shown that it works.** What can be chosen comes from
+[Control Assurance](control-assurance.md): "works" needs a design and an operation that were both tested and confirmed, with evidence that still
+counts. "Failed" and "not shown" lead to the same number, but they are different answers and are worded differently.
 
 ## When a rating is out of date
 
@@ -68,10 +67,6 @@ If the scales themselves have changed, nothing is calculated, because "3 of 5" m
 
 ## Limits
 
-- **The app cannot review evidence yet.** Control tests and the acceptance of evidence come in Phase 4 (G-BMC-02, G-BMC-03). Until then a control
-  can only
-  count because of evidence that the fictional scenario brought along. A risk can become smaller through a changed likelihood or impact, with a
-  reason.
 - Nobody checks whether a judgement is sensible. The second person is the only protection.
 - A matrix is coarse. It puts quite different risks into one box, and two moderate risks are not added up to a high one.
 - The names of the ratings, the areas, and a few other parts of the method can be changed through the API only.

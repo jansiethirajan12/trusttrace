@@ -302,6 +302,18 @@ await step("Access Governance: an agent that received both halves of a payment",
   await page.getByText("Create a payment and Release a payment are in one hand").waitFor();
   await shot("30-access-agent");
 });
+await step("Technology Risk: the list, a finding that a risk covers, and why a risk got its rating", async () => {
+  await page.goto(`${HOME}/risk`); // the register step above added a risk, and nobody has rated it
+  await page.getByRole("heading", { name: "9 things do not fit" }).waitFor();
+  await page.locator("li", { hasText: "Customer Assist agent:" }).getByRole("button", { name: "AI agent can do more than it needs" }).waitFor();
+  await shot("32-risk");
+  await page.getByRole("region", { name: "All risks" }).getByRole("button", { name: "Privileged access is misused" }).click();
+  await page.getByText("Two people release a payment change works as intended. It is preventive, so it lowers the likelihood by 2.").waitFor();
+  await page.getByRole("heading", { name: "How big it is" }).evaluate((h) => h.scrollIntoView());
+  await shot("33-risk-rating");
+  await page.goto(`${HOME}/risk?risk=risk%3Amessaging-outage`);
+  await page.getByText("Nobody accepts it any more, and it is as big as before.").waitFor();
+});
 await step("Access Governance: moving from Payments to Technology Operations", async () => {
   await page.goto(`${HOME}/access?who=human%3Apriya-nair`);
   await page.getByLabel("What changes for Priya Nair?").selectOption({ label: "New job: Platform operations, Technology Operations" });
@@ -324,6 +336,71 @@ await step("Access Governance: moving from Payments to Technology Operations", a
   await page.getByRole("group", { name: "Route of: Release a payment" }).waitFor();
   assert.equal(await page.getByRole("group", { name: "Route of: Create a payment" }).count(), 0); // gone together with Priya's access
 });
+await step("Technology Risk: from a plan to a risk that is shown to be smaller", async () => {
+  const AGENT = `${HOME}/risk?risk=risk%3Aagent-excess-access`;
+  const as = (person) => page.getByLabel("You act as").selectOption({ label: person });
+  const send = async (button, why) => {
+    const form = page.locator("form", { has: page.getByRole("button", { name: button, exact: true }) });
+    if (why) await form.getByLabel(/^Why\?/).fill(why);
+    await form.getByRole("button", { name: button, exact: true }).click();
+  };
+  await page.goto(AGENT);
+  await as("Tobias Renner, Change Delivery");
+  await page.getByRole("button", { name: "Propose what to do" }).click();
+  await page.getByLabel("What is the idea, and why should it help?").fill("The agent needs no right to release payments");
+  await page.getByLabel("What", { exact: true }).fill("Take back the right to release payments");
+  await page.locator("label", { hasText: /^Who/ }).locator("select").selectOption({ label: "Sofia Lind" });
+  await page.getByLabel("Until", { exact: true }).fill("2026-12-10");
+  await send("Propose this");
+  await page.getByRole("button", { name: "Agree to: the proposal" }).click();
+  await send("Agree to it", "my own idea"); // refused: nobody agrees to their own proposal
+  await page.getByText("Tobias Renner may not decide to reduce").waitFor();
+  await as("Sofia Lind, Customer Service");
+  await send("Agree to it", "it is not needed for the test");
+  await page.getByText("It will be reduced").waitFor();
+  await page.goto(`${HOME}/access?who=agent%3Acustomer-assist`);
+  await as("Sofia Lind, Customer Service");
+  await page.getByRole("button", { name: "Take back: Release a payment" }).click();
+  await send("Take this back today", "not needed for the test");
+  await page.getByRole("group", { name: "Route of: Release a payment" }).waitFor({ state: "detached" });
+  await page.goto(AGENT);
+  await as("Sofia Lind, Customer Service");
+  await page.getByRole("button", { name: "Done: Take back the right to release payments" }).click();
+  await send("Say that it is done", "taken back today");
+  await page.getByText("All actions are done, and it has not been rated again since.").waitFor(); // the work alone proves nothing
+  assert.ok(await page.getByRole("button", { name: "Close it" }).isDisabled());
+  await as("Jonas Feld, Information Security");
+  await page.getByRole("button", { name: "Assess it again" }).click();
+  await page.locator("label", { hasText: /^Likelihood/ }).locator("select").selectOption("2");
+  await page.getByLabel("Why this likelihood?").fill("It can no longer pay out anything");
+  await page.getByLabel("Why this impact?").fill("Contact data is still within its reach");
+  await page.getByText("So it stays moderate.").waitFor(); // calculated by the server before anything is stored
+  await page.getByText("What the method makes of it").evaluate((h) => h.scrollIntoView({ block: "center" }));
+  await shot("34-risk-assess");
+  await send("Hand in this assessment");
+  await page.getByRole("button", { name: "Confirm: the new rating" }).click();
+  await as("Amara Diallo, Technology Risk");
+  await send("Confirm it", "the right is gone, as the access records show");
+  await page.getByRole("button", { name: "Confirm: the new rating" }).waitFor({ state: "detached" });
+  await page.getByRole("button", { name: "Close it" }).click();
+  await send("Close this risk", "shown to be within the limit");
+  await page.getByText("risk closed").waitFor();
+  await shot("35-risk-closed");
+});
+await step("Technology Risk: a finding becomes a new risk", async () => {
+  await page.goto(`${HOME}/risk`);
+  await page.getByLabel("You act as").selectOption({ label: "Jonas Feld, Information Security" });
+  await page.getByRole("button", { name: /^Register a risk from: Nora Aziz/ }).first().click();
+  await page.getByLabel("Name", { exact: true }).fill("Access of people who left");
+  await page.getByLabel(/^Id, starting with risk:/).fill("risk:access-after-leaving");
+  await page.getByLabel("This could happen").fill("Somebody uses the old access");
+  await page.getByLabel("Which would mean").fill("Reports leave the bank");
+  await page.getByLabel("Who answers for it?").selectOption({ label: "Henrik Solberg" });
+  await page.getByLabel(/^Why\?/).fill("found in Access Governance");
+  await page.getByRole("button", { name: "Register this risk" }).click();
+  await page.getByRole("heading", { level: 1, name: "Access of people who left" }).waitFor();
+  await page.getByText("It has no rating.").waitFor();
+});
 await step("every screen opens, and unknown names are explained", async () => {
   for (const path of ["drift", "debt", "rehearsal", "assistant", "changes", "research"]) {
     await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
@@ -341,7 +418,7 @@ await step("a phone-sized window has no sideways scrolling", async () => {
   for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=together", "changes?project=prj-refund-agent",
     "evidence?entry=1", "assistant", "research", "register", "register?record=app%3Acore-ledger",
-    "access", "access?who=human%3Ahenrik-solberg"]) {
+    "access", "access?who=human%3Ahenrik-solberg", "risk", "risk?risk=risk%3Aprivileged-misuse"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(600);
@@ -358,7 +435,8 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
   for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=prj-refund-agent", "changes?project=own",
     "changes?project=together", "evidence?entry=1", "assistant", "research", "register", "register?record=agent%3Acustomer-assist",
-    "access", "access?who=agent%3Acustomer-assist", "access?who=human%3Akatya-moreno"]) {
+    "access", "access?who=agent%3Acustomer-assist", "access?who=human%3Akatya-moreno",
+    "risk", "risk?risk=risk%3Aprivileged-misuse", "risk?risk=risk%3Acustomer-data-disclosure"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(1200);
@@ -375,7 +453,12 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
       await page.getByLabel("What changes for Katya Moreno?").selectOption("leaving");
       await page.getByRole("heading", { name: "Needs a new owner" }).waitFor();
     }
-    if (path.startsWith("register?")) for (const name of [/^Customer payments$/, /^Connect it$/]) await page.locator("button[aria-expanded]", { hasText: name }).click();
+    if (path.startsWith("risk?")) {
+      await page.getByLabel("You act as").selectOption({ label: "Jonas Feld, Information Security" });
+      await page.getByRole("button", { name: path.includes("misuse") ? "Assess it again" : "Propose what to do" }).click();
+      await page.waitForTimeout(800); // the preview comes from the server
+    }
+    if (path.startsWith("register?")) for (const name of [/^Customer support$/, /^Connect it$/]) await page.locator("button[aria-expanded]", { hasText: name }).click();
     await page.evaluate(axe);
     const result = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }));
     found.push(...result.violations.map((v) => `/${path}: ${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0].html.slice(0, 120)}`));

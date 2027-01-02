@@ -97,7 +97,8 @@ approach = "Raise `token_version`, as a password change already does."
 needs = "none"
 accept = "A request with the old token is refused with 401 after logout."
 test = "Log in, log out, repeat a request with the old token."
-status = "open"
+status = "fixed"
+proof = "`tests/test_api_access_governance.py`: after logging out, the old token gets 401, and other accounts are not affected. `session.test.ts`: the website calls it, and still logs out if the API is down."
 
 [G-SEC-03]
 title = "No general limit on requests"
@@ -142,7 +143,8 @@ approach = "A membership table, and a check in `api/guard.py` used by all govern
 needs = "G-ARC-02"
 accept = "A request for a foreign organisation is answered as if it did not exist."
 test = "Every governance request tried by a member of another organisation."
-status = "open"
+status = "fixed"
+proof = "`tests/test_api_access_governance.py`: every governance request is tried for a foreign organisation and for one that does not exist; the answers are the same. New requests are included by themselves."
 
 [G-SEC-06]
 title = "One dependency has a known defect without a correction"
@@ -173,8 +175,8 @@ approach = "Part of the core model."
 needs = "G-ARC-01"
 accept = "All required identity types can be stored and told apart."
 test = "Store one of each; an unknown type is refused."
-status = "partly"
-proof = "`tests/test_governance_records.py`: all eight types are stored and told apart. Line managers are still missing; they are needed for joiners, movers and leavers (G-IAM-02)."
+status = "fixed"
+proof = "`tests/test_governance_records.py`: all eight types are stored and told apart. `tests/test_access_records.py`: a line manager is an employee or contractor, and nobody manages themselves, also not through others."
 
 [G-IAM-02]
 title = "No joiner, mover and leaver process"
@@ -189,7 +191,8 @@ approach = "Roles with expected access; a pure function returns remove, keep, re
 needs = "G-IAM-01, G-IAM-03"
 accept = "The mover example lists all eleven points of the brief."
 test = "Mover, leaver with open access, joiner without approval."
-status = "open"
+status = "fixed"
+proof = "`tests/test_access_bank.py`: the mover from Payments to Technology Operations with all eleven points; what can stay. `tests/test_access_records.py`: a leaver loses everything, and a joiner can do nothing before the approval."
 
 [G-IAM-03]
 title = "No business roles, access requests or reviews"
@@ -204,7 +207,8 @@ approach = "Role, request and review records that refer to grants; approval by s
 needs = "G-ARC-01"
 accept = "Nobody can approve their own request, and temporary access ends by itself."
 test = "Self-approval, expiry, rejected review, emergency access without later review."
-status = "open"
+status = "fixed"
+proof = "`tests/test_access_records.py`: self-approval is refused by Python and by the database, temporary access ends without anybody doing anything, a refusal in a review ends access at once. `tests/test_access_bank.py`: an emergency that nobody judged is found."
 
 [G-IAM-04]
 title = "No segregation of duties"
@@ -219,6 +223,22 @@ approach = "Pairs of duties; reuse `effective_authority`, so rights passed on by
 needs = "G-IAM-03"
 accept = "A conflict that exists only through delegation is found, with both routes."
 test = "Direct, delegated, and a harmless pair that must not be reported."
+status = "fixed"
+proof = "`tests/test_access_bank.py`: the direct conflict and the one that exists only through two people are found, with both routes. Harmless pairs are not."
+
+[G-IAM-05]
+title = "Every analyst may change owners and line managers"
+severity = "High"
+phase = 5
+current = "Owners and line managers decide about access since Phase 2. In the register, any analyst may still change who they are. The history shows it, and nothing prevents it."
+expected = "A new owner or line manager needs the agreement of somebody else."
+matters = "Whoever chooses the approver controls the approval."
+consequence = "An analyst could become owner of an application and approve requests of others. Their own requests stay impossible."
+fix = "Ownership transfers and changes of line manager as requests with an approval."
+approach = "Reuse the requests of access governance; `approved_by` already exists for owners."
+needs = "G-IAM-03"
+accept = "A change of owner has no effect before a second person has agreed."
+test = "Transfer by oneself, approval by the new owner, approval by a second person."
 status = "open"
 
 # ---------------------------------------------------------------- technology risk

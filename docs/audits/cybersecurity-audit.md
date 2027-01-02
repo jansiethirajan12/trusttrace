@@ -31,7 +31,7 @@
 
 ### G-SEC-02: Logging out does not end the login on the server
 
-**Medium**, cybersecurity, planned for Phase 2, status: **open**
+**Medium**, cybersecurity, planned for Phase 2, status: **fixed**
 
 - **Today:** The website deletes its cookie. The API has no logout, so a copied token works until it runs out.
 - **Expected:** After logging out, the token is worthless.
@@ -42,6 +42,7 @@
 - **Depends on:** none
 - **Accepted when:** A request with the old token is refused with 401 after logout.
 - **Test:** Log in, log out, repeat a request with the old token.
+- **Shown by:** `tests/test_api_access_governance.py`: after logging out, the old token gets 401, and other accounts are not affected. `session.test.ts`: the website calls it, and still logs out if the API is down.
 
 ### G-SEC-03: No general limit on requests
 
@@ -73,7 +74,7 @@
 
 ### G-SEC-05: A login is not tied to an organisation
 
-**Medium**, cybersecurity, planned for Phase 2, status: **open**
+**Medium**, cybersecurity, planned for Phase 2, status: **fixed**
 
 - **Today:** Roles are viewer, analyst and administrator for the whole system. Every login sees every stored company.
 - **Expected:** An account sees only the organisations it belongs to.
@@ -84,6 +85,7 @@
 - **Depends on:** G-ARC-02
 - **Accepted when:** A request for a foreign organisation is answered as if it did not exist.
 - **Test:** Every governance request tried by a member of another organisation.
+- **Shown by:** `tests/test_api_access_governance.py`: every governance request is tried for a foreign organisation and for one that does not exist; the answers are the same. New requests are included by themselves.
 
 ### G-SEC-06: One dependency has a known defect without a correction
 

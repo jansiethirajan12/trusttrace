@@ -12,8 +12,8 @@ the running system. Code alone changes nothing here, and a status other than *op
 | Severity | open | partly | fixed | verified |
 |---|---|---|---|---|
 | Critical | 1 | 1 | 1 | 0 |
-| High | 12 | 2 | 6 | 0 |
-| Medium | 11 | 1 | 0 | 0 |
+| High | 10 | 1 | 10 | 0 |
+| Medium | 9 | 1 | 2 | 0 |
 | Low | 3 | 0 | 0 | 0 |
 | Enhancement | 0 | 0 | 0 | 0 |
 
@@ -27,23 +27,24 @@ the running system. Code alone changes nothing here, and a status other than *op
 | G-ARC-03 | High | Stored records cannot be changed, only replaced as a whole | 1 | fixed |
 | G-EVI-01 | High | Evidence means log lines only | 1 | fixed |
 | G-EVI-02 | High | Ownership has no history | 1 | fixed |
-| G-IAM-01 | High | People have no employment type, team or manager | 1 | partly |
+| G-IAM-01 | High | People have no employment type, team or manager | 1 | fixed |
 | G-SEC-01 | High | The limit for wrong passwords can be passed by sending them at once | 1 | fixed |
-| G-IAM-02 | High | No joiner, mover and leaver process | 2 | open |
-| G-IAM-03 | High | No business roles, access requests or reviews | 2 | open |
-| G-IAM-04 | High | No segregation of duties | 2 | open |
+| G-IAM-02 | High | No joiner, mover and leaver process | 2 | fixed |
+| G-IAM-03 | High | No business roles, access requests or reviews | 2 | fixed |
+| G-IAM-04 | High | No segregation of duties | 2 | fixed |
 | G-RSK-02 | High | No configurable method or appetite | 3 | open |
 | G-RSK-03 | High | Accepting a risk cannot be expressed | 3 | open |
 | G-BMC-02 | High | Design and operating effectiveness cannot be told apart | 4 | open |
 | G-BMC-03 | High | Missing evidence has no state of its own | 4 | open |
+| G-IAM-05 | High | Every analyst may change owners and line managers | 5 | open |
 | G-PRJ-01 | High | Projects are assessed only for access | 6 | open |
 | G-PRJ-02 | High | No materiality assessment | 6 | open |
 | G-ISS-01 | High | Problems are detected, not managed | 7 | open |
 | G-ISS-02 | High | No exceptions | 7 | partly |
 | G-REC-01 | High | Nothing shows banking knowledge | 13 | open |
 | G-UX-01 | High | The screens speak to security researchers | 13 | open |
-| G-SEC-02 | Medium | Logging out does not end the login on the server | 2 | open |
-| G-SEC-05 | Medium | A login is not tied to an organisation | 2 | open |
+| G-SEC-02 | Medium | Logging out does not end the login on the server | 2 | fixed |
+| G-SEC-05 | Medium | A login is not tied to an organisation | 2 | fixed |
 | G-APP-02 | Medium | No impact analysis across governance | 5 | open |
 | G-RES-01 | Medium | Business services have no recovery requirements | 8 | open |
 | G-TPR-01 | Medium | A third party is only a name | 8 | partly |

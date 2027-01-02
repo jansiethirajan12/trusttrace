@@ -19,7 +19,7 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 <!-- gaps G-IAM -->
 ### G-IAM-01: People have no employment type, team or manager
 
-**High**, identity and access, planned for Phase 1, status: **partly**
+**High**, identity and access, planned for Phase 1, status: **fixed**
 
 - **Today:** All 40 people are simply `human`. The team is a word in the field `purpose`. Employee, contractor, administrator and third-party person look the same.
 - **Expected:** Identity types that matter for governance, with department and status.
@@ -30,11 +30,11 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 - **Depends on:** G-ARC-01
 - **Accepted when:** All required identity types can be stored and told apart.
 - **Test:** Store one of each; an unknown type is refused.
-- **Shown by:** `tests/test_governance_records.py`: all eight types are stored and told apart. Line managers are still missing; they are needed for joiners, movers and leavers (G-IAM-02).
+- **Shown by:** `tests/test_governance_records.py`: all eight types are stored and told apart. `tests/test_access_records.py`: a line manager is an employee or contractor, and nobody manages themselves, also not through others.
 
 ### G-IAM-02: No joiner, mover and leaver process
 
-**High**, identity and access, planned for Phase 2, status: **open**
+**High**, identity and access, planned for Phase 2, status: **fixed**
 
 - **Today:** Identities exist or do not. Nothing happens when somebody changes team or leaves.
 - **Expected:** A move shows what to remove, keep and request, with reasons and approvals.
@@ -45,10 +45,11 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 - **Depends on:** G-IAM-01, G-IAM-03
 - **Accepted when:** The mover example lists all eleven points of the brief.
 - **Test:** Mover, leaver with open access, joiner without approval.
+- **Shown by:** `tests/test_access_bank.py`: the mover from Payments to Technology Operations with all eleven points; what can stay. `tests/test_access_records.py`: a leaver loses everything, and a joiner can do nothing before the approval.
 
 ### G-IAM-03: No business roles, access requests or reviews
 
-**High**, identity and access, planned for Phase 2, status: **open**
+**High**, identity and access, planned for Phase 2, status: **fixed**
 
 - **Today:** Permissions are single grants with an optional approval. There is no role, request, temporary or emergency access, and no recertification.
 - **Expected:** Role-based access with attribute conditions, requests with approval, time limits, emergency access and periodic review.
@@ -59,10 +60,11 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 - **Depends on:** G-ARC-01
 - **Accepted when:** Nobody can approve their own request, and temporary access ends by itself.
 - **Test:** Self-approval, expiry, rejected review, emergency access without later review.
+- **Shown by:** `tests/test_access_records.py`: self-approval is refused by Python and by the database, temporary access ends without anybody doing anything, a refusal in a review ends access at once. `tests/test_access_bank.py`: an emergency that nobody judged is found.
 
 ### G-IAM-04: No segregation of duties
 
-**High**, identity and access, planned for Phase 2, status: **open**
+**High**, identity and access, planned for Phase 2, status: **fixed**
 
 - **Today:** No rule says which permissions must not be held together. Trust Debt finds risky combinations, but only by attack routes.
 - **Expected:** Configurable conflicts, such as creating and releasing the same payment, found for direct and delegated rights.
@@ -73,4 +75,19 @@ The existing engine explains *what authority is*. Governance adds *what it shoul
 - **Depends on:** G-IAM-03
 - **Accepted when:** A conflict that exists only through delegation is found, with both routes.
 - **Test:** Direct, delegated, and a harmless pair that must not be reported.
+- **Shown by:** `tests/test_access_bank.py`: the direct conflict and the one that exists only through two people are found, with both routes. Harmless pairs are not.
+
+### G-IAM-05: Every analyst may change owners and line managers
+
+**High**, identity and access, planned for Phase 5, status: **open**
+
+- **Today:** Owners and line managers decide about access since Phase 2. In the register, any analyst may still change who they are. The history shows it, and nothing prevents it.
+- **Expected:** A new owner or line manager needs the agreement of somebody else.
+- **Why it matters:** Whoever chooses the approver controls the approval.
+- **Consequence:** An analyst could become owner of an application and approve requests of others. Their own requests stay impossible.
+- **Fix:** Ownership transfers and changes of line manager as requests with an approval.
+- **How:** Reuse the requests of access governance; `approved_by` already exists for owners.
+- **Depends on:** G-IAM-03
+- **Accepted when:** A change of owner has no effect before a second person has agreed.
+- **Test:** Transfer by oneself, approval by the new owner, approval by a second person.
 <!-- end -->

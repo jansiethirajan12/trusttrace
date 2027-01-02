@@ -255,7 +255,8 @@ approach = "Risk records in Phase 1, rating in Phase 3 as a pure function with a
 needs = "G-ARC-01, G-BMC-01"
 accept = "Inherent and residual risk are separate values, and each explains itself."
 test = "Same risk with effective, failed and untested controls."
-status = "open"
+status = "fixed"
+proof = "`tests/test_risk_method.py`: one risk with working, failed and untested controls, and every combination against a second calculation. `tests/test_risk_bank.py`: the stored ratings follow from their own method."
 
 [G-RSK-02]
 title = "No configurable method or appetite"
@@ -270,7 +271,8 @@ approach = "A method is a record with a version; old ratings keep the version th
 needs = "G-RSK-01"
 accept = "Changing the method does not change old ratings, and the page says which ones are out of date."
 test = "Two methods, one risk, two explained results."
-status = "open"
+status = "fixed"
+proof = "`tests/test_risk_method.py`: two methods, one risk, two explained results. `tests/test_risk_records.py`: a new method changes no old rating and marks it as out of date, and the database refuses to rewrite a method."
 
 [G-RSK-03]
 title = "Accepting a risk cannot be expressed"
@@ -285,7 +287,8 @@ approach = "Decision records; the entitled level depends on the residual rating.
 needs = "G-RSK-01"
 accept = "An accepted risk stays visible with its full residual rating."
 test = "Acceptance by a person without authority is refused."
-status = "open"
+status = "fixed"
+proof = "`tests/test_risk_records.py`: acceptance without authority is refused, nobody may accept a critical risk, and an accepted risk keeps its rating. `tests/test_api_risks.py`: also after the time is over."
 
 # ---------------------------------------------------------------- controls
 [G-BMC-01]

@@ -11,8 +11,8 @@ the running system. Code alone changes nothing here, and a status other than *op
 <!-- summary -->
 | Severity | open | partly | fixed | verified |
 |---|---|---|---|---|
-| Critical | 1 | 1 | 1 | 0 |
-| High | 10 | 1 | 10 | 0 |
+| Critical | 0 | 1 | 2 | 0 |
+| High | 8 | 1 | 12 | 0 |
 | Medium | 9 | 1 | 2 | 0 |
 | Low | 3 | 0 | 0 | 0 |
 | Enhancement | 0 | 0 | 0 | 0 |
@@ -20,7 +20,7 @@ the running system. Code alone changes nothing here, and a status other than *op
 | Gap | Severity | What | Phase | Status |
 |---|---|---|---|---|
 | G-ARC-01 | Critical | No shared record of the organisation | 1 | fixed |
-| G-RSK-01 | Critical | No risk assessment | 3 | open |
+| G-RSK-01 | Critical | No risk assessment | 3 | fixed |
 | G-BMC-01 | Critical | No controls | 4 | partly |
 | G-APP-01 | High | Applications have one owner and no business context | 1 | fixed |
 | G-ARC-02 | High | Everything assumes exactly one company | 1 | fixed |
@@ -32,8 +32,8 @@ the running system. Code alone changes nothing here, and a status other than *op
 | G-IAM-02 | High | No joiner, mover and leaver process | 2 | fixed |
 | G-IAM-03 | High | No business roles, access requests or reviews | 2 | fixed |
 | G-IAM-04 | High | No segregation of duties | 2 | fixed |
-| G-RSK-02 | High | No configurable method or appetite | 3 | open |
-| G-RSK-03 | High | Accepting a risk cannot be expressed | 3 | open |
+| G-RSK-02 | High | No configurable method or appetite | 3 | fixed |
+| G-RSK-03 | High | Accepting a risk cannot be expressed | 3 | fixed |
 | G-BMC-02 | High | Design and operating effectiveness cannot be told apart | 4 | open |
 | G-BMC-03 | High | Missing evidence has no state of its own | 4 | open |
 | G-IAM-05 | High | Every analyst may change owners and line managers | 5 | open |

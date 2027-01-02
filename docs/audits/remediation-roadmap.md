@@ -20,7 +20,7 @@ The order follows the brief. A phase starts only when the one before has passed 
 | 13 | Navigation, guided tour, competency explorer, read-only demo | G-UX, G-REC, G-SEC-03, G-SEC-04 |
 | 14 | Final audit, compared with this one | G-SEC-06 |
 
-Finished, with what was checked: [Phase 1](phase-1-acceptance.md), [Phase 2](phase-2-acceptance.md).
+Finished, with what was checked: [Phase 1](phase-1-acceptance.md), [Phase 2](phase-2-acceptance.md), [Phase 3](phase-3-acceptance.md).
 
 ## Risks of the plan
 - **Breadth over depth.** Fourteen phases can end as many shallow screens. So each phase must work from data to screen before the next one starts.

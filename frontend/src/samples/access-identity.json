@@ -1,0 +1,214 @@
+{
+ "id": "agent:customer-assist",
+ "name": "Customer Assist agent",
+ "type": "ai-agent",
+ "department": "Customer Service",
+ "purpose": "Answers customers about their payments",
+ "status": "active",
+ "manager": null,
+ "owner": "Sofia Lind",
+ "last_used": "2026-11-30",
+ "access": [
+  {
+   "id": 17,
+   "what": "Answer customers",
+   "role": null,
+   "permissions": [
+    "Answer customers"
+   ],
+   "privileged": [],
+   "basis": "standing",
+   "since": "2026-10-12",
+   "last_day": null,
+   "active": true,
+   "reason": "Needed for the job",
+   "approved_by": "Sofia Lind",
+   "last_used": "2026-11-30",
+   "confirmed_on": null,
+   "review_due": "2027-10-12"
+  },
+  {
+   "id": 18,
+   "what": "See customer data",
+   "role": null,
+   "permissions": [
+    "See customer data"
+   ],
+   "privileged": [],
+   "basis": "standing",
+   "since": "2026-10-12",
+   "last_day": null,
+   "active": true,
+   "reason": "Needed for the job",
+   "approved_by": "Sofia Lind",
+   "last_used": "2026-11-30",
+   "confirmed_on": null,
+   "review_due": "2027-10-12"
+  },
+  {
+   "id": 19,
+   "what": "Change contact data of customers",
+   "role": null,
+   "permissions": [
+    "Change contact data of customers"
+   ],
+   "privileged": [],
+   "basis": "standing",
+   "since": "2026-10-12",
+   "last_day": null,
+   "active": true,
+   "reason": "Needed for the job",
+   "approved_by": "Sofia Lind",
+   "last_used": "2026-10-30",
+   "confirmed_on": null,
+   "review_due": "2027-10-12"
+  }
+ ],
+ "can": [
+  {
+   "permission": "Answer customers",
+   "application": "Customer Assist",
+   "privileged": false,
+   "through": [
+    "Customer Assist agent"
+   ]
+  },
+  {
+   "permission": "Change contact data of customers",
+   "application": "Customer Profile",
+   "privileged": false,
+   "through": [
+    "Customer Assist agent"
+   ]
+  },
+  {
+   "permission": "See customer data",
+   "application": "Customer Profile",
+   "privileged": false,
+   "through": [
+    "Customer Assist agent"
+   ]
+  },
+  {
+   "permission": "Create a payment",
+   "application": "Payments Hub",
+   "privileged": false,
+   "through": [
+    "Priya Nair",
+    "Customer Assist agent"
+   ]
+  },
+  {
+   "permission": "Release a payment",
+   "application": "Payments Hub",
+   "privileged": false,
+   "through": [
+    "Katya Moreno",
+    "Customer Assist agent"
+   ]
+  }
+ ],
+ "conflicts": [
+  {
+   "name": "Nobody creates and releases payments",
+   "why": "One person or agent alone could invent a payment and send it off.",
+   "first": [
+    "Create a payment"
+   ],
+   "second": [
+    "Release a payment"
+   ]
+  }
+ ],
+ "passed": [
+  {
+   "permission": "Create a payment",
+   "giver": "Priya Nair",
+   "receiver": "Customer Assist agent",
+   "since": "2026-10-20",
+   "reason": "The agent prepares refunds in the test",
+   "works": true
+  },
+  {
+   "permission": "Release a payment",
+   "giver": "Katya Moreno",
+   "receiver": "Customer Assist agent",
+   "since": "2026-11-09",
+   "reason": "The agent sends small refunds without waiting, in the test",
+   "works": true
+  }
+ ],
+ "requests": [],
+ "reviews": [],
+ "questions": [
+  {
+   "rule": "duties-in-one-hand",
+   "nature": "contradiction",
+   "record": "agent:customer-assist",
+   "kind": "identity",
+   "name": "Customer Assist agent",
+   "what": "Nobody creates and releases payments. Create a payment: Priya Nair, who passed it on to Customer Assist agent. Release a payment: Katya Moreno, who passed it on to Customer Assist agent.",
+   "why": "One person or agent alone could invent a payment and send it off.",
+   "next": "Remove one half, or have security agree to a control that makes up for it.",
+   "involved": [
+    "human:katya-moreno",
+    "human:priya-nair",
+    "app:payments-hub"
+   ]
+  }
+ ],
+ "related": [
+  {
+   "id": "control:agent-tool-limits",
+   "name": "Limits for what the agent may do"
+  },
+  {
+   "id": "control:conversation-sampling",
+   "name": "Sample check of agent conversations"
+  },
+  {
+   "id": "control:four-eyes-release",
+   "name": "Two people release a payment change"
+  },
+  {
+   "id": "control:release-approval",
+   "name": "Approval before a release"
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47"
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "name": "Release approvals Q3 2026"
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026"
+  },
+  {
+   "id": "exception:agent-without-limits",
+   "name": "Agent test without technical limits"
+  },
+  {
+   "id": "issue:agent-test-rights",
+   "name": "Agent still has its test rights"
+  },
+  {
+   "id": "risk:agent-excess-access",
+   "name": "AI agent can do more than it needs"
+  },
+  {
+   "id": "risk:cloud-concentration",
+   "name": "Critical payment systems share one cloud"
+  },
+  {
+   "id": "risk:customer-data-disclosure",
+   "name": "Customer data reaches a third party"
+  },
+  {
+   "id": "risk:release-error",
+   "name": "A faulty version reaches payments"
+  }
+ ]
+}

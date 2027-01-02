@@ -1,3 +1,7 @@
+export { default as access } from "./access.json";
+export { default as accessIdentity } from "./access-identity.json";
+export { default as accessLeaving } from "./access-leaving.json";
+export { default as accessPlan } from "./access-plan.json";
 export { default as application } from "./application.json";
 export { default as applicationTrace } from "./application-trace.json";
 export { default as assessment } from "./assessment.json";

@@ -10,6 +10,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from ..auth.accounts import Account, account_from_token
 from ..db.records import audit
+from ..governance.access.store import visible
 
 _bearer = HTTPBearer(auto_error=False, description="Paste the token that /auth/login returned")
 
@@ -39,3 +40,13 @@ Viewer = Annotated[Account, Depends(need("view"))]
 Simulator = Annotated[Account, Depends(need("simulate"))]
 Recorder = Annotated[Account, Depends(need("record"))]
 Manager = Annotated[Account, Depends(need("manage"))]
+
+
+def member(request: Request, account: Viewer) -> None:
+    """For every request about an organisation. A foreign one is answered exactly like one that does not exist."""
+    org = request.path_params.get("org")
+    if org is None:
+        return
+    with request.app.state.db.connect() as conn:
+        if org not in visible(conn, account.username):
+            raise HTTPException(404, f"no organisation called {org}")

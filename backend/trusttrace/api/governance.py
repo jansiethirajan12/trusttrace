@@ -8,18 +8,19 @@ from datetime import date, datetime
 from typing import Annotated, Literal
 
 import sqlalchemy as sa
-from fastapi import APIRouter, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 
 from ..db.records import audit
 from ..governance import store
+from ..governance.access.store import visible
 from ..governance.model import KINDS, RELATIONS, Link, Record, Refused, Register
 from ..governance.questions import Question, open_questions
 from ..governance.trace import Reached, trace
-from .guard import Recorder, Viewer
+from .guard import Recorder, Viewer, member
 from .people import Body
 
-router = APIRouter(prefix="/governance", tags=["governance"])
+router = APIRouter(prefix="/governance", tags=["governance"], dependencies=[Depends(member)])
 Value = str | bool | None
 
 
@@ -286,10 +287,11 @@ def _change(
 
 
 @router.get("/organisations")
-def organisations(request: Request, _: Viewer) -> list[OrganisationRow]:
-    """The organisations on record."""
+def organisations(request: Request, account: Viewer) -> list[OrganisationRow]:
+    """The organisations this login may see."""
     with request.app.state.db.connect() as conn:
-        return [_organisation(o) for o in store.organisations(conn)]
+        mine = visible(conn, account.username)
+        return [_organisation(o) for o in store.organisations(conn) if o.id in mine]
 
 
 @router.get("/model")

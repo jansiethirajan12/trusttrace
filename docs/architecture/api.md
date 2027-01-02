@@ -113,7 +113,7 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 
 | Request | What it does | In the address | Who may |
 |---|---|---|---|
-| `GET /governance/organisations` | The organisations on record. | - | viewer, analyst, admin |
+| `GET /governance/organisations` | The organisations this login may see. | - | viewer, analyst, admin |
 | `GET /governance/model` | The kinds of record, their fields, and how they may be connected. | - | viewer, analyst, admin |
 | `GET /governance/{org}/records` | Every record with its owners, and all open questions. | - | viewer, analyst, admin |
 | `POST /governance/{org}/records` | Register something new. It always starts at the first status of its kind. | - | analyst, admin |
@@ -123,3 +123,20 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | `POST /governance/{org}/records/{id}/owner` | Name the person responsible from one day on. Earlier owners stay on record. | - | analyst, admin |
 | `POST /governance/{org}/links` | Connect two records. Returns the first one. | - | analyst, admin |
 | `POST /governance/{org}/links/{link}/end` | End a connection today. It is not deleted. Returns the record it started from. | - | analyst, admin |
+
+## Access governance
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /governance/{org}/access` | Everybody's access at a glance, what does not fit, what waits for a decision, and the rules behind it. | - | viewer, analyst, admin |
+| `GET /governance/{org}/access/identities/{id}` | One identity: profile, access with approvals and reviews, what it can really do and through whom. | - | viewer, analyst, admin |
+| `GET /governance/{org}/access/identities/{id}/plan` | What a new job or leaving would mean: what to remove, keep and request, and why. Changes nothing. | `role` (optional), `leaving` (optional) | viewer, analyst, admin |
+| `POST /governance/{org}/access/identities/{id}/changes` | Carry out a plan for a move or for leaving: ends access at once, and asks for what is new. Grants nothing. | - | analyst, admin |
+| `POST /governance/{org}/access/joiners` | Register a new person and ask for the access of their job. They can do nothing until it is approved. | - | analyst, admin |
+| `POST /governance/{org}/access/requests` | Ask for access. Only emergency access starts at once, and somebody else has to judge it afterwards. | - | analyst, admin |
+| `POST /governance/{org}/access/requests/{id}/decisions` | Approve or refuse one step of a request. Never your own request, nor access for yourself. | - | analyst, admin |
+| `POST /governance/{org}/access/requests/{id}/withdrawal` | Take back your own request. | - | analyst, admin |
+| `POST /governance/{org}/access/rights/{id}/end` | End one access today. It stays on record. | - | analyst, admin |
+| `POST /governance/{org}/access/reviews` | Start a review: every privileged access, or all access, has to be confirmed or removed by a day. | - | analyst, admin |
+| `POST /governance/{org}/access/reviews/entries/{id}/decision` | Keep or remove one access in a review. Removing ends it at once. | - | analyst, admin |
+| `POST /governance/{org}/access/reviews/{id}/close` | Close a review. Refused while a decision is missing. | - | analyst, admin |

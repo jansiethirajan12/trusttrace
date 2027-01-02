@@ -34,7 +34,10 @@ def collect(viewer, analyst) -> dict[str, object]:
         "planned": "/graph?planned=true", "delegations": "/delegations?identity=agent:ledger-sweeper",
         "instances": "/identities/agent:concierge/instances", "records": "/snapshots/verify",
         "organisations": "/governance/organisations", "model": "/governance/model", "register": BANK + "/records",
-        "application": BANK + "/records/app:core-ledger", "application-trace": BANK + "/records/svc:report-export/trace"}
+        "application": BANK + "/records/app:core-ledger", "application-trace": BANK + "/records/svc:report-export/trace",
+        "access": BANK + "/access", "access-identity": BANK + "/access/identities/agent:customer-assist",
+        "access-plan": BANK + "/access/identities/human:priya-nair/plan?role=role:platform-operations",
+        "access-leaving": BANK + "/access/identities/human:katya-moreno/plan?leaving=true"}
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
     first = next(i for i in answers["issues"] if i["identity"] == AGENT["identity"])
     answers["issue"] = viewer.get(f"/issues/{first['id']}").json()

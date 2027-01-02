@@ -1,0 +1,64 @@
+{
+ "identity": "human:katya-moreno",
+ "kind": "leaver",
+ "department": null,
+ "role": null,
+ "items": [
+  {
+   "action": "remove",
+   "what": "Payment release",
+   "why": "Whoever leaves needs no access.",
+   "permissions": [
+    "Release a payment",
+    "See payments"
+   ],
+   "privileged": [],
+   "applications": [
+    "Payments Hub"
+   ],
+   "owners": [
+    "Elin Sandvik"
+   ],
+   "approval": "Approved by Elin Sandvik",
+   "confirmation": "Not confirmed since it was given on 2026-01-12, counts until 2027-01-12"
+  }
+ ],
+ "possible": [],
+ "conflicts_if_nothing_removed": [],
+ "conflicts_afterwards": [],
+ "passed_on": [
+  "Customer Assist agent can release a payment only through Katya Moreno"
+ ],
+ "responsibilities": [
+  "Core Ledger (application), application owner",
+  "Fraud Screen (application), application owner",
+  "Payments Hub (application), application owner",
+  "Two people release a payment change (control), control owner",
+  "Payment release records, November 2026 (evidence), evidence owner",
+  "A faulty version reaches payments (risk), risk owner",
+  "Payments Hub account (identity), accountable owner"
+ ],
+ "reports": [
+  "Priya Nair"
+ ],
+ "implications": [
+  "1 of 1 present access rights ends at once, because nobody has agreed to them for the new situation.",
+  "Others lose what they could do only through this identity.",
+  "7 responsibilities are left without an active owner until somebody takes them over."
+ ],
+ "allowed": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "seal": "951aabd85c7f3072"
+}

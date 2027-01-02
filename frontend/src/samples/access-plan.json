@@ -1,0 +1,101 @@
+{
+ "identity": "human:priya-nair",
+ "kind": "mover",
+ "department": "Technology Operations",
+ "role": "role:platform-operations",
+ "items": [
+  {
+   "action": "remove",
+   "what": "Payment operations",
+   "why": "It belongs to Payments, and the new job is in Technology Operations.",
+   "permissions": [
+    "See accounts and bookings",
+    "See customer data",
+    "Create a payment"
+   ],
+   "privileged": [],
+   "applications": [
+    "Core Ledger",
+    "Customer Profile",
+    "Payments Hub"
+   ],
+   "owners": [
+    "Katya Moreno"
+   ],
+   "approval": "Approved by Katya Moreno",
+   "confirmation": "Not confirmed since it was given on 2026-02-02, counts until 2027-02-02"
+  },
+  {
+   "action": "remove",
+   "what": "Release a payment",
+   "why": "The role Platform operations does not need to release a payment.",
+   "permissions": [
+    "Release a payment"
+   ],
+   "privileged": [],
+   "applications": [
+    "Payments Hub"
+   ],
+   "owners": [
+    "Elin Sandvik",
+    "Katya Moreno"
+   ],
+   "approval": "Approved by Elin Sandvik",
+   "confirmation": "Not confirmed since it was given on 2026-07-06, counts until 2027-07-06"
+  },
+  {
+   "action": "request",
+   "what": "Platform operations",
+   "why": "The new job needs it: Keep the platforms running",
+   "permissions": [
+    "Check out a password for approved work",
+    "See accounts and bookings"
+   ],
+   "privileged": [],
+   "applications": [
+    "Access Vault",
+    "Core Ledger"
+   ],
+   "owners": [
+    "Henrik Solberg"
+   ],
+   "approval": "Needs an approval before it is given",
+   "confirmation": "New"
+  }
+ ],
+ "possible": [
+  "Administer the ledger database",
+  "Correct a booking",
+  "Administer the Payments Hub"
+ ],
+ "conflicts_if_nothing_removed": [
+  "Nobody creates and releases payments: Create a payment and Release a payment. One person or agent alone could invent a payment and send it off."
+ ],
+ "conflicts_afterwards": [],
+ "passed_on": [
+  "Customer Assist agent can create a payment only through Priya Nair"
+ ],
+ "responsibilities": [],
+ "reports": [],
+ "implications": [
+  "2 of 2 present access rights end at once, because nobody has agreed to them for the new situation.",
+  "Priya Nair cannot use Platform operations until Henrik Solberg has approved it.",
+  "If the old access stayed, one person would hold two duties that have to be apart.",
+  "Others lose what they could do only through this identity."
+ ],
+ "allowed": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno"
+  }
+ ],
+ "seal": "d1797a736f1c0994"
+}

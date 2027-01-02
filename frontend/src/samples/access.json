@@ -1,0 +1,837 @@
+{
+ "organisation": {
+  "id": "halden-bank",
+  "name": "Halden Bank",
+  "about": "A fictional bank that replaces its payment platform",
+  "today": "2026-12-01",
+  "fixed_day": true
+ },
+ "acting_as": null,
+ "may_choose": true,
+ "actors": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo",
+   "department": "Technology Risk"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik",
+   "department": "Payments"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "department": "Technology Operations"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld",
+   "department": "Information Security"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno",
+   "department": "Payments"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt",
+   "department": "Third-Party Management"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak",
+   "department": "Technology Operations"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair",
+   "department": "Payments"
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind",
+   "department": "Customer Service"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner",
+   "department": "Change Delivery"
+  }
+ ],
+ "identities": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo",
+   "type": "employee",
+   "department": "Technology Risk",
+   "status": "active",
+   "manager": null,
+   "access": 0,
+   "privileged": 0,
+   "last_used": null,
+   "questions": 0
+  },
+  {
+   "id": "svc:callbridge-api",
+   "name": "CallBridge API key",
+   "type": "api",
+   "department": "Customer Service",
+   "status": "active",
+   "manager": null,
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-29",
+   "questions": 0
+  },
+  {
+   "id": "svc:customer-assist",
+   "name": "Customer Assist account",
+   "type": "service-account",
+   "department": "Customer Service",
+   "status": "active",
+   "manager": null,
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 0
+  },
+  {
+   "id": "agent:customer-assist",
+   "name": "Customer Assist agent",
+   "type": "ai-agent",
+   "department": "Customer Service",
+   "status": "active",
+   "manager": null,
+   "access": 3,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 1
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik",
+   "type": "employee",
+   "department": "Payments",
+   "status": "active",
+   "manager": null,
+   "access": 0,
+   "privileged": 0,
+   "last_used": null,
+   "questions": 0
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "type": "employee",
+   "department": "Technology Operations",
+   "status": "active",
+   "manager": null,
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-27",
+   "questions": 1
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld",
+   "type": "employee",
+   "department": "Information Security",
+   "status": "active",
+   "manager": "Amara Diallo",
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 0
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno",
+   "type": "employee",
+   "department": "Payments",
+   "status": "active",
+   "manager": "Elin Sandvik",
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 0
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt",
+   "type": "employee",
+   "department": "Third-Party Management",
+   "status": "active",
+   "manager": "Amara Diallo",
+   "access": 0,
+   "privileged": 0,
+   "last_used": null,
+   "questions": 0
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak",
+   "type": "contractor",
+   "department": "Technology Operations",
+   "status": "active",
+   "manager": "Henrik Solberg",
+   "access": 3,
+   "privileged": 2,
+   "last_used": "2026-11-30",
+   "questions": 5
+  },
+  {
+   "id": "human:nora-aziz",
+   "name": "Nora Aziz",
+   "type": "employee",
+   "department": "Technology Operations",
+   "status": "left",
+   "manager": null,
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-07-30",
+   "questions": 1
+  },
+  {
+   "id": "human:oliver-kent",
+   "name": "Oliver Kent",
+   "type": "third-party",
+   "department": null,
+   "status": "active",
+   "manager": null,
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-26",
+   "questions": 0
+  },
+  {
+   "id": "svc:payments-hub",
+   "name": "Payments Hub account",
+   "type": "application",
+   "department": "Payments",
+   "status": "active",
+   "manager": null,
+   "access": 2,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 0
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair",
+   "type": "employee",
+   "department": "Payments",
+   "status": "active",
+   "manager": "Katya Moreno",
+   "access": 2,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 2
+  },
+  {
+   "id": "wl:release-runner",
+   "name": "Release runner",
+   "type": "machine",
+   "department": "Technology Operations",
+   "status": "active",
+   "manager": null,
+   "access": 2,
+   "privileged": 2,
+   "last_used": "2026-11-25",
+   "questions": 0
+  },
+  {
+   "id": "svc:report-export",
+   "name": "Report export account",
+   "type": "service-account",
+   "department": "Technology Operations",
+   "status": "active",
+   "manager": null,
+   "access": 0,
+   "privileged": 0,
+   "last_used": null,
+   "questions": 0
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind",
+   "type": "employee",
+   "department": "Customer Service",
+   "status": "active",
+   "manager": null,
+   "access": 1,
+   "privileged": 0,
+   "last_used": "2026-11-30",
+   "questions": 0
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner",
+   "type": "employee",
+   "department": "Change Delivery",
+   "status": "active",
+   "manager": "Henrik Solberg",
+   "access": 0,
+   "privileged": 0,
+   "last_used": null,
+   "questions": 0
+  }
+ ],
+ "questions": [
+  {
+   "rule": "duties-in-one-hand",
+   "nature": "contradiction",
+   "record": "agent:customer-assist",
+   "kind": "identity",
+   "name": "Customer Assist agent",
+   "what": "Nobody creates and releases payments. Create a payment: Priya Nair, who passed it on to Customer Assist agent. Release a payment: Katya Moreno, who passed it on to Customer Assist agent.",
+   "why": "One person or agent alone could invent a payment and send it off.",
+   "next": "Remove one half, or have security agree to a control that makes up for it.",
+   "involved": [
+    "human:katya-moreno",
+    "human:priya-nair",
+    "app:payments-hub"
+   ]
+  },
+  {
+   "rule": "standing-privilege",
+   "nature": "contradiction",
+   "record": "human:marek-dvorak",
+   "kind": "identity",
+   "name": "Marek Dvorak",
+   "what": "Administer the Payments Hub has no end date.",
+   "why": "People should hold far-reaching rights only while they need them.",
+   "next": "Replace it with access for a limited time.",
+   "involved": []
+  },
+  {
+   "rule": "standing-privilege",
+   "nature": "contradiction",
+   "record": "human:marek-dvorak",
+   "kind": "identity",
+   "name": "Marek Dvorak",
+   "what": "Administer the ledger database has no end date.",
+   "why": "People should hold far-reaching rights only while they need them.",
+   "next": "Replace it with access for a limited time.",
+   "involved": []
+  },
+  {
+   "rule": "access-after-leaving",
+   "nature": "contradiction",
+   "record": "human:nora-aziz",
+   "kind": "identity",
+   "name": "Nora Aziz",
+   "what": "The status is 'left', but Read old reports was never ended.",
+   "why": "Nobody watches an account whose owner is gone.",
+   "next": "End the access today.",
+   "involved": []
+  },
+  {
+   "rule": "duties-in-one-hand",
+   "nature": "contradiction",
+   "record": "human:priya-nair",
+   "kind": "identity",
+   "name": "Priya Nair",
+   "what": "Nobody creates and releases payments. Create a payment: Priya Nair. Release a payment: Priya Nair.",
+   "why": "One person or agent alone could invent a payment and send it off.",
+   "next": "Remove one half, or have security agree to a control that makes up for it.",
+   "involved": [
+    "app:payments-hub"
+   ]
+  },
+  {
+   "rule": "emergency-not-reviewed",
+   "nature": "overdue",
+   "record": "human:henrik-solberg",
+   "kind": "identity",
+   "name": "Henrik Solberg",
+   "what": "Correct a booking was used in an emergency on 2026-11-24, and nobody has checked it since.",
+   "why": "Emergency access skips the approval. Without a check afterwards, it is a way around every rule.",
+   "next": "Somebody else decides whether it was justified.",
+   "involved": []
+  },
+  {
+   "rule": "confirmation-overdue",
+   "nature": "overdue",
+   "record": "human:marek-dvorak",
+   "kind": "identity",
+   "name": "Marek Dvorak",
+   "what": "Administer the ledger database was never confirmed since 2026-03-02. That counted until 2026-05-31.",
+   "why": "Needs change, and nobody has looked again.",
+   "next": "Include it in an access review.",
+   "involved": []
+  },
+  {
+   "rule": "review-not-finished",
+   "nature": "overdue",
+   "record": "human:marek-dvorak",
+   "kind": "identity",
+   "name": "Marek Dvorak",
+   "what": "Privileged access Q4 2026, payment systems was due on 2026-11-30. 2 of its decisions about Marek Dvorak are missing.",
+   "why": "A review that leaves out accounts says nothing about them.",
+   "next": "Decide: keep or remove.",
+   "involved": []
+  },
+  {
+   "rule": "not-used",
+   "nature": "overdue",
+   "record": "human:priya-nair",
+   "kind": "identity",
+   "name": "Priya Nair",
+   "what": "Release a payment was last used on 2026-08-14.",
+   "why": "Access that nobody uses helps only an attacker. The job may need it rarely, so ask first.",
+   "next": "Confirm the need, or end it.",
+   "involved": []
+  },
+  {
+   "rule": "access-not-approved",
+   "nature": "missing",
+   "record": "human:marek-dvorak",
+   "kind": "identity",
+   "name": "Marek Dvorak",
+   "what": "Nobody is on record who approved Administer the Payments Hub.",
+   "why": "It may have been agreed and never written down. The records cannot tell.",
+   "next": "Find the approval, or ask for the access again.",
+   "involved": []
+  }
+ ],
+ "requests": [
+  {
+   "id": 2,
+   "identity": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "what": "Administer the Payments Hub",
+   "permissions": [
+    "Administer the Payments Hub"
+   ],
+   "basis": "temporary",
+   "last_day": "2026-12-14",
+   "requested_by": "Henrik Solberg",
+   "reason": "Prepare the go-live of the Payments Hub",
+   "status": "open",
+   "made_on": "2026-11-30",
+   "decisions": [],
+   "missing": [
+    {
+     "step": "owner",
+     "meaning": "the owner of the role or application",
+     "why": "The owner answers for who can use it.",
+     "able": [
+      {
+       "id": "human:elin-sandvik",
+       "name": "Elin Sandvik"
+      },
+      {
+       "id": "human:katya-moreno",
+       "name": "Katya Moreno"
+      }
+     ]
+    },
+    {
+     "step": "security",
+     "meaning": "a second person from security or risk",
+     "why": "It is far-reaching.",
+     "able": [
+      {
+       "id": "human:amara-diallo",
+       "name": "Amara Diallo"
+      },
+      {
+       "id": "human:jonas-feld",
+       "name": "Jonas Feld"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "identity": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "what": "Correct a booking",
+   "permissions": [
+    "Correct a booking"
+   ],
+   "basis": "emergency",
+   "last_day": "2026-11-24",
+   "requested_by": "Henrik Solberg",
+   "reason": "A wrong booking stopped the daily settlement",
+   "status": "open",
+   "made_on": "2026-11-24",
+   "decisions": [],
+   "missing": [
+    {
+     "step": "owner",
+     "meaning": "the owner of the role or application",
+     "why": "The owner answers for who can use it.",
+     "able": [
+      {
+       "id": "human:elin-sandvik",
+       "name": "Elin Sandvik"
+      },
+      {
+       "id": "human:katya-moreno",
+       "name": "Katya Moreno"
+      }
+     ]
+    },
+    {
+     "step": "security",
+     "meaning": "a second person from security or risk",
+     "why": "It is far-reaching.",
+     "able": [
+      {
+       "id": "human:amara-diallo",
+       "name": "Amara Diallo"
+      },
+      {
+       "id": "human:jonas-feld",
+       "name": "Jonas Feld"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "reviews": [
+  {
+   "id": 1,
+   "name": "Privileged access Q4 2026, payment systems",
+   "scope": "privileged",
+   "due": "2026-11-30",
+   "opened_on": "2026-11-02",
+   "closed_on": null,
+   "items": [
+    {
+     "id": 1,
+     "identity": "wl:release-runner",
+     "name": "Release runner",
+     "what": "Install a new version of the Payments Hub",
+     "last_used": "2026-11-24",
+     "ended": false,
+     "person": "Katya Moreno",
+     "keep": true,
+     "reason": "Every release needs it",
+     "day": "2026-11-11",
+     "able": []
+    },
+    {
+     "id": 2,
+     "identity": "wl:release-runner",
+     "name": "Release runner",
+     "what": "Install a new version of Customer Assist",
+     "last_used": "2026-11-25",
+     "ended": false,
+     "person": "Sofia Lind",
+     "keep": true,
+     "reason": "Needed until the go-live",
+     "day": "2026-11-11",
+     "able": []
+    },
+    {
+     "id": 3,
+     "identity": "human:marek-dvorak",
+     "name": "Marek Dvorak",
+     "what": "Administer the ledger database",
+     "last_used": "2026-11-28",
+     "ended": false,
+     "person": null,
+     "keep": null,
+     "reason": null,
+     "day": null,
+     "able": [
+      {
+       "id": "human:amara-diallo",
+       "name": "Amara Diallo"
+      },
+      {
+       "id": "human:elin-sandvik",
+       "name": "Elin Sandvik"
+      },
+      {
+       "id": "human:jonas-feld",
+       "name": "Jonas Feld"
+      },
+      {
+       "id": "human:katya-moreno",
+       "name": "Katya Moreno"
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "identity": "human:marek-dvorak",
+     "name": "Marek Dvorak",
+     "what": "Administer the Payments Hub",
+     "last_used": "2026-11-19",
+     "ended": false,
+     "person": null,
+     "keep": null,
+     "reason": null,
+     "day": null,
+     "able": [
+      {
+       "id": "human:amara-diallo",
+       "name": "Amara Diallo"
+      },
+      {
+       "id": "human:elin-sandvik",
+       "name": "Elin Sandvik"
+      },
+      {
+       "id": "human:jonas-feld",
+       "name": "Jonas Feld"
+      },
+      {
+       "id": "human:katya-moreno",
+       "name": "Katya Moreno"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "roles": [
+  {
+   "id": "role:access-governance",
+   "name": "Access governance",
+   "purpose": "Check who has which access",
+   "department": "Information Security",
+   "types": [
+    "employee"
+   ],
+   "owner": "Amara Diallo",
+   "included": [
+    "See who has which access"
+   ],
+   "eligible": [
+    "Give access to others"
+   ]
+  },
+  {
+   "id": "role:customer-service",
+   "name": "Customer service",
+   "purpose": "Help customers and keep their contact data correct",
+   "department": "Customer Service",
+   "types": [
+    "employee",
+    "contractor"
+   ],
+   "owner": "Sofia Lind",
+   "included": [
+    "Change contact data of customers",
+    "See customer data"
+   ],
+   "eligible": []
+  },
+  {
+   "id": "role:payment-operations",
+   "name": "Payment operations",
+   "purpose": "Enter payments and answer questions about them",
+   "department": "Payments",
+   "types": [
+    "employee",
+    "contractor"
+   ],
+   "owner": "Katya Moreno",
+   "included": [
+    "See accounts and bookings",
+    "See customer data",
+    "Create a payment"
+   ],
+   "eligible": []
+  },
+  {
+   "id": "role:payment-release",
+   "name": "Payment release",
+   "purpose": "Check and release payments that others entered",
+   "department": "Payments",
+   "types": [
+    "employee"
+   ],
+   "owner": "Elin Sandvik",
+   "included": [
+    "Release a payment",
+    "See payments"
+   ],
+   "eligible": []
+  },
+  {
+   "id": "role:platform-operations",
+   "name": "Platform operations",
+   "purpose": "Keep the platforms running",
+   "department": "Technology Operations",
+   "types": [
+    "employee",
+    "contractor"
+   ],
+   "owner": "Henrik Solberg",
+   "included": [
+    "Check out a password for approved work",
+    "See accounts and bookings"
+   ],
+   "eligible": [
+    "Administer the ledger database",
+    "Correct a booking",
+    "Administer the Payments Hub"
+   ]
+  }
+ ],
+ "permissions": [
+  {
+   "id": "app:access-vault#check-out",
+   "application": "Access Vault",
+   "label": "Check out a password for approved work",
+   "privileged": false
+  },
+  {
+   "id": "app:access-vault#grant-access",
+   "application": "Access Vault",
+   "label": "Give access to others",
+   "privileged": true
+  },
+  {
+   "id": "app:access-vault#view-accounts",
+   "application": "Access Vault",
+   "label": "See who has which access",
+   "privileged": false
+  },
+  {
+   "id": "app:core-ledger#administer-database",
+   "application": "Core Ledger",
+   "label": "Administer the ledger database",
+   "privileged": true
+  },
+  {
+   "id": "app:core-ledger#correct-booking",
+   "application": "Core Ledger",
+   "label": "Correct a booking",
+   "privileged": true
+  },
+  {
+   "id": "app:core-ledger#post-booking",
+   "application": "Core Ledger",
+   "label": "Book released payments",
+   "privileged": false
+  },
+  {
+   "id": "app:core-ledger#view-ledger",
+   "application": "Core Ledger",
+   "label": "See accounts and bookings",
+   "privileged": false
+  },
+  {
+   "id": "app:customer-assist#answer",
+   "application": "Customer Assist",
+   "label": "Answer customers",
+   "privileged": false
+  },
+  {
+   "id": "app:customer-assist#deliver-messages",
+   "application": "Customer Assist",
+   "label": "Deliver messages to customers",
+   "privileged": false
+  },
+  {
+   "id": "app:customer-assist#install-version",
+   "application": "Customer Assist",
+   "label": "Install a new version of Customer Assist",
+   "privileged": true
+  },
+  {
+   "id": "app:customer-assist#support",
+   "application": "Customer Assist",
+   "label": "Support the Customer Assist application",
+   "privileged": false
+  },
+  {
+   "id": "app:customer-profile#change-contact",
+   "application": "Customer Profile",
+   "label": "Change contact data of customers",
+   "privileged": false
+  },
+  {
+   "id": "app:customer-profile#view-customer",
+   "application": "Customer Profile",
+   "label": "See customer data",
+   "privileged": false
+  },
+  {
+   "id": "app:fraud-screen#check-payment",
+   "application": "Fraud Screen",
+   "label": "Have a payment checked for fraud",
+   "privileged": false
+  },
+  {
+   "id": "app:payments-hub#administer",
+   "application": "Payments Hub",
+   "label": "Administer the Payments Hub",
+   "privileged": true
+  },
+  {
+   "id": "app:payments-hub#create-payment",
+   "application": "Payments Hub",
+   "label": "Create a payment",
+   "privileged": false
+  },
+  {
+   "id": "app:payments-hub#install-version",
+   "application": "Payments Hub",
+   "label": "Install a new version of the Payments Hub",
+   "privileged": true
+  },
+  {
+   "id": "app:payments-hub#release-payment",
+   "application": "Payments Hub",
+   "label": "Release a payment",
+   "privileged": false
+  },
+  {
+   "id": "app:payments-hub#view-payments",
+   "application": "Payments Hub",
+   "label": "See payments",
+   "privileged": false
+  },
+  {
+   "id": "app:report-archive#read-reports",
+   "application": "Report Archive",
+   "label": "Read old reports",
+   "privileged": false
+  }
+ ],
+ "conflicts": [
+  {
+   "name": "Nobody corrects bookings and administers the ledger database",
+   "why": "One person alone could change a booking and remove the traces.",
+   "first": [
+    "Correct a booking"
+   ],
+   "second": [
+    "Administer the ledger database"
+   ]
+  },
+  {
+   "name": "Nobody creates and releases payments",
+   "why": "One person or agent alone could invent a payment and send it off.",
+   "first": [
+    "Create a payment"
+   ],
+   "second": [
+    "Release a payment"
+   ]
+  }
+ ],
+ "policy": {
+  "review_days": 365,
+  "privileged_review_days": 90,
+  "dormant_days": 90,
+  "longest_temporary": 90,
+  "emergency_days": 1,
+  "emergency_review_days": 3,
+  "second_line": [
+   "Information Security",
+   "Technology Risk"
+  ]
+ }
+}

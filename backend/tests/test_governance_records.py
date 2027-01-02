@@ -238,22 +238,22 @@ def test_wrong_records_are_refused_with_a_reason(unchanged, kind, id, values, wh
 def test_a_change_keeps_before_and_after(bank):
     with bank.begin() as conn:
         store.change(
-            conn, ID, "sam", "app:core-ledger", 1, {"criticality": "high", "hosting": "own-data-centre"}, WHY, "Ledger"
+            conn, ID, "sam", "app:core-ledger", 1, {"recovery": "1-day", "hosting": "own-data-centre"}, WHY, "Ledger"
         )
         r = store.load(conn, ID).records["app:core-ledger"]
         newest = store.history(conn, ID, "app:core-ledger")[0]
-    assert (r.name, r["criticality"], r.version) == ("Ledger", "high", 2)
-    assert newest["before"] == {"criticality": "critical", "name": "Core Ledger"}  # the unchanged field is not listed
-    assert newest["after"] == {"criticality": "high", "name": "Ledger"}
+    assert (r.name, r["recovery"], r.version) == ("Ledger", "1-day", 2)
+    assert newest["before"] == {"recovery": None, "name": "Core Ledger"}  # the unchanged field is not listed
+    assert newest["after"] == {"recovery": "1-day", "name": "Ledger"}
 
 
 def test_a_change_based_on_an_old_version_is_refused(bank):
     with bank.begin() as conn:
-        store.change(conn, ID, "ana", "app:core-ledger", 1, {"criticality": "high"}, WHY)
+        store.change(conn, ID, "ana", "app:core-ledger", 1, {"recovery": "1-day"}, WHY)
     with pytest.raises(store.Conflict), bank.begin() as conn:
-        store.change(conn, ID, "ben", "app:core-ledger", 1, {"criticality": "low"}, WHY)
+        store.change(conn, ID, "ben", "app:core-ledger", 1, {"recovery": "1-week"}, WHY)
     with bank.connect() as conn:
-        assert store.load(conn, ID).records["app:core-ledger"]["criticality"] == "high"
+        assert store.load(conn, ID).records["app:core-ledger"]["recovery"] == "1-day"
         assert [h["by"] for h in store.history(conn, ID, "app:core-ledger") if h["action"] == "changed"] == ["ana"]
 
 
@@ -261,6 +261,7 @@ def test_a_change_based_on_an_old_version_is_refused(bank):
     ("id", "values", "why"),
     [
         ("app:core-ledger", {"criticality": "critical"}, "nothing would change"),
+        ("app:core-ledger", {"criticality": "high"}, "only by a request"),
         ("app:core-ledger", {"status": "retired"}, "no field"),
         ("exception:agent-without-limits", {"approved_by": "human:jonas-feld"}, "result of a decision"),
         ("evidence:access-review-q3", {"period_end": "2026-06-01"}, "ends before"),  # contradicts the stored beginning

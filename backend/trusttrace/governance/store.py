@@ -7,6 +7,8 @@ from datetime import UTC, date, datetime
 import sqlalchemy as sa
 
 from . import tables as t
+from .applications import tables as at
+from .applications.model import FREE, LOCKED, GovRequest
 from .controls import tables as ct
 from .controls.model import ControlTest
 from .model import (
@@ -26,6 +28,8 @@ from .model import (
     checked_id,
     checked_values,
 )
+
+LINE_BY_REQUEST = "a line manager decides about access, so a change needs the agreement of a second person. Ask for it instead"
 
 
 class Unknown(LookupError):
@@ -68,7 +72,17 @@ def load(conn: sa.Connection, org: str) -> Register:
         for r in conn.execute(sa.select(table).where(table.c.org == org)).mappings():
             values[r["id"]] = {n: r[n] for n in names}
     found = {r.id: Record(r.id, r.kind, r.name, r.status, values[r.id], r.version) for r in rows}
-    return Register(about, found, links, owners, _tests(conn, org))
+    return Register(about, found, links, owners, _tests(conn, org), _changes(conn, org))
+
+
+def _changes(conn: sa.Connection, org: str) -> tuple[GovRequest, ...]:
+    """What was changed about applications. Ratings and tests that are older do not know about it."""
+    q = at.requests.c
+    wanted = sa.select(at.requests).where(q.org == org, q.kind == "change", q.status == "done").order_by(q.id)
+    return tuple(
+        GovRequest(**{k: v for k, v in r.items() if k not in ("org", "affected")}, affected=tuple(r["affected"]))
+        for r in conn.execute(wanted).mappings()
+    )
 
 
 def _tests(conn: sa.Connection, org: str) -> tuple[ControlTest, ...]:
@@ -221,6 +235,9 @@ def change(
     new = {k: v for k, v in new.items() if old[k] != v}
     if not new:
         raise Refused("nothing would change")
+    if row.kind == "application" and row.status not in FREE and not moving and (held := [k for k in LOCKED if k in new]):
+        label = next(f.label for f in KINDS["application"].fields if f.name == held[0])
+        raise Refused(f"'{label}' was approved, so it changes only by a request. Plan the change under Application Governance")
     r = t.records.c
     done = conn.execute(
         sa.update(t.records)
@@ -262,13 +279,17 @@ def connect(
     basis: str = "declared",
     since: date | None = None,
     note: str = "",
+    by_hand: bool = False,
 ) -> None:
+    """`by_hand`: somebody enters it in the register. What needs the agreement of a second person is refused there."""
     a, b = _row(conn, org, source), _row(conn, org, target)
     if (relation, a.kind, b.kind) not in RELATION:
         raise Refused(f"'{relation}' cannot connect {KINDS[a.kind].label.lower()} and {KINDS[b.kind].label.lower()}")
     if source == target:
         raise Refused("a record cannot be connected to itself")
     if relation == "reports-to":
+        if by_hand:
+            raise Refused(LINE_BY_REQUEST)
         _check_line(conn, org, a, b)
     today, reason = organisation(conn, org).today(), _reason(reason)
     since = since or today
@@ -302,12 +323,14 @@ def connect(
     )
 
 
-def disconnect(conn: sa.Connection, org: str, by: str, link: int, reason: str) -> str:
+def disconnect(conn: sa.Connection, org: str, by: str, link: int, reason: str, *, by_hand: bool = False) -> str:
     """The connection ends today. It is not deleted, so the past can still be explained. Returns the record it started from."""
     c, today, reason = t.links.c, organisation(conn, org).today(), _reason(reason)
     row = conn.execute(sa.select(t.links).where(c.org == org, c.id == link)).first()
     if row is None:
         raise Unknown(f"no connection {link}")
+    if by_hand and row.relation == "reports-to":
+        raise Refused(LINE_BY_REQUEST)
     done = conn.execute(sa.update(t.links).where(c.org == org, c.id == link, c.until.is_(None)).values(until=today))
     if done.rowcount != 1:
         raise Conflict("this connection has already ended")

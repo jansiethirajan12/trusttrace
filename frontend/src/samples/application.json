@@ -8,7 +8,11 @@
   "purpose": "Keeps the balance of every account",
   "criticality": "critical",
   "data_class": "restricted",
-  "hosting": "own-data-centre"
+  "hosting": "own-data-centre",
+  "technology": null,
+  "supported_until": null,
+  "recovery": null,
+  "retire_on": null
  },
  "roles": [
   "business",

@@ -12,9 +12,11 @@ from datetime import date
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from .applications.model import GovRequest
     from .controls.model import ControlTest
 
 LEVELS = ("low", "medium", "high", "critical")
+RECOVERY = ("4-hours", "1-day", "3-days", "1-week")
 PEOPLE = frozenset({"employee", "contractor", "third-party"})
 ACCOUNTABLE = frozenset({"employee", "contractor"})  # somebody from outside cannot answer for the bank's decisions
 
@@ -108,6 +110,10 @@ KINDS: dict[str, Kind] = {
                 Field(
                     "hosting", "Where it runs", "choice", ("own-data-centre", "private-cloud", "public-cloud", "vendor-hosted")
                 ),
+                Field("technology", "Built with", required=False),
+                Field("supported_until", "Technology is supported until", "date", required=False),
+                Field("recovery", "Must work again within", "choice", RECOVERY, required=False),
+                Field("retire_on", "Is to be switched off on", "date", required=False),
             ),
             ("business", "application", "technical"),
         ),
@@ -361,6 +367,7 @@ class Register:
     links: tuple[Link, ...]  # only those that apply now
     owners: tuple[Ownership, ...]  # past and present
     tests: tuple[ControlTest, ...] = ()  # of controls, oldest first
+    changes: tuple[GovRequest, ...] = ()  # of applications, agreed and carried out, oldest first
 
     @property
     def today(self) -> date:

@@ -130,6 +130,43 @@
      ],
      "required": true,
      "decided": false
+    },
+    {
+     "name": "technology",
+     "label": "Built with",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "supported_until",
+     "label": "Technology is supported until",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "recovery",
+     "label": "Must work again within",
+     "type": "choice",
+     "options": [
+      "4-hours",
+      "1-day",
+      "3-days",
+      "1-week"
+     ],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "retire_on",
+     "label": "Is to be switched off on",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
     }
    ],
    "owners": [

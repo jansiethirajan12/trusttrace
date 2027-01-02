@@ -54,6 +54,14 @@ def second_organisation(conn):
     )
 
 
+def test_a_record_that_is_refused_halfway_leaves_nothing_behind(bank):
+    with pytest.raises(RuntimeError), bank.begin() as conn:
+        add_risk(conn)
+        raise RuntimeError
+    with bank.connect() as conn:
+        assert "risk:new-one" not in store.load(conn, ID).records
+
+
 def test_all_ten_kinds_come_back_as_they_were_stored(bank):
     with bank.connect() as conn:
         r = store.load(conn, ID)

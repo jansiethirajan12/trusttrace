@@ -16,6 +16,13 @@ def connect(url: str) -> Engine:
         @event.listens_for(engine, "connect")
         def enforce_foreign_keys(connection, _record):
             connection.execute("PRAGMA foreign_keys=ON")  # SQLite ignores them unless asked
+
+        @event.listens_for(engine, "savepoint")
+        def start_first(conn, _name):
+            """Python starts a transaction only at the first change. A savepoint before that would be a transaction of its
+            own, and stay stored even if the rest is refused."""
+            if not conn.connection.in_transaction:
+                conn.exec_driver_sql("BEGIN")
     return engine
 
 

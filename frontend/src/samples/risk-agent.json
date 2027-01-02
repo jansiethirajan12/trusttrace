@@ -136,7 +136,6 @@
     "Conversation sample, week 47: submitted"
    ],
    "possible": [
-    "failed",
     "not-shown"
    ]
   }
@@ -218,7 +217,7 @@
    "would_give": "moderate"
   },
   {
-   "what": "Get evidence for 'Sample check of agent conversations': the weekly sample with its result",
+   "what": "Show that 'Sample check of agent conversations' works. Sofia Lind: have somebody else review the evidence (Conversation sample, week 47)",
    "would_give": "moderate"
   }
  ],

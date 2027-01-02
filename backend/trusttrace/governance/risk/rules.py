@@ -8,8 +8,9 @@ from datetime import date, timedelta
 
 from ..access.model import Book
 from ..access.rules import access_questions
+from ..controls.rules import design, operation, possible, summary
 from ..model import ACCOUNTABLE, Record, Register
-from ..questions import Question, control_standing
+from ..questions import Question
 from ..trace import trace
 from .method import OWNER, Judged, Method, Rating, rate
 from .model import Action, Assessment, RiskBook, Treatment
@@ -23,9 +24,8 @@ def working_controls(r: Register, risk: str) -> list[Record]:
 
 
 def may_conclude(r: Register, control: Record) -> tuple[str, ...]:
-    """Saying that a control works, even partly, takes evidence that somebody accepted and that still counts."""
-    backed = control_standing(r, control)[0] == "evidence accepted"
-    return ("effective", "partly", "failed", "not-shown") if backed else ("failed", "not-shown")
+    """The tests of the control decide. A person may trust it less than they do, but never more."""
+    return possible(r, control)
 
 
 def as_of_today(r: Register, a: Assessment) -> tuple[list[Judged], list[str]]:
@@ -36,8 +36,10 @@ def as_of_today(r: Register, a: Assessment) -> tuple[list[Judged], list[str]]:
         if c is None:
             changes.append(f"{j.name} is no longer a control in operation for this risk")
         elif j.conclusion not in may_conclude(r, c):
-            changes.append(f"{j.name} was judged '{j.conclusion}', and its evidence no longer counts")
-            out.append(replace(j, conclusion="not-shown"))
+            changes.append(
+                f"{j.name} was judged '{j.conclusion.replace('-', ' ')}', and that no longer counts ({summary(r, c)})"
+            )
+            out.append(replace(j, conclusion=may_conclude(r, c)[0]))
         else:
             out.append(j)
     for c in now.values():
@@ -315,12 +317,8 @@ def advice(r: Register, book: RiskBook, access: Book, risk: str) -> list[Advice]
         if c.status == "proposed":
             out.append(Advice(f"Put '{c.name}' into operation, and show that it works", with_working(c)))
         elif c.status == "in-operation" and "effective" not in may_conclude(r, c):
-            out.append(
-                Advice(
-                    f"Get evidence for '{c.name}': {c['evidence_needed'][:1].lower()}{c['evidence_needed'][1:]}",
-                    with_working(c),
-                )
-            )
+            todo = (operation(r, c).next or design(r, c).next).rstrip(".")
+            out.append(Advice(f"Show that '{c.name}' works. {todo}", with_working(c)))
     if not r.linked(risk, "mitigates", back=True):
         out.append(Advice("Name or introduce a control. None is connected", None))
     return out

@@ -15,6 +15,8 @@ from . import store
 from . import tables as t
 from .access.bank import MANAGERS, USES, seed_access
 from .access.tables import permissions
+from .controls.bank import seed_controls
+from .controls.tables import tests
 from .risk.bank import seed_risks
 from .risk.tables import methods
 
@@ -607,6 +609,13 @@ def add_risks(conn: sa.Connection) -> str | None:
     return seed_risks(conn, ID, BY)
 
 
+def add_controls(conn: sa.Connection) -> str | None:
+    """Control tests and submissions, in the same way."""
+    if conn.scalar(sa.select(sa.func.count()).select_from(tests).where(tests.c.org == ID)):
+        return None
+    return seed_controls(conn, ID)
+
+
 def seed_bank(conn: sa.Connection) -> str:
     """Stores the bank. It goes through the same checks as everything a person enters."""
     conn.execute(
@@ -630,7 +639,7 @@ def seed_bank(conn: sa.Connection) -> str:
             )
     for record, role, owner, day, reason, approver in TRANSFERS:
         store.give_ownership(conn, ID, BY, record, role, owner, reason, since=day, approved_by=approver)
-    access, risks = add_access(conn), add_risks(conn)
+    access, risks, controls = add_access(conn), add_risks(conn), add_controls(conn)
     links = conn.scalar(sa.select(sa.func.count()).select_from(t.links).where(t.links.c.org == ID))
     total = conn.scalar(sa.select(sa.func.count()).select_from(t.records).where(t.records.c.org == ID))
-    return f"Stored Halden Bank: {total} records, {links} connections, {access}, {risks}"
+    return f"Stored Halden Bank: {total} records, {links} connections, {access}, {risks}, {controls}"

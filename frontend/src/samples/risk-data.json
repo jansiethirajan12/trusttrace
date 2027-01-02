@@ -129,7 +129,6 @@
     "Conversation sample, week 47: submitted"
    ],
    "possible": [
-    "failed",
     "not-shown"
    ]
   },
@@ -143,7 +142,6 @@
     "NimbusReply assurance report 2025: expired"
    ],
    "possible": [
-    "failed",
     "not-shown"
    ]
   }
@@ -198,7 +196,7 @@
  },
  "now": {
   "outdated": [
-   "Yearly supplier assessment was judged 'effective', and its evidence no longer counts",
+   "Yearly supplier assessment was judged 'effective', and that no longer counts (Design: designed well. Operation: not verified: no accepted evidence counts today)",
    "Sample check of agent conversations was added and has not been judged",
    "it was rated with version 1 of the method, while version 2 applies",
    "a risk rated moderate is looked at again after 180 days, which was on 2026-11-14"
@@ -223,16 +221,16 @@
  "deciders": [],
  "advice": [
   {
-   "what": "Get evidence for 'Sample check of agent conversations': the weekly sample with its result",
+   "what": "Show that 'Sample check of agent conversations' works. Sofia Lind: have somebody else review the evidence (Conversation sample, week 47)",
    "would_give": "moderate"
   },
   {
-   "what": "Get evidence for 'Yearly supplier assessment': the supplier's assurance report, with our assessment of it",
+   "what": "Show that 'Yearly supplier assessment' works. Lukas Brandt: provide evidence for a newer period (NimbusReply assurance report 2025)",
    "would_give": "moderate"
   }
  ],
  "obstacles": [
-  "the rating is out of date: Yearly supplier assessment was judged 'effective', and its evidence no longer counts",
+  "the rating is out of date: Yearly supplier assessment was judged 'effective', and that no longer counts (Design: designed well. Operation: not verified: no accepted evidence counts today)",
   "the rating is out of date: Sample check of agent conversations was added and has not been judged",
   "the rating is out of date: it was rated with version 1 of the method, while version 2 applies",
   "the rating is out of date: a risk rated moderate is looked at again after 180 days, which was on 2026-11-14",
@@ -294,7 +292,7 @@
    "record": "risk:customer-data-disclosure",
    "kind": "risk",
    "name": "Customer data reaches a third party",
-   "what": "It is rated moderate, but Yearly supplier assessment was judged 'effective', and its evidence no longer counts; Sample check of agent conversations was added and has not been judged; it was rated with version 1 of the method, while version 2 applies; a risk rated moderate is looked at again after 180 days, which was on 2026-11-14. The same judgements would give high today.",
+   "what": "It is rated moderate, but Yearly supplier assessment was judged 'effective', and that no longer counts (Design: designed well. Operation: not verified: no accepted evidence counts today); Sample check of agent conversations was added and has not been judged; it was rated with version 1 of the method, while version 2 applies; a risk rated moderate is looked at again after 180 days, which was on 2026-11-14. The same judgements would give high today.",
    "why": "Decisions would rest on something that is no longer so.",
    "next": "Assess it again.",
    "involved": [

@@ -128,7 +128,6 @@
     "NimbusReply assurance report 2025: expired"
    ],
    "possible": [
-    "failed",
     "not-shown"
    ]
   }
@@ -210,7 +209,7 @@
  "deciders": [],
  "advice": [
   {
-   "what": "Get evidence for 'Yearly supplier assessment': the supplier's assurance report, with our assessment of it",
+   "what": "Show that 'Yearly supplier assessment' works. Lukas Brandt: provide evidence for a newer period (NimbusReply assurance report 2025)",
    "would_give": "low"
   }
  ],

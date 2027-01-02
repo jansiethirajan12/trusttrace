@@ -66,7 +66,7 @@ TO_SETTLE = {
 def control_standing(r: Register, control: Record) -> tuple[str, list[Record]]:
     """What the evidence allows one to say today: 'evidence accepted', 'evidence not settled' or 'no evidence'.
 
-    Deliberately not 'effective' or 'failed'. That takes a test of the control, which is a later step.
+    Deliberately not 'effective' or 'failed'. That takes a test of the control: see `controls/rules.py`.
     """
     found = r.linked(control.id, "shows", back=True)
     if not found:

@@ -11,6 +11,7 @@ from datetime import date, timedelta
 import sqlalchemy as sa
 
 from .. import store
+from ..controls.rules import summary
 from ..model import ACCOUNTABLE, Record, Refused, Register
 from ..store import Conflict, Unknown
 from . import tables as t
@@ -172,7 +173,7 @@ def work_out(r: Register, method: Method, risk: str, j: Judgement) -> tuple[list
     for c in controls.values():
         conclusion, why = j.controls[c.id]
         if conclusion not in may_conclude(r, c):
-            raise Refused(f"'{c.name}' cannot be called {conclusion}: no accepted evidence counts today")
+            raise Refused(f"'{c.name}' cannot be called '{conclusion.replace('-', ' ')}'. {summary(r, c)}")
         if conclusion != "not-shown":
             why = store._reason(why)
         judged.append(Judged(c.id, c.name, c["nature"], conclusion, why.strip()))

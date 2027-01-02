@@ -141,7 +141,8 @@ def test_a_rejected_rating_stays_on_record_and_changes_nothing(bank):
     (DATA, judge(conversation_sampling=UNSHOWN, supplier_assurance=("partly", "It was fine")), "no accepted evidence"),
     (AGENT, judge(), "say something about each control"),
     (AGENT, judge(conversation_sampling=UNSHOWN, agent_tool_limits=UNSHOWN), "each control in operation"),  # only planned
-    (AGENT, judge(conversation_sampling=("failed", " ")), "say why"),
+    (RELEASE, judge(release_approval=("effective", " ")), "say why"),
+    (AGENT, judge(conversation_sampling=("failed", "I think so")), "cannot be called 'failed'"),
     (AGENT, judge(6, conversation_sampling=UNSHOWN), "from 1 to 5"), (AGENT, judge(0, conversation_sampling=UNSHOWN), "1 to 5"),
     (AGENT, judge(impact=9, conversation_sampling=UNSHOWN), "from 1 to 5"),
     (CLOUD, judge(), "already waits"),

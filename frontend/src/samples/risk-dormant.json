@@ -67,7 +67,6 @@
     "Access review Q3 2026: incomplete"
    ],
    "possible": [
-    "failed",
     "not-shown"
    ]
   }
@@ -81,7 +80,7 @@
  "deciders": [],
  "advice": [
   {
-   "what": "Get evidence for 'Privileged access review': a signed review of every privileged account for the quarter",
+   "what": "Show that 'Privileged access review' works. Jonas Feld: provide the missing part (Access review Q3 2026)",
    "would_give": null
   }
  ],

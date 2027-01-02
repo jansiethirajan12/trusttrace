@@ -275,6 +275,55 @@ await step("Enterprise Register: register, connect, name an owner, change", asyn
   await page.getByText("name: Walkthrough risk → Walkthrough risk, renamed").waitFor();
   await shot("28-register-history");
 });
+await step("Access Governance: two approvals, and nobody decides for themselves", async () => {
+  await page.goto(`${HOME}/access`);
+  await page.getByRole("heading", { name: "10 things do not fit" }).waitFor();
+  await shot("29-access");
+  const decide = async (person, answer) => {
+    await page.getByLabel("You act as").selectOption({ label: person });
+    await page.getByRole("button", { name: "Approve: Administer the Payments Hub for Henrik Solberg" }).click();
+    await page.getByLabel(/^Why\?/).fill("needed for the go-live");
+    await page.getByRole("button", { name: "Approve this step" }).click();
+    await page.getByText(answer).first().waitFor();
+  };
+  await decide("Henrik Solberg, Technology Operations", "nobody decides on their own access or their own request");
+  await page.getByRole("button", { name: "Approve: Administer the Payments Hub for Henrik Solberg" }).click(); // closes the form again
+  await decide("Katya Moreno, Payments", "Katya Moreno approved on 1 Dec 2026");
+  await page.getByRole("heading", { name: "Requests waiting for a decision" }).waitFor();
+  await page.getByLabel("You act as").selectOption({ label: "Jonas Feld, Information Security" });
+  await page.getByRole("button", { name: "Approve: Administer the Payments Hub for Henrik Solberg" }).click();
+  await page.getByLabel(/^Why\?/).fill("limited until 14 December");
+  await page.getByRole("button", { name: "Approve this step" }).click();
+  await page.getByRole("button", { name: "Approve: Administer the Payments Hub for Henrik Solberg" }).waitFor({ state: "detached" });
+});
+await step("Access Governance: an agent that received both halves of a payment", async () => {
+  await page.goto(`${HOME}/access?who=agent%3Acustomer-assist`);
+  await page.getByRole("group", { name: "Route of: Release a payment" }).getByText("Katya Moreno").waitFor();
+  await page.getByText("Create a payment and Release a payment are in one hand").waitFor();
+  await shot("30-access-agent");
+});
+await step("Access Governance: moving from Payments to Technology Operations", async () => {
+  await page.goto(`${HOME}/access?who=human%3Apriya-nair`);
+  await page.getByLabel("What changes for Priya Nair?").selectOption({ label: "New job: Platform operations, Technology Operations" });
+  await page.getByRole("heading", { name: "Ends at once" }).waitFor();
+  await page.getByText("Customer Assist agent can create a payment only through Priya Nair").waitFor();
+  await page.getByLabel("You act as").selectOption({ label: "Katya Moreno, Payments" });
+  await page.getByRole("heading", { name: "What it means" }).evaluate((h) => h.scrollIntoView());
+  await shot("31-access-move");
+  const form = page.locator("form", { has: page.getByRole("button", { name: "Carry out this plan" }) });
+  await form.getByLabel(/^Why\?/).fill("new job from today");
+  await form.getByRole("button").click();
+  await page.getByText("Nothing.", { exact: true }).waitFor(); // no access until the new role is approved
+  await page.getByLabel("You act as").selectOption({ label: "Henrik Solberg, Technology Operations" });
+  await page.getByRole("button", { name: "Approve: Platform operations for Priya Nair" }).click();
+  const approval = page.locator("form", { has: page.getByRole("button", { name: "Approve this step" }) });
+  await approval.getByLabel(/^Why\?/).fill("belongs to the team now");
+  await approval.getByRole("button").click();
+  await page.getByText("Check out a password for approved work").first().waitFor();
+  await page.goto(`${HOME}/access?who=agent%3Acustomer-assist`);
+  await page.getByRole("group", { name: "Route of: Release a payment" }).waitFor();
+  assert.equal(await page.getByRole("group", { name: "Route of: Create a payment" }).count(), 0); // gone together with Priya's access
+});
 await step("every screen opens, and unknown names are explained", async () => {
   for (const path of ["drift", "debt", "rehearsal", "assistant", "changes", "research"]) {
     await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
@@ -291,7 +340,8 @@ await step("a phone-sized window has no sideways scrolling", async () => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=together", "changes?project=prj-refund-agent",
-    "evidence?entry=1", "assistant", "research", "register", "register?record=app%3Acore-ledger"]) {
+    "evidence?entry=1", "assistant", "research", "register", "register?record=app%3Acore-ledger",
+    "access", "access?who=human%3Ahenrik-solberg"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(600);
@@ -307,7 +357,8 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
   const found = [];
   for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=prj-refund-agent", "changes?project=own",
-    "changes?project=together", "evidence?entry=1", "assistant", "research", "register", "register?record=agent%3Acustomer-assist"]) {
+    "changes?project=together", "evidence?entry=1", "assistant", "research", "register", "register?record=agent%3Acustomer-assist",
+    "access", "access?who=agent%3Acustomer-assist", "access?who=human%3Akatya-moreno"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(1200);
@@ -320,7 +371,11 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
       await page.getByRole("button", { name: "Find the smallest safe fix" }).click();
       await page.getByText("Recommended", { exact: true }).waitFor();
     }
-    if (path.includes("customer-assist")) for (const name of [/^Customer payments$/, /^Connect it$/]) await page.locator("button[aria-expanded]", { hasText: name }).click();
+    if (path.includes("katya")) {
+      await page.getByLabel("What changes for Katya Moreno?").selectOption("leaving");
+      await page.getByRole("heading", { name: "Needs a new owner" }).waitFor();
+    }
+    if (path.startsWith("register?")) for (const name of [/^Customer payments$/, /^Connect it$/]) await page.locator("button[aria-expanded]", { hasText: name }).click();
     await page.evaluate(axe);
     const result = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }));
     found.push(...result.violations.map((v) => `/${path}: ${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0].html.slice(0, 120)}`));

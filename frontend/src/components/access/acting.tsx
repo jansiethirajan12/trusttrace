@@ -5,21 +5,24 @@ import { useMayAct } from "../account";
 import { Form } from "../register/forms";
 import type { AccessSummary } from "@/lib/types";
 
-export interface Desk {
+/** What every screen with decisions by people knows. Each screen adds its own part. */
+type People = Pick<AccessSummary, "organisation" | "acting_as" | "may_choose" | "actors">;
+
+export interface Desk<S extends People = AccessSummary> {
   base: string;
-  summary: AccessSummary;
+  summary: S;
   person: string; // as whom this login acts; empty until somebody is chosen
   choose: (id: string) => void;
   changed: () => void;
 }
 
-const Context = createContext<Desk | undefined>(undefined);
+const Context = createContext<Desk<People> | undefined>(undefined);
 export const DeskProvider = Context.Provider;
-export const useDesk = () => useContext(Context)!;
+export const useDesk = <S extends People = AccessSummary>() => useContext(Context) as Desk<S>;
 
 /** In the fictional bank one may play anybody, to try both sides of an approval. In a real one a login is one person. */
 export function ActingAs() {
-  const { summary, person, choose } = useDesk();
+  const { summary, person, choose } = useDesk<People>();
   const mayAct = useMayAct();
   if (!mayAct) return null;
   if (!summary.may_choose) {

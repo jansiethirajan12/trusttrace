@@ -111,3 +111,15 @@ test("in a real organisation nobody is played", async () => {
   expect(await screen.findByText("You act as Katya Moreno.")).toBeInTheDocument();
   expect(screen.queryByLabelText("You act as")).not.toBeInTheDocument();
 });
+
+test("what was passed on can be taken back, and the screen says who keeps it", async () => {
+  const lent = agent.passed.find((p) => p.permission === "Release a payment")!;
+  const asked = open(AGENT, "analyst", { [`POST ${BASE}/passed/${lent.id}/end`]: agent });
+  fireEvent.click(await screen.findByRole("button", { name: "Take back: Release a payment" }));
+  expect(screen.getByText(/Katya Moreno keeps it\. Customer Assist agent loses it at once/)).toBeInTheDocument();
+  act(KATYA);
+  const form = screen.getByRole("button", { name: "Take this back today" }).closest("form")!;
+  fireEvent.change(within(form).getByLabelText(/^Why\?/), { target: { value: "not needed" } });
+  fireEvent.click(within(form).getByRole("button"));
+  await waitFor(() => expect(sentBodies(asked, `${BASE}/passed/${lent.id}/end`)).toEqual([{ acting: KATYA, reason: "not needed" }]));
+});

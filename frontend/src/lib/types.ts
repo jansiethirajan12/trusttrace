@@ -332,7 +332,7 @@ export interface AccessView {
   id: string; name: string; type: string; department: string | null; purpose: string; status: string; manager: string | null; owner: string | null; last_used: string | null;
   access: AccessRight[]; can: { permission: string; application: string; privileged: boolean; through: string[] }[];
   conflicts: { name: string; why: string; first: string[]; second: string[] }[];
-  passed: { permission: string; giver: string; receiver: string; since: string; reason: string; works: boolean }[];
+  passed: { id: number; permission: string; giver: string; receiver: string; since: string; reason: string; works: boolean }[];
   requests: AccessRequestRow[]; reviews: ReviewEntry[]; questions: OpenQuestion[]; related: Named[];
 }
 
@@ -344,4 +344,54 @@ export interface AccessPlan {
   }[];
   possible: string[]; conflicts_if_nothing_removed: string[]; conflicts_afterwards: string[]; passed_on: string[]; responsibilities: string[];
   reports: string[]; implications: string[]; allowed: Named[]; seal: string;
+}
+
+export interface RiskLevel { name: string; meaning: string }
+
+/** How this bank rates a risk. It is data that an administrator writes, and every version is kept. */
+export interface RiskMethodBody {
+  likelihood: RiskLevel[]; impact: RiskLevel[]; areas: string[]; ratings: string[]; matrix: string[][];
+  lowers: { effective: number; partly: number }; axis: Record<string, string>; combine: string; most: number;
+  appetite: Record<string, string>; review_days: Record<string, number>; escalate_days: Record<string, number>; escalate_to: string;
+  accept: Record<string, { by: string[]; days: number }>; second_line: string[];
+}
+
+export interface RiskMethod { version: number; made_by: string; made_on: string; reason: string; body: RiskMethodBody }
+
+export interface RiskRating { inherent: string; residual: string; why: string[] }
+
+export interface RiskRow extends Named {
+  category: string; status: string; owner: string | null; inherent: string | null; residual: string | null; appetite: string; above: boolean | null;
+  outdated: boolean; accepted_until: string | null; escalated: boolean; questions: number;
+}
+
+export interface RiskSummary {
+  organisation: Organisation; acting_as: string | null; may_choose: boolean; actors: (Named & { department: string | null })[];
+  risks: RiskRow[]; questions: OpenQuestion[]; concerns: { question: OpenQuestion; risks: Named[] }[]; methods: RiskMethod[]; targets: Named[];
+}
+
+export interface RiskAssessment extends RiskRating {
+  id: number; method: number; scenario: string; likelihood: number; likelihood_name: string; likelihood_reason: string; likelihood_after: number; impact_after: number;
+  impacts: Record<string, number>; impact_names: Record<string, string>; impact_reason: string;
+  controls: { control: string; name: string; nature: string; conclusion: string; meaning: string; reason: string }[];
+  person: string; day: string; confirmed: boolean | null; decided_by: string | null; decision_reason: string | null; decided_on: string | null;
+}
+
+export interface RiskAction {
+  id: number; what: string; owner: string; due: string; late: boolean; done_on: string | null; done_by: string | null; note: string | null; evidence: string | null; able: Named[];
+}
+
+export interface RiskTreatment {
+  id: number; kind: string; plan: string; rating: string; until: string | null; proposed_by: string; proposed_on: string; agreed: boolean | null;
+  decided_by: string | null; decision_reason: string | null; decided_on: string | null; ended_on: string | null; ended_because: string | null; actions: RiskAction[];
+}
+
+export interface RiskControl extends Named { nature: string; status: string; standing: string; evidence: string[]; possible: string[] }
+
+export interface RiskView extends RiskRow {
+  cause: string; event: string; impact: string; source: string | null; affects: Named[]; reach: (Named & { kind: string; route: string[]; certain: boolean })[];
+  controls: RiskControl[]; current: RiskAssessment | null; now: { outdated: string[]; rating: RiskRating | null } | null; waiting: RiskAssessment | null;
+  confirmers: Named[]; treatment: RiskTreatment | null; proposal: RiskTreatment | null; deciders: Named[]; advice: { what: string; would_give: string | null }[];
+  obstacles: string[]; closers: Named[]; evidence: Named[]; past_assessments: RiskAssessment[]; past_treatments: RiskTreatment[];
+  open_questions: OpenQuestion[]; history: RegisterRecord["history"];
 }

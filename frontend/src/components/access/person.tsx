@@ -72,9 +72,7 @@ export function Person({ id, round }: { id: string; round: number }) {
           </Section>
           {x.passed.length > 0 && (
             <Section title="Passed on">
-              <ul className="space-y-2">{x.passed.map((p) => (
-                <li key={p.giver + p.receiver + p.permission}>{p.giver} lets {p.receiver} {p.permission.toLowerCase()} <span className="text-muted">since {day(p.since)}{!p.works && ", but it has ended or no longer works"}. {p.reason}</span></li>
-              ))}</ul>
+              <ul className="space-y-2">{x.passed.map((p) => <PassedOn key={p.id} p={p} />)}</ul>
             </Section>
           )}
           {x.requests.length > 0 && <Section title="Requests"><ul className="space-y-5">{x.requests.map((q) => <li key={q.id}><RequestCard q={q} /></li>)}</ul></Section>}
@@ -98,6 +96,18 @@ export function Person({ id, round }: { id: string; round: number }) {
         </>
       );
     }}</Wait>
+  );
+}
+
+function PassedOn({ p }: { p: AccessView["passed"][number] }) {
+  const [ending, setEnding] = useState(false);
+  const mayAct = useMayAct();
+  return (
+    <li>{p.giver} lets {p.receiver} {p.permission.toLowerCase()} <span className="text-muted">since {day(p.since)}{!p.works && ", but it has ended or no longer works"}. {p.reason}</span>
+      {p.works && mayAct && <button type="button" className="text-muted hover:text-text ml-3 text-xs underline underline-offset-3" aria-expanded={ending} aria-label={`Take back: ${p.permission}`} onClick={() => setEnding(!ending)}>take back</button>}
+      {ending && p.works && <Step path={`/passed/${p.id}/end`} button="Take this back today" onDone={() => setEnding(false)}>
+        <p className="text-muted">{p.giver} keeps it. {p.receiver} loses it at once.</p></Step>}
+    </li>
   );
 }
 

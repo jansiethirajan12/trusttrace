@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Step, useDesk } from "../access/acting";
+import { Decide, names, Past, Step, useDesk } from "../access/acting";
 import { useMayAct, ViewerNote } from "../account";
 import { Id, Problem, Section, Wait } from "../basics";
 import { Chain } from "../chain";
@@ -9,11 +9,9 @@ import { QuestionText } from "../register/register";
 import { AssessForm, DoneForm, TreatForm } from "./forms";
 import { Judged, Matrix, Ratings, Why } from "./rating";
 import { state } from "./risks";
-import { count, day, moment, words } from "@/lib/format";
+import { count, day, words } from "@/lib/format";
 import type { Named, RiskAction, RiskAssessment, RiskSummary, RiskTreatment, RiskView } from "@/lib/types";
 import { useApi } from "@/lib/use-api";
-
-const names = (people: Named[]) => people.map((p) => p.name).join(" or ") || "nobody at the moment";
 
 /** One risk from its cause to its closing: what it touches, how big it is and why, what was decided, and what is missing. */
 export function Risk({ id, round }: { id: string; round: number }) {
@@ -76,9 +74,11 @@ export function Risk({ id, round }: { id: string; round: number }) {
           <Section title="Controls">
             {!x.controls.length && <p>No control is connected.</p>}
             <ul className="max-w-3xl space-y-3">{x.controls.map((c) => (
-              <li key={c.id}><a className="decoration-muted underline underline-offset-3" href={`/register?record=${encodeURIComponent(c.id)}`}>{c.name}</a>{" "}
+              <li key={c.id}><a className="decoration-muted underline underline-offset-3" href={`/controls?control=${encodeURIComponent(c.id)}`}>{c.name}</a>{" "}
                 <span className="text-muted">({c.nature}, {words(c.status)})</span>
-                <p className="text-muted">{c.status === "proposed" ? "Only planned, so it lowers nothing yet" : c.standing === "evidence accepted" ? "Accepted evidence counts today" : c.standing === "no evidence" ? "Nothing on record shows whether it works" : "There is evidence, but none that counts today"}{c.evidence.length > 0 && `. ${c.evidence.join(", ")}`}</p></li>
+                {c.status === "retired" ? <p className="text-muted">No longer performed, so it lowers nothing</p> : <>
+                  <p><span className="text-muted">Design: </span>{c.design}. <span className="text-muted">Operation: </span>{c.operation}.</p>
+                  {c.evidence.length > 0 && <p className="text-muted">{c.evidence.join(", ")}</p>}</>}</li>
             ))}</ul>
           </Section>
           <Section title="What was decided">
@@ -102,34 +102,10 @@ export function Risk({ id, round }: { id: string; round: number }) {
               </ul>
             </Section>
           )}
-          <Section title="History">
-            <ol className="max-w-3xl space-y-2">{x.history.map((h, i) => (
-              <li key={i}>{h.action} <span className="text-muted">by {typeof h.after.person === "string" ? `${summary.actors.find((a) => a.id === h.after.person)?.name ?? h.after.person}, login ${h.by}` : h.by}, {moment(h.at)}. {h.reason}</span></li>
-            ))}</ol>
-          </Section>
+          <Past entries={x.history} />
         </>
       );
     }}</Wait>
-  );
-}
-
-/** Yes or no by somebody who may say it, always with a reason. */
-function Decide({ path, yes, no, able, about }: { path: string; yes: string; no: string; able: Named[]; about: string }) {
-  const [what, setWhat] = useState("");
-  const { person, summary } = useDesk<RiskSummary>();
-  const me = summary.actors.find((a) => a.id === person)?.name;
-  return (
-    <div className="mt-3">
-      <p>{able.length ? `Can be decided by ${names(able)}.` : <span className="text-danger">Nobody is left who may decide this.</span>}</p>
-      <div className="mt-2 flex flex-wrap gap-3">{[["yes", yes], ["no", no]].map(([key, label]) => (
-        <button key={key} type="button" className="button-quiet" aria-expanded={what === key} aria-label={`${label}: ${about}`} onClick={() => setWhat(what === key ? "" : key!)}>{label}</button>
-      ))}</div>
-      {what && (
-        <Step key={what} path={path} body={{ agree: what === "yes" }} button={what === "yes" ? `${yes} it` : `${no} it`} onDone={() => setWhat("")}>
-          {me && !able.some((p) => p.id === person) && <p className="text-muted">{me} may not decide this, so the server will refuse.</p>}
-        </Step>
-      )}
-    </div>
   );
 }
 

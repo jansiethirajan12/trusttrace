@@ -386,12 +386,57 @@ export interface RiskTreatment {
   decided_by: string | null; decision_reason: string | null; decided_on: string | null; ended_on: string | null; ended_because: string | null; actions: RiskAction[];
 }
 
-export interface RiskControl extends Named { nature: string; status: string; standing: string; evidence: string[]; possible: string[] }
+export interface RiskControl extends Named { nature: string; status: string; standing: string; evidence: string[]; design: string; operation: string; possible: string[] }
 
 export interface RiskView extends RiskRow {
   cause: string; event: string; impact: string; source: string | null; affects: Named[]; reach: (Named & { kind: string; route: string[]; certain: boolean })[];
   controls: RiskControl[]; current: RiskAssessment | null; now: { outdated: string[]; rating: RiskRating | null } | null; waiting: RiskAssessment | null;
   confirmers: Named[]; treatment: RiskTreatment | null; proposal: RiskTreatment | null; deciders: Named[]; advice: { what: string; would_give: string | null }[];
   obstacles: string[]; closers: Named[]; evidence: Named[]; past_assessments: RiskAssessment[]; past_treatments: RiskTreatment[];
+  open_questions: OpenQuestion[]; history: RegisterRecord["history"];
+}
+
+/** What the tests and the evidence allow one to say today. Always calculated by the server, never stored. */
+export interface Conclusion { code: string; says: string; good: boolean; why: string[]; next: string | null; test: number | null }
+
+export interface ControlRow extends Named {
+  owner: string | null; status: string; nature: string; frequency: string; design: Conclusion; operation: Conclusion; counts: boolean; questions: number;
+}
+
+export interface ControlSummary {
+  organisation: Organisation; acting_as: string | null; may_choose: boolean; actors: (Named & { department: string | null })[];
+  controls: ControlRow[]; questions: OpenQuestion[]; risks: Named[]; applications: Named[];
+  standard: {
+    questions: Record<string, string>; ways: Record<string, string>; sample: Record<string, number>; tolerated: number; largest_file: number; file_types: string[];
+  };
+}
+
+export type Aspect = "design" | "operation";
+
+export interface ControlTest {
+  id: number; aspect: Aspect; way: string; procedure: string; finding: string; answers: { question: string; answer: "yes" | "no" | "unknown"; reason: string }[];
+  period_start: string | null; period_end: string | null; population: number | null; sample: number; passed: number | null; failed: number | null; unknown: number | null;
+  needed: number | null; evidence: Named[]; person: string; day: string; says: Conclusion; confirmed: boolean | null; decided_by: string | null;
+  decision_reason: string | null; decided_on: string | null; deficient: boolean; issue: string | null; able: Named[];
+}
+
+export interface Submission {
+  id: number; content: string; reference: string | null; file_name: string | null; file_size: number | null; sha256: string | null; person: string; day: string;
+  outcome: string | null; decided_by: string | null; remark: string | null; decided_on: string | null;
+}
+
+export interface ControlEvidence extends Named {
+  status: string; description: string; owner: string | null; period_start: string | null; period_end: string | null; valid_until: string | null; due: string | null;
+  late: boolean; remark: string | null; submissions: Submission[]; may_submit: Named[]; may_review: Named[];
+}
+
+export interface ControlIssue extends Named {
+  status: string; severity: string; owner: string | null; description: string; due: string | null; late: boolean; aspect: Aspect; repaired: string | null;
+  repaired_by: string | null; repaired_on: string | null; may_repair: Named[]; obstacles: string[]; closers: Named[];
+}
+
+export interface ControlView extends ControlRow {
+  objective: string; evidence_needed: string; category: string | null; scope: string | null; testing: string | null; risks: Named[]; applications: Named[];
+  possible: string[]; tests: ControlTest[]; evidence: ControlEvidence[]; issues: ControlIssue[]; testers: Named[]; switchers: Named[];
   open_questions: OpenQuestion[]; history: RegisterRecord["history"];
 }

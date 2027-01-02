@@ -10,14 +10,14 @@ import type { OpenQuestion, RiskAction, RiskRating, RiskSummary, RiskView } from
 
 const useRisks = () => useDesk<RiskSummary>();
 
-function Text({ label, value, onChange, long }: { label: string; value: string; onChange: (v: string) => void; long?: boolean }) {
+export function Text({ label, value, onChange, long }: { label: string; value: string; onChange: (v: string) => void; long?: boolean }) {
   return (
-    <label className={long ? "sm:col-span-2" : ""}><span className="label">{label}</span>
+    <label className={long ? "block sm:col-span-2" : "block"}><span className="label">{label}</span>
       <input className="field" required maxLength={2000} value={value} onChange={(e) => onChange(e.target.value)} /></label>
   );
 }
 
-function PersonField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+export function PersonField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const { summary } = useRisks();
   return (
     <label><span className="label">{label}</span>
@@ -55,14 +55,14 @@ const SAID: Record<string, string> = {
   effective: "Works as intended", partly: "Works with gaps", failed: "Was shown not to work", "not-shown": "Nobody has shown whether it works",
 };
 
-/** Asks the server what the present choices would give. The website never calculates a rating by itself. */
-function usePreview(path: string, body: object | null) {
+/** Asks the server what the present choices would give. The website never calculates a conclusion by itself. */
+export function usePreview<T = RiskRating>(path: string, body: object | null) {
   const wanted = body && JSON.stringify(body);
-  const [answer, setAnswer] = useState<{ of: string; rating?: RiskRating; error?: string }>();
+  const [answer, setAnswer] = useState<{ of: string; rating?: T; error?: string }>();
   useEffect(() => {
     if (!wanted) return;
     let current = true;
-    const timer = setTimeout(() => post<RiskRating>(path, JSON.parse(wanted)).then(
+    const timer = setTimeout(() => post<T>(path, JSON.parse(wanted)).then(
       (rating) => current && setAnswer({ of: wanted, rating }), (e: Error) => current && setAnswer({ of: wanted, error: e.message })), 200);
     return () => { current = false; clearTimeout(timer); };
   }, [path, wanted]);
@@ -109,7 +109,7 @@ export function AssessForm({ x, onDone }: { x: RiskView; onDone: () => void }) {
           <div key={c.id} className="grid gap-4 sm:grid-cols-2">
             <label><span className="label">{c.name}</span><select className="field" value={said[c.id]!.conclusion} onChange={(e) => setSaid({ ...said, [c.id]: { ...said[c.id]!, conclusion: e.target.value } })}>
               {c.possible.map((p) => <option key={p} value={p}>{SAID[p]}</option>)}</select>
-              {!c.possible.includes("effective") && <span className="text-muted mt-1 block text-xs">No accepted evidence counts today, so it cannot be called working.</span>}</label>
+              {!c.possible.includes("effective") && <span className="text-muted mt-1 block text-xs">Design: {c.design}. Operation: {c.operation}. So it cannot be called working.</span>}</label>
             {said[c.id]!.conclusion !== "not-shown" && <Text label={`How is that known? (${c.name})`} value={said[c.id]!.reason} onChange={(reason) => setSaid({ ...said, [c.id]: { ...said[c.id]!, reason } })} />}
           </div>
         ))}

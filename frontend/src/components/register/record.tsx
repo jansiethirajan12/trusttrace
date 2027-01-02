@@ -163,6 +163,8 @@ function Changes({ r, path, base, model, records, onDone }: { r: RegisterRecord;
       <p className="text-muted mt-3 max-w-2xl text-xs">{r.kind === "identity"
         ? <>Access, moving and leaving are decided under <a className="underline" href={`/access?who=${encodeURIComponent(r.id)}`}>Access Governance</a>. So the status cannot be changed here.</>
         : r.kind === "risk" ? <>Rating, treating, accepting and closing happen under <a className="underline" href={`/risk?risk=${encodeURIComponent(r.id)}`}>Technology Risk</a>. So the status cannot be changed here.</>
+        : r.kind === "control" ? <>Testing, starting and retiring happen under <a className="underline" href={`/controls?control=${encodeURIComponent(r.id)}`}>Control Assurance</a>. So the status cannot be changed here.</>
+        : r.kind === "evidence" ? <>Handing in and reviewing happen under <a className="underline" href="/controls">Control Assurance</a>, on the page of its control. So the status cannot be changed here.</>
         : "The status is the result of a process, such as a review or an approval. For this kind of record that process is not built yet, so it cannot be changed here."}</p>
     </>
   );

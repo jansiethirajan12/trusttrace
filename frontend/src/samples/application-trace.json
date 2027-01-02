@@ -1,0 +1,148 @@
+{
+ "start": "svc:report-export",
+ "warning": "Follows recorded connections. It shows what could be affected, not that anything has happened.",
+ "could_affect": [
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile",
+   "kind": "application",
+   "certain": false,
+   "route": [
+    {
+     "id": "app:customer-profile",
+     "name": "Customer Profile",
+     "sentence": "Report export account can use Customer Profile",
+     "basis": "inferred"
+    }
+   ]
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist",
+   "kind": "application",
+   "certain": false,
+   "route": [
+    {
+     "id": "app:customer-profile",
+     "name": "Customer Profile",
+     "sentence": "Report export account can use Customer Profile",
+     "basis": "inferred"
+    },
+    {
+     "id": "app:customer-assist",
+     "name": "Customer Assist",
+     "sentence": "Customer Assist needs Customer Profile",
+     "basis": "declared"
+    }
+   ]
+  },
+  {
+   "id": "service:customer-support",
+   "name": "Customer support",
+   "kind": "service",
+   "certain": false,
+   "route": [
+    {
+     "id": "app:customer-profile",
+     "name": "Customer Profile",
+     "sentence": "Report export account can use Customer Profile",
+     "basis": "inferred"
+    },
+    {
+     "id": "service:customer-support",
+     "name": "Customer support",
+     "sentence": "Customer Profile supports Customer support",
+     "basis": "declared"
+    }
+   ]
+  }
+ ],
+ "rests_on": [
+  {
+   "id": "risk:dormant-accounts",
+   "name": "Forgotten accounts are taken over",
+   "kind": "risk",
+   "certain": true,
+   "route": [
+    {
+     "id": "risk:dormant-accounts",
+     "name": "Forgotten accounts are taken over",
+     "sentence": "Forgotten accounts are taken over would involve Report export account",
+     "basis": "declared"
+    }
+   ]
+  },
+  {
+   "id": "control:privileged-access-review",
+   "name": "Privileged access review",
+   "kind": "control",
+   "certain": true,
+   "route": [
+    {
+     "id": "risk:dormant-accounts",
+     "name": "Forgotten accounts are taken over",
+     "sentence": "Forgotten accounts are taken over would involve Report export account",
+     "basis": "declared"
+    },
+    {
+     "id": "control:privileged-access-review",
+     "name": "Privileged access review",
+     "sentence": "Privileged access review is meant to reduce Forgotten accounts are taken over",
+     "basis": "declared"
+    }
+   ]
+  },
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026",
+   "kind": "evidence",
+   "certain": true,
+   "route": [
+    {
+     "id": "risk:dormant-accounts",
+     "name": "Forgotten accounts are taken over",
+     "sentence": "Forgotten accounts are taken over would involve Report export account",
+     "basis": "declared"
+    },
+    {
+     "id": "control:privileged-access-review",
+     "name": "Privileged access review",
+     "sentence": "Privileged access review is meant to reduce Forgotten accounts are taken over",
+     "basis": "declared"
+    },
+    {
+     "id": "evidence:access-review-q3",
+     "name": "Access review Q3 2026",
+     "sentence": "Access review Q3 2026 is about Privileged access review",
+     "basis": "declared"
+    }
+   ]
+  },
+  {
+   "id": "issue:incomplete-access-review",
+   "name": "Privileged access review is incomplete",
+   "kind": "issue",
+   "certain": true,
+   "route": [
+    {
+     "id": "risk:dormant-accounts",
+     "name": "Forgotten accounts are taken over",
+     "sentence": "Forgotten accounts are taken over would involve Report export account",
+     "basis": "declared"
+    },
+    {
+     "id": "control:privileged-access-review",
+     "name": "Privileged access review",
+     "sentence": "Privileged access review is meant to reduce Forgotten accounts are taken over",
+     "basis": "declared"
+    },
+    {
+     "id": "issue:incomplete-access-review",
+     "name": "Privileged access review is incomplete",
+     "sentence": "Privileged access review is incomplete is a deficiency of Privileged access review",
+     "basis": "declared"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+[
+ {
+  "id": "halden-bank",
+  "name": "Halden Bank",
+  "about": "A fictional bank that replaces its payment platform",
+  "today": "2026-12-01",
+  "fixed_day": true
+ }
+]

@@ -1,0 +1,420 @@
+{
+ "id": "app:core-ledger",
+ "kind": "application",
+ "name": "Core Ledger",
+ "status": "production",
+ "version": 1,
+ "values": {
+  "purpose": "Keeps the balance of every account",
+  "criticality": "critical",
+  "data_class": "restricted",
+  "hosting": "own-data-centre"
+ },
+ "roles": [
+  "business",
+  "application",
+  "technical"
+ ],
+ "owners": [
+  {
+   "role": "technical",
+   "owner": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "since": "2026-08-01",
+   "until": null,
+   "reason": "Nora Aziz left the bank at the end of July",
+   "approved_by": "human:elin-sandvik"
+  },
+  {
+   "role": "technical",
+   "owner": "human:nora-aziz",
+   "name": "Nora Aziz",
+   "since": "2026-01-01",
+   "until": "2026-08-01",
+   "reason": "Part of the fictional scenario",
+   "approved_by": null
+  },
+  {
+   "role": "business",
+   "owner": "human:elin-sandvik",
+   "name": "Elin Sandvik",
+   "since": "2026-01-01",
+   "until": null,
+   "reason": "Part of the fictional scenario",
+   "approved_by": null
+  },
+  {
+   "role": "application",
+   "owner": "human:katya-moreno",
+   "name": "Katya Moreno",
+   "since": "2026-01-01",
+   "until": null,
+   "reason": "Part of the fictional scenario",
+   "approved_by": null
+  }
+ ],
+ "links": [
+  {
+   "id": 2,
+   "relation": "uses",
+   "sentence": "Priya Nair can use Core Ledger",
+   "other": "human:priya-nair",
+   "other_name": "Priya Nair",
+   "other_kind": "identity",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 5,
+   "relation": "uses",
+   "sentence": "Henrik Solberg can use Core Ledger",
+   "other": "human:henrik-solberg",
+   "other_name": "Henrik Solberg",
+   "other_kind": "identity",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 6,
+   "relation": "uses",
+   "sentence": "Marek Dvorak can use Core Ledger",
+   "other": "human:marek-dvorak",
+   "other_name": "Marek Dvorak",
+   "other_kind": "identity",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 12,
+   "relation": "uses",
+   "sentence": "Payments Hub account can use Core Ledger",
+   "other": "svc:payments-hub",
+   "other_name": "Payments Hub account",
+   "other_kind": "identity",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 25,
+   "relation": "supports",
+   "sentence": "Core Ledger supports Customer payments",
+   "other": "service:customer-payments",
+   "other_name": "Customer payments",
+   "other_kind": "service",
+   "outgoing": true,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 26,
+   "relation": "supports",
+   "sentence": "Core Ledger supports Daily settlement",
+   "other": "service:daily-settlement",
+   "other_name": "Daily settlement",
+   "other_kind": "service",
+   "outgoing": true,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 30,
+   "relation": "needs",
+   "sentence": "Payments Hub needs Core Ledger",
+   "other": "app:payments-hub",
+   "other_name": "Payments Hub",
+   "other_kind": "application",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 52,
+   "relation": "affects",
+   "sentence": "Privileged access is misused would affect Core Ledger",
+   "other": "risk:privileged-misuse",
+   "other_name": "Privileged access is misused",
+   "other_kind": "risk",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 67,
+   "relation": "covers",
+   "sentence": "Privileged access review is performed on Core Ledger",
+   "other": "control:privileged-access-review",
+   "other_name": "Privileged access review",
+   "other_kind": "control",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  },
+  {
+   "id": 91,
+   "relation": "applies-to",
+   "sentence": "Direct database access for administrators applies to Core Ledger",
+   "other": "exception:shared-admin-account",
+   "other_name": "Direct database access for administrators",
+   "other_kind": "exception",
+   "outgoing": false,
+   "basis": "declared",
+   "since": "2026-01-01",
+   "note": ""
+  }
+ ],
+ "questions": [],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "app:core-ledger",
+   "other": "human:henrik-solberg",
+   "reason": "Nora Aziz left the bank at the end of July",
+   "before": {
+    "role": "technical",
+    "owner": "human:nora-aziz"
+   },
+   "after": {
+    "role": "technical",
+    "owner": "human:henrik-solberg",
+    "since": "2026-08-01",
+    "approved_by": "human:elin-sandvik"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "app:core-ledger",
+   "other": "human:nora-aziz",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "technical",
+    "owner": null
+   },
+   "after": {
+    "role": "technical",
+    "owner": "human:nora-aziz",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "app:core-ledger",
+   "other": "human:katya-moreno",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "application",
+    "owner": null
+   },
+   "after": {
+    "role": "application",
+    "owner": "human:katya-moreno",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "app:core-ledger",
+   "other": "human:elin-sandvik",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "business",
+    "owner": null
+   },
+   "after": {
+    "role": "business",
+    "owner": "human:elin-sandvik",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:shared-admin-account",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "applies-to",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:privileged-access-review",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "covers",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "risk:privileged-misuse",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "affects",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "app:payments-hub",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "needs",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "app:core-ledger",
+   "other": "service:daily-settlement",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "supports",
+    "target": "service:daily-settlement",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "app:core-ledger",
+   "other": "service:customer-payments",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "supports",
+    "target": "service:customer-payments",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "svc:payments-hub",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "uses",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "human:marek-dvorak",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "uses",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "human:henrik-solberg",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "uses",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "human:priya-nair",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "uses",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "app:core-ledger",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Core Ledger",
+    "status": "production",
+    "purpose": "Keeps the balance of every account",
+    "criticality": "critical",
+    "data_class": "restricted",
+    "hosting": "own-data-centre"
+   }
+  }
+ ]
+}

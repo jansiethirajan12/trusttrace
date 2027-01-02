@@ -1,0 +1,714 @@
+{
+ "kinds": [
+  {
+   "name": "identity",
+   "label": "Identity",
+   "plural": "Identities",
+   "meaning": "A person, account, machine or AI agent that can act.",
+   "prefixes": [
+    "human",
+    "svc",
+    "wl",
+    "agent"
+   ],
+   "statuses": [
+    "active",
+    "suspended",
+    "left",
+    "retired"
+   ],
+   "fields": [
+    {
+     "name": "type",
+     "label": "Type",
+     "type": "choice",
+     "options": [
+      "employee",
+      "contractor",
+      "third-party",
+      "service-account",
+      "application",
+      "api",
+      "machine",
+      "ai-agent"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "department",
+     "label": "Department",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "purpose",
+     "label": "What it is for",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "privileged",
+     "label": "Has far-reaching rights",
+     "type": "flag",
+     "options": [],
+     "required": true,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "accountable"
+   ]
+  },
+  {
+   "name": "application",
+   "label": "Application",
+   "plural": "Applications",
+   "meaning": "A system the bank uses or builds.",
+   "prefixes": [
+    "app"
+   ],
+   "statuses": [
+    "proposed",
+    "under-assessment",
+    "approved",
+    "in-development",
+    "testing",
+    "production",
+    "under-review",
+    "retiring",
+    "retired"
+   ],
+   "fields": [
+    {
+     "name": "purpose",
+     "label": "Business purpose",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "criticality",
+     "label": "Criticality",
+     "type": "choice",
+     "options": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "data_class",
+     "label": "Most sensitive data",
+     "type": "choice",
+     "options": [
+      "public",
+      "internal",
+      "confidential",
+      "restricted"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "hosting",
+     "label": "Where it runs",
+     "type": "choice",
+     "options": [
+      "own-data-centre",
+      "private-cloud",
+      "public-cloud",
+      "vendor-hosted"
+     ],
+     "required": true,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "business",
+    "application",
+    "technical"
+   ]
+  },
+  {
+   "name": "service",
+   "label": "Business service",
+   "plural": "Business services",
+   "meaning": "Something customers or the bank rely on. Systems exist to support it.",
+   "prefixes": [
+    "service"
+   ],
+   "statuses": [
+    "active",
+    "retired"
+   ],
+   "fields": [
+    {
+     "name": "description",
+     "label": "What it does",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "criticality",
+     "label": "Criticality",
+     "type": "choice",
+     "options": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+     ],
+     "required": true,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "business"
+   ]
+  },
+  {
+   "name": "third-party",
+   "label": "Third party",
+   "plural": "Third parties",
+   "meaning": "Another company that the bank depends on.",
+   "prefixes": [
+    "vendor"
+   ],
+   "statuses": [
+    "proposed",
+    "active",
+    "ended"
+   ],
+   "fields": [
+    {
+     "name": "service",
+     "label": "What it delivers",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "criticality",
+     "label": "Criticality",
+     "type": "choice",
+     "options": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+     ],
+     "required": true,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "relationship"
+   ]
+  },
+  {
+   "name": "project",
+   "label": "Project",
+   "plural": "Projects",
+   "meaning": "A planned change, until it is live and reviewed.",
+   "prefixes": [
+    "project"
+   ],
+   "statuses": [
+    "initiation",
+    "screening",
+    "materiality",
+    "risk-assessment",
+    "application-impact",
+    "access-impact",
+    "security-assessment",
+    "third-party-assessment",
+    "control-impact",
+    "approvals",
+    "testing",
+    "go-live",
+    "review",
+    "closed"
+   ],
+   "fields": [
+    {
+     "name": "summary",
+     "label": "What it changes",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "go_live",
+     "label": "Planned go-live",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "sponsor",
+    "manager"
+   ]
+  },
+  {
+   "name": "risk",
+   "label": "Risk",
+   "plural": "Risks",
+   "meaning": "Something that could happen. It has not happened yet.",
+   "prefixes": [
+    "risk"
+   ],
+   "statuses": [
+    "identified",
+    "assessed",
+    "in-treatment",
+    "accepted",
+    "closed"
+   ],
+   "fields": [
+    {
+     "name": "category",
+     "label": "Category",
+     "type": "choice",
+     "options": [
+      "identity-and-access",
+      "application-security",
+      "infrastructure",
+      "data-protection",
+      "third-party",
+      "cloud",
+      "ai-and-automation",
+      "change-and-project",
+      "operational-resilience",
+      "technology-dependency",
+      "privileged-access",
+      "control-effectiveness"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "cause",
+     "label": "Because of",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "event",
+     "label": "This could happen",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "impact",
+     "label": "Which would mean",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "risk"
+   ]
+  },
+  {
+   "name": "control",
+   "label": "Control",
+   "plural": "Controls",
+   "meaning": "Something done regularly to prevent a risk, notice it, or limit it.",
+   "prefixes": [
+    "control"
+   ],
+   "statuses": [
+    "proposed",
+    "in-operation",
+    "retired"
+   ],
+   "fields": [
+    {
+     "name": "objective",
+     "label": "What it should achieve",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "nature",
+     "label": "Nature",
+     "type": "choice",
+     "options": [
+      "preventive",
+      "detective",
+      "corrective"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "frequency",
+     "label": "How often",
+     "type": "choice",
+     "options": [
+      "continuous",
+      "daily",
+      "weekly",
+      "monthly",
+      "quarterly",
+      "yearly",
+      "per-event"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "evidence_needed",
+     "label": "What would show that it works",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "control"
+   ]
+  },
+  {
+   "name": "evidence",
+   "label": "Evidence",
+   "plural": "Evidence",
+   "meaning": "A document or record about a period that supports a statement.",
+   "prefixes": [
+    "evidence"
+   ],
+   "statuses": [
+    "requested",
+    "submitted",
+    "incomplete",
+    "under-review",
+    "accepted",
+    "rejected"
+   ],
+   "fields": [
+    {
+     "name": "description",
+     "label": "What it shows",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "period_start",
+     "label": "Period from",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "period_end",
+     "label": "Period to",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "valid_until",
+     "label": "Counts until",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "remark",
+     "label": "Result of the review",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": true
+    }
+   ],
+   "owners": [
+    "evidence"
+   ]
+  },
+  {
+   "name": "issue",
+   "label": "Issue",
+   "plural": "Issues",
+   "meaning": "Something that is wrong now and has to be put right.",
+   "prefixes": [
+    "issue"
+   ],
+   "statuses": [
+    "open",
+    "in-remediation",
+    "awaiting-validation",
+    "closed"
+   ],
+   "fields": [
+    {
+     "name": "description",
+     "label": "What is wrong",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "severity",
+     "label": "Severity",
+     "type": "choice",
+     "options": [
+      "low",
+      "medium",
+      "high",
+      "critical"
+     ],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "cause",
+     "label": "Root cause",
+     "type": "text",
+     "options": [],
+     "required": false,
+     "decided": false
+    },
+    {
+     "name": "due",
+     "label": "To be solved by",
+     "type": "date",
+     "options": [],
+     "required": false,
+     "decided": false
+    }
+   ],
+   "owners": [
+    "issue"
+   ]
+  },
+  {
+   "name": "exception",
+   "label": "Exception",
+   "plural": "Exceptions",
+   "meaning": "A permitted, temporary departure from a rule. The exposure stays.",
+   "prefixes": [
+    "exception"
+   ],
+   "statuses": [
+    "requested",
+    "approved",
+    "rejected",
+    "closed"
+   ],
+   "fields": [
+    {
+     "name": "justification",
+     "label": "Why it is needed",
+     "type": "text",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "expires",
+     "label": "Ends after",
+     "type": "date",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "requested_by",
+     "label": "Requested by",
+     "type": "person",
+     "options": [],
+     "required": true,
+     "decided": false
+    },
+    {
+     "name": "approved_by",
+     "label": "Approved by",
+     "type": "person",
+     "options": [],
+     "required": false,
+     "decided": true
+    }
+   ],
+   "owners": [
+    "risk"
+   ]
+  }
+ ],
+ "relations": [
+  {
+   "name": "uses",
+   "source": "identity",
+   "target": "application",
+   "says": "can use"
+  },
+  {
+   "name": "runs-as",
+   "source": "application",
+   "target": "identity",
+   "says": "runs as"
+  },
+  {
+   "name": "works-for",
+   "source": "identity",
+   "target": "third-party",
+   "says": "belongs to"
+  },
+  {
+   "name": "supports",
+   "source": "application",
+   "target": "service",
+   "says": "supports"
+  },
+  {
+   "name": "needs",
+   "source": "application",
+   "target": "application",
+   "says": "needs"
+  },
+  {
+   "name": "provides",
+   "source": "third-party",
+   "target": "application",
+   "says": "provides or connects to"
+  },
+  {
+   "name": "changes",
+   "source": "project",
+   "target": "application",
+   "says": "introduces or changes"
+  },
+  {
+   "name": "introduces",
+   "source": "project",
+   "target": "identity",
+   "says": "introduces"
+  },
+  {
+   "name": "involves",
+   "source": "project",
+   "target": "third-party",
+   "says": "relies on"
+  },
+  {
+   "name": "affects",
+   "source": "risk",
+   "target": "application",
+   "says": "would affect"
+  },
+  {
+   "name": "affects",
+   "source": "risk",
+   "target": "identity",
+   "says": "would involve"
+  },
+  {
+   "name": "affects",
+   "source": "risk",
+   "target": "service",
+   "says": "would affect"
+  },
+  {
+   "name": "affects",
+   "source": "risk",
+   "target": "third-party",
+   "says": "would involve"
+  },
+  {
+   "name": "affects",
+   "source": "risk",
+   "target": "project",
+   "says": "would affect"
+  },
+  {
+   "name": "mitigates",
+   "source": "control",
+   "target": "risk",
+   "says": "is meant to reduce"
+  },
+  {
+   "name": "covers",
+   "source": "control",
+   "target": "application",
+   "says": "is performed on"
+  },
+  {
+   "name": "shows",
+   "source": "evidence",
+   "target": "control",
+   "says": "is about"
+  },
+  {
+   "name": "concerns",
+   "source": "issue",
+   "target": "control",
+   "says": "is a deficiency of"
+  },
+  {
+   "name": "concerns",
+   "source": "issue",
+   "target": "application",
+   "says": "concerns"
+  },
+  {
+   "name": "concerns",
+   "source": "issue",
+   "target": "risk",
+   "says": "increases"
+  },
+  {
+   "name": "departs-from",
+   "source": "exception",
+   "target": "control",
+   "says": "departs from"
+  },
+  {
+   "name": "applies-to",
+   "source": "exception",
+   "target": "application",
+   "says": "applies to"
+  },
+  {
+   "name": "leaves-open",
+   "source": "exception",
+   "target": "risk",
+   "says": "leaves open"
+  },
+  {
+   "name": "compensated-by",
+   "source": "exception",
+   "target": "control",
+   "says": "is compensated by"
+  }
+ ]
+}

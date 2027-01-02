@@ -16,6 +16,7 @@ AGENT = {"identity": "agent:ledger-sweeper"}
 OF_AGENT = "/identities/agent:ledger-sweeper"
 LINEAGE = OF_AGENT + "/lineage?resource=app:payments-core&action=admin"
 COMPARISON = "/snapshots/compare?before=halden-freight-seed-7-2026-09-01&after=halden-freight-seed-7"
+BANK = "/governance/halden-bank"
 FIXED = "fixed-for-the-sample"
 
 
@@ -31,7 +32,9 @@ def collect(viewer, analyst) -> dict[str, object]:
         "snapshots": "/snapshots", "comparison": COMPARISON,
         "research": "/research", "finding": f"/findings/{recorded['seq']}", "verify": "/ledger/verify",
         "planned": "/graph?planned=true", "delegations": "/delegations?identity=agent:ledger-sweeper",
-        "instances": "/identities/agent:concierge/instances", "records": "/snapshots/verify"}
+        "instances": "/identities/agent:concierge/instances", "records": "/snapshots/verify",
+        "organisations": "/governance/organisations", "model": "/governance/model", "register": BANK + "/records",
+        "application": BANK + "/records/app:core-ledger", "application-trace": BANK + "/records/svc:report-export/trace"}
     answers = {name: viewer.get(path).json() for name, path in asked.items()}
     first = next(i for i in answers["issues"] if i["identity"] == AGENT["identity"])
     answers["issue"] = viewer.get(f"/issues/{first['id']}").json()
@@ -50,6 +53,8 @@ def collect(viewer, analyst) -> dict[str, object]:
     answers["experiment"]["fingerprint"] = FIXED
     for i, snapshot in enumerate(answers["snapshots"]):
         snapshot["stored_at"] = f"2026-12-01T0{9 - i}:00:00Z"
+    for entry in answers["application"]["history"]:
+        entry["at"] = "2026-12-01T09:00:00Z"
     # The ledger notes the real time, which also changes every hash. Everything else is the same on every run
     answers["findings"] = answers["findings"][:1]
     for entry in (answers["findings"][0], answers["finding"]):
@@ -74,13 +79,14 @@ def store() -> None:
     from dbtools import empty_database
 
     from trusttrace.db.engine import migrate
-    from trusttrace.manage import seed
+    from trusttrace.manage import add_bank, seed
 
     FOLDER.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory() as folder, empty_database("sqlite", Path(folder)) as engine:
         migrate(engine)
         seed(engine, 7)
         seed(engine, 7, day=date(2026, 9, 1))
+        add_bank(engine)
         api = Api(engine.url.render_as_string(hide_password=False))
         for name, answer in collect(api.viewer, api.analyst).items():
             (FOLDER / f"{name}.json").write_text(json.dumps(answer, indent=1) + "\n", encoding="utf-8", newline="\n")

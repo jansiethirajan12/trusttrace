@@ -107,3 +107,18 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 |---|---|---|---|
 | `GET /status` | Counts since the last start, and the latest errors. Look up a reference in the log to see its details. | - | admin |
 | `GET /health` | Is the API running, and can it reach its database? | - | everybody |
+
+## Governance
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /governance/organisations` | The organisations on record. | - | viewer, analyst, admin |
+| `GET /governance/model` | The kinds of record, their fields, and how they may be connected. | - | viewer, analyst, admin |
+| `GET /governance/{org}/records` | Every record with its owners, and all open questions. | - | viewer, analyst, admin |
+| `POST /governance/{org}/records` | Register something new. It always starts at the first status of its kind. | - | analyst, admin |
+| `GET /governance/{org}/records/{id}` | One record: fields, owners over time, connections, open questions and every change. | - | viewer, analyst, admin |
+| `GET /governance/{org}/records/{id}/trace` | What trouble here could affect, and what this rests on, each with the shortest route. | - | viewer, analyst, admin |
+| `POST /governance/{org}/records/{id}/changes` | Change what a record says. Its status, and decisions such as an approval, cannot be changed this way. | - | analyst, admin |
+| `POST /governance/{org}/records/{id}/owner` | Name the person responsible from one day on. Earlier owners stay on record. | - | analyst, admin |
+| `POST /governance/{org}/links` | Connect two records. Returns the first one. | - | analyst, admin |
+| `POST /governance/{org}/links/{link}/end` | End a connection today. It is not deleted. Returns the record it started from. | - | analyst, admin |

@@ -20,7 +20,7 @@ from ..observe import Monitor, configure_logging
 from ..policy.opa import PolicyUnavailable, policy_from
 from ..settings import Settings, load_settings
 from ..tracing import start_tracing
-from . import assistant, changes, company, experiments, lab, people, research, snapshots, status
+from . import assistant, changes, company, experiments, governance, lab, people, research, snapshots, status
 from .analysis import AnalysisStore
 from .limits import limits
 
@@ -51,6 +51,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(experiments.router)
     app.include_router(snapshots.router)
     app.include_router(status.router)
+    app.include_router(governance.router)
 
     @app.get("/health", tags=["status"])
     def health() -> dict[str, str]:

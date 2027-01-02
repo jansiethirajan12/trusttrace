@@ -1,0 +1,764 @@
+{
+ "organisation": {
+  "id": "halden-bank",
+  "name": "Halden Bank",
+  "about": "A fictional bank that replaces its payment platform",
+  "today": "2026-12-01",
+  "fixed_day": true
+ },
+ "counts": {
+  "identity": 18,
+  "application": 7,
+  "service": 3,
+  "third-party": 4,
+  "project": 2,
+  "risk": 7,
+  "control": 7,
+  "evidence": 6,
+  "issue": 2,
+  "exception": 2
+ },
+ "records": [
+  {
+   "id": "app:access-vault",
+   "kind": "application",
+   "name": "Access Vault",
+   "status": "production",
+   "owners": {
+    "business": "human:jonas-feld",
+    "application": "human:jonas-feld",
+    "technical": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "app:core-ledger",
+   "kind": "application",
+   "name": "Core Ledger",
+   "status": "production",
+   "owners": {
+    "business": "human:elin-sandvik",
+    "application": "human:katya-moreno",
+    "technical": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "app:customer-assist",
+   "kind": "application",
+   "name": "Customer Assist",
+   "status": "in-development",
+   "owners": {
+    "business": "human:sofia-lind",
+    "application": "human:sofia-lind",
+    "technical": null
+   },
+   "questions": 1
+  },
+  {
+   "id": "app:customer-profile",
+   "kind": "application",
+   "name": "Customer Profile",
+   "status": "production",
+   "owners": {
+    "business": "human:sofia-lind",
+    "application": "human:sofia-lind",
+    "technical": "human:henrik-solberg"
+   },
+   "questions": 1
+  },
+  {
+   "id": "app:fraud-screen",
+   "kind": "application",
+   "name": "Fraud Screen",
+   "status": "production",
+   "owners": {
+    "business": "human:elin-sandvik",
+    "application": "human:katya-moreno",
+    "technical": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "app:payments-hub",
+   "kind": "application",
+   "name": "Payments Hub",
+   "status": "testing",
+   "owners": {
+    "business": "human:elin-sandvik",
+    "application": "human:katya-moreno",
+    "technical": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "app:report-archive",
+   "kind": "application",
+   "name": "Report Archive",
+   "status": "production",
+   "owners": {
+    "business": "human:elin-sandvik",
+    "application": "human:nora-aziz",
+    "technical": "human:henrik-solberg"
+   },
+   "questions": 2
+  },
+  {
+   "id": "control:release-approval",
+   "kind": "control",
+   "name": "Approval before a release",
+   "status": "in-operation",
+   "owners": {
+    "control": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "control:agent-tool-limits",
+   "kind": "control",
+   "name": "Limits for what the agent may do",
+   "status": "proposed",
+   "owners": {
+    "control": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "control:privileged-access-review",
+   "kind": "control",
+   "name": "Privileged access review",
+   "status": "in-operation",
+   "owners": {
+    "control": "human:jonas-feld"
+   },
+   "questions": 1
+  },
+  {
+   "id": "control:statement-proofreading",
+   "kind": "control",
+   "name": "Proofreading of account statements",
+   "status": "in-operation",
+   "owners": {
+    "control": "human:sofia-lind"
+   },
+   "questions": 1
+  },
+  {
+   "id": "control:conversation-sampling",
+   "kind": "control",
+   "name": "Sample check of agent conversations",
+   "status": "in-operation",
+   "owners": {
+    "control": "human:sofia-lind"
+   },
+   "questions": 1
+  },
+  {
+   "id": "control:four-eyes-release",
+   "kind": "control",
+   "name": "Two people release a payment change",
+   "status": "in-operation",
+   "owners": {
+    "control": "human:katya-moreno"
+   },
+   "questions": 0
+  },
+  {
+   "id": "control:supplier-assurance",
+   "kind": "control",
+   "name": "Yearly supplier assessment",
+   "status": "in-operation",
+   "owners": {
+    "control": "human:lukas-brandt"
+   },
+   "questions": 1
+  },
+  {
+   "id": "evidence:access-review-q3",
+   "kind": "evidence",
+   "name": "Access review Q3 2026",
+   "status": "incomplete",
+   "owners": {
+    "evidence": "human:jonas-feld"
+   },
+   "questions": 0
+  },
+  {
+   "id": "evidence:conversation-sample-w47",
+   "kind": "evidence",
+   "name": "Conversation sample, week 47",
+   "status": "submitted",
+   "owners": {
+    "evidence": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "evidence:nimbusreply-assurance-2025",
+   "kind": "evidence",
+   "name": "NimbusReply assurance report 2025",
+   "status": "expired",
+   "owners": {
+    "evidence": "human:lukas-brandt"
+   },
+   "questions": 0
+  },
+  {
+   "id": "evidence:release-records-nov",
+   "kind": "evidence",
+   "name": "Payment release records, November 2026",
+   "status": "accepted",
+   "owners": {
+    "evidence": "human:katya-moreno"
+   },
+   "questions": 0
+  },
+  {
+   "id": "evidence:proof-sheet-nov",
+   "kind": "evidence",
+   "name": "Proof sheet November 2026",
+   "status": "accepted",
+   "owners": {
+    "evidence": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "evidence:release-approvals-q3",
+   "kind": "evidence",
+   "name": "Release approvals Q3 2026",
+   "status": "accepted",
+   "owners": {
+    "evidence": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "exception:agent-without-limits",
+   "kind": "exception",
+   "name": "Agent test without technical limits",
+   "status": "approved",
+   "owners": {
+    "risk": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "exception:shared-admin-account",
+   "kind": "exception",
+   "name": "Direct database access for administrators",
+   "status": "expired",
+   "owners": {
+    "risk": "human:henrik-solberg"
+   },
+   "questions": 1
+  },
+  {
+   "id": "human:amara-diallo",
+   "kind": "identity",
+   "name": "Amara Diallo",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "svc:callbridge-api",
+   "kind": "identity",
+   "name": "CallBridge API key",
+   "status": "active",
+   "owners": {
+    "accountable": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "svc:customer-assist",
+   "kind": "identity",
+   "name": "Customer Assist account",
+   "status": "active",
+   "owners": {
+    "accountable": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "agent:customer-assist",
+   "kind": "identity",
+   "name": "Customer Assist agent",
+   "status": "active",
+   "owners": {
+    "accountable": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "human:elin-sandvik",
+   "kind": "identity",
+   "name": "Elin Sandvik",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:henrik-solberg",
+   "kind": "identity",
+   "name": "Henrik Solberg",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:jonas-feld",
+   "kind": "identity",
+   "name": "Jonas Feld",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:katya-moreno",
+   "kind": "identity",
+   "name": "Katya Moreno",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:lukas-brandt",
+   "kind": "identity",
+   "name": "Lukas Brandt",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:marek-dvorak",
+   "kind": "identity",
+   "name": "Marek Dvorak",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:nora-aziz",
+   "kind": "identity",
+   "name": "Nora Aziz",
+   "status": "left",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:oliver-kent",
+   "kind": "identity",
+   "name": "Oliver Kent",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "svc:payments-hub",
+   "kind": "identity",
+   "name": "Payments Hub account",
+   "status": "active",
+   "owners": {
+    "accountable": "human:katya-moreno"
+   },
+   "questions": 0
+  },
+  {
+   "id": "human:priya-nair",
+   "kind": "identity",
+   "name": "Priya Nair",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "wl:release-runner",
+   "kind": "identity",
+   "name": "Release runner",
+   "status": "active",
+   "owners": {
+    "accountable": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "svc:report-export",
+   "kind": "identity",
+   "name": "Report export account",
+   "status": "active",
+   "owners": {
+    "accountable": null
+   },
+   "questions": 2
+  },
+  {
+   "id": "human:sofia-lind",
+   "kind": "identity",
+   "name": "Sofia Lind",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "human:tobias-renner",
+   "kind": "identity",
+   "name": "Tobias Renner",
+   "status": "active",
+   "owners": {},
+   "questions": 0
+  },
+  {
+   "id": "issue:agent-test-rights",
+   "kind": "issue",
+   "name": "Agent still has its test rights",
+   "status": "in-remediation",
+   "owners": {
+    "issue": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "issue:incomplete-access-review",
+   "kind": "issue",
+   "name": "Privileged access review is incomplete",
+   "status": "open",
+   "owners": {
+    "issue": "human:jonas-feld"
+   },
+   "questions": 1
+  },
+  {
+   "id": "project:digital-payments-transformation",
+   "kind": "project",
+   "name": "Digital Payments Transformation",
+   "status": "risk-assessment",
+   "owners": {
+    "sponsor": "human:elin-sandvik",
+    "manager": "human:tobias-renner"
+   },
+   "questions": 0
+  },
+  {
+   "id": "project:archive-retirement",
+   "kind": "project",
+   "name": "Report Archive retirement",
+   "status": "initiation",
+   "owners": {
+    "sponsor": "human:elin-sandvik",
+    "manager": "human:tobias-renner"
+   },
+   "questions": 0
+  },
+  {
+   "id": "risk:release-error",
+   "kind": "risk",
+   "name": "A faulty version reaches payments",
+   "status": "identified",
+   "owners": {
+    "risk": "human:katya-moreno"
+   },
+   "questions": 0
+  },
+  {
+   "id": "risk:agent-excess-access",
+   "kind": "risk",
+   "name": "AI agent can do more than it needs",
+   "status": "identified",
+   "owners": {
+    "risk": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "risk:cloud-concentration",
+   "kind": "risk",
+   "name": "Critical payment systems share one cloud",
+   "status": "identified",
+   "owners": {
+    "risk": "human:henrik-solberg"
+   },
+   "questions": 1
+  },
+  {
+   "id": "risk:customer-data-disclosure",
+   "kind": "risk",
+   "name": "Customer data reaches a third party",
+   "status": "identified",
+   "owners": {
+    "risk": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "risk:dormant-accounts",
+   "kind": "risk",
+   "name": "Forgotten accounts are taken over",
+   "status": "identified",
+   "owners": {
+    "risk": "human:jonas-feld"
+   },
+   "questions": 0
+  },
+  {
+   "id": "risk:messaging-outage",
+   "kind": "risk",
+   "name": "Messages to customers fail",
+   "status": "identified",
+   "owners": {
+    "risk": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "risk:privileged-misuse",
+   "kind": "risk",
+   "name": "Privileged access is misused",
+   "status": "identified",
+   "owners": {
+    "risk": "human:henrik-solberg"
+   },
+   "questions": 0
+  },
+  {
+   "id": "service:customer-payments",
+   "kind": "service",
+   "name": "Customer payments",
+   "status": "active",
+   "owners": {
+    "business": "human:elin-sandvik"
+   },
+   "questions": 0
+  },
+  {
+   "id": "service:customer-support",
+   "kind": "service",
+   "name": "Customer support",
+   "status": "active",
+   "owners": {
+    "business": "human:sofia-lind"
+   },
+   "questions": 0
+  },
+  {
+   "id": "service:daily-settlement",
+   "kind": "service",
+   "name": "Daily settlement",
+   "status": "active",
+   "owners": {
+    "business": "human:elin-sandvik"
+   },
+   "questions": 0
+  },
+  {
+   "id": "vendor:callbridge",
+   "kind": "third-party",
+   "name": "CallBridge",
+   "status": "active",
+   "owners": {
+    "relationship": "human:lukas-brandt"
+   },
+   "questions": 0
+  },
+  {
+   "id": "vendor:nimbusreply",
+   "kind": "third-party",
+   "name": "NimbusReply",
+   "status": "active",
+   "owners": {
+    "relationship": "human:lukas-brandt"
+   },
+   "questions": 0
+  },
+  {
+   "id": "vendor:ostra-cloud",
+   "kind": "third-party",
+   "name": "Ostra Cloud",
+   "status": "active",
+   "owners": {
+    "relationship": "human:lukas-brandt"
+   },
+   "questions": 0
+  },
+  {
+   "id": "vendor:paperlane",
+   "kind": "third-party",
+   "name": "Paperlane",
+   "status": "active",
+   "owners": {
+    "relationship": "human:lukas-brandt"
+   },
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "rule": "no-owner",
+   "nature": "contradiction",
+   "record": "app:report-archive",
+   "kind": "application",
+   "name": "Report Archive",
+   "what": "The application owner, Nora Aziz, is no longer active (left).",
+   "why": "The record names somebody who cannot act any more.",
+   "next": "Transfer the application ownership.",
+   "involved": [
+    "human:nora-aziz"
+   ]
+  },
+  {
+   "rule": "issue-overdue",
+   "nature": "overdue",
+   "record": "issue:incomplete-access-review",
+   "kind": "issue",
+   "name": "Privileged access review is incomplete",
+   "what": "It was due on 2026-11-30 and is open.",
+   "why": "A passed date means that the plan did not hold. The problem is still there.",
+   "next": "Jonas Feld: solve it, or agree on a new date with a reason.",
+   "involved": []
+  },
+  {
+   "rule": "exception-expired",
+   "nature": "overdue",
+   "record": "exception:shared-admin-account",
+   "kind": "exception",
+   "name": "Direct database access for administrators",
+   "what": "The permission ended after 2026-11-15. The exposure remains: Privileged access is misused. Of 1 compensating control, 0 have accepted evidence.",
+   "why": "From that day on, the departure from the rule is no longer allowed. It is not renewed by silence.",
+   "next": "Henrik Solberg: solve the cause, or request a new exception that somebody else decides on.",
+   "involved": [
+    "risk:privileged-misuse",
+    "control:privileged-access-review"
+   ]
+  },
+  {
+   "rule": "guess-not-confirmed",
+   "nature": "missing",
+   "record": "svc:report-export",
+   "kind": "identity",
+   "name": "Report export account",
+   "what": "That it can use Customer Profile is only a guess: exports start shortly after the profile system is busy.",
+   "why": "Conclusions that rest on it are marked as uncertain.",
+   "next": "whoever becomes the owner: confirm or end the connection.",
+   "involved": [
+    "app:customer-profile"
+   ]
+  },
+  {
+   "rule": "no-owner",
+   "nature": "missing",
+   "record": "svc:report-export",
+   "kind": "identity",
+   "name": "Report export account",
+   "what": "No accountable owner is on record.",
+   "why": "Without an accountable person nobody can decide, approve or be asked.",
+   "next": "Name the accountable owner.",
+   "involved": []
+  },
+  {
+   "rule": "no-owner",
+   "nature": "missing",
+   "record": "app:customer-assist",
+   "kind": "application",
+   "name": "Customer Assist",
+   "what": "No technical owner is on record.",
+   "why": "Without an accountable person nobody can decide, approve or be asked.",
+   "next": "Name the technical owner.",
+   "involved": []
+  },
+  {
+   "rule": "application-not-covered",
+   "nature": "missing",
+   "record": "app:customer-profile",
+   "kind": "application",
+   "name": "Customer Profile",
+   "what": "It is rated high, and no control is performed on it.",
+   "why": "Important systems are expected to have controls.",
+   "next": "Sofia Lind: connect or introduce controls.",
+   "involved": []
+  },
+  {
+   "rule": "application-without-service",
+   "nature": "missing",
+   "record": "app:report-archive",
+   "kind": "application",
+   "name": "Report Archive",
+   "what": "No business service and no other application needs it.",
+   "why": "Either it can be switched off, or its importance is unknown.",
+   "next": "Elin Sandvik: connect the service, or plan its retirement.",
+   "involved": []
+  },
+  {
+   "rule": "third-party-unused",
+   "nature": "missing",
+   "record": "vendor:paperlane",
+   "kind": "third-party",
+   "name": "Paperlane",
+   "what": "Nothing on record depends on this active third party.",
+   "why": "Either the contract is not needed, or a dependency is unknown.",
+   "next": "Lukas Brandt: connect what it delivers.",
+   "involved": []
+  },
+  {
+   "rule": "risk-without-control",
+   "nature": "missing",
+   "record": "risk:cloud-concentration",
+   "kind": "risk",
+   "name": "Critical payment systems share one cloud",
+   "what": "No control is connected to this risk.",
+   "why": "Either nothing is done about it, or the connection was never recorded. The records cannot tell which.",
+   "next": "Henrik Solberg: name the controls, or decide how the risk is treated.",
+   "involved": []
+  },
+  {
+   "rule": "control-not-shown",
+   "nature": "missing",
+   "record": "control:conversation-sampling",
+   "kind": "control",
+   "name": "Sample check of agent conversations",
+   "what": "There is evidence, but none that counts today (Conversation sample, week 47: submitted).",
+   "why": "The control can be called neither working nor failed until the evidence is complete and accepted.",
+   "next": "Sofia Lind: have somebody else review the evidence.",
+   "involved": [
+    "evidence:conversation-sample-w47"
+   ]
+  },
+  {
+   "rule": "control-not-shown",
+   "nature": "missing",
+   "record": "control:privileged-access-review",
+   "kind": "control",
+   "name": "Privileged access review",
+   "what": "There is evidence, but none that counts today (Access review Q3 2026: incomplete).",
+   "why": "The control can be called neither working nor failed until the evidence is complete and accepted.",
+   "next": "Jonas Feld: provide the missing part.",
+   "involved": [
+    "evidence:access-review-q3"
+   ]
+  },
+  {
+   "rule": "control-without-purpose",
+   "nature": "missing",
+   "record": "control:statement-proofreading",
+   "kind": "control",
+   "name": "Proofreading of account statements",
+   "what": "It is not connected to any risk.",
+   "why": "Its effort cannot be justified, and its failure would not be noticed anywhere.",
+   "next": "Sofia Lind: say which risk it reduces.",
+   "involved": []
+  },
+  {
+   "rule": "control-not-shown",
+   "nature": "missing",
+   "record": "control:supplier-assurance",
+   "kind": "control",
+   "name": "Yearly supplier assessment",
+   "what": "There is evidence, but none that counts today (NimbusReply assurance report 2025: expired).",
+   "why": "The control can be called neither working nor failed until the evidence is complete and accepted.",
+   "next": "Lukas Brandt: provide evidence for a newer period.",
+   "involved": [
+    "evidence:nimbusreply-assurance-2025"
+   ]
+  }
+ ]
+}

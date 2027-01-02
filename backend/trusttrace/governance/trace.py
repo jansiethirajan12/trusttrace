@@ -32,6 +32,8 @@ def trace(register: Register, start: str, upstream: bool = False) -> list[Reache
     """
     steps: dict[str, list[tuple[str, Step]]] = {}
     for link in register.links:
+        if not register.relation(link).carries:
+            continue
         forward = register.relation(link).forward != upstream
         here, there = (link.source, link.target) if forward else (link.target, link.source)
         steps.setdefault(here, []).append((there, Step(link, not forward)))

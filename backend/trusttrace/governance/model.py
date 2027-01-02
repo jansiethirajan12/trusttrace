@@ -250,11 +250,13 @@ class Relation:
     target: str
     says: str
     forward: bool = True
+    carries: bool = True  # false: says something about people, and no trouble travels along it
 
 
 RELATIONS: tuple[Relation, ...] = (
     Relation("uses", "identity", "application", "can use"),
     Relation("runs-as", "application", "identity", "runs as", False),
+    Relation("reports-to", "identity", "identity", "reports to", False, False),
     Relation("works-for", "identity", "third-party", "belongs to", False),
     Relation("supports", "application", "service", "supports"),
     Relation("needs", "application", "application", "needs", False),

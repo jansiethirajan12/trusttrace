@@ -11,6 +11,7 @@ from .model import (
     ACCOUNTABLE,
     KINDS,
     NAME_LIMIT,
+    PEOPLE,
     RELATION,
     TEXT_LIMIT,
     Link,
@@ -174,11 +175,14 @@ def create(
 
 
 def change(
-    conn: sa.Connection, org: str, by: str, id: str, version: int, values: dict, reason: str, name: str | None = None
+    conn: sa.Connection, org: str, by: str, id: str, version: int, values: dict, reason: str, name: str | None = None,
+    *, moving: bool = False
 ) -> None:
     """Changes what a record says. Its status is the result of a process, so it cannot be changed here."""
     row = _row(conn, org, id)
     table, reason = t.details[row.kind], _reason(reason)
+    if row.kind == "identity" and "department" in values and id.startswith("human:") and not moving:
+        raise Refused("changing the department is a move. Plan it under Access Governance, so that the access is looked at too")
     new = checked_values(row.kind, values, partly=True)
     old = dict(conn.execute(sa.select(table).where(table.c.org == org, table.c.id == id)).mappings().one())
     if row.kind == "identity" and "type" in new:
@@ -203,6 +207,22 @@ def change(
     _note(conn, org, by, "changed", id, reason, {k: old[k] for k in new}, new)
 
 
+def _check_line(conn, org: str, a: sa.Row, b: sa.Row) -> None:
+    """One manager per person, and nobody is their own manager over a few corners."""
+    d, c = t.details["identity"].c, t.links.c
+    types = dict(conn.execute(sa.select(d.id, d.type).where(d.org == org, d.id.in_([a.id, b.id]))).all())
+    if types[a.id] not in PEOPLE or types[b.id] not in ACCOUNTABLE:
+        raise Refused("only people have a line manager, and the manager must be an employee or contractor")
+    line = conn.execute(sa.select(c.source, c.target).where(c.org == org, c.relation == "reports-to", c.until.is_(None))).all()
+    above = {x.source: x.target for x in line}
+    if a.id in above:
+        raise Refused(f"{a.name} already has a line manager. End that connection first")
+    at = b.id
+    while at := above.get(at):
+        if at == a.id:
+            raise Refused(f"{b.name} already reports to {a.name}, directly or through others")
+
+
 def connect(
     conn: sa.Connection,
     org: str,
@@ -221,6 +241,8 @@ def connect(
         raise Refused(f"'{relation}' cannot connect {KINDS[a.kind].label.lower()} and {KINDS[b.kind].label.lower()}")
     if source == target:
         raise Refused("a record cannot be connected to itself")
+    if relation == "reports-to":
+        _check_line(conn, org, a, b)
     today, reason = organisation(conn, org).today(), _reason(reason)
     since = since or today
     if since > today:

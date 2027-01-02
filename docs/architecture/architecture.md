@@ -57,6 +57,8 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 | The assistant works without a model; models are optional and interchangeable | Free and private by default, and no dependence on one maker |
 | Assistant answers are not stored and cannot be recorded as findings | The ledger holds only what the engines calculated |
 
+The register of the bank has its own page with its own decisions: [enterprise register](enterprise-register.md).
+
 ## Layout
 
 - `backend/trusttrace/domain.py`: vocabulary (nodes, grants, delegations, events)
@@ -65,6 +67,7 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/seeding.py`: the only place where the generator meets the database
 - `backend/trusttrace/engine/`: discovery, authority, attenuation, detections, records (evidence by id), capability, attack, remediation, drift, history, debt,
   change (before/after), together (several changes), gates, safer, snapshots (two stored states), graph (any date), behaviour (approved against used)
+- `backend/trusttrace/governance/`: the register of Halden Bank: vocabulary, tables, changes, what follows from what, open questions
 - `backend/trusttrace/assistant/`: facts, the writers (built-in, Ollama, Claude) and the checker
 - `backend/trusttrace/ledger/`: hash-chained evidence, investigation packages, PDF
 - `backend/trusttrace/policy/` and `policies/`: the OPA client, and the rules it asks for
@@ -74,10 +77,11 @@ Authority DNA explains, rehearsal attacks and containment removes. There are no 
 - `backend/trusttrace/auth/`: accounts, roles, passwords, tokens
 - `backend/trusttrace/api/`: login guard, company views, simulations, findings, assistant, research results and experiments
 - `frontend/src/app/`: pages, plus the small server that keeps the login token (`session/`, `api/`)
-- `frontend/src/components/`: the eleven screens and their shared parts
+- `frontend/src/components/`: the twelve screens and their shared parts
 - `frontend/src/samples/`: real API answers that the website is tested with
 - `docs/architecture/`, `docs/threat-model/`, `docs/research/`: how it is built, what it defends against, how well it works
 - `docs/learn/`: one lesson per step
+- `docs/audits/`: the gap register (`gaps.toml`), the audit pages written from it, and the roadmap
 - `docs/audits/phase-1/`: the audit of the core: reports, findings register, exit report; its tests are in `backend/tests/audit/`
 - `docs/audits/phase-2/`: the same for rehearsal, containment, drift and debt
 - `docs/audits/phase-3/`: the same for the change lab, the evidence, the assistant and the Research Lab
@@ -105,4 +109,4 @@ in the history of the score and of the debt.
 
 Built: domain, synthetic company, discovery, Authority DNA, rehearsal, containment, ledger, drift, trust debt,
 terminal demo and report, database and migrations, API, login and roles, change lab, workbench,
-assistant, experiments, snapshot comparison, investigation packages, OPA gates, logging and tracing, Docker Compose.
+assistant, experiments, enterprise register, snapshot comparison, investigation packages, OPA gates, logging and tracing, Docker Compose.

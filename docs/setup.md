@@ -36,6 +36,8 @@ Then start it and open http://127.0.0.1:8000/docs:
 If you stored the company before the change lab existed, run `migrate`, then store it again with
 `python -m trusttrace.manage seed --label with-projects`. The API shows the latest state of the company; if two describe the same day, the one stored later.
 
+If you stored the company before the Enterprise Register existed, run `migrate`, then `python -m trusttrace.manage seed-bank`. Docker Compose does both itself.
+
 To check whether any stored source record was altered, run `python -m trusttrace.manage check-records`.
 
 ## Website

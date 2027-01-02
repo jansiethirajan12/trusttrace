@@ -401,6 +401,84 @@ await step("Technology Risk: a finding becomes a new risk", async () => {
   await page.getByRole("heading", { level: 1, name: "Access of people who left" }).waitFor();
   await page.getByText("It has no rating.").waitFor();
 });
+await step("Control Assurance: two separate answers, and incomplete evidence is not a failure", async () => {
+  await page.goto(`${HOME}/controls`);
+  await page.getByRole("heading", { name: "9 things do not fit" }).waitFor();
+  await shot("36-controls");
+  await page.getByRole("region", { name: "All controls" }).getByRole("button", { name: "Privileged access review" }).click();
+  await page.getByRole("group", { name: "Operation" }).getByText("Not concluded: the evidence is incomplete").waitFor();
+  await page.getByText("That does not mean that it fails").waitFor();
+  await shot("37-control-incomplete");
+});
+await step("Control Assurance: from the missing part to a control that may lower a risk", async () => {
+  const as = (person) => page.getByLabel("You act as").selectOption({ label: person });
+  const choose = (label, value) => page.locator("label", { hasText: label }).locator("select").selectOption(value);
+  const send = async (button, why) => {
+    const form = page.locator("form", { has: page.getByRole("button", { name: button, exact: true }) });
+    if (why) await form.getByLabel(/^Why\?/).fill(why);
+    await form.getByRole("button", { name: button, exact: true }).click();
+  };
+  await page.goto(`${HOME}/controls?control=control%3Aprivileged-access-review`);
+  await as("Jonas Feld, Information Security");
+  await page.getByRole("button", { name: "Hand in: Access review Q3 2026" }).click();
+  await page.getByLabel("What does it contain?").fill("All 22 accounts, with a decision for each");
+  const sheet = { name: "review.csv", mimeType: "text/csv", buffer: Buffer.from("account;decision\n".repeat(20_000)) }; // 340 kB, so the whole way is tried
+  await page.getByLabel(/^A file/).setInputFiles({ ...sheet, buffer: Buffer.from("MZ\0") });
+  await send("Hand it in");
+  await page.getByText("a csv file must be plain text").waitFor(); // the name says csv, the content does not
+  await page.getByLabel(/^A file/).setInputFiles(sheet);
+  await send("Hand it in");
+  await page.getByText("Can be reviewed by Amara Diallo.").waitFor();
+  const [saved] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "review.csv" }).click()]);
+  assert.equal(saved.suggestedFilename(), "review.csv");
+  await page.getByRole("button", { name: "Decide: Access review Q3 2026" }).click();
+  await choose("What do you decide?", "accepted");
+  await page.getByLabel("It counts until").fill("2027-03-31");
+  await send("Decide this", "my own work"); // refused: Jonas handed it in
+  await page.getByText("may not decide on this evidence").waitFor();
+  await as("Amara Diallo, Technology Risk");
+  await send("Decide this", "complete");
+  await page.getByText("Counts until 31 Mar 2027").waitFor();
+  await page.getByRole("group", { name: "Operation" }).getByText("Not concluded: the evidence is incomplete").waitFor(); // the old test still says so
+  await as("Tobias Renner, Change Delivery");
+  await page.getByRole("button", { name: "Test the operation" }).click();
+  await choose("How did you test it?", "inspection");
+  await page.getByLabel("What exactly did you do?").fill("Compared the account list with the review");
+  await page.getByLabel("What did you find?").fill("Every account has a signed decision");
+  for (const [label, value] of [["Period from", "2026-07-01"], ["Period to", "2026-09-30"], ["How many cases were there?", "22"], ["Looked at, as intended", "22"]])
+    await page.getByLabel(label).fill(value);
+  await page.getByLabel(/^Access review Q3 2026/).check();
+  await page.locator("[aria-live=polite]").getByText("Works as intended").waitFor(); // calculated by the server before anything is stored
+  await page.getByText("What this test would say").evaluate((h) => h.scrollIntoView({ block: "center" }));
+  await shot("38-control-test");
+  await send("Hand in this test");
+  await page.getByRole("button", { name: "Confirm: the test of the operation" }).click();
+  await as("Amara Diallo, Technology Risk");
+  await send("Confirm it", "counted again");
+  await page.getByText("Both are shown, so a risk may be rated lower because of it.").waitFor();
+  await shot("39-control-shown");
+});
+await step("Control Assurance: a shown failure becomes an issue that saying so does not close", async () => {
+  const send = async (button, why) => {
+    const form = page.locator("form", { has: page.getByRole("button", { name: button, exact: true }) });
+    await form.getByLabel(/^Why\?/).fill(why);
+    await form.getByRole("button", { name: button, exact: true }).click();
+  };
+  await page.goto(`${HOME}/controls?control=control%3Astatement-proofreading`);
+  await page.getByLabel("You act as").selectOption({ label: "Amara Diallo, Technology Risk" });
+  await page.getByRole("button", { name: /^Raise an issue/ }).click();
+  await page.getByLabel("Short name").fill("Statements sent before the check");
+  await page.locator("label", { hasText: "How serious is it?" }).locator("select").selectOption("medium");
+  await page.locator("label", { hasText: "Who puts it right?" }).locator("select").selectOption({ label: "Sofia Lind" });
+  await page.getByLabel("Until when?").fill("2026-12-20");
+  await send("Raise this issue", "found by the test");
+  await page.getByRole("button", { name: "Say that it was put right: Statements sent before the check" }).click();
+  await page.getByLabel("You act as").selectOption({ label: "Sofia Lind, Customer Service" });
+  await send("Put right", "Printing now waits for the signature");
+  await page.getByText("has not been tested since it was put right").first().waitFor();
+  assert.equal(await page.getByRole("button", { name: /^Close it/ }).count(), 0);
+  await shot("40-control-issue");
+});
 await step("every screen opens, and unknown names are explained", async () => {
   for (const path of ["drift", "debt", "rehearsal", "assistant", "changes", "research"]) {
     await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
@@ -418,7 +496,7 @@ await step("a phone-sized window has no sideways scrolling", async () => {
   for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=together", "changes?project=prj-refund-agent",
     "evidence?entry=1", "assistant", "research", "register", "register?record=app%3Acore-ledger",
-    "access", "access?who=human%3Ahenrik-solberg", "risk", "risk?risk=risk%3Aprivileged-misuse"]) {
+    "access", "access?who=human%3Ahenrik-solberg", "risk", "risk?risk=risk%3Aprivileged-misuse", "controls", "controls?control=control%3Aprivileged-access-review"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(600);
@@ -436,7 +514,8 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=prj-refund-agent", "changes?project=own",
     "changes?project=together", "evidence?entry=1", "assistant", "research", "register", "register?record=agent%3Acustomer-assist",
     "access", "access?who=agent%3Acustomer-assist", "access?who=human%3Akatya-moreno",
-    "risk", "risk?risk=risk%3Aprivileged-misuse", "risk?risk=risk%3Acustomer-data-disclosure"]) {
+    "risk", "risk?risk=risk%3Aprivileged-misuse", "risk?risk=risk%3Acustomer-data-disclosure",
+    "controls", "controls?control=control%3Afour-eyes-release", "controls?control=control%3Aagent-tool-limits", "controls?control=control%3Aconversation-sampling"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(1200);
@@ -457,6 +536,10 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
       await page.getByLabel("You act as").selectOption({ label: "Jonas Feld, Information Security" });
       await page.getByRole("button", { name: path.includes("misuse") ? "Assess it again" : "Propose what to do" }).click();
       await page.waitForTimeout(800); // the preview comes from the server
+    }
+    if (path.startsWith("controls?")) {
+      await page.getByLabel("You act as").selectOption({ label: "Tobias Renner, Change Delivery" });
+      await page.getByRole("button", { name: path.includes("four-eyes") ? "Test the operation" : path.includes("limits") ? "Test the design" : /^Decide:/ }).click();
     }
     if (path.startsWith("register?")) for (const name of [/^Customer support$/, /^Connect it$/]) await page.locator("button[aria-expanded]", { hasText: name }).click();
     await page.evaluate(axe);

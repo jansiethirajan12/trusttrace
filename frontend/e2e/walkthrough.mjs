@@ -229,6 +229,52 @@ await step("Research Lab: run an experiment and download its report", async () =
   await page.getByRole("heading", { name: "Run your own experiment" }).evaluate((h) => h.scrollIntoView({ block: "start" }));
   await shot("25-own-experiment");
 });
+await step("Enterprise Register: open questions, and a route to a business service", async () => {
+  await page.goto(`${HOME}/register`);
+  await page.getByRole("heading", { name: /^\d+ open questions$/ }).waitFor();
+  await page.getByText("Halden Bank (fictional)").waitFor();
+  await shot("26-register");
+  await page.getByRole("button", { name: "Direct database access for administrators" }).last().click();
+  await page.getByText("The permission ended after 2026-11-15").first().waitFor();
+  await page.goto(`${HOME}/register?record=agent%3Acustomer-assist`);
+  await page.getByRole("main").locator("button[aria-expanded]", { hasText: /^Customer payments$/ }).click();
+  const route = page.getByRole("region", { name: "Route to Customer payments" });
+  await route.getByText("Payments Hub supports Customer payments").waitFor();
+  await route.evaluate((r) => r.scrollIntoView({ block: "center" }));
+  await shot("27-register-route");
+});
+await step("Enterprise Register: register, connect, name an owner, change", async () => {
+  const id = `risk:walk-${Date.now()}`;
+  await page.goto(`${HOME}/register`);
+  await page.getByRole("combobox", { name: "Kind", exact: true }).selectOption("risk");
+  await page.getByLabel(/^Id, starting with/).fill(id);
+  await page.getByLabel("Name", { exact: true }).fill("Walkthrough risk");
+  const form = page.locator("form");
+  for (const field of await form.locator("select:required").all()) await field.selectOption({ index: 1 });
+  for (const field of await form.locator("input:required").all()) if (!(await field.inputValue())) await field.fill("Written by the walkthrough");
+  await page.getByRole("button", { name: "Register risk" }).click();
+  await page.getByRole("heading", { level: 1, name: "Walkthrough risk" }).waitFor();
+  await page.getByRole("heading", { name: "3 open questions" }).waitFor();
+  await page.getByRole("button", { name: "Connect it" }).click();
+  await page.getByLabel("Connection").selectOption({ label: "Walkthrough risk would affect … (application)" });
+  await page.getByLabel("Which application?").selectOption({ label: "Core Ledger" });
+  await page.getByLabel(/^Why\?/).fill("to see whether it works");
+  await page.getByRole("button", { name: "Connect", exact: true }).click();
+  await page.getByText("Walkthrough risk would affect Core Ledger").first().waitFor();
+  await page.getByRole("button", { name: "Name an owner" }).click();
+  await page.getByLabel("New owner").selectOption({ label: "Elin Sandvik" });
+  await page.getByLabel(/^Why\?/).fill("responsible for risks");
+  await page.getByRole("button", { name: "Name this owner" }).click();
+  await page.getByText(/^Elin Sandvik, since .*No approval on record/).waitFor();
+  await page.getByRole("heading", { name: "1 open question", exact: true }).waitFor(); // it still has no control
+  await page.getByRole("button", { name: "Edit the text" }).click();
+  await page.getByLabel("Name", { exact: true }).fill("Walkthrough risk, renamed");
+  await page.getByLabel(/^Why\?/).fill("clearer");
+  await page.getByRole("button", { name: "Save the change" }).click();
+  await page.getByRole("heading", { level: 1, name: "Walkthrough risk, renamed" }).waitFor();
+  await page.getByText("name: Walkthrough risk → Walkthrough risk, renamed").waitFor();
+  await shot("28-register-history");
+});
 await step("every screen opens, and unknown names are explained", async () => {
   for (const path of ["drift", "debt", "rehearsal", "assistant", "changes", "research"]) {
     await page.goto(`${HOME}/${path}?identity=agent%3Aledger-sweeper`);
@@ -236,6 +282,8 @@ await step("every screen opens, and unknown names are explained", async () => {
   }
   await page.goto(`${HOME}/authority?identity=agent%3Anobody`);
   await page.getByRole("alert").filter({ hasText: "no identity called" }).first().waitFor();
+  await page.goto(`${HOME}/register?record=app%3Anothing`);
+  await page.getByRole("alert").first().waitFor();
   await page.goto(`${HOME}/investigations?problem=D-nothing`);
   await page.getByRole("alert").filter({ hasText: "no problem with the id" }).waitFor();
 });
@@ -243,7 +291,7 @@ await step("a phone-sized window has no sideways scrolling", async () => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const path of ["", "investigations", "authority?identity=agent%3Aledger-sweeper", "evidence", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=together", "changes?project=prj-refund-agent",
-    "evidence?entry=1", "assistant", "research"]) {
+    "evidence?entry=1", "assistant", "research", "register", "register?record=app%3Acore-ledger"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(600);
@@ -259,7 +307,7 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
   const found = [];
   for (const path of ["", "investigations", "investigations?identity=agent%3Aledger-sweeper", "authority?identity=agent%3Aledger-sweeper", "evidence", "snapshots", "debt",
     "drift?identity=ci%3Aweb-release", "rehearsal?identity=agent%3Aledger-sweeper", "changes?project=prj-refund-agent", "changes?project=own",
-    "changes?project=together", "evidence?entry=1", "assistant", "research"]) {
+    "changes?project=together", "evidence?entry=1", "assistant", "research", "register", "register?record=agent%3Acustomer-assist"]) {
     await page.goto(`${HOME}/${path}`);
     await page.getByRole("heading", { level: 1 }).waitFor({ state: "attached" });
     await page.waitForTimeout(1200);
@@ -272,6 +320,7 @@ await step("accessibility rules (axe-core, WCAG 2 A and AA)", async () => {
       await page.getByRole("button", { name: "Find the smallest safe fix" }).click();
       await page.getByText("Recommended", { exact: true }).waitFor();
     }
+    if (path.includes("customer-assist")) for (const name of [/^Customer payments$/, /^Connect it$/]) await page.locator("button[aria-expanded]", { hasText: name }).click();
     await page.evaluate(axe);
     const result = await page.evaluate(() => window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa"] }));
     found.push(...result.violations.map((v) => `/${path}: ${v.id} (${v.impact}, ${v.nodes.length}x) ${v.nodes[0].html.slice(0, 120)}`));

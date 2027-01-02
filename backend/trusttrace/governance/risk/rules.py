@@ -8,6 +8,7 @@ from datetime import date, timedelta
 
 from ..access.model import Book
 from ..access.rules import access_questions
+from ..applications.impact import sentence_of
 from ..controls.rules import design, operation, possible, summary
 from ..model import ACCOUNTABLE, Record, Register
 from ..questions import Question
@@ -63,6 +64,9 @@ def today(r: Register, book: RiskBook, a: Assessment) -> Today:
         changes.append(f"it was rated with version {a.method} of the method, while version {method.version} applies")
     if a.category != (category := r.records[a.risk]["category"]):
         changes.append(f"its category was {a.category.replace('-', ' ')} then, and is {category.replace('-', ' ')} now")
+    for q in r.changes:
+        if a.risk in q.affected and a.id <= (q.rated_then or 0):
+            changes.append(f"{r.records[q.record].name} was changed on {q.closed_on} ({sentence_of(r, q)})")
     days = old["review_days"][a.residual]
     if a.decided_on and (due := a.decided_on + timedelta(days=days)) < r.today:
         changes.append(f"a risk rated {a.residual} is looked at again after {days} days, which was on {due}")

@@ -132,6 +132,12 @@ def log_in(engine: sa.Engine, username: str, password: str, address: str, settin
     return make_token(row.username, row.token_version, settings) if success else None
 
 
+def log_out(conn: sa.Connection, username: str) -> None:
+    """Ends every login of this account, here and elsewhere. A copied token is worth nothing from now on."""
+    conn.execute(sa.update(t.users).where(t.users.c.username == username).values(token_version=t.users.c.token_version + 1))
+    audit(conn, username, "logout", username)
+
+
 def account_from_token(conn: sa.Connection, token: str, settings: Settings) -> Account | None:
     claims = read_token(token, settings)
     row = _row(conn, claims[0]) if claims else None

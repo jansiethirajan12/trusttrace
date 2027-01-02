@@ -7,7 +7,7 @@ from typing import Annotated, Literal
 from fastapi import APIRouter, HTTPException, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, SecretStr, model_validator
 
-from ..auth.accounts import AccountError, TooManyFailures, change_account, create_account, list_accounts, log_in
+from ..auth.accounts import AccountError, TooManyFailures, change_account, create_account, list_accounts, log_in, log_out
 from ..db.records import read_audit
 from .guard import Manager, Viewer
 
@@ -72,6 +72,13 @@ def login(body: Login, request: Request) -> Token:
     if token is None:
         raise HTTPException(401, "wrong username or password")  # never says which of the two
     return Token(access_token=token, expires_in_minutes=state.settings.token_minutes)
+
+
+@router.post("/auth/logout", status_code=204, tags=["login"])
+def logout(request: Request, account: Viewer) -> None:
+    """End this login, and every other one of the same account. Older tokens are refused from now on."""
+    with request.app.state.db.begin() as conn:
+        log_out(conn, account.username)
 
 
 @router.get("/auth/me", tags=["login"])

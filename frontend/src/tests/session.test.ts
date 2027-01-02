@@ -84,3 +84,14 @@ test.each([
   ["https://evil.test", "/"], ["javascript:alert(1)", "/"]])("after login %s leads to %s", (next, expected) => {
   expect(safeNext(next)).toBe(expected);
 });
+
+test("logging out also ends the login on the API, and works even if the API is down", async () => {
+  backend.mockResolvedValue(new Response(null, { status: 204 }));
+  expect((await session.DELETE(sent("/session", "DELETE"))).status).toBe(204);
+  const [url, init] = backend.mock.calls[0]!;
+  expect(url).toBe("http://127.0.0.1:8000/auth/logout");
+  expect(init.headers.Authorization).toBe("Bearer the-token");
+  backend.mockRejectedValue(new Error("down"));
+  expect((await session.DELETE(sent("/session", "DELETE"))).status).toBe(204);
+  expect(jar.delete).toHaveBeenCalledTimes(2);
+});

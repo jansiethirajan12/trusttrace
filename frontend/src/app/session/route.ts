@@ -21,8 +21,13 @@ export async function POST(request: Request): Promise<Response> {
   return new Response(null, { status: 204 });
 }
 
+/** Log out: here, and everywhere else the same account is logged in. */
 export async function DELETE(request: Request): Promise<Response> {
   if (!isFromThisSite(request)) return problem(403, "This request came from another website.");
-  (await cookies()).delete(SESSION_COOKIE);
+  const jar = await cookies();
+  const token = jar.get(SESSION_COOKIE)?.value;
+  jar.delete(SESSION_COOKIE);
+  // Also end it on the API, so that a copied token is worthless. Without an answer the cookie is gone all the same.
+  if (token) await callApi("/auth/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } });
   return new Response(null, { status: 204 });
 }

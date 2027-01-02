@@ -1,0 +1,324 @@
+{
+ "id": "control:four-eyes-release",
+ "name": "Two people release a payment change",
+ "owner": "Katya Moreno",
+ "status": "in-operation",
+ "nature": "preventive",
+ "frequency": "per-event",
+ "design": {
+  "code": "adequate",
+  "says": "designed well",
+  "good": true,
+  "why": [
+   "All five questions about the design were answered with yes."
+  ],
+  "next": null,
+  "test": 4
+ },
+ "operation": {
+  "code": "effective",
+  "says": "works as intended",
+  "good": true,
+  "why": [
+   "Looked at 31 of 31 cases from 2026-11-01 to 2026-11-30: 31 as intended, 0 not, 0 without proof.",
+   "Enough cases, all as intended, and the evidence was accepted."
+  ],
+  "next": null,
+  "test": 10
+ },
+ "counts": true,
+ "questions": 0,
+ "objective": "Nobody can change a payment alone",
+ "evidence_needed": "Release records with two different names",
+ "category": "privileged-access",
+ "scope": "Every change to a payment",
+ "testing": "Compare both names on each release record",
+ "risks": [
+  {
+   "id": "risk:privileged-misuse",
+   "name": "Privileged access is misused"
+  }
+ ],
+ "applications": [
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub"
+  }
+ ],
+ "possible": [
+  "effective",
+  "partly",
+  "not-shown"
+ ],
+ "tests": [
+  {
+   "id": 10,
+   "aspect": "operation",
+   "way": "inspection",
+   "procedure": "Compared both names on every release record",
+   "finding": "Two different names every time",
+   "answers": [],
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "population": 31,
+   "sample": 31,
+   "passed": 31,
+   "failed": 0,
+   "unknown": 0,
+   "needed": 25,
+   "evidence": [
+    {
+     "id": "evidence:release-records-nov",
+     "name": "Payment release records, November 2026"
+    }
+   ],
+   "person": "Jonas Feld",
+   "day": "2026-11-30",
+   "says": {
+    "code": "effective",
+    "says": "works as intended",
+    "good": true,
+    "why": [
+     "Looked at 31 of 31 cases from 2026-11-01 to 2026-11-30: 31 as intended, 0 not, 0 without proof.",
+     "Enough cases, all as intended, and the evidence was accepted."
+    ],
+    "next": null,
+    "test": 10
+   },
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "Repeated for five records",
+   "decided_on": "2026-11-30",
+   "deficient": false,
+   "issue": null,
+   "able": []
+  },
+  {
+   "id": 4,
+   "aspect": "design",
+   "way": "inspection",
+   "procedure": "Read the description and followed one case",
+   "finding": "The system refuses a release by the person who made the change",
+   "answers": [
+    {
+     "question": "Does it act on the cause or the effect of the risk?",
+     "answer": "yes",
+     "reason": "It looks at exactly the step where the risk arises"
+    },
+    {
+     "question": "Is it clear who performs it?",
+     "answer": "yes",
+     "reason": "The role is named in the description"
+    },
+    {
+     "question": "Is it done often enough to be in time?",
+     "answer": "yes",
+     "reason": "It comes before harm can add up"
+    },
+    {
+     "question": "Is it clear what happens when it finds something wrong?",
+     "answer": "yes",
+     "reason": "The step is stopped and the owner is told"
+    },
+    {
+     "question": "Does it leave a record that somebody else can check?",
+     "answer": "yes",
+     "reason": "Each time leaves a record with a name and a date"
+    }
+   ],
+   "period_start": null,
+   "period_end": null,
+   "population": null,
+   "sample": 0,
+   "passed": null,
+   "failed": null,
+   "unknown": null,
+   "needed": null,
+   "evidence": [],
+   "person": "Jonas Feld",
+   "day": "2026-10-26",
+   "says": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 4
+   },
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "Seen in the settings",
+   "decided_on": "2026-10-27",
+   "deficient": false,
+   "issue": null,
+   "able": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:release-records-nov",
+   "name": "Payment release records, November 2026",
+   "status": "accepted",
+   "description": "Changes to payments with the names of both people",
+   "owner": "Katya Moreno",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "valid_until": "2027-02-28",
+   "due": null,
+   "late": false,
+   "remark": "All 31 changes carry two different names",
+   "submissions": [],
+   "may_submit": [],
+   "may_review": []
+  }
+ ],
+ "issues": [],
+ "testers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair"
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner"
+  }
+ ],
+ "switchers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "open_questions": [],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "control:four-eyes-release",
+   "other": "human:katya-moreno",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "control",
+    "owner": null
+   },
+   "after": {
+    "role": "control",
+    "owner": "human:katya-moreno",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:shared-admin-account",
+   "other": "control:four-eyes-release",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "departs-from",
+    "target": "control:four-eyes-release",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "evidence:release-records-nov",
+   "other": "control:four-eyes-release",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "shows",
+    "target": "control:four-eyes-release",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:four-eyes-release",
+   "other": "app:payments-hub",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "covers",
+    "target": "app:payments-hub",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:four-eyes-release",
+   "other": "risk:privileged-misuse",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:privileged-misuse",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "control:four-eyes-release",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Two people release a payment change",
+    "status": "in-operation",
+    "objective": "Nobody can change a payment alone",
+    "nature": "preventive",
+    "frequency": "per-event",
+    "evidence_needed": "Release records with two different names"
+   }
+  }
+ ]
+}

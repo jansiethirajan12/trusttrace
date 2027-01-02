@@ -157,3 +157,24 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | `POST /governance/{org}/risks/actions/{id}/done` | Say that an action is done. The rating stays until somebody assesses the risk again. | - | analyst, admin |
 | `POST /governance/{org}/risks/{id}/close` | Close a risk that was shown to be within the limit. Refused for an accepted, outdated or unproven one. | - | analyst, admin |
 | `POST /governance/{org}/risks/method/versions` | Write a new version of the method. Only administrators. Old ratings keep the version they were made with. | - | admin |
+
+## Control assurance
+
+| Request | What it does | In the address | Who may |
+|---|---|---|---|
+| `GET /governance/{org}/controls` | Every control with two separate conclusions, what does not fit, and the example rules for testing. | - | viewer, analyst, admin |
+| `POST /governance/{org}/controls` | Describe a planned control, the risks it should reduce, and who answers for it. It lowers nothing yet. | - | analyst, admin |
+| `GET /governance/{org}/controls/{id}` | One control: what it is for, both conclusions with their reasons, tests, evidence, deficiencies and history. | - | viewer, analyst, admin |
+| `GET /governance/{org}/controls/submissions/{id}/file` | The file as it was handed in. Always as a download, never shown by the browser, because it comes from somebody else. | - | viewer, analyst, admin |
+| `POST /governance/{org}/controls/{id}/tests/preview` | What this test would say today. Stores nothing. | - | viewer, analyst, admin |
+| `POST /governance/{org}/controls/{id}/tests` | Hand in a test of the design or of the operation. You give answers and numbers, and the conclusion is calculated. | - | analyst, admin |
+| `POST /governance/{org}/controls/tests/{id}/decision` | Confirm or reject the test of somebody else. | - | analyst, admin |
+| `POST /governance/{org}/controls/tests/{id}/issue` | Turn a confirmed deficiency into an issue with an owner and a date. | - | analyst, admin |
+| `POST /governance/{org}/controls/issues/{id}/repair` | Say that a deficiency was put right. The issue stays open until a later test shows it. | - | analyst, admin |
+| `POST /governance/{org}/controls/issues/{id}/close` | Close an issue, because a later test shows that the deficiency is gone. | - | analyst, admin |
+| `POST /governance/{org}/controls/{id}/evidence` | Ask a named person for evidence about a period. | - | analyst, admin |
+| `POST /governance/{org}/controls/evidence/{id}/submissions` | Hand in evidence: a small file, the place of the original, or both. It counts after somebody else has accepted it. | - | analyst, admin |
+| `POST /governance/{org}/controls/evidence/{id}/take` | Say that you are reviewing this evidence. | - | analyst, admin |
+| `POST /governance/{org}/controls/evidence/{id}/decision` | Accept evidence until a day, return it as incomplete, or reject it. Never your own. | - | analyst, admin |
+| `POST /governance/{org}/controls/{id}/start` | Put a planned control into operation. Its design must be shown to be good first. | - | analyst, admin |
+| `POST /governance/{org}/controls/{id}/retire` | End a control. Ratings that rested on it become out of date. | - | analyst, admin |

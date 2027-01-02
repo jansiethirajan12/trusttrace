@@ -1,0 +1,350 @@
+{
+ "id": "control:conversation-sampling",
+ "name": "Sample check of agent conversations",
+ "owner": "Sofia Lind",
+ "status": "in-operation",
+ "nature": "detective",
+ "frequency": "weekly",
+ "design": {
+  "code": "not-assessed",
+  "says": "not assessed",
+  "good": false,
+  "why": [
+   "Nobody has assessed the design."
+  ],
+  "next": "Assess the design.",
+  "test": null
+ },
+ "operation": {
+  "code": "unverified",
+  "says": "not verified: no accepted evidence counts today",
+  "good": false,
+  "why": [
+   "The evidence does not count today (Conversation sample, week 47: submitted)."
+  ],
+  "next": "Sofia Lind: have somebody else review the evidence (Conversation sample, week 47).",
+  "test": null
+ },
+ "counts": false,
+ "questions": 2,
+ "objective": "Wrong or revealing answers are noticed",
+ "evidence_needed": "The weekly sample with its result",
+ "category": "ai-and-automation",
+ "scope": "50 conversations each week",
+ "testing": "Judge ten conversations of each sample again and compare",
+ "risks": [
+  {
+   "id": "risk:agent-excess-access",
+   "name": "AI agent can do more than it needs"
+  },
+  {
+   "id": "risk:customer-data-disclosure",
+   "name": "Customer data reaches a third party"
+  }
+ ],
+ "applications": [
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist"
+  }
+ ],
+ "possible": [
+  "not-shown"
+ ],
+ "tests": [
+  {
+   "id": 6,
+   "aspect": "design",
+   "way": "inspection",
+   "procedure": "Read the description and followed one case",
+   "finding": "Finds errors, but nothing happens afterwards",
+   "answers": [
+    {
+     "question": "Does it act on the cause or the effect of the risk?",
+     "answer": "yes",
+     "reason": "It looks at exactly the step where the risk arises"
+    },
+    {
+     "question": "Is it clear who performs it?",
+     "answer": "yes",
+     "reason": "The role is named in the description"
+    },
+    {
+     "question": "Is it done often enough to be in time?",
+     "answer": "yes",
+     "reason": "It comes before harm can add up"
+    },
+    {
+     "question": "Is it clear what happens when it finds something wrong?",
+     "answer": "no",
+     "reason": "Nothing says who is told about a wrong answer, or whether the agent is stopped"
+    },
+    {
+     "question": "Does it leave a record that somebody else can check?",
+     "answer": "yes",
+     "reason": "Each time leaves a record with a name and a date"
+    }
+   ],
+   "period_start": null,
+   "period_end": null,
+   "population": null,
+   "sample": 0,
+   "passed": null,
+   "failed": null,
+   "unknown": null,
+   "needed": null,
+   "evidence": [],
+   "person": "Jonas Feld",
+   "day": "2026-11-24",
+   "says": {
+    "code": "inadequate",
+    "says": "not designed well",
+    "good": false,
+    "why": [
+     "Is it clear what happens when it finds something wrong? No: Nothing says who is told about a wrong answer, or whether the agent is stopped"
+    ],
+    "next": "Change the control so that this is solved, then assess the design again.",
+    "test": 6
+   },
+   "confirmed": null,
+   "decided_by": null,
+   "decision_reason": null,
+   "decided_on": null,
+   "deficient": false,
+   "issue": null,
+   "able": [
+    {
+     "id": "human:amara-diallo",
+     "name": "Amara Diallo"
+    }
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:conversation-sample-w47",
+   "name": "Conversation sample, week 47",
+   "status": "submitted",
+   "description": "50 conversations with the agent in its test",
+   "owner": "Sofia Lind",
+   "period_start": "2026-11-16",
+   "period_end": "2026-11-22",
+   "valid_until": null,
+   "due": null,
+   "late": false,
+   "remark": null,
+   "submissions": [
+    {
+     "id": 2,
+     "content": "50 conversations with a judgement for each",
+     "reference": "Service archive, sample 2026-47",
+     "file_name": null,
+     "file_size": null,
+     "sha256": null,
+     "person": "Sofia Lind",
+     "day": "2026-11-25",
+     "outcome": null,
+     "decided_by": null,
+     "remark": null,
+     "decided_on": null
+    }
+   ],
+   "may_submit": [],
+   "may_review": [
+    {
+     "id": "human:amara-diallo",
+     "name": "Amara Diallo"
+    },
+    {
+     "id": "human:jonas-feld",
+     "name": "Jonas Feld"
+    }
+   ]
+  }
+ ],
+ "issues": [],
+ "testers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner"
+  }
+ ],
+ "switchers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "open_questions": [
+  {
+   "rule": "operation-not-shown",
+   "nature": "missing",
+   "record": "control:conversation-sampling",
+   "kind": "control",
+   "name": "Sample check of agent conversations",
+   "what": "Not verified: no accepted evidence counts today. The evidence does not count today (Conversation sample, week 47: submitted).",
+   "why": "It can be called neither working nor failed, so no risk is lowered by it.",
+   "next": "Sofia Lind: have somebody else review the evidence (Conversation sample, week 47).",
+   "involved": []
+  },
+  {
+   "rule": "test-waiting",
+   "nature": "missing",
+   "record": "control:conversation-sampling",
+   "kind": "control",
+   "name": "Sample check of agent conversations",
+   "what": "Jonas Feld tested the design on 2026-11-24, and nobody has confirmed it.",
+   "why": "One person's test does not count until somebody else has looked at it.",
+   "next": "Amara Diallo: confirm or reject it.",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "control:conversation-sampling",
+   "other": "human:sofia-lind",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "control",
+    "owner": null
+   },
+   "after": {
+    "role": "control",
+    "owner": "human:sofia-lind",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:agent-without-limits",
+   "other": "control:conversation-sampling",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "compensated-by",
+    "target": "control:conversation-sampling",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "evidence:conversation-sample-w47",
+   "other": "control:conversation-sampling",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "shows",
+    "target": "control:conversation-sampling",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:conversation-sampling",
+   "other": "app:customer-assist",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "covers",
+    "target": "app:customer-assist",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:conversation-sampling",
+   "other": "risk:customer-data-disclosure",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:customer-data-disclosure",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:conversation-sampling",
+   "other": "risk:agent-excess-access",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:agent-excess-access",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "control:conversation-sampling",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Sample check of agent conversations",
+    "status": "in-operation",
+    "objective": "Wrong or revealing answers are noticed",
+    "nature": "detective",
+    "frequency": "weekly",
+    "evidence_needed": "The weekly sample with its result"
+   }
+  }
+ ]
+}

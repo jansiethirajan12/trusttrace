@@ -1,0 +1,446 @@
+{
+ "id": "control:privileged-access-review",
+ "name": "Privileged access review",
+ "owner": "Jonas Feld",
+ "status": "in-operation",
+ "nature": "detective",
+ "frequency": "quarterly",
+ "design": {
+  "code": "adequate",
+  "says": "designed well",
+  "good": true,
+  "why": [
+   "All five questions about the design were answered with yes."
+  ],
+  "next": null,
+  "test": 2
+ },
+ "operation": {
+  "code": "incomplete",
+  "says": "not concluded: the evidence is incomplete",
+  "good": false,
+  "why": [
+   "Looked at 22 of 22 cases from 2026-07-01 to 2026-09-30: 14 as intended, 0 not, 8 without proof.",
+   "For 8 cases nothing shows what happened. That is neither a success nor a failure."
+  ],
+  "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+  "test": 9
+ },
+ "counts": false,
+ "questions": 2,
+ "objective": "Only people who need it keep far-reaching rights",
+ "evidence_needed": "A signed review of every privileged account for the quarter",
+ "category": "privileged-access",
+ "scope": "All 22 privileged accounts",
+ "testing": "Compare the list of accounts with the signed decision about each",
+ "risks": [
+  {
+   "id": "risk:privileged-misuse",
+   "name": "Privileged access is misused"
+  },
+  {
+   "id": "risk:dormant-accounts",
+   "name": "Forgotten accounts are taken over"
+  }
+ ],
+ "applications": [
+  {
+   "id": "app:access-vault",
+   "name": "Access Vault"
+  },
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger"
+  }
+ ],
+ "possible": [
+  "not-shown"
+ ],
+ "tests": [
+  {
+   "id": 9,
+   "aspect": "operation",
+   "way": "inspection",
+   "procedure": "Compared the account list with the signed review",
+   "finding": "14 accounts have a signed decision. About the other 8 the review says nothing",
+   "answers": [],
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "population": 22,
+   "sample": 22,
+   "passed": 14,
+   "failed": 0,
+   "unknown": 8,
+   "needed": 2,
+   "evidence": [
+    {
+     "id": "evidence:access-review-q3",
+     "name": "Access review Q3 2026"
+    }
+   ],
+   "person": "Tobias Renner",
+   "day": "2026-10-15",
+   "says": {
+    "code": "incomplete",
+    "says": "not concluded: the evidence is incomplete",
+    "good": false,
+    "why": [
+     "Looked at 22 of 22 cases from 2026-07-01 to 2026-09-30: 14 as intended, 0 not, 8 without proof.",
+     "For 8 cases nothing shows what happened. That is neither a success nor a failure."
+    ],
+    "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+    "test": 9
+   },
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "Counted again, with the same result",
+   "decided_on": "2026-10-16",
+   "deficient": false,
+   "issue": null,
+   "able": []
+  },
+  {
+   "id": 2,
+   "aspect": "design",
+   "way": "inspection",
+   "procedure": "Read the description and followed one case",
+   "finding": "Suited, if every account is really on the list",
+   "answers": [
+    {
+     "question": "Does it act on the cause or the effect of the risk?",
+     "answer": "yes",
+     "reason": "It looks at exactly the step where the risk arises"
+    },
+    {
+     "question": "Is it clear who performs it?",
+     "answer": "yes",
+     "reason": "The role is named in the description"
+    },
+    {
+     "question": "Is it done often enough to be in time?",
+     "answer": "yes",
+     "reason": "It comes before harm can add up"
+    },
+    {
+     "question": "Is it clear what happens when it finds something wrong?",
+     "answer": "yes",
+     "reason": "The step is stopped and the owner is told"
+    },
+    {
+     "question": "Does it leave a record that somebody else can check?",
+     "answer": "yes",
+     "reason": "Each time leaves a record with a name and a date"
+    }
+   ],
+   "period_start": null,
+   "period_end": null,
+   "population": null,
+   "sample": 0,
+   "passed": null,
+   "failed": null,
+   "unknown": null,
+   "needed": null,
+   "evidence": [],
+   "person": "Tobias Renner",
+   "day": "2026-06-15",
+   "says": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 2
+   },
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "Agrees with the description",
+   "decided_on": "2026-06-17",
+   "deficient": false,
+   "issue": null,
+   "able": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:access-review-q3",
+   "name": "Access review Q3 2026",
+   "status": "incomplete",
+   "description": "Review of privileged accounts",
+   "owner": "Jonas Feld",
+   "period_start": "2026-07-01",
+   "period_end": "2026-09-30",
+   "valid_until": null,
+   "due": "2026-11-27",
+   "late": true,
+   "remark": "14 of 22 accounts were reviewed. Nothing says what happened to the other 8",
+   "submissions": [
+    {
+     "id": 1,
+     "content": "The signed review, as far as done",
+     "reference": "Access archive, 2026-Q3",
+     "file_name": null,
+     "file_size": null,
+     "sha256": null,
+     "person": "Jonas Feld",
+     "day": "2026-10-05",
+     "outcome": "incomplete",
+     "decided_by": "Amara Diallo",
+     "remark": "14 of 22 accounts were reviewed. Nothing says what happened to the other 8",
+     "decided_on": "2026-10-12"
+    }
+   ],
+   "may_submit": [
+    {
+     "id": "human:jonas-feld",
+     "name": "Jonas Feld"
+    }
+   ],
+   "may_review": []
+  }
+ ],
+ "issues": [
+  {
+   "id": "issue:incomplete-access-review",
+   "name": "Privileged access review is incomplete",
+   "status": "open",
+   "severity": "high",
+   "owner": "Jonas Feld",
+   "description": "The review for the third quarter leaves out 8 of 22 privileged accounts",
+   "due": "2026-11-30",
+   "late": true,
+   "aspect": "operation",
+   "repaired": null,
+   "repaired_by": null,
+   "repaired_on": null,
+   "may_repair": [
+    {
+     "id": "human:jonas-feld",
+     "name": "Jonas Feld"
+    }
+   ],
+   "obstacles": [
+    "nobody has said that it was put right"
+   ],
+   "closers": [
+    {
+     "id": "human:amara-diallo",
+     "name": "Amara Diallo"
+    }
+   ]
+  }
+ ],
+ "testers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair"
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner"
+  }
+ ],
+ "switchers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  }
+ ],
+ "open_questions": [
+  {
+   "rule": "evidence-late",
+   "nature": "overdue",
+   "record": "control:privileged-access-review",
+   "kind": "control",
+   "name": "Privileged access review",
+   "what": "'Access review Q3 2026' was wanted by 2026-11-27 and is incomplete.",
+   "why": "Until it is there, nobody can say whether the control works.",
+   "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+   "involved": [
+    "evidence:access-review-q3"
+   ]
+  },
+  {
+   "rule": "operation-not-shown",
+   "nature": "missing",
+   "record": "control:privileged-access-review",
+   "kind": "control",
+   "name": "Privileged access review",
+   "what": "Not concluded: the evidence is incomplete. Looked at 22 of 22 cases from 2026-07-01 to 2026-09-30: 14 as intended, 0 not, 8 without proof. For 8 cases nothing shows what happened. That is neither a success nor a failure.",
+   "why": "It can be called neither working nor failed, so no risk is lowered by it.",
+   "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "control:privileged-access-review",
+   "other": "human:jonas-feld",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "control",
+    "owner": null
+   },
+   "after": {
+    "role": "control",
+    "owner": "human:jonas-feld",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:shared-admin-account",
+   "other": "control:privileged-access-review",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "compensated-by",
+    "target": "control:privileged-access-review",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "issue:incomplete-access-review",
+   "other": "control:privileged-access-review",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "concerns",
+    "target": "control:privileged-access-review",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "evidence:access-review-q3",
+   "other": "control:privileged-access-review",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "shows",
+    "target": "control:privileged-access-review",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:privileged-access-review",
+   "other": "app:core-ledger",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "covers",
+    "target": "app:core-ledger",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:privileged-access-review",
+   "other": "app:access-vault",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "covers",
+    "target": "app:access-vault",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:privileged-access-review",
+   "other": "risk:dormant-accounts",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:dormant-accounts",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:privileged-access-review",
+   "other": "risk:privileged-misuse",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:privileged-misuse",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "control:privileged-access-review",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Privileged access review",
+    "status": "in-operation",
+    "objective": "Only people who need it keep far-reaching rights",
+    "nature": "detective",
+    "frequency": "quarterly",
+    "evidence_needed": "A signed review of every privileged account for the quarter"
+   }
+  }
+ ]
+}

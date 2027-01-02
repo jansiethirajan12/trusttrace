@@ -124,6 +124,8 @@
    "status": "proposed",
    "standing": "no evidence",
    "evidence": [],
+   "design": "not assessed",
+   "operation": "not in operation",
    "possible": []
   },
   {
@@ -135,6 +137,8 @@
    "evidence": [
     "Conversation sample, week 47: submitted"
    ],
+   "design": "not assessed",
+   "operation": "not verified: no accepted evidence counts today",
    "possible": [
     "not-shown"
    ]

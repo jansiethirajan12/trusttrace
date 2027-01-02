@@ -1,0 +1,294 @@
+{
+ "id": "control:statement-proofreading",
+ "name": "Proofreading of account statements",
+ "owner": "Sofia Lind",
+ "status": "in-operation",
+ "nature": "detective",
+ "frequency": "monthly",
+ "design": {
+  "code": "adequate",
+  "says": "designed well",
+  "good": true,
+  "why": [
+   "All five questions about the design were answered with yes."
+  ],
+  "next": null,
+  "test": 5
+ },
+ "operation": {
+  "code": "failed",
+  "says": "was shown not to work",
+  "good": false,
+  "why": [
+   "Looked at 3 of 3 cases from 2026-09-01 to 2026-11-30: 2 as intended, 1 not, 0 without proof.",
+   "1 of 3 went wrong. At most 5% is tolerated.",
+   "The October sheet was signed two days after the letters had been sent"
+  ],
+  "next": "Raise an issue, put it right, then test again.",
+  "test": 11
+ },
+ "counts": false,
+ "questions": 2,
+ "objective": "Printed statements are correct",
+ "evidence_needed": "The signed proof sheet",
+ "category": "control-effectiveness",
+ "scope": "Each monthly print of statements",
+ "testing": "Compare the day of the signature with that of printing",
+ "risks": [],
+ "applications": [],
+ "possible": [
+  "failed"
+ ],
+ "tests": [
+  {
+   "id": 11,
+   "aspect": "operation",
+   "way": "inspection",
+   "procedure": "Compared the signature with the day of printing",
+   "finding": "The October sheet was signed two days after the letters had been sent",
+   "answers": [],
+   "period_start": "2026-09-01",
+   "period_end": "2026-11-30",
+   "population": 3,
+   "sample": 3,
+   "passed": 2,
+   "failed": 1,
+   "unknown": 0,
+   "needed": 3,
+   "evidence": [
+    {
+     "id": "evidence:proof-sheet-nov",
+     "name": "Proof sheet November 2026"
+    }
+   ],
+   "person": "Tobias Renner",
+   "day": "2026-11-30",
+   "says": {
+    "code": "failed",
+    "says": "was shown not to work",
+    "good": false,
+    "why": [
+     "Looked at 3 of 3 cases from 2026-09-01 to 2026-11-30: 2 as intended, 1 not, 0 without proof.",
+     "1 of 3 went wrong. At most 5% is tolerated.",
+     "The October sheet was signed two days after the letters had been sent"
+    ],
+    "next": "Raise an issue, put it right, then test again.",
+    "test": 11
+   },
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "The dates are as described",
+   "decided_on": "2026-11-30",
+   "deficient": true,
+   "issue": null,
+   "able": []
+  },
+  {
+   "id": 5,
+   "aspect": "design",
+   "way": "inspection",
+   "procedure": "Read the description and followed one case",
+   "finding": "Suited, if it is done before the letters are sent",
+   "answers": [
+    {
+     "question": "Does it act on the cause or the effect of the risk?",
+     "answer": "yes",
+     "reason": "It looks at exactly the step where the risk arises"
+    },
+    {
+     "question": "Is it clear who performs it?",
+     "answer": "yes",
+     "reason": "The role is named in the description"
+    },
+    {
+     "question": "Is it done often enough to be in time?",
+     "answer": "yes",
+     "reason": "It comes before harm can add up"
+    },
+    {
+     "question": "Is it clear what happens when it finds something wrong?",
+     "answer": "yes",
+     "reason": "The step is stopped and the owner is told"
+    },
+    {
+     "question": "Does it leave a record that somebody else can check?",
+     "answer": "yes",
+     "reason": "Each time leaves a record with a name and a date"
+    }
+   ],
+   "period_start": null,
+   "period_end": null,
+   "population": null,
+   "sample": 0,
+   "passed": null,
+   "failed": null,
+   "unknown": null,
+   "needed": null,
+   "evidence": [],
+   "person": "Tobias Renner",
+   "day": "2026-11-05",
+   "says": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 5
+   },
+   "confirmed": true,
+   "decided_by": "Amara Diallo",
+   "decision_reason": "Agrees",
+   "decided_on": "2026-11-06",
+   "deficient": false,
+   "issue": null,
+   "able": []
+  }
+ ],
+ "evidence": [
+  {
+   "id": "evidence:proof-sheet-nov",
+   "name": "Proof sheet November 2026",
+   "status": "accepted",
+   "description": "Signed check of printed statements",
+   "owner": "Sofia Lind",
+   "period_start": "2026-11-01",
+   "period_end": "2026-11-30",
+   "valid_until": "2027-01-31",
+   "due": null,
+   "late": false,
+   "remark": "Signed and complete",
+   "submissions": [],
+   "may_submit": [],
+   "may_review": []
+  }
+ ],
+ "issues": [],
+ "testers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner"
+  }
+ ],
+ "switchers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "open_questions": [
+  {
+   "rule": "control-failed",
+   "nature": "contradiction",
+   "record": "control:statement-proofreading",
+   "kind": "control",
+   "name": "Proofreading of account statements",
+   "what": "Looked at 3 of 3 cases from 2026-09-01 to 2026-11-30: 2 as intended, 1 not, 0 without proof. 1 of 3 went wrong. At most 5% is tolerated. The October sheet was signed two days after the letters had been sent",
+   "why": "It was shown not to work, so no risk is lowered by it.",
+   "next": "Raise an issue, put it right, then test again.",
+   "involved": [
+    "evidence:proof-sheet-nov"
+   ]
+  },
+  {
+   "rule": "deficiency-without-issue",
+   "nature": "contradiction",
+   "record": "control:statement-proofreading",
+   "kind": "control",
+   "name": "Proofreading of account statements",
+   "what": "The test of the operation on 2026-11-30 found something wrong, and no open issue speaks of it.",
+   "why": "Nobody is asked to put it right.",
+   "next": "Raise an issue from the test, with an owner and a date.",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "control:statement-proofreading",
+   "other": "human:sofia-lind",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "control",
+    "owner": null
+   },
+   "after": {
+    "role": "control",
+    "owner": "human:sofia-lind",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "evidence:proof-sheet-nov",
+   "other": "control:statement-proofreading",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "shows",
+    "target": "control:statement-proofreading",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "control:statement-proofreading",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Proofreading of account statements",
+    "status": "in-operation",
+    "objective": "Printed statements are correct",
+    "nature": "detective",
+    "frequency": "monthly",
+    "evidence_needed": "The signed proof sheet"
+   }
+  }
+ ]
+}

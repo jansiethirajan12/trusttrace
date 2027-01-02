@@ -13,6 +13,8 @@ from ..auth.accounts import Account
 from ..governance import store
 from ..governance.access import store as access
 from ..governance.access.model import Book
+from ..governance.controls.model import DESIGN, OPERATION
+from ..governance.controls.rules import design, operation
 from ..governance.model import ACCOUNTABLE, CATEGORIES, Refused, Register
 from ..governance.questions import control_standing
 from ..governance.risk import store as risks
@@ -153,6 +155,8 @@ class ControlRow(Named):
     status: str
     standing: str  # what the evidence allows one to say today
     evidence: list[str]
+    design: str  # what the tests allow one to say about each question
+    operation: str
     possible: list[Conclusion]  # empty if it is not in operation
 
 
@@ -339,6 +343,7 @@ def _view(request: Request, org: str, id: str) -> RiskView:
         controls.append(ControlRow(
             id=c.id, name=c.name, nature=c["nature"], status=c.status, standing=standing,
             evidence=[f"{e.name}: {e.state(r.today).replace('-', ' ')}" for e in found],
+            design=DESIGN[design(r, c).code], operation=OPERATION[operation(r, c).code],
             possible=list(may_conclude(r, c)) if working else []))
     same = today(r, book, a) if a else None
     return RiskView(

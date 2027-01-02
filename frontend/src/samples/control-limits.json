@@ -1,0 +1,196 @@
+{
+ "id": "control:agent-tool-limits",
+ "name": "Limits for what the agent may do",
+ "owner": "Sofia Lind",
+ "status": "proposed",
+ "nature": "preventive",
+ "frequency": "continuous",
+ "design": {
+  "code": "not-assessed",
+  "says": "not assessed",
+  "good": false,
+  "why": [
+   "Nobody has assessed the design."
+  ],
+  "next": "Assess the design.",
+  "test": null
+ },
+ "operation": {
+  "code": "not-in-use",
+  "says": "not in operation",
+  "good": false,
+  "why": [
+   "It is only planned."
+  ],
+  "next": "Put it into operation.",
+  "test": null
+ },
+ "counts": false,
+ "questions": 1,
+ "objective": "The agent can read, but not change, payment data",
+ "evidence_needed": "The settings of the agent and a test of refused actions",
+ "category": "ai-and-automation",
+ "scope": "Every action of the Customer Assist agent",
+ "testing": "Ask the agent for refused actions and read its log",
+ "risks": [
+  {
+   "id": "risk:agent-excess-access",
+   "name": "AI agent can do more than it needs"
+  }
+ ],
+ "applications": [
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist"
+  }
+ ],
+ "possible": [
+  "not-shown"
+ ],
+ "tests": [],
+ "evidence": [],
+ "issues": [],
+ "testers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner"
+  }
+ ],
+ "switchers": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld"
+  }
+ ],
+ "open_questions": [
+  {
+   "rule": "design-not-shown",
+   "nature": "missing",
+   "record": "control:agent-tool-limits",
+   "kind": "control",
+   "name": "Limits for what the agent may do",
+   "what": "Nobody has assessed the design.",
+   "why": "Even a control that is done every time helps nobody if it is the wrong one.",
+   "next": "Assess the design.",
+   "involved": []
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "owner changed",
+   "record": "control:agent-tool-limits",
+   "other": "human:sofia-lind",
+   "reason": "Part of the fictional scenario",
+   "before": {
+    "role": "control",
+    "owner": null
+   },
+   "after": {
+    "role": "control",
+    "owner": "human:sofia-lind",
+    "since": "2026-01-01",
+    "approved_by": null
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "exception:agent-without-limits",
+   "other": "control:agent-tool-limits",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "departs-from",
+    "target": "control:agent-tool-limits",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:agent-tool-limits",
+   "other": "app:customer-assist",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "covers",
+    "target": "app:customer-assist",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "connected",
+   "record": "control:agent-tool-limits",
+   "other": "risk:agent-excess-access",
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "relation": "mitigates",
+    "target": "risk:agent-excess-access",
+    "basis": "declared",
+    "since": "2026-01-01"
+   }
+  },
+  {
+   "at": "2026-12-01T09:00:00Z",
+   "by": "scenario",
+   "action": "created",
+   "record": "control:agent-tool-limits",
+   "other": null,
+   "reason": "Part of the fictional scenario",
+   "before": {},
+   "after": {
+    "name": "Limits for what the agent may do",
+    "status": "proposed",
+    "objective": "The agent can read, but not change, payment data",
+    "nature": "preventive",
+    "frequency": "continuous",
+    "evidence_needed": "The settings of the agent and a test of refused actions"
+   }
+  }
+ ]
+}

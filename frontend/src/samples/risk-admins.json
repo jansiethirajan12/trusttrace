@@ -99,6 +99,8 @@
    "evidence": [
     "Access review Q3 2026: incomplete"
    ],
+   "design": "designed well",
+   "operation": "not concluded: the evidence is incomplete",
    "possible": [
     "not-shown"
    ]
@@ -112,6 +114,8 @@
    "evidence": [
     "Payment release records, November 2026: accepted"
    ],
+   "design": "designed well",
+   "operation": "works as intended",
    "possible": [
     "effective",
     "partly",

@@ -1,0 +1,481 @@
+{
+ "organisation": {
+  "id": "halden-bank",
+  "name": "Halden Bank",
+  "about": "A fictional bank that replaces its payment platform",
+  "today": "2026-12-01",
+  "fixed_day": true
+ },
+ "acting_as": null,
+ "may_choose": true,
+ "actors": [
+  {
+   "id": "human:amara-diallo",
+   "name": "Amara Diallo",
+   "department": "Technology Risk"
+  },
+  {
+   "id": "human:elin-sandvik",
+   "name": "Elin Sandvik",
+   "department": "Payments"
+  },
+  {
+   "id": "human:henrik-solberg",
+   "name": "Henrik Solberg",
+   "department": "Technology Operations"
+  },
+  {
+   "id": "human:jonas-feld",
+   "name": "Jonas Feld",
+   "department": "Information Security"
+  },
+  {
+   "id": "human:katya-moreno",
+   "name": "Katya Moreno",
+   "department": "Payments"
+  },
+  {
+   "id": "human:lukas-brandt",
+   "name": "Lukas Brandt",
+   "department": "Third-Party Management"
+  },
+  {
+   "id": "human:marek-dvorak",
+   "name": "Marek Dvorak",
+   "department": "Technology Operations"
+  },
+  {
+   "id": "human:priya-nair",
+   "name": "Priya Nair",
+   "department": "Payments"
+  },
+  {
+   "id": "human:sofia-lind",
+   "name": "Sofia Lind",
+   "department": "Customer Service"
+  },
+  {
+   "id": "human:tobias-renner",
+   "name": "Tobias Renner",
+   "department": "Change Delivery"
+  }
+ ],
+ "controls": [
+  {
+   "id": "control:release-approval",
+   "name": "Approval before a release",
+   "owner": "Henrik Solberg",
+   "status": "in-operation",
+   "nature": "preventive",
+   "frequency": "per-event",
+   "design": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 3
+   },
+   "operation": {
+    "code": "effective",
+    "says": "works as intended",
+    "good": true,
+    "why": [
+     "Looked at 9 of 9 cases from 2026-07-01 to 2026-09-30: 9 as intended, 0 not, 0 without proof.",
+     "Enough cases, all as intended, and the evidence was accepted."
+    ],
+    "next": null,
+    "test": 8
+   },
+   "counts": true,
+   "questions": 0
+  },
+  {
+   "id": "control:agent-tool-limits",
+   "name": "Limits for what the agent may do",
+   "owner": "Sofia Lind",
+   "status": "proposed",
+   "nature": "preventive",
+   "frequency": "continuous",
+   "design": {
+    "code": "not-assessed",
+    "says": "not assessed",
+    "good": false,
+    "why": [
+     "Nobody has assessed the design."
+    ],
+    "next": "Assess the design.",
+    "test": null
+   },
+   "operation": {
+    "code": "not-in-use",
+    "says": "not in operation",
+    "good": false,
+    "why": [
+     "It is only planned."
+    ],
+    "next": "Put it into operation.",
+    "test": null
+   },
+   "counts": false,
+   "questions": 1
+  },
+  {
+   "id": "control:privileged-access-review",
+   "name": "Privileged access review",
+   "owner": "Jonas Feld",
+   "status": "in-operation",
+   "nature": "detective",
+   "frequency": "quarterly",
+   "design": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 2
+   },
+   "operation": {
+    "code": "incomplete",
+    "says": "not concluded: the evidence is incomplete",
+    "good": false,
+    "why": [
+     "Looked at 22 of 22 cases from 2026-07-01 to 2026-09-30: 14 as intended, 0 not, 8 without proof.",
+     "For 8 cases nothing shows what happened. That is neither a success nor a failure."
+    ],
+    "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+    "test": 9
+   },
+   "counts": false,
+   "questions": 2
+  },
+  {
+   "id": "control:statement-proofreading",
+   "name": "Proofreading of account statements",
+   "owner": "Sofia Lind",
+   "status": "in-operation",
+   "nature": "detective",
+   "frequency": "monthly",
+   "design": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 5
+   },
+   "operation": {
+    "code": "failed",
+    "says": "was shown not to work",
+    "good": false,
+    "why": [
+     "Looked at 3 of 3 cases from 2026-09-01 to 2026-11-30: 2 as intended, 1 not, 0 without proof.",
+     "1 of 3 went wrong. At most 5% is tolerated.",
+     "The October sheet was signed two days after the letters had been sent"
+    ],
+    "next": "Raise an issue, put it right, then test again.",
+    "test": 11
+   },
+   "counts": false,
+   "questions": 2
+  },
+  {
+   "id": "control:conversation-sampling",
+   "name": "Sample check of agent conversations",
+   "owner": "Sofia Lind",
+   "status": "in-operation",
+   "nature": "detective",
+   "frequency": "weekly",
+   "design": {
+    "code": "not-assessed",
+    "says": "not assessed",
+    "good": false,
+    "why": [
+     "Nobody has assessed the design."
+    ],
+    "next": "Assess the design.",
+    "test": null
+   },
+   "operation": {
+    "code": "unverified",
+    "says": "not verified: no accepted evidence counts today",
+    "good": false,
+    "why": [
+     "The evidence does not count today (Conversation sample, week 47: submitted)."
+    ],
+    "next": "Sofia Lind: have somebody else review the evidence (Conversation sample, week 47).",
+    "test": null
+   },
+   "counts": false,
+   "questions": 2
+  },
+  {
+   "id": "control:four-eyes-release",
+   "name": "Two people release a payment change",
+   "owner": "Katya Moreno",
+   "status": "in-operation",
+   "nature": "preventive",
+   "frequency": "per-event",
+   "design": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 4
+   },
+   "operation": {
+    "code": "effective",
+    "says": "works as intended",
+    "good": true,
+    "why": [
+     "Looked at 31 of 31 cases from 2026-11-01 to 2026-11-30: 31 as intended, 0 not, 0 without proof.",
+     "Enough cases, all as intended, and the evidence was accepted."
+    ],
+    "next": null,
+    "test": 10
+   },
+   "counts": true,
+   "questions": 0
+  },
+  {
+   "id": "control:supplier-assurance",
+   "name": "Yearly supplier assessment",
+   "owner": "Lukas Brandt",
+   "status": "in-operation",
+   "nature": "detective",
+   "frequency": "yearly",
+   "design": {
+    "code": "adequate",
+    "says": "designed well",
+    "good": true,
+    "why": [
+     "All five questions about the design were answered with yes."
+    ],
+    "next": null,
+    "test": 1
+   },
+   "operation": {
+    "code": "unverified",
+    "says": "not verified: no accepted evidence counts today",
+    "good": false,
+    "why": [
+     "Looked at 1 of 1 case from 2025-01-01 to 2025-09-30: 1 as intended, 0 not, 0 without proof.",
+     "The evidence does not count today (NimbusReply assurance report 2025: expired)."
+    ],
+    "next": "Lukas Brandt: provide evidence for a newer period (NimbusReply assurance report 2025).",
+    "test": 7
+   },
+   "counts": false,
+   "questions": 1
+  }
+ ],
+ "questions": [
+  {
+   "rule": "control-failed",
+   "nature": "contradiction",
+   "record": "control:statement-proofreading",
+   "kind": "control",
+   "name": "Proofreading of account statements",
+   "what": "Looked at 3 of 3 cases from 2026-09-01 to 2026-11-30: 2 as intended, 1 not, 0 without proof. 1 of 3 went wrong. At most 5% is tolerated. The October sheet was signed two days after the letters had been sent",
+   "why": "It was shown not to work, so no risk is lowered by it.",
+   "next": "Raise an issue, put it right, then test again.",
+   "involved": [
+    "evidence:proof-sheet-nov"
+   ]
+  },
+  {
+   "rule": "deficiency-without-issue",
+   "nature": "contradiction",
+   "record": "control:statement-proofreading",
+   "kind": "control",
+   "name": "Proofreading of account statements",
+   "what": "The test of the operation on 2026-11-30 found something wrong, and no open issue speaks of it.",
+   "why": "Nobody is asked to put it right.",
+   "next": "Raise an issue from the test, with an owner and a date.",
+   "involved": []
+  },
+  {
+   "rule": "compensation-not-shown",
+   "nature": "contradiction",
+   "record": "exception:agent-without-limits",
+   "kind": "exception",
+   "name": "Agent test without technical limits",
+   "what": "It was approved because 'Sample check of agent conversations' should help meanwhile. Nothing shows that this works.",
+   "why": "While the exception lasts, the exposure is as big as without any help.",
+   "next": "Show that the compensating control works, or end the exception.",
+   "involved": [
+    "control:conversation-sampling"
+   ]
+  },
+  {
+   "rule": "evidence-late",
+   "nature": "overdue",
+   "record": "control:privileged-access-review",
+   "kind": "control",
+   "name": "Privileged access review",
+   "what": "'Access review Q3 2026' was wanted by 2026-11-27 and is incomplete.",
+   "why": "Until it is there, nobody can say whether the control works.",
+   "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+   "involved": [
+    "evidence:access-review-q3"
+   ]
+  },
+  {
+   "rule": "design-not-shown",
+   "nature": "missing",
+   "record": "control:agent-tool-limits",
+   "kind": "control",
+   "name": "Limits for what the agent may do",
+   "what": "Nobody has assessed the design.",
+   "why": "Even a control that is done every time helps nobody if it is the wrong one.",
+   "next": "Assess the design.",
+   "involved": []
+  },
+  {
+   "rule": "operation-not-shown",
+   "nature": "missing",
+   "record": "control:conversation-sampling",
+   "kind": "control",
+   "name": "Sample check of agent conversations",
+   "what": "Not verified: no accepted evidence counts today. The evidence does not count today (Conversation sample, week 47: submitted).",
+   "why": "It can be called neither working nor failed, so no risk is lowered by it.",
+   "next": "Sofia Lind: have somebody else review the evidence (Conversation sample, week 47).",
+   "involved": []
+  },
+  {
+   "rule": "test-waiting",
+   "nature": "missing",
+   "record": "control:conversation-sampling",
+   "kind": "control",
+   "name": "Sample check of agent conversations",
+   "what": "Jonas Feld tested the design on 2026-11-24, and nobody has confirmed it.",
+   "why": "One person's test does not count until somebody else has looked at it.",
+   "next": "Amara Diallo: confirm or reject it.",
+   "involved": []
+  },
+  {
+   "rule": "operation-not-shown",
+   "nature": "missing",
+   "record": "control:privileged-access-review",
+   "kind": "control",
+   "name": "Privileged access review",
+   "what": "Not concluded: the evidence is incomplete. Looked at 22 of 22 cases from 2026-07-01 to 2026-09-30: 14 as intended, 0 not, 8 without proof. For 8 cases nothing shows what happened. That is neither a success nor a failure.",
+   "why": "It can be called neither working nor failed, so no risk is lowered by it.",
+   "next": "Jonas Feld: provide the missing part (Access review Q3 2026).",
+   "involved": []
+  },
+  {
+   "rule": "operation-not-shown",
+   "nature": "missing",
+   "record": "control:supplier-assurance",
+   "kind": "control",
+   "name": "Yearly supplier assessment",
+   "what": "Not verified: no accepted evidence counts today. Looked at 1 of 1 case from 2025-01-01 to 2025-09-30: 1 as intended, 0 not, 0 without proof. The evidence does not count today (NimbusReply assurance report 2025: expired).",
+   "why": "It can be called neither working nor failed, so no risk is lowered by it.",
+   "next": "Lukas Brandt: provide evidence for a newer period (NimbusReply assurance report 2025).",
+   "involved": []
+  }
+ ],
+ "standard": {
+  "questions": {
+   "cause": "Does it act on the cause or the effect of the risk?",
+   "person": "Is it clear who performs it?",
+   "often": "Is it done often enough to be in time?",
+   "reaction": "Is it clear what happens when it finds something wrong?",
+   "trace": "Does it leave a record that somebody else can check?"
+  },
+  "ways": {
+   "inspection": "looked at records",
+   "observation": "watched somebody do it",
+   "repetition": "did it again and compared",
+   "inquiry": "asked people"
+  },
+  "sample": {
+   "yearly": 1,
+   "quarterly": 2,
+   "monthly": 3,
+   "weekly": 5,
+   "daily": 20,
+   "per-event": 25,
+   "continuous": 25
+  },
+  "tolerated": 0.05,
+  "largest_file": 600000,
+  "file_types": [
+   "pdf",
+   "png",
+   "jpg",
+   "csv",
+   "txt"
+  ]
+ },
+ "risks": [
+  {
+   "id": "risk:release-error",
+   "name": "A faulty version reaches payments"
+  },
+  {
+   "id": "risk:agent-excess-access",
+   "name": "AI agent can do more than it needs"
+  },
+  {
+   "id": "risk:cloud-concentration",
+   "name": "Critical payment systems share one cloud"
+  },
+  {
+   "id": "risk:customer-data-disclosure",
+   "name": "Customer data reaches a third party"
+  },
+  {
+   "id": "risk:dormant-accounts",
+   "name": "Forgotten accounts are taken over"
+  },
+  {
+   "id": "risk:messaging-outage",
+   "name": "Messages to customers fail"
+  },
+  {
+   "id": "risk:privileged-misuse",
+   "name": "Privileged access is misused"
+  }
+ ],
+ "applications": [
+  {
+   "id": "app:access-vault",
+   "name": "Access Vault"
+  },
+  {
+   "id": "app:core-ledger",
+   "name": "Core Ledger"
+  },
+  {
+   "id": "app:customer-assist",
+   "name": "Customer Assist"
+  },
+  {
+   "id": "app:customer-profile",
+   "name": "Customer Profile"
+  },
+  {
+   "id": "app:fraud-screen",
+   "name": "Fraud Screen"
+  },
+  {
+   "id": "app:payments-hub",
+   "name": "Payments Hub"
+  },
+  {
+   "id": "app:report-archive",
+   "name": "Report Archive"
+  }
+ ]
+}

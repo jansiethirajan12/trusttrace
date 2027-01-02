@@ -1333,10 +1333,10 @@
     "nodes": 148,
     "events": 4110,
     "seconds": {
-     "discover": 0.0529,
-     "drift": 0.0108,
-     "rehearse": 0.0023,
-     "contain": 0.1169
+     "discover": 0.0854,
+     "drift": 0.0198,
+     "rehearse": 0.0038,
+     "contain": 0.2613
     }
    },
    {
@@ -1344,10 +1344,10 @@
     "nodes": 296,
     "events": 8220,
     "seconds": {
-     "discover": 0.1721,
-     "drift": 0.0243,
-     "rehearse": 0.0039,
-     "contain": 0.3139
+     "discover": 0.3573,
+     "drift": 0.0451,
+     "rehearse": 0.0073,
+     "contain": 0.5539
     }
    },
    {
@@ -1355,10 +1355,10 @@
     "nodes": 592,
     "events": 16440,
     "seconds": {
-     "discover": 0.6422,
-     "drift": 0.061,
-     "rehearse": 0.0279,
-     "contain": 0.8314
+     "discover": 1.254,
+     "drift": 0.1145,
+     "rehearse": 0.0482,
+     "contain": 1.6549
     }
    },
    {
@@ -1366,10 +1366,10 @@
     "nodes": 1184,
     "events": 32880,
     "seconds": {
-     "discover": 2.0669,
-     "drift": 0.1639,
-     "rehearse": 0.0278,
-     "contain": 2.3196
+     "discover": 4.5692,
+     "drift": 0.4413,
+     "rehearse": 0.0707,
+     "contain": 6.1175
     }
    },
    {
@@ -1377,10 +1377,10 @@
     "nodes": 2368,
     "events": 65760,
     "seconds": {
-     "discover": 7.4828,
-     "drift": 0.3943,
-     "rehearse": 0.0936,
-     "contain": 7.8227
+     "discover": 18.1487,
+     "drift": 0.9536,
+     "rehearse": 0.2617,
+     "contain": 19.4096
     }
    }
   ]

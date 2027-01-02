@@ -109,8 +109,9 @@ with a limit of 10 points this claim would have failed.
 ### Evidence and time
 All statements in the findings led to stored records that name the subject. This checks the link, not whether the
 statement interprets the record correctly. Discovery takes about four times as long when the company doubles, because timing
-compares every pair of machines: on one computer about 0.05 s for 148 records and 8 s for 2,368, but up to
-18 s in other runs, depending on power and on what else was running.
+compares every pair of machines. On one computer the stored run took about 0.09 s for 148 records and 18 s for 2,368. Earlier runs
+of the same code took 0.05 s and 8 s. Power and other programs probably make the
+difference; this was not examined.
 
 ## Scores of 100% that mean less than they seem
 - **Inflation and routes on complete data.** The planted answers follow the same definition as the engine: "holds something nobody

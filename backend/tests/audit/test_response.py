@@ -145,6 +145,16 @@ def test_reach_agrees_with_the_second_program(w):
         assert set(rehearse(w, f"agent:{a}").targets) == reachable_targets(w, f"agent:{a}")
 
 
+def test_the_second_program_sees_a_gift_that_comes_back_to_the_giver():
+    """b hands a something that b never had. a passes it back to b, and b to c. So c really holds it."""
+    w = company([], [passes("d0", A, B), passes("d1", B, "agent:c"), passes("d2", B, A, READ, WRITE)])
+    shop = Node("service:shop", "business_service", "shop", day(0), criticality=5)
+    w = replace(with_data(w, shop), dependencies=(Dependency("service:shop", "app:x", day(0)),))
+    w = discover(w).world
+    for who in (A, B, "agent:c"):
+        assert set(rehearse(w, who).targets) == reachable_targets(w, who) == {"service:shop"}
+
+
 def walk(graph, start, closed=None):
     """Plain search, without the library's algorithms."""
     seen, todo = set(), [start]

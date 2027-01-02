@@ -18,11 +18,12 @@ def reachable_targets(world: World, start: str) -> set[str]:
         if (who, resource, action) in grants:
             return True
         for d in links:
-            if d.child != who or d.parent in asked:
+            if d.child != who:
                 continue
             listed = (resource, action) in d.scope
             if (resource, action) in d.beyond_parent or (
-                    (listed or d.mode == "passthrough") and holds(d.parent, resource, action, asked | {who})):
+                    (listed or d.mode == "passthrough") and d.parent not in asked
+                    and holds(d.parent, resource, action, asked | {who})):
                 return True
         return False
 

@@ -1,9 +1,12 @@
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 
 import jwt
 import pytest
 import sqlalchemy as sa
 
+from trusttrace.auth import accounts
 from trusttrace.auth.accounts import (
     MAX_FAILURES,
     AccountError,
@@ -62,6 +65,26 @@ def test_repeated_failures_lock_the_name_even_for_the_right_password(people):
     with pytest.raises(TooManyFailures):
         log_in(people, "ana", GOOD, "local", SETTINGS)
     assert log_in(people, "root", GOOD, "local", SETTINGS)  # others are not affected
+
+
+@pytest.mark.parametrize("processes", ["one", "several"])
+def test_many_attempts_at_once_get_no_more_answers_than_one_by_one(people, monkeypatch, processes):
+    """G-SEC-01: failures were counted before the slow password check, so twenty attempts at once all got an answer."""
+    if processes == "several":  # without the lock inside this process, the database alone has to keep the order
+        if people.dialect.name == "sqlite":
+            pytest.skip("several API processes need PostgreSQL")
+        monkeypatch.setattr(accounts, "_one_at_a_time", nullcontext())
+
+    def attempt(password):
+        try:
+            return log_in(people, "ana", password, "local", SETTINGS)
+        except TooManyFailures:
+            return "locked"
+
+    with ThreadPoolExecutor(20) as pool:
+        answers = list(pool.map(attempt, [f"wrong password {n}" for n in range(20)]))
+    assert (answers.count(None), answers.count("locked")) == (MAX_FAILURES, 20 - MAX_FAILURES)
+    assert attempt(GOOD) == "locked"
 
 
 def test_unknown_names_are_treated_like_known_ones(people):

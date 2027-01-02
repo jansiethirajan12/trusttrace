@@ -5,6 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
+from threading import Lock
 
 import sqlalchemy as sa
 
@@ -23,6 +24,7 @@ MAX_FAILURES, LOCK_WINDOW = 5, timedelta(minutes=15)
 USERNAME = re.compile(r"[a-z0-9][a-z0-9._-]{1,39}")
 
 _unknown_user_hash = hash_password("not a real account")
+_one_at_a_time = Lock()
 
 
 class AccountError(ValueError):
@@ -102,21 +104,30 @@ def change_account(conn: sa.Connection, username: str, by: str, role: str | None
     return Account(row.username, row.role, row.active)
 
 
+def _failures(conn: sa.Connection, username: str) -> int:
+    a = t.audit_log.c
+    return conn.scalar(sa.select(sa.func.count()).where(
+        a.action == "login", a.actor == username, a.outcome == "failed", a.at > datetime.now(UTC) - LOCK_WINDOW))
+
+
 def log_in(engine: sa.Engine, username: str, password: str, address: str, settings: Settings) -> str | None:
     """Returns a token, or None. Every attempt is audited, including failed ones."""
     username = username.strip().lower()
     known_shape = username if USERNAME.fullmatch(username) else "(invalid)"  # people sometimes type a password here
     with engine.begin() as conn:
-        a = t.audit_log.c
-        recent = conn.scalar(sa.select(sa.func.count()).where(
-            a.action == "login", a.actor == known_shape, a.outcome == "failed", a.at > datetime.now(UTC) - LOCK_WINDOW))
-        row = _row(conn, username)
-    if recent >= MAX_FAILURES:
+        locked, row = _failures(conn, known_shape) >= MAX_FAILURES, _row(conn, username)
+    if locked:
         raise TooManyFailures
     # Unknown users cost the same time as known ones; otherwise the delay would reveal which names exist
     correct = check_password(password[:MAX_PASSWORD + 1], row.password_hash if row else _unknown_user_hash)
     success = bool(row and row.active and correct)
-    with engine.begin() as conn:
+    # Checking a password is slow, so many attempts sent at once all get this far. From here on they go one at a time and
+    # count again. Whoever comes too late learns nothing, not even that the password was right
+    with _one_at_a_time, engine.begin() as conn:
+        if conn.dialect.name == "postgresql":  # the same rule if several API processes share a database
+            conn.execute(sa.select(sa.func.pg_advisory_xact_lock(sa.func.hashtextextended(f"login {known_shape}", 0))))
+        if _failures(conn, known_shape) >= MAX_FAILURES:
+            raise TooManyFailures
         audit(conn, known_shape, "login", outcome="ok" if success else "failed", address=address)
     return make_token(row.username, row.token_version, settings) if success else None
 

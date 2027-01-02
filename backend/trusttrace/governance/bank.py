@@ -13,6 +13,8 @@ import sqlalchemy as sa
 
 from . import store
 from . import tables as t
+from .access.bank import MANAGERS, USES, seed_access
+from .access.tables import permissions
 
 ID, TODAY = "halden-bank", date(2026, 12, 1)
 LOADED = "Part of the fictional scenario"
@@ -580,6 +582,22 @@ def _records():
         )
 
 
+def add_access(conn: sa.Connection) -> str | None:
+    """Roles, access and reviews. Also for a bank that was stored before access governance existed: what people changed in it
+    stays. Does nothing if it is there already."""
+    if conn.scalar(sa.select(sa.func.count()).select_from(permissions).where(permissions.c.org == ID)):
+        return None
+    present = {(x.source, x.relation, x.target) for x in store.load(conn, ID).links}
+    managed = {source for source, relation, _ in present if relation == "reports-to"}
+    for source, target in USES:
+        if (source, "uses", target) not in present:
+            store.connect(conn, ID, BY, source, "uses", target, LOADED, since=START)
+    for person, manager in MANAGERS.items():
+        if person not in managed:
+            store.connect(conn, ID, BY, person, "reports-to", manager, LOADED, since=START)
+    return seed_access(conn, ID)
+
+
 def seed_bank(conn: sa.Connection) -> str:
     """Stores the bank. It goes through the same checks as everything a person enters."""
     conn.execute(
@@ -603,6 +621,7 @@ def seed_bank(conn: sa.Connection) -> str:
             )
     for record, role, owner, day, reason, approver in TRANSFERS:
         store.give_ownership(conn, ID, BY, record, role, owner, reason, since=day, approved_by=approver)
+    access = add_access(conn)
     links = conn.scalar(sa.select(sa.func.count()).select_from(t.links).where(t.links.c.org == ID))
     total = conn.scalar(sa.select(sa.func.count()).select_from(t.records).where(t.records.c.org == ID))
-    return f"Stored Halden Bank: {total} records, {links} connections"
+    return f"Stored Halden Bank: {total} records, {links} connections, {access}"

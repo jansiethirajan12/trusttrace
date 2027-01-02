@@ -15,6 +15,7 @@ While the API runs, http://127.0.0.1:8000/docs shows every field and lets you tr
 | Request | What it does | In the address | Who may |
 |---|---|---|---|
 | `POST /auth/login` | Swap a username and password for a token. | - | everybody |
+| `POST /auth/logout` | End this login, and every other one of the same account. Older tokens are refused from now on. | - | viewer, analyst, admin |
 | `GET /auth/me` | Who the token belongs to. | - | viewer, analyst, admin |
 
 ## Administration

@@ -185,7 +185,8 @@ def test_missing_evidence_can_be_followed_to_the_exception_it_weakens(bank):
 def test_the_trace_agrees_with_a_second_calculation(bank, upstream):
     """NetworkX finds the same records at the same distance, for every record as a starting point."""
     both, sure = nx.DiGraph(), nx.DiGraph()
-    for g, links in ((both, bank.links), (sure, [x for x in bank.links if x.basis != "inferred"])):
+    carrying = [x for x in bank.links if x.relation != "reports-to"]  # who manages whom passes no trouble on
+    for g, links in ((both, carrying), (sure, [x for x in carrying if x.basis != "inferred"])):
         g.add_nodes_from(bank.records)
         g.add_edges_from((x.source, x.target) if bank.relation(x).forward else (x.target, x.source) for x in links)
     for start in bank.records:

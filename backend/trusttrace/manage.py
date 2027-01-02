@@ -6,6 +6,7 @@
     python -m trusttrace.manage seed [--seed 7]      store the synthetic company (add --label NAME to store it again)
     python -m trusttrace.manage seed --as-of 2026-09-01    also store how the records looked on an earlier day
     python -m trusttrace.manage seed-bank            store the fictional Halden Bank, if it is not there yet
+    python -m trusttrace.manage add-member ORGANISATION NAME [--person human:SOMEBODY]   let a login see an organisation
     python -m trusttrace.manage check-records        was any stored source record altered?
     python -m trusttrace.manage check-package FILE   was an exported JSON package altered? Needs no database
     python -m trusttrace.manage create-user NAME --role admin
@@ -25,9 +26,10 @@ import sqlalchemy as sa
 from .auth.accounts import ROLES, AccountError, create_account
 from .db.companies import check_snapshots, list_snapshots
 from .db.engine import connect, migrate
+from .governance.access.store import add_member
 from .governance.bank import ID as BANK
-from .governance.bank import seed_bank
-from .governance.store import organisations
+from .governance.bank import add_access, seed_bank
+from .governance.store import Conflict, Unknown, organisations
 from .ledger.package import check_package
 from .seeding import SeedError, seed
 from .settings import ENV_FILE, SettingsError, load_settings, write_env_file
@@ -43,9 +45,12 @@ def setup(engine: sa.Engine) -> str:
 
 
 def add_bank(engine: sa.Engine) -> list[str]:
-    """Never touches a bank that is already there: people may have worked with it."""
+    """Leaves a bank that is already there as it is, because people may have worked with it. Adds only parts that are new."""
     with engine.begin() as conn:
-        return [] if any(o.id == BANK for o in organisations(conn)) else [seed_bank(conn)]
+        if not any(o.id == BANK for o in organisations(conn)):
+            return [seed_bank(conn)]
+        new = add_access(conn)
+        return [f"Added to Halden Bank: {new}"] if new else []
 
 
 def add_user(engine: sa.Engine, username: str, role: str) -> str:
@@ -76,6 +81,10 @@ def main(argv: list[str] | None = None) -> None:
     user = commands.add_parser("create-user", help="add a login; asks for the password")
     user.add_argument("username")
     user.add_argument("--role", choices=list(ROLES), default="viewer")
+    member = commands.add_parser("add-member", help="let a login see an organisation that is not fictional")
+    member.add_argument("organisation")
+    member.add_argument("username")
+    member.add_argument("--person", help="as whom it acts there; without it, it can only look")
     opts = parser.parse_args(argv)
 
     if opts.command == "init-env":
@@ -103,6 +112,10 @@ def main(argv: list[str] | None = None) -> None:
             print(setup(engine))
         elif opts.command == "seed-bank":
             print("\n".join(add_bank(engine)) or "Halden Bank is already stored, and was left as it is")
+        elif opts.command == "add-member":
+            with engine.begin() as conn:
+                add_member(conn, opts.organisation, opts.username, opts.person)
+            print(f"{opts.username} now belongs to {opts.organisation}")
         elif opts.command == "check-records":
             with engine.connect() as conn:
                 checks = check_snapshots(conn)
@@ -113,7 +126,7 @@ def main(argv: list[str] | None = None) -> None:
             print(seed(engine, opts.seed, opts.label, opts.as_of))
         else:
             print(add_user(engine, opts.username, opts.role))
-    except (SettingsError, AccountError, SeedError) as e:
+    except (SettingsError, AccountError, SeedError, Unknown, Conflict) as e:
         sys.exit(str(e))
     except sa.exc.IntegrityError:
         sys.exit("Nothing changed: that is already stored")

@@ -7,7 +7,7 @@ from dbtools import POSTGRES, empty_database
 from trusttrace.db.engine import migrate
 from trusttrace.engine.discovery import discover
 from trusttrace.engine.remediation import ContainmentLab
-from trusttrace.manage import seed
+from trusttrace.manage import add_bank, seed
 from trusttrace.synth.generator import generate
 
 needs_postgres = pytest.mark.skipif(not POSTGRES, reason="set TRUSTTRACE_TEST_POSTGRES to test on PostgreSQL")
@@ -54,6 +54,7 @@ def running(request, tmp_path_factory):
         migrate(engine)
         seed(engine, 7)
         seed(engine, 7, day=date(2026, 9, 1))
+        add_bank(engine)
         made = Api(engine.url.render_as_string(hide_password=False))
         yield made
         made.db.dispose()

@@ -44,7 +44,7 @@ would leave both jobs in one hand.
 |---|---|---|
 | What somebody can do comes from the same engine as Authority DNA | Rights passed on to an agent count, and there is one definition of authority | Each answer is calculated from all access of the organisation |
 | Expiry is a date, not a job that runs at night | Nothing can be forgotten or fail to run | The answer depends on the day |
-| What was passed on ends for good when the giver loses it | Otherwise it would silently return with the giver's next access | It has to be agreed again. The screen cannot pass on permissions yet |
+| What was passed on ends for good when the giver loses it | Otherwise it would silently return with the giver's next access | It has to be agreed again. The screen can take back what was passed on, but cannot pass on permissions yet |
 | The connection "can use" in the register follows the access | Two lists that say different things are worse than one | "Can use" that somebody enters by hand without access becomes an open question |
 | The department of a person changes only through a move | Otherwise a change of text would skip the look at the access | The register refuses it and says where to go |
 | In the fictional bank one login may play everybody | One visitor can try both sides of an approval | It shows the process, not protection. The history keeps the login and the person |

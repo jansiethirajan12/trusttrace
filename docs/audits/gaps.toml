@@ -304,8 +304,8 @@ approach = "Control connected to risks and applications; testing added as its ow
 needs = "G-ARC-01"
 accept = "A control without an owner, risk or evidence is listed as a question."
 test = "Inventory, connections and open questions of the bank."
-status = "partly"
-proof = "`tests/test_governance_bank.py`: controls without accepted evidence or without a risk are found. Testing a control, and judging its design apart from its operation, is missing."
+status = "fixed"
+proof = "`tests/test_governance_bank.py`: controls without an owner, a risk or accepted evidence are found. `tests/test_control_rules.py`: exactly the planted gaps in their assurance are found, and nothing else."
 
 [G-BMC-02]
 title = "Design and operating effectiveness cannot be told apart"
@@ -320,7 +320,8 @@ approach = "No overall 'effective' field; the conclusion is calculated from test
 needs = "G-BMC-01, G-EVI-01"
 accept = "A control cannot be called effective without an accepted operating test for the period."
 test = "Good design and failed operation; good design and no test."
-status = "open"
+status = "fixed"
+proof = "`tests/test_control_rules.py`: good design with failed operation, good design without a test, and the other way round. None of them may lower a risk. `tests/test_control_records.py`: nobody confirms their own test, also in the database itself."
 
 [G-BMC-03]
 title = "Missing evidence has no state of its own"
@@ -335,7 +336,8 @@ approach = "States on evidence records in Phase 1, the conclusion in Phase 4."
 needs = "G-EVI-01"
 accept = "The privileged-access review with incomplete evidence is 'not concluded', with the next step."
 test = "One case for each of the five answers."
-status = "open"
+status = "fixed"
+proof = "`tests/test_control_rules.py`: one case for each of the five answers, and the privileged-access review is 'not concluded' with the next step. `frontend/src/tests/controls.test.tsx`: the page does not call it a failure."
 
 # ---------------------------------------------------------------- applications
 [G-APP-01]
@@ -540,6 +542,21 @@ approach = "Estimate the completeness of the source first, then lower the confid
 needs = "G-ARC-01"
 accept = "Measured again on unseen companies, with the result stated whatever it is."
 test = "The Research Lab with lost approvals."
+status = "open"
+
+[G-EVI-06]
+title = "The second reach program misses a rare case"
+severity = "Medium"
+phase = 5
+current = "`research/oracle.py` checks the rehearsal. It misses a permission that somebody handed on without owning it, if the route passes the same identity twice (b to a, a to b, b to c). Found by a random test on 2 January 2027. In 3,000 random companies it was wrong once. The rehearsal was right."
+expected = "The program that checks another one is right in every case the tests can make."
+matters = "A wrong judge can blame a right answer, or hide a wrong one."
+consequence = "The random test `test_reach_agrees_with_the_second_program` fails now and then, on any commit. The stored study is not affected: for all 1,916 identities of its 90 companies, a corrected program gave the same answers."
+fix = "Look at what was handed on without owning it before skipping somebody who was already asked."
+approach = "Change one condition, add the case as a fixed test, run the study again. Its stored results belong to the exact code, so they count as outdated after any change."
+needs = "none"
+accept = "The fixed case passes, thousands of random companies show no difference, and the study gives the same numbers."
+test = "The three-person loop as its own test, and a long random run."
 status = "open"
 
 # ---------------------------------------------------------------- experience

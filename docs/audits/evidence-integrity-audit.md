@@ -82,4 +82,18 @@
 - **Depends on:** G-ARC-01
 - **Accepted when:** Measured again on unseen companies, with the result stated whatever it is.
 - **Test:** The Research Lab with lost approvals.
+
+### G-EVI-06: The second reach program misses a rare case
+
+**Medium**, evidence and data, planned for Phase 5, status: **open**
+
+- **Today:** `research/oracle.py` checks the rehearsal. It misses a permission that somebody handed on without owning it, if the route passes the same identity twice (b to a, a to b, b to c). Found by a random test on 2 January 2027. In 3,000 random companies it was wrong once. The rehearsal was right.
+- **Expected:** The program that checks another one is right in every case the tests can make.
+- **Why it matters:** A wrong judge can blame a right answer, or hide a wrong one.
+- **Consequence:** The random test `test_reach_agrees_with_the_second_program` fails now and then, on any commit. The stored study is not affected: for all 1,916 identities of its 90 companies, a corrected program gave the same answers.
+- **Fix:** Look at what was handed on without owning it before skipping somebody who was already asked.
+- **How:** Change one condition, add the case as a fixed test, run the study again. Its stored results belong to the exact code, so they count as outdated after any change.
+- **Depends on:** none
+- **Accepted when:** The fixed case passes, thousands of random companies show no difference, and the study gives the same numbers.
+- **Test:** The three-person loop as its own test, and a long random run.
 <!-- end -->

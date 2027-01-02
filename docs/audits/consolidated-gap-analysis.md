@@ -11,9 +11,9 @@ the running system. Code alone changes nothing here, and a status other than *op
 <!-- summary -->
 | Severity | open | partly | fixed | verified |
 |---|---|---|---|---|
-| Critical | 0 | 1 | 2 | 0 |
-| High | 8 | 1 | 12 | 0 |
-| Medium | 9 | 1 | 2 | 0 |
+| Critical | 0 | 0 | 3 | 0 |
+| High | 6 | 1 | 14 | 0 |
+| Medium | 10 | 1 | 2 | 0 |
 | Low | 3 | 0 | 0 | 0 |
 | Enhancement | 0 | 0 | 0 | 0 |
 
@@ -21,7 +21,7 @@ the running system. Code alone changes nothing here, and a status other than *op
 |---|---|---|---|---|
 | G-ARC-01 | Critical | No shared record of the organisation | 1 | fixed |
 | G-RSK-01 | Critical | No risk assessment | 3 | fixed |
-| G-BMC-01 | Critical | No controls | 4 | partly |
+| G-BMC-01 | Critical | No controls | 4 | fixed |
 | G-APP-01 | High | Applications have one owner and no business context | 1 | fixed |
 | G-ARC-02 | High | Everything assumes exactly one company | 1 | fixed |
 | G-ARC-03 | High | Stored records cannot be changed, only replaced as a whole | 1 | fixed |
@@ -34,8 +34,8 @@ the running system. Code alone changes nothing here, and a status other than *op
 | G-IAM-04 | High | No segregation of duties | 2 | fixed |
 | G-RSK-02 | High | No configurable method or appetite | 3 | fixed |
 | G-RSK-03 | High | Accepting a risk cannot be expressed | 3 | fixed |
-| G-BMC-02 | High | Design and operating effectiveness cannot be told apart | 4 | open |
-| G-BMC-03 | High | Missing evidence has no state of its own | 4 | open |
+| G-BMC-02 | High | Design and operating effectiveness cannot be told apart | 4 | fixed |
+| G-BMC-03 | High | Missing evidence has no state of its own | 4 | fixed |
 | G-IAM-05 | High | Every analyst may change owners and line managers | 5 | open |
 | G-PRJ-01 | High | Projects are assessed only for access | 6 | open |
 | G-PRJ-02 | High | No materiality assessment | 6 | open |
@@ -46,6 +46,7 @@ the running system. Code alone changes nothing here, and a status other than *op
 | G-SEC-02 | Medium | Logging out does not end the login on the server | 2 | fixed |
 | G-SEC-05 | Medium | A login is not tied to an organisation | 2 | fixed |
 | G-APP-02 | Medium | No impact analysis across governance | 5 | open |
+| G-EVI-06 | Medium | The second reach program misses a rare case | 5 | open |
 | G-RES-01 | Medium | Business services have no recovery requirements | 8 | open |
 | G-TPR-01 | Medium | A third party is only a name | 8 | partly |
 | G-EVI-03 | Medium | Exported packages are not signed | 11 | open |
